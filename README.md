@@ -4,6 +4,18 @@
 
 EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가격을 제공하는 머신러닝 기반 웹 서비스입니다. 국토교통부의 아파트 매매 실거래 데이터를 활용하며, 데이터 수집과 분석부터 회귀모델 학습, API 서빙, 웹 화면까지 하나의 흐름으로 연결합니다.
 
+## 서비스 미리보기
+
+[![EconMetrics 프로토타입 — 아파트 조건 입력, 예상 매매가격, 면적별 가격 비교](docs/images/prototype-preview.png)](docs/prototype.html)
+
+전용면적·층·건축년도를 입력하고 **예상 매매가 확인하기**를 누르면 가격과 면적별 비교 그래프가 함께 바뀝니다.
+
+[인터랙티브 프로토타입 파일](docs/prototype.html) · [미리보기 원본](docs/images/prototype-preview.png)
+
+GitHub에서는 화면 이미지로 확인할 수 있습니다. 직접 조작하려면 저장소를 내려받아 `docs/prototype.html`을 브라우저로 열어주세요. 별도 설치나 API 키 없이 실행됩니다.
+
+> 프로토타입의 가격과 그래프는 화면 시연용 계산값이며, 실제 실거래 통계나 학습 모델의 예측 결과가 아닙니다.
+
 ## 주요 기능
 
 - **조건 기반 가격 예측** — 전용면적·층·건축년도를 바탕으로 예상 매매가격을 만원 단위로 제공합니다.
@@ -150,6 +162,10 @@ curl -X POST http://localhost:8000/predict \
 ```text
 EconMetrics/
 ├── README.md
+├── docs/
+│   ├── prototype.html            # 브라우저에서 실행하는 프로토타입
+│   └── images/
+│       └── prototype-preview.png # README 미리보기 이미지
 ├── backend/
 │   ├── main.py                   # FastAPI 앱 및 예측 API
 │   ├── model.pkl                 # 학습된 회귀모델
