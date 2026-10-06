@@ -1,0 +1,43 @@
+{
+  "model_name": "RandomForestRegressor",
+  "features": [
+    "area",
+    "floor",
+    "built_year"
+  ],
+  "target": "price_manwon",
+  "price_unit": "만원",
+  "region_code": "43113",
+  "train_rows": 4045,
+  "test_rows": 621,
+  "train_start": "2025-09-01",
+  "train_end": "2026-06-30",
+  "test_start": "2026-07-01",
+  "test_end": "2026-08-31",
+  "sklearn_version": "1.6.1",
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 300,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "metrics": {
+    "mae_manwon": 2861.7365591677662,
+    "rmse_manwon": 5498.478371640807,
+    "r2": 0.9446978328595964
+  }
+}
