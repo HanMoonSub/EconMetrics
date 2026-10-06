@@ -172,21 +172,44 @@ curl -X POST http://localhost:8000/predict \
 EconMetrics/
 ├── README.md
 ├── docs/
-│   ├── prototype.html            # 브라우저에서 실행하는 프로토타입
+│   ├── prototype.html
+│   ├── DEVELOPMENT_PLAN.md          # 개발 계획
 │   └── images/
-│       └── prototype-preview.png # README 미리보기 이미지
+│       ├── prototype-preview.png   # README 미리보기
+│       └── eda_overview.png        # 데이터 분석 그래프
+│
 ├── backend/
-│   ├── main.py                   # FastAPI 앱 및 예측 API
-│   ├── model.pkl                 # 학습된 회귀모델
-│   └── requirements.txt          # 백엔드 의존성
+│   ├── main.py                     # FastAPI 앱 및 예측 API
+│   ├── model.pkl                   # 학습된 랜덤 포레스트 모델
+│   ├── metadata.json               # 입력 항목·단위·학습 조건·버전
+│   └── requirements.txt            # 백엔드 의존성
+│
 ├── frontend/
-│   ├── index.html                # 입력 폼과 결과 화면
-│   ├── style.css                 # 화면 스타일
-│   └── script.js                 # API 호출 및 결과 표시
+│   ├── index.html                  # 입력 폼과 결과 화면
+│   ├── style.css                   # 화면 스타일
+│   └── script.js                   # 예측 API 호출·결과 표시
+│
 └── model_training/
-    ├── collect_data.ipynb        # 실거래 데이터 수집
-    ├── train_model.ipynb         # 전처리·분석·학습·평가
-    └── apt_trade_heungdeok.csv   # 수집 데이터
+    ├── 00_data_collection.ipynb     # 실거래 데이터 수집
+    ├── 01_data_preprocessing.ipynb  # 해제 거래 제외·형식 정리
+    ├── 02_data_analysis_model_training.ipynb
+    │                               # 데이터 분석·학습·평가·저장
+    ├── prepare_data.py             # 전처리용 Python 스크립트
+    │
+    ├── data/
+    │   ├── apt_trade_heungdeok_raw.csv
+    │   │                           # 수집 원본 4,872행
+    │   ├── apt_trade_heungdeok_clean.csv
+    │   │                           # 전처리 결과 4,666행
+    │   ├── apt_trade_heungdeok_cancelled.csv
+    │   │                           # 제외한 해제 거래 206행
+    │   ├── monthly_summary.csv     # 월별 수집 건수·성공 여부
+    │   └── raw_xml/                # API 원본 응답
+    │
+    └── results/
+        └── model_v1/
+            ├── model_comparison.csv # 세 모델 성능 비교
+            └── test_predictions.csv # 평가 거래별 예측·오차
 ```
 
 ## 실행 방법
