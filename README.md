@@ -194,7 +194,6 @@ EconMetrics/
     ├── 01_data_preprocessing.ipynb  # 해제 거래 제외·형식 정리
     ├── 02_data_analysis_model_training.ipynb
     │                               # 데이터 분석·학습·평가·저장
-    ├── prepare_data.py             # 전처리용 Python 스크립트
     │
     ├── data/
     │   ├── apt_trade_heungdeok_raw.csv
