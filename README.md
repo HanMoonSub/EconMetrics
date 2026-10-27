@@ -4,6 +4,16 @@
 
 EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가격을 제공하는 머신러닝 기반 웹 서비스입니다. 국토교통부의 아파트 매매 실거래 데이터를 활용하며, 데이터 수집과 분석부터 회귀모델 학습, API 서빙, 웹 화면까지 하나의 흐름으로 연결합니다.
 
+## 현재 진행 상황
+
+- 실거래 데이터 4,666건을 정제하고, 면적·층·건축년도를 입력하는 랜덤 포레스트 v1의 학습·평가와 모델 저장을 완료했습니다.
+- K-APT 단지 기본정보 156개를 수집하고, 기존 거래의 단지 식별값 178개 중 122개를 주소 기준으로 연결했습니다. 거래 기준으로는 **3,730 / 4,666건(79.9%)**에 단지 정보가 추가됐습니다.
+- 주소 충돌·다중 후보 19개와 미연결 37개는 별도로 관리합니다. **79.9%는 데이터 연결률이며 예측 정확도가 아닙니다.**
+- 단지 특성을 추가한 모델 재학습, 실제 예측 API·React 화면 연동·배포는 후속 작업입니다. 현재 화면은 시연용 프로토타입입니다.
+- 가격 예측은 랜덤 포레스트를 사용하며, 실행되는 서비스에 LLM을 연결한 상태는 아닙니다.
+
+[단지 정보 연결 결과](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
+
 ## 서비스 미리보기
 
 [![EconMetrics 프로토타입 — 아파트 조건 입력, 예상 매매가격, 면적별 가격 비교](docs/images/prototype-preview.png)](docs/prototype.html)
@@ -178,9 +188,31 @@ RandomForestRegressor(
 
 노트북은 모델을 만드는 코드와 분석 과정이고, `model.pkl`은 학습된 모델 자체입니다. 모델 v1은 평가 데이터를 학습에 섞지 않고 저장했으며, 저장 후 다시 불러온 모델의 예측이 같은지 확인했습니다. 기록된 scikit-learn 버전은 **1.6.1**입니다. `metadata.json`은 모델 정보 파일로, 직접 예측을 수행하지 않습니다.
 
-## API
+## 공동주택 정보 수집·연결
 
-프론트엔드와 백엔드를 연결하는 요청·응답 규격입니다.
+공공데이터포털의 공동주택 단지 목록·기본정보 API로 2026-10-26 시점의 흥덕구 자료를 수집했습니다. 원본 응답은 `data/external/kapt_20261026/`, 연결 결과는 `reports/kapt_matching_20261026/`에 보관합니다.
+
+두 스크립트는 Python 3.10 이상과 표준 라이브러리만 사용합니다. 저장소 최상위에서 다음 명령으로 이미 받은 자료의 연결 결과를 재현할 수 있습니다.
+
+```bash
+python3 model_training/match_kapt_complexes.py
+```
+
+입력은 기존 `model_training/data/apt_trade_heungdeok_clean.csv`입니다. 법정동·도로명·지번주소를 대조하고, 이름 유사도는 검토 후보 추천에만 사용합니다. 거래 행과 기존 열은 모두 보존하며, 주소 충돌이나 다중 후보를 임의로 연결하지 않습니다.
+
+기본정보 누락분을 재수집하려면 다음 명령을 사용합니다. 현재 스냅샷은 156개 모두 정상 수집되어 같은 날짜로 실행하면 기존 파일을 재사용합니다.
+
+```bash
+python3 model_training/collect_kapt_snapshot.py --date 20261026
+```
+
+인증키는 실행 시 숨김 입력 또는 `MOLIT_SERVICE_KEY` 환경변수로 전달합니다. 코드와 결과 파일에 저장하지 않습니다. 새 날짜의 자료를 수집한 경우 연결 명령의 `--snapshot`과 `--output`도 해당 날짜로 지정합니다.
+
+이 데이터는 현재 단지 정보 스냅샷입니다. 과거 거래 당시의 공개 여부·변경 이력을 검토하기 전이며, 기존 모델의 학습 입력에 아직 반영하지 않았습니다.
+
+## 예측 API 규격 (구현 예정)
+
+프론트엔드와 백엔드를 연결할 요청·응답 규격입니다. 현재 저장소에는 예측 API 서버 코드가 없으므로 아래 호출은 구현 후 사용할 예시입니다.
 
 ### `POST /predict`
 
@@ -222,66 +254,46 @@ curl -X POST http://localhost:8000/predict \
 
 ## 프로젝트 구조
 
-React + Vite 프론트엔드와 FastAPI 백엔드를 기준으로 한 파일 배치 규칙입니다. 아래 트리는 저장소에 업로드된 파일 목록과 다를 수 있습니다.
+현재 저장소에 포함된 주요 파일입니다. 예측 API와 React 프론트엔드는 구현 예정입니다.
 
 ```text
 EconMetrics/
+├── .gitignore
 ├── README.md
-├── docs/
-│   ├── prototype.html
-│   ├── DEVELOPMENT_PLAN.md          # 개발 계획
-│   └── images/
-│       ├── prototype-preview.png   # README 미리보기
-│       └── eda_overview.png        # 데이터 분석 그래프
-│
 ├── backend/
-│   ├── main.py                     # FastAPI 앱 및 예측 API
-│   ├── model.pkl                   # 학습된 랜덤 포레스트 모델
-│   ├── metadata.json               # 입력 항목·단위·학습 조건·버전
-│   └── requirements.txt            # 백엔드 의존성
-│
-├── frontend/
-│   ├── index.html                  # React 진입 HTML
-│   ├── package.json                # 의존성·실행 명령
-│   ├── package-lock.json           # npm 의존성 버전 기록
-│   ├── vite.config.js              # 개발 서버·빌드 설정
-│   ├── .gitignore
-│   ├── public/                     # 정적 파일
-│   └── src/
-│       ├── main.jsx                # React 진입점
-│       ├── App.jsx                 # 전체 화면 구성
-│       ├── App.css                 # 화면 스타일
-│       ├── components/
-│       │   ├── PredictionForm.jsx  # 조건 입력
-│       │   └── PredictionResult.jsx # 예측 결과
-│       └── api/
-│           └── predict.js          # /predict 요청
-│
-└── model_training/
-    ├── 00_data_collection.ipynb     # 실거래 데이터 수집
-    ├── 01_data_preprocessing.ipynb  # 해제 거래 제외·형식 정리
-    ├── 02_data_analysis_model_training.ipynb
-    │                               # 데이터 분석·학습·평가·저장
-    │
-    ├── data/
-    │   ├── apt_trade_heungdeok_raw.csv
-    │   │                           # 수집 원본 4,872행
-    │   ├── apt_trade_heungdeok_clean.csv
-    │   │                           # 전처리 결과 4,666행
-    │   ├── apt_trade_heungdeok_cancelled.csv
-    │   │                           # 제외한 해제 거래 206행
-    │   ├── monthly_summary.csv     # 월별 수집 건수·성공 여부
-    │   └── raw_xml/                # API 원본 응답
-    │
-    └── results/
-        └── model_v1/
-            ├── model_comparison.csv # 세 모델 성능 비교
-            └── test_predictions.csv # 평가 거래별 예측·오차
+│   ├── model.pkl
+│   └── metadata.json
+├── model_training/
+│   ├── 00_data_collection.ipynb
+│   ├── 01_data_preprocessing.ipynb
+│   ├── 02_data_analysis_model_training.ipynb
+│   ├── collect_kapt_snapshot.py
+│   ├── match_kapt_complexes.py
+│   ├── data/                       # 기존 실거래 원본·정제본·월별 요약·XML
+│   └── results/model_v1/            # 기존 모델 비교·거래별 예측
+├── data/external/kapt_20261026/
+│   ├── list_page1.json
+│   ├── collection_manifest.json
+│   └── basis/                      # 단지 기본정보 156개 JSON
+├── reports/kapt_matching_20261026/
+│   ├── README.md
+│   ├── summary.json
+│   ├── trade_complex_inventory.csv
+│   ├── kapt_basis_snapshot.csv
+│   ├── complex_mapping.csv
+│   ├── complex_review.csv
+│   ├── api_errors.csv
+│   └── trades_enriched_snapshot.csv
+└── docs/
+    ├── prototype.html
+    ├── images/
+    ├── KAPT_UPLOAD_GUIDE.md
+    └── PUBLIC_DATA_RESEARCH_20261026.md
 ```
 
 ## 실행 방법
 
-아래 명령은 해당 코드·의존성 파일이 배치된 개발 환경을 기준으로 합니다. 모델·노트북 등 로컬 산출물은 위 구조에 맞춰 준비합니다.
+현재 바로 실행할 수 있는 단지 정보 수집·연결 명령은 위 절을 참고하세요. 아래 백엔드·프론트엔드 실행 예시는 해당 코드와 의존성 파일을 구현한 뒤 적용하는 목표 구성입니다.
 
 ### 1. 저장소 및 Python 환경 준비
 
