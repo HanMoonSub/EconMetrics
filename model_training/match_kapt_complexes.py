@@ -8,12 +8,88 @@ from collections import Counter, defaultdict
 import csv
 from datetime import datetime
 from difflib import SequenceMatcher
+import hashlib
 import json
 from pathlib import Path
 import re
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
+FEATURE_MAP = {'kaptdaCnt': 'households', 'kaptDongCnt': 'buildings',
+               'codeHeatNm': 'heating', 'codeHallNm': 'hall_type',
+               'codeSaleNm': 'sale_type', 'kaptUsedate': 'use_approval_date',
+               'kaptTopFloor': 'top_floor', 'kaptBaseFloor': 'basement_floors',
+               'kaptBcompany': 'builder', 'kaptTarea': 'total_floor_area'}
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
+                                    separators=(',', ':')).encode()).hexdigest()
+
+
+def trade_identity_digest(rows):
+    """Bind a review to identity evidence, including mixed-building groups, never price."""
+    fields = ('aptSeq', 'aptNm', 'sggCd', 'umdCd', 'jibun', 'roadNm',
+              'roadNmBonbun', 'roadNmBubun', 'built_year', 'aptDong', 'area')
+    return digest(sorted(tuple(row.get(field, '') for field in fields) for row in rows))
+
+
+def apply_reviews(path, mapping, groups, listing, good):
+    """Apply snapshot-bound case decisions without relaxing automatic matching rules."""
+    document = json.loads(path.read_text())
+    if document.get('schema_version') != 1:
+        raise ValueError('Unsupported review schema')
+    if document.get('snapshot_sha256') != digest({'listing': listing, 'basis': good}):
+        raise ValueError('Review snapshot changed; review the new evidence first')
+    cases = document['cases']
+    by_seq = {row['aptSeq']: row for row in mapping}
+    seen = set()
+    for case in cases:
+        seq = case['aptSeq']
+        if seq in seen or seq not in by_seq:
+            raise ValueError('Duplicate or unknown review aptSeq: ' + seq)
+        seen.add(seq)
+        record = by_seq[seq]
+        if not record['match_status'].startswith('review_'):
+            raise ValueError('Review must refer to an unresolved conflict: ' + seq)
+        if (case['expected_status'] != record['match_status'] or
+                case['expected_proposed_kaptCode'] != record['proposed_kaptCode'] or
+                case['trade_identity_sha256'] != trade_identity_digest(groups[seq])):
+            raise ValueError('Stale review identity or automatic result: ' + seq)
+        decision = case['decision']
+        if decision not in ('accept_identity', 'hold'):
+            raise ValueError('Unsupported review decision: ' + seq)
+        withheld = case.get('withheld_fields', [])
+        if len(withheld) != len(set(withheld)) or set(withheld) - set(FEATURE_MAP):
+            raise ValueError('Unknown or duplicate withheld K-APT fields: ' + seq)
+        if not case.get('reason') or not case.get('next_action'):
+            raise ValueError('Review explanation is required: ' + seq)
+        evidence = case.get('evidence', [])
+        urls = [item['url'] for item in evidence]
+        if any(not url.startswith('https://') for url in urls):
+            raise ValueError('Evidence must have an HTTPS URL: ' + seq)
+        if decision == 'accept_identity':
+            # This review format resolves a single contradictory address only.
+            # Ambiguous groups/shared management codes need a separate scoped design.
+            code = case['kaptCode']
+            if (record['match_status'] != 'review_partial_address_conflict' or
+                    not code or code != record['proposed_kaptCode'] or code not in good):
+                raise ValueError('Review cannot bypass ambiguity/shared-code guards: ' + seq)
+            if not evidence or any(not item.get('observation') for item in evidence):
+                raise ValueError('Accepted identity needs cited observations: ' + seq)
+            record['kaptCode'] = code
+            record['match_status'] = 'matched_reviewed_identity'
+            record['match_method'] += ';case_review'
+        elif case.get('kaptCode'):
+            raise ValueError('Held review cannot assign a K-APT code: ' + seq)
+        record.update(review_decision=decision, review_reason=case['reason'],
+                      review_evidence_urls=' | '.join(urls),
+                      withheld_fields=' | '.join(withheld), review_date=document['review_date'])
+    # Never let an override introduce an accepted many-to-one mapping.
+    assigned = [row['kaptCode'] for row in mapping if row['kaptCode']]
+    if len(assigned) != len(set(assigned)):
+        raise ValueError('Reviewed results introduce a shared K-APT code')
+    return document
 
 
 def default_source():
@@ -78,7 +154,7 @@ def write_csv(path, rows, columns):
         writer.writerows(rows)
 
 
-def build(source, snapshot, output):
+def build(source, snapshot, output, reviews=None):
     with source.open(encoding='utf-8-sig', newline='') as handle:
         reader = csv.DictReader(handle)
         original_columns = reader.fieldnames
@@ -203,12 +279,11 @@ def build(source, snapshot, output):
                 record['match_status'] = 'review_many_to_one'
                 record['match_method'] += ';shared_kapt_code'
                 record['kaptCode'] = ''
+    for record in mapping:
+        record.update(automatic_match_status=record['match_status'], review_decision='',
+                      review_reason='', review_evidence_urls='', withheld_fields='', review_date='')
+    review_document = apply_reviews(reviews, mapping, groups, listing, good) if reviews else None
     by_seq = {r['aptSeq']: r for r in mapping}
-    feature_map = {'kaptdaCnt': 'households', 'kaptDongCnt': 'buildings',
-                   'codeHeatNm': 'heating', 'codeHallNm': 'hall_type',
-                   'codeSaleNm': 'sale_type', 'kaptUsedate': 'use_approval_date',
-                   'kaptTopFloor': 'top_floor', 'kaptBaseFloor': 'basement_floors',
-                   'kaptBcompany': 'builder', 'kaptTarea': 'total_floor_area'}
     enriched = []
     for row in trades:
         match = by_seq[row['aptSeq']]
@@ -218,14 +293,24 @@ def build(source, snapshot, output):
                  'kapt_name': item.get('kaptName', ''),
                  'kapt_match_status': match['match_status'],
                  'kapt_match_method': match['match_method'],
-                 'kapt_snapshot_date': match['snapshot_date']}
-        added.update({'kapt_' + target: item.get(origin, '') for origin, target in feature_map.items()})
+                 'kapt_snapshot_date': match['snapshot_date'],
+                 'kapt_review_decision': match['review_decision'],
+                 'kapt_review_evidence_urls': match['review_evidence_urls'],
+                 'kapt_withheld_fields': match['withheld_fields']}
+        withheld = set(match['withheld_fields'].split(' | '))
+        added.update({'kapt_' + target: '' if origin in withheld else item.get(origin, '')
+                      for origin, target in FEATURE_MAP.items()})
         enriched.append({**row, **added})
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / 'trade_complex_inventory.csv', inventory, list(inventory[0]))
     write_csv(output / 'complex_mapping.csv', mapping, list(mapping[0]))
     review = [r for r in mapping if not r['match_status'].startswith('matched_')]
     write_csv(output / 'complex_review.csv', review, list(mapping[0]))
+    if review_document:
+        cases = {case['aptSeq']: case for case in review_document['cases']}
+        audited = [{**record, 'next_action': cases[record['aptSeq']]['next_action']}
+                   for record in mapping if record['aptSeq'] in cases]
+        write_csv(output / 'case_review.csv', audited, list(audited[0]))
     write_csv(output / 'api_errors.csv', errors, list(listing[0]) + ['error'])
     good_rows = [good[k] for k in sorted(good)]
     good_columns = sorted(set().union(*(item.keys() for item in good_rows))) if good_rows else ['kaptCode']
@@ -244,6 +329,15 @@ def build(source, snapshot, output):
         'trade_match_rate': matched_trades / len(trades),
         'original_trade_columns_preserved': all(all(a[key] == b[key] for key in original_columns) for a, b in zip(trades, enriched)),
         'matching_uses_prices': False,
+        'automatic_matched_complexes': sum(r['automatic_match_status'].startswith('matched_') for r in mapping),
+        'reviewed_identity_complexes': counts['matched_reviewed_identity'],
+        'review_decision_counts': dict(Counter(r['review_decision'] for r in mapping if r['review_decision'])),
+        'review_file_sha256': hashlib.sha256(reviews.read_bytes()).hexdigest() if reviews else None,
+        'review_date': review_document['review_date'] if review_document else None,
+        'withheld_field_complex_counts': dict(Counter(
+            field for record in mapping if record['kaptCode']
+            for field in record['withheld_fields'].split(' | ') if field)),
+        'review_warning': 'Identity corroboration is not cadastral verification or a full feature audit. Review evidence is current; no historical availability claim.',
         'snapshot_warning': 'Current K-APT snapshot; historical availability not established. Not yet used for training.',
         'sources': ['https://www.data.go.kr/data/15057332/openapi.do', 'https://www.data.go.kr/data/15058453/openapi.do'],
     }
@@ -259,5 +353,8 @@ if __name__ == '__main__':
     parser.add_argument('--source', type=Path, default=default_source())
     parser.add_argument('--snapshot', type=Path, default=ROOT / 'data/external/kapt_20261026')
     parser.add_argument('--output', type=Path, default=ROOT / 'reports/kapt_matching_20261026')
+    parser.add_argument('--reviews', type=Path, help='Audited case decisions bound to the source snapshot')
     args = parser.parse_args()
-    build(args.source, args.snapshot, args.output)
+    if args.reviews and args.output.resolve() == (ROOT / 'reports/kapt_matching_20261026').resolve():
+        parser.error('Use a separate --output directory to preserve the original automatic report')
+    build(args.source, args.snapshot, args.output, args.reviews)

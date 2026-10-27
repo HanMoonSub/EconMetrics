@@ -7,12 +7,12 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 ## 현재 진행 상황
 
 - 실거래 데이터 4,666건을 정제하고, 면적·층·건축년도를 입력하는 랜덤 포레스트 v1의 학습·평가와 모델 저장을 완료했습니다.
-- K-APT 단지 기본정보 156개를 수집하고, 기존 거래의 단지 식별값 178개 중 122개를 주소 기준으로 연결했습니다. 거래 기준으로는 **3,730 / 4,666건(79.9%)**에 단지 정보가 추가됐습니다.
-- 주소 충돌·다중 후보 19개와 미연결 37개는 별도로 관리합니다. **79.9%는 데이터 연결률이며 예측 정확도가 아닙니다.**
+- K-APT 단지 기본정보 156개를 수집했습니다. 자동 연결 122개에 주소 충돌 검토를 통과한 14개를 추가해, 기존 실거래 단지 식별값 178개 중 136개를 연결했습니다. 거래 기준으로는 **4,358 / 4,666건(93.4%)**입니다.
+- 충돌 19개를 검토해 단지 정체성을 대조한 14개를 반영하고, 관리 범위·동별 주소가 불명확한 5개는 보류했습니다. 기존 미연결 37개도 유지합니다. **93.4%는 데이터 연결률이며 예측 정확도가 아닙니다.** 검토는 공적 원장 확정이나 모든 특성의 검증을 뜻하지 않습니다.
 - 단지 특성을 추가한 모델 재학습, 실제 예측 API·React 화면 연동·배포는 후속 작업입니다. 현재 화면은 시연용 프로토타입입니다.
 - 가격 예측은 랜덤 포레스트를 사용하며, 실행되는 서비스에 LLM을 연결한 상태는 아닙니다.
 
-[단지 정보 연결 결과](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
+[주소 충돌 검토 결과](reports/kapt_review_20261027/README.md) · [최초 자동 연결 기록](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
 
 ## Python으로 전체 과정 실행
 
@@ -218,6 +218,14 @@ RandomForestRegressor(
 python3 model_training/match_kapt_complexes.py
 ```
 
+2026-10-27의 단지별 검토 결과까지 적용하려면 아래 명령을 사용합니다. 최초 자동 연결 결과는 별도 보존합니다.
+
+```bash
+python3 model_training/match_kapt_complexes.py --reviews data/reviews/kapt_identity_review_20261027.json --output reports/kapt_review_20261027
+```
+
+주소·단지 규모를 대조한 14개만 추가하며, 보류 5개의 특성은 빈 값으로 유지합니다. 출처마다 다른 시공사 2개 단지와 사용승인일 1개 단지의 해당 필드도 비웁니다. 검토 파일은 당시 입력·스냅샷과 연결되어 있어 자료가 바뀌면 재검토가 필요합니다. 기본 실행은 최초 자동 연결 규칙만 적용합니다.
+
 입력은 기존 `model_training/data/apt_trade_heungdeok_clean.csv`입니다. 법정동·도로명·지번주소를 대조하고, 이름 유사도는 검토 후보 추천에만 사용합니다. 거래 행과 기존 열은 모두 보존하며, 주소 충돌이나 다중 후보를 임의로 연결하지 않습니다.
 
 기본정보 누락분을 재수집하려면 다음 명령을 사용합니다. 현재 스냅샷은 156개 모두 정상 수집되어 같은 날짜로 실행하면 기존 파일을 재사용합니다.
@@ -295,12 +303,15 @@ EconMetrics/
 │   ├── test_python_pipeline.py
 │   ├── collect_kapt_snapshot.py
 │   ├── match_kapt_complexes.py
+│   ├── test_kapt_reviews.py
 │   ├── data/                       # 기존 실거래 원본·정제본·월별 요약·XML
 │   └── results/model_v1/            # 기존 모델 비교·거래별 예측
 ├── data/external/kapt_20261026/
 │   ├── list_page1.json
 │   ├── collection_manifest.json
 │   └── basis/                      # 단지 기본정보 156개 JSON
+├── data/reviews/kapt_identity_review_20261027.json # 단지별 판단·출처·재검토 조건
+├── reports/kapt_review_20261027/     # 검토 반영 대응표·거래 자료·집계·설명
 ├── reports/kapt_matching_20261026/
 │   ├── README.md
 │   ├── summary.json
