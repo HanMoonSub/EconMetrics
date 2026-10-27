@@ -1,0 +1,17 @@
+{
+  "official_document_page": "https://www.data.go.kr/data/15134735/openapi.do",
+  "user_provided_archive": "OpenAPI활용가이드-_건축HUB_건축물대장_1.0.zip",
+  "archive_sha256": "2765f754294f44ebf6914f095e4a6d5e431d5477228a8d13eb924566e27156bf",
+  "reviewed_on": "2026-10-27",
+  "operations_used": [
+    "getBrTitleInfo",
+    "getBrRecapTitleInfo",
+    "getBrBasisOulnInfo"
+  ],
+  "request_page_size": 100,
+  "notes": [
+    "첨부 HWP에서 오퍼레이션과 요청 파라미터를 확인했다. PDF 부록의 PK 체계 변경 안내를 확인하고 대장 PK는 불투명한 식별값으로 보존했다.",
+    "기존 실거래 aptSeq·K-APT 코드와 건축물대장 PK를 동일 식별자로 간주하지 않는다.",
+    "원문 활용가이드는 재배포하지 않는다. 인증키는 저장하지 않는다."
+  ]
+}

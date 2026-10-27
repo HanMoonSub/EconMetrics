@@ -1,0 +1,11 @@
+{
+  "scope": "보류 5개 실거래 식별값의 원장 확인을 위한 5개 지번. 관리 범위 승인이나 거래 연결을 자동 변경하지 않는다.",
+  "source": "data/reviews/kapt_identity_review_20261027.json and data/external/kapt_20261026/basis/A10020261.json",
+  "targets": [
+    {"id": "bongmyeong_1603", "name": "신라 및 신라(임대)", "aptSeqs": ["43113-55", "43113-115"], "sigunguCd": "43113", "bjdongCd": "11500", "platGbCd": "0", "bun": "1603", "ji": "0000"},
+    {"id": "bongmyeong_90_8", "name": "삼정 실거래 지번", "aptSeqs": ["43113-51"], "sigunguCd": "43113", "bjdongCd": "11500", "platGbCd": "0", "bun": "0090", "ji": "0008"},
+    {"id": "bongmyeong_90_44", "name": "삼정맨션 K-APT 후보 지번", "aptSeqs": ["43113-51"], "sigunguCd": "43113", "bjdongCd": "11500", "platGbCd": "0", "bun": "0090", "ji": "0044"},
+    {"id": "biha_823", "name": "청주비하1차대광로제비앙", "aptSeqs": ["43113-516"], "sigunguCd": "43113", "bjdongCd": "13800", "platGbCd": "0", "bun": "0823", "ji": "0000"},
+    {"id": "biha_819", "name": "청주비하2차대광로제비앙", "aptSeqs": ["43113-517"], "sigunguCd": "43113", "bjdongCd": "13800", "platGbCd": "0", "bun": "0819", "ji": "0000"}
+  ]
+}
