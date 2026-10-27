@@ -1,0 +1,11 @@
+{
+  "scope": "보류 5개 식별값의 물리적 주거동 대조. K-APT 관리 코드 승인은 변경하지 않으며 원본 거래 값도 수정하지 않는다.",
+  "groups": [
+    {"id": "shilla_1985", "target_id": "bongmyeong_1603", "name": "신라 1·2·3동", "useAprDay": "19851115", "expected_households": 180, "expected_residential_buildings": 3, "aptSeqs": ["43113-55"]},
+    {"id": "shilla_rental_1991", "target_id": "bongmyeong_1603", "name": "신라 임대 5·6·7동", "useAprDay": "19910709", "expected_households": 97, "expected_residential_buildings": 3, "aptSeqs": ["43113-115"]},
+    {"id": "samjeong_90_8", "target_id": "bongmyeong_90_8", "name": "삼정 3·4·5·6동", "useAprDay": "19891109", "expected_households": 150, "expected_residential_buildings": 4, "aptSeqs": ["43113-51"]},
+    {"id": "samjeong_90_44", "target_id": "bongmyeong_90_44", "name": "삼정맨숀 1·2동", "useAprDay": "19881104", "expected_households": 80, "expected_residential_buildings": 2, "aptSeqs": ["43113-51"]},
+    {"id": "biha_phase1", "target_id": "biha_823", "name": "비하 대광로제비앙 1차", "useAprDay": "20180227", "expected_households": 418, "expected_residential_buildings": 6, "aptSeqs": ["43113-516"]},
+    {"id": "biha_phase2", "target_id": "biha_819", "name": "비하 대광로제비앙 2차", "useAprDay": "20180227", "expected_households": 110, "expected_residential_buildings": 2, "aptSeqs": ["43113-517"]}
+  ]
+}

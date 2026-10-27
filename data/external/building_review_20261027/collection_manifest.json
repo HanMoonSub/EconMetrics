@@ -1,0 +1,350 @@
+{
+  "retrieved_at": "2026-10-27T15:29:25.720370+09:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BldRgstHubService",
+  "targets_sha256": "cf846f99d27d97c11906870fc685497616727037f8a7effe8dfdbdabacb5b632",
+  "target_parcels": 5,
+  "requested_operations": [
+    "getBrTitleInfo",
+    "getBrRecapTitleInfo",
+    "getBrBasisOulnInfo"
+  ],
+  "complete_requests": 15,
+  "failed_requests": 0,
+  "complete": true,
+  "empty_is_not_absence_proof": true,
+  "key_persisted": false,
+  "results": [
+    {
+      "target_id": "bongmyeong_1603",
+      "name": "신라 및 신라(임대)",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1603",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 6,
+      "files": [
+        {
+          "path": "responses/bongmyeong_1603/getBrTitleInfo/page1.json",
+          "sha256": "56871cc3b0f1cd48c045fbdf90ec7259ce611250486f4618d3fa18d89618bda1"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_1603",
+      "name": "신라 및 신라(임대)",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1603",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/bongmyeong_1603/getBrRecapTitleInfo/page1.json",
+          "sha256": "b2514eab734b02f09789451a5f62e7a830e79a24114dcfecfde337b5a709b8eb"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_1603",
+      "name": "신라 및 신라(임대)",
+      "operation": "getBrBasisOulnInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1603",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 284,
+      "files": [
+        {
+          "path": "responses/bongmyeong_1603/getBrBasisOulnInfo/page1.json",
+          "sha256": "2f64973bf04a8803d5a7386485a7c95a65608b0d5856042927a79ababa92798e"
+        },
+        {
+          "path": "responses/bongmyeong_1603/getBrBasisOulnInfo/page2.json",
+          "sha256": "88899a265b0bc283468754d1ad2d53ee67ef69142b40a079a765a1a48e3ed79b"
+        },
+        {
+          "path": "responses/bongmyeong_1603/getBrBasisOulnInfo/page3.json",
+          "sha256": "bf7b69783d2ef48ba8147b449a8e2e27791030458953e204503a0592285d7564"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_90_8",
+      "name": "삼정 실거래 지번",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0008"
+      },
+      "status": "complete_nonempty",
+      "rows": 4,
+      "files": [
+        {
+          "path": "responses/bongmyeong_90_8/getBrTitleInfo/page1.json",
+          "sha256": "4c22721aaad64236c7c9404d5dd4713947d5e53e4439f7a8ed39152ed5477a57"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_90_8",
+      "name": "삼정 실거래 지번",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0008"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/bongmyeong_90_8/getBrRecapTitleInfo/page1.json",
+          "sha256": "c7371933ceceeca3adacf71879c1d02df039b3367dcd5207867a058f90899f2b"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_90_8",
+      "name": "삼정 실거래 지번",
+      "operation": "getBrBasisOulnInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0008"
+      },
+      "status": "complete_nonempty",
+      "rows": 155,
+      "files": [
+        {
+          "path": "responses/bongmyeong_90_8/getBrBasisOulnInfo/page1.json",
+          "sha256": "9be231342e82fde201f83596c009d9fac6d49e35c8e6601b1cec9737545ff77d"
+        },
+        {
+          "path": "responses/bongmyeong_90_8/getBrBasisOulnInfo/page2.json",
+          "sha256": "16f2416c3273e7fdef0bc85ff90b40f5f768a3982a6170960375511109429c7b"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_90_44",
+      "name": "삼정맨션 K-APT 후보 지번",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0044"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/bongmyeong_90_44/getBrTitleInfo/page1.json",
+          "sha256": "34a708054e8eafbb68a6d2bc96022f9a087917aa7e252a7d6faacfbd8c2a1ed0"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_90_44",
+      "name": "삼정맨션 K-APT 후보 지번",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0044"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/bongmyeong_90_44/getBrRecapTitleInfo/page1.json",
+          "sha256": "3efe4a76f3c97801f556dd5235057c2c1b9d851183b45ce8b40e05276fb09d54"
+        }
+      ]
+    },
+    {
+      "target_id": "bongmyeong_90_44",
+      "name": "삼정맨션 K-APT 후보 지번",
+      "operation": "getBrBasisOulnInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0044"
+      },
+      "status": "complete_nonempty",
+      "rows": 83,
+      "files": [
+        {
+          "path": "responses/bongmyeong_90_44/getBrBasisOulnInfo/page1.json",
+          "sha256": "85c0cc96e2b628b3af34c03a0fcd09013ea1576240080793ebdf6df58edbca0f"
+        }
+      ]
+    },
+    {
+      "target_id": "biha_823",
+      "name": "청주비하1차대광로제비앙",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0823",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/biha_823/getBrTitleInfo/page1.json",
+          "sha256": "ae87ec3b9c1b2d13459d20a3950bbfc5b0874bdc802638f03695cb00a790efe8"
+        }
+      ]
+    },
+    {
+      "target_id": "biha_823",
+      "name": "청주비하1차대광로제비앙",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0823",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/biha_823/getBrRecapTitleInfo/page1.json",
+          "sha256": "19a10c24c36159b150f3df4f27f763ee05cd725d680dda86ba47e96d560c5613"
+        }
+      ]
+    },
+    {
+      "target_id": "biha_823",
+      "name": "청주비하1차대광로제비앙",
+      "operation": "getBrBasisOulnInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0823",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 438,
+      "files": [
+        {
+          "path": "responses/biha_823/getBrBasisOulnInfo/page1.json",
+          "sha256": "59bfcec74def1a70b3bd31f68ff83d3c5ddc59e95e71a7d44ad6411db45fa0d5"
+        },
+        {
+          "path": "responses/biha_823/getBrBasisOulnInfo/page2.json",
+          "sha256": "18d40d41e19b9846b4935e90ccfcf9ad997034c2a03d227f14068d65581c82df"
+        },
+        {
+          "path": "responses/biha_823/getBrBasisOulnInfo/page3.json",
+          "sha256": "25dc626636b9501b55ea796dd83726d81cfdbf3a2f4b8b9113384535993c361c"
+        },
+        {
+          "path": "responses/biha_823/getBrBasisOulnInfo/page4.json",
+          "sha256": "fe4f1663b46ea63f22c02789eaee64f0d22f52c862e4eb4dc540fb267865cd36"
+        },
+        {
+          "path": "responses/biha_823/getBrBasisOulnInfo/page5.json",
+          "sha256": "9c9357e41e22488d2bd1d1e8294b859c63fb3a2d603ff97038f825881afaaec4"
+        }
+      ]
+    },
+    {
+      "target_id": "biha_819",
+      "name": "청주비하2차대광로제비앙",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0819",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 9,
+      "files": [
+        {
+          "path": "responses/biha_819/getBrTitleInfo/page1.json",
+          "sha256": "4fd5e6df0405f4f72f51d2ab86b0afb1abe8ffa4867995dde3c1413f8c25baf7"
+        }
+      ]
+    },
+    {
+      "target_id": "biha_819",
+      "name": "청주비하2차대광로제비앙",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0819",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/biha_819/getBrRecapTitleInfo/page1.json",
+          "sha256": "f9216c671fe07ddcbadc6b7eeffb86426df02bc2a360040765f3ea417089c0d0"
+        }
+      ]
+    },
+    {
+      "target_id": "biha_819",
+      "name": "청주비하2차대광로제비앙",
+      "operation": "getBrBasisOulnInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0819",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 123,
+      "files": [
+        {
+          "path": "responses/biha_819/getBrBasisOulnInfo/page1.json",
+          "sha256": "db6c0ce7f6a1715cd19801d74a87f618c0ee2fdeee7316e998813f7f07b2a45e"
+        },
+        {
+          "path": "responses/biha_819/getBrBasisOulnInfo/page2.json",
+          "sha256": "f9e67cbd99e2b9c6d42baaf3ebfb96e4cf2580fac48ded6eadb79f722f0d787c"
+        }
+      ]
+    }
+  ]
+}

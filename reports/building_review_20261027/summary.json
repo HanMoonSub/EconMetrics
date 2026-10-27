@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-10-27T15:33:05.192074+09:00",
+  "reviewed_trade_complex_ids": 5,
+  "reviewed_trade_rows": 68,
+  "trade_status_counts": {
+    "verified_physical_group": 63,
+    "review_source_conflict": 5
+  },
+  "physical_groups": 6,
+  "title_rows": 36,
+  "recap_rows": 5,
+  "basis_rows": 1083,
+  "response_pages": 23,
+  "original_trade_columns_preserved": true,
+  "kapt_mapping_changed": false,
+  "model_retrained": false,
+  "unit_area_verified": false,
+  "rules_sha256": "e5b861c56f71e811e87adee5bba7055d690e9c27c4ca6d266f375c8d0228ee7a",
+  "snapshot_manifest_sha256": "fa7094ef8766243dd7912ed930db46b90a7e5fa9649610da70a12db60d550e6d",
+  "warning": "Physical residential groups differ from management units. This is a five-identity pilot, not full-region coverage or historical feature validation."
+}
