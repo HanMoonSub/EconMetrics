@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-10-26T19:13:05.050731+09:00",
+  "trade_rows": 4666,
+  "trade_complex_ids": 178,
+  "api_list_total": 156,
+  "api_basis_success": 156,
+  "api_basis_errors": 0,
+  "complex_match_status_counts": {
+    "matched_address": 122,
+    "unmatched": 37,
+    "review_many_to_one": 2,
+    "review_partial_address_conflict": 16,
+    "review_ambiguous": 1
+  },
+  "matched_complexes": 122,
+  "matched_trades": 3730,
+  "complex_match_rate": 0.6853932584269663,
+  "trade_match_rate": 0.7993999142734677,
+  "original_trade_columns_preserved": true,
+  "matching_uses_prices": false,
+  "snapshot_warning": "Current K-APT snapshot; historical availability not established. Not yet used for training.",
+  "sources": [
+    "https://www.data.go.kr/data/15057332/openapi.do",
+    "https://www.data.go.kr/data/15058453/openapi.do"
+  ]
+}

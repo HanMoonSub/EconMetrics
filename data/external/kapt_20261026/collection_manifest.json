@@ -1,0 +1,20 @@
+{
+  "retrieved_at": "2026-10-26T19:12:52.635663+09:00",
+  "region_code": "43113",
+  "expected_complexes": 156,
+  "valid_complexes": 156,
+  "reused_valid_files": 95,
+  "request_failures": [],
+  "failed_or_unchecked": 0,
+  "key_persisted": false,
+  "operations": {
+    "list": [
+      "AptListService4",
+      "getSigunguAptList4"
+    ],
+    "basis": [
+      "AptBasisInfoServiceV5",
+      "getAphusBassInfoV5"
+    ]
+  }
+}
