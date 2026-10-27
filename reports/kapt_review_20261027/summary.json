@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-10-27T14:05:54.851462+09:00",
+  "trade_rows": 4666,
+  "trade_complex_ids": 178,
+  "api_list_total": 156,
+  "api_basis_success": 156,
+  "api_basis_errors": 0,
+  "complex_match_status_counts": {
+    "matched_address": 122,
+    "unmatched": 37,
+    "review_many_to_one": 2,
+    "matched_reviewed_identity": 14,
+    "review_ambiguous": 1,
+    "review_partial_address_conflict": 2
+  },
+  "matched_complexes": 136,
+  "matched_trades": 4358,
+  "complex_match_rate": 0.7640449438202247,
+  "trade_match_rate": 0.9339905700814402,
+  "original_trade_columns_preserved": true,
+  "matching_uses_prices": false,
+  "automatic_matched_complexes": 122,
+  "reviewed_identity_complexes": 14,
+  "review_decision_counts": {
+    "hold": 5,
+    "accept_identity": 14
+  },
+  "review_file_sha256": "bbae0757e03fc63eb278135d4b7323af74b02ef4424a01bafb2f3e356a2bb174",
+  "review_date": "2026-10-27",
+  "withheld_field_complex_counts": {
+    "kaptBcompany": 2,
+    "kaptUsedate": 1
+  },
+  "review_warning": "Identity corroboration is not cadastral verification or a full feature audit. Review evidence is current; no historical availability claim.",
+  "snapshot_warning": "Current K-APT snapshot; historical availability not established. Not yet used for training.",
+  "sources": [
+    "https://www.data.go.kr/data/15057332/openapi.do",
+    "https://www.data.go.kr/data/15058453/openapi.do"
+  ]
+}
