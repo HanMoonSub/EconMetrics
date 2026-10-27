@@ -1,0 +1,45 @@
+{
+  "verified_on": "2026-10-27",
+  "python_version": "3.13.6",
+  "source_notebooks": [
+    "00_data_collection.ipynb",
+    "01_data_preprocessing.ipynb",
+    "02_data_analysis_model_training.ipynb"
+  ],
+  "raw_xml_replay_rows": 4872,
+  "raw_xml_replay_all_fields_equal": true,
+  "preprocessing": {
+    "raw_rows": 4872,
+    "cancelled_rows": 206,
+    "clean_rows": 4666,
+    "all_clean_fields_equal": true
+  },
+  "train_rows": 4045,
+  "test_rows": 621,
+  "chronological_split_unchanged": true,
+  "model_comparison_matches_v1": true,
+  "prediction_rows_match_v1": true,
+  "comparison_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-08
+  },
+  "metrics": {
+    "mae_manwon": 2861.7365591677662,
+    "rmse_manwon": 5498.4783716408065,
+    "r2": 0.9446978328595964
+  },
+  "within_10_percent_count": 461,
+  "reload_prediction_check_passed": true,
+  "unit_tests_passed": 6,
+  "eda_png_rendered_and_inspected": true,
+  "online_api_called_during_verification": false,
+  "kapt_features_used": false,
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "joblib": "1.4.2",
+    "matplotlib": "3.10.3"
+  }
+}

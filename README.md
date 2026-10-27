@@ -14,6 +14,26 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 
 [단지 정보 연결 결과](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
 
+## Python으로 전체 과정 실행
+
+코랩 노트북의 수집·전처리·EDA·학습·평가를 `.py`로 정리했습니다. Python 3.10 이상에서 저장소 최상위 폴더를 기준으로 실행합니다.
+
+```bash
+python -m pip install -r model_training/requirements.txt
+python model_training/run_pipeline.py
+```
+
+기존 원본 CSV를 사용하므로 이 명령에는 API 인증키가 필요하지 않습니다. 결과는 `model_training/results/model_v1_py/`에 저장하며 기존 모델 파일은 유지합니다. 코랩에서도 파일을 가져온 뒤 `%run model_training/run_pipeline.py`로 실행할 수 있습니다.
+
+- `collect_trade_data.py`: 실거래 수집 또는 저장 XML 재실행
+- `preprocess_data.py`: 해제 거래 분리·검증·정제
+- `train_model.py`: 분석·모델 비교·시간순 평가·저장
+- `run_pipeline.py`: 기존 원본 CSV부터 전체 과정 실행
+
+기존 노트북은 참고용으로 유지합니다. 변환 검증에서 학습 4,045건·평가 621건과 기존 v1 예측 결과를 재현했습니다. K-APT 변수를 넣은 새 모델 학습과는 별도입니다.
+
+[설치·단계별 실행·코랩 사용법](docs/PYTHON_PIPELINE.md) · [변환 검증 기록](model_training/results/python_conversion_validation.json)
+
 ## 서비스 미리보기
 
 [![EconMetrics 프로토타입 — 아파트 조건 입력, 예상 매매가격, 면적별 가격 비교](docs/images/prototype-preview.png)](docs/prototype.html)
@@ -267,6 +287,12 @@ EconMetrics/
 │   ├── 00_data_collection.ipynb
 │   ├── 01_data_preprocessing.ipynb
 │   ├── 02_data_analysis_model_training.ipynb
+│   ├── collect_trade_data.py
+│   ├── preprocess_data.py
+│   ├── train_model.py
+│   ├── run_pipeline.py
+│   ├── requirements.txt
+│   ├── test_python_pipeline.py
 │   ├── collect_kapt_snapshot.py
 │   ├── match_kapt_complexes.py
 │   ├── data/                       # 기존 실거래 원본·정제본·월별 요약·XML
@@ -287,6 +313,7 @@ EconMetrics/
 └── docs/
     ├── prototype.html
     ├── images/
+    ├── PYTHON_PIPELINE.md
     ├── KAPT_UPLOAD_GUIDE.md
     └── PUBLIC_DATA_RESEARCH_20261026.md
 ```
@@ -321,9 +348,9 @@ Windows PowerShell:
 python -m pip install -r backend/requirements.txt
 ```
 
-### 2. 데이터 수집 및 모델 학습
+### 2. 데이터 수집 및 모델 학습 (이전 노트북 방식)
 
-공공데이터포털에서 인증키를 발급받고, Google Colab에서 다음 노트북을 순서대로 실행합니다.
+현재 권장 실행은 위 Python 명령과 [Python 실행 안내](docs/PYTHON_PIPELINE.md)를 참고하세요. 이전 코랩 과정을 확인하려면 아래 노트북을 순서대로 볼 수 있습니다.
 
 1. `model_training/00_data_collection.ipynb` — 인증키와 조회 기간을 설정하고 실거래 데이터를 수집합니다.
 2. `model_training/01_data_preprocessing.ipynb` — 원본 CSV에서 해제 거래를 제외하고 형식을 정리합니다.
