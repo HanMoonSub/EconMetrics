@@ -10,7 +10,8 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 - K-APT 단지 기본정보 156개를 수집했습니다. 자동 연결 122개에 주소 충돌 검토를 통과한 14개를 추가해, 기존 실거래 단지 식별값 178개 중 136개를 연결했습니다. 거래 기준으로는 **4,358 / 4,666건(93.4%)**입니다.
 - 충돌 19개를 검토해 단지 정체성을 대조한 14개를 반영하고, 관리 범위·동별 주소가 불명확한 5개는 보류했습니다. 기존 미연결 37개도 유지합니다. **93.4%는 데이터 연결률이며 예측 정확도가 아닙니다.** 검토는 공적 원장 확정이나 모든 특성의 검증을 뜻하지 않습니다.
 - 보류 5개의 68건을 건축HUB 대장과 추가 대조했습니다. 63건은 주거동 그룹을 확인했고 삼정 5건은 지번 또는 건축연도 불일치로 남겼습니다. 이 결과는 K-APT 관리 코드 연결과 별도로 보관하며, 개별 전용면적·공동관리 계약은 아직 확인하지 않았습니다. [건축물대장 대조 결과와 데이터](reports/building_review_20261027/README.md)
-- 단지 특성을 추가한 모델 재학습, 실제 예측 API·React 화면 연동·배포는 후속 작업입니다. 현재 화면은 시연용 프로토타입입니다.
+- React + Vite 기본 프로젝트와 빈 화면을 `frontend/`에 준비했습니다. [프론트엔드 실행·개발 안내](frontend/README.md)를 참고해 화면 코드를 추가할 수 있습니다.
+- 단지 특성을 추가한 모델 재학습, 실제 예측 API·React 화면 연동·배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 프로토타입입니다.
 - 가격 예측은 랜덤 포레스트를 사용하며, 실행되는 서비스에 LLM을 연결한 상태는 아닙니다.
 
 [주소 충돌 검토 결과](reports/kapt_review_20261027/README.md) · [최초 자동 연결 기록](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
@@ -283,7 +284,7 @@ curl -X POST http://localhost:8000/predict \
 
 ## 프로젝트 구조
 
-현재 저장소에 포함된 주요 파일입니다. 예측 API와 React 프론트엔드는 구현 예정입니다.
+현재 저장소에 포함된 주요 파일입니다. React 기본 프로젝트는 빈 화면으로 실행할 수 있으며, 예측 API와 실제 서비스 화면·모델 연동은 구현 예정입니다.
 
 ```text
 EconMetrics/
@@ -292,6 +293,22 @@ EconMetrics/
 ├── backend/
 │   ├── model.pkl
 │   └── metadata.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/predict.js          # 향후 예측 API 요청 함수
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── App.jsx                 # 빈 화면 — 화면 코드 추가 위치
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── README.md
 ├── model_training/
 │   ├── 00_data_collection.ipynb
 │   ├── 01_data_preprocessing.ipynb
@@ -332,7 +349,7 @@ EconMetrics/
 
 ## 실행 방법
 
-현재 바로 실행할 수 있는 단지 정보 수집·연결 명령은 위 절을 참고하세요. 아래 백엔드·프론트엔드 실행 예시는 해당 코드와 의존성 파일을 구현한 뒤 적용하는 목표 구성입니다.
+단지 정보 수집·연결 명령은 위 절을 참고하세요. React 빈 화면은 아래 4번 안내로 바로 실행할 수 있습니다. 백엔드 의존성 설치와 서버 실행은 API 코드 구현 후 사용할 목표 구성입니다.
 
 ### 1. 저장소 및 Python 환경 준비
 
@@ -383,19 +400,21 @@ API 주소는 `http://localhost:8000`입니다. FastAPI의 기본 자동 문서 
 
 ### 4. 프론트엔드 실행
 
-[Vite](https://vite.dev/guide/) 기반 React 프로젝트에서 Node.js와 npm을 사용합니다. 저장소 루트를 기준으로 별도 터미널에서 실행합니다.
+[Vite](https://vite.dev/guide/) 기반 React 프로젝트에서 Node.js 20.19 이상(20.x) 또는 22.12 이상과 npm을 사용합니다. 저장소 루트를 기준으로 별도 터미널에서 실행합니다. 백엔드 없이 빈 화면부터 개발할 수 있습니다.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev -- --port 5173
 ```
 
 브라우저에서 터미널에 표시된 개발 서버 주소를 엽니다. 기본 예시는 `http://localhost:5173`입니다. 사용 중인 포트가 있으면 표시된 실제 주소를 확인합니다.
 
-`src/api/predict.js`의 요청 주소를 `http://localhost:8000/predict`에 맞추고, 백엔드 CORS 설정에는 실제 프론트엔드 출처를 허용합니다. 개발 서버 프록시를 사용하는 경우에는 해당 경로 설정을 함께 맞춥니다.
+`frontend/src/App.jsx`에 화면 코드를, `App.css`에 스타일을 추가합니다. 나중에 `src/api/predict.js`의 `predictPrice` 함수로 모델을 연결합니다. 기본 API 주소는 `http://localhost:8000`이며, `VITE_API_BASE_URL` 설정으로 변경할 수 있습니다. 실제 연결 시 백엔드 CORS 설정에 프론트엔드 출처를 허용해야 합니다.
 
 입력 폼과 결과 화면은 React 컴포넌트에서 구성합니다. `index.html`은 React를 불러오는 진입 HTML이며, `docs/prototype.html`은 독립된 화면 참고용 프로토타입입니다.
+
+상세 폴더 구조와 팀 작업 방법은 [프론트엔드 안내](frontend/README.md)를 참고하세요. `npm run build`로 배포용 빌드를 확인할 수 있습니다.
 
 ## 한계와 확장 방향
 
