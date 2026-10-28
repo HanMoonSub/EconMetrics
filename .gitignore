@@ -9,6 +9,12 @@ __pycache__/
 .venv/
 venv/
 
+# React / Vite
+node_modules/
+dist/
+*.local
+npm-debug.log*
+
 # Temporary work and delivery archives
 .work/
 outputs/
