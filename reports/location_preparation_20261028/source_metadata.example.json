@@ -1,0 +1,10 @@
+{
+  "dataset_name": "주소기반산업지원서비스 내비게이션용DB",
+  "source_url": "https://business.juso.go.kr/jst/jstAddressDownload",
+  "reference_period": "2026-09",
+  "crs": "EPSG:5179",
+  "point_type": "address_main_entrance",
+  "storage_allowed": null,
+  "training_allowed": null,
+  "note": "예시 메타데이터. 실제 승인·다운로드 자료의 이용조건과 좌표계를 확인한 뒤 작성한다. 신청 처리 중이며 실제 파일은 아직 확보하지 않았다."
+}

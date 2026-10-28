@@ -19,3 +19,7 @@ npm-debug.log*
 .work/
 outputs/
 .DS_Store
+
+# Locally received address coordinates; review source terms before sharing
+data/external/address_location/
+reports/location_join_local/

@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-10-28T18:59:00.466247+09:00",
+  "stage": "awaiting_approved_coordinate_data",
+  "source_trade_rows": 4666,
+  "source_signature": "f2f61f1a344ddce0e2ac18e09ed97f2d2b57673cb71991074391b68f07c30db1",
+  "target_addresses": 138,
+  "preparation_status_counts": {
+    "ready_for_coordinate_join": 4116,
+    "outside_verified_building_scope": 550
+  },
+  "recovered_underground_code_rows": 195,
+  "actual_coordinate_rows": 0,
+  "coordinate_point_type": "address_main_entrance",
+  "source_titles_manifest_sha256": "9f743acbad66e4e28d04d520abfa20fe153b118ee84f4117dc8f7790c40ee7b4",
+  "address_targets_sha256": "8851a8f355d300d9c91b6d9eeb1d6e7a8f217fd755a6df4935868444d5e69a5d",
+  "trade_address_links_sha256": "3dcc79e70aa238b98ce3c1a7f3ad83426036d5f6c6bd8b5be77dd8f58d6469ba",
+  "actual_navigation_file_received": false,
+  "model_retrained": false
+}
