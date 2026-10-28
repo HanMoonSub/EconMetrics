@@ -1,0 +1,137 @@
+﻿aptSeq,aptNm,kaptCode,trade_count,matched_trades,building_matched_trades,group_matched_trades,status_counts,source_issues,group_scope_issues,candidate_targets
+43113-1,삼일무지개,A36179902,25,21,21,21,"{""matched_building_and_group"": 21, ""review_source_conflict"": 4}",building_label_disagrees,,p_43113_10400_0_0577_0000
+43113-100,형석(992),A36184302,19,19,19,19,"{""matched_building_and_group"": 19}",,,p_43113_11400_0_0992_0000
+43113-102,아름다운나날영조1,A36174511,98,98,90,98,"{""matched_building_and_group"": 90, ""matched_group_only"": 8}",,,p_43113_11400_0_2456_0000
+43113-103,두진하트리움,A36130002,9,9,8,9,"{""matched_building_and_group"": 8, ""matched_group_only"": 1}",,,p_43113_11500_0_2758_0000
+43113-105,2단지주공,A36170021,58,58,51,58,"{""matched_building_and_group"": 51, ""matched_group_only"": 7}",,,p_43113_11300_0_1550_0000
+43113-108,아름다운나날2차,A36174507,32,32,23,32,"{""matched_building_and_group"": 23, ""matched_group_only"": 9}",,,p_43113_11400_0_3033_0000
+43113-11,대림,A36172910,16,16,16,16,"{""matched_building_and_group"": 16}",,,p_43113_11300_0_0764_0000
+43113-118,효성아파트,A36177306,65,65,65,65,"{""matched_building_and_group"": 65}",,,p_43113_13800_0_0300_0000
+43113-12,대원,A36180223,68,68,63,68,"{""matched_building_and_group"": 63, ""matched_group_only"": 5}",,,p_43113_11300_0_1511_0000
+43113-120,옥산금정,A36391402,16,16,16,16,"{""matched_building_and_group"": 16}",,,p_43113_32021_0_0589_0001
+43113-121,아트빌,A36391405,29,29,29,29,"{""matched_building_and_group"": 29}",,,p_43113_32021_0_0590_0001
+43113-13,덕일한마음,A36173812,32,32,27,32,"{""matched_building_and_group"": 27, ""matched_group_only"": 5}",,,p_43113_11300_0_1515_0000
+43113-14,동부,A36173714,16,16,15,16,"{""matched_building_and_group"": 15, ""matched_group_only"": 1}",,,p_43113_11300_0_1517_0000
+43113-15,벽산,A36173008,12,12,9,12,"{""matched_building_and_group"": 9, ""matched_group_only"": 3}",,,p_43113_11300_0_0762_0000
+43113-154,봉명아이파크,A36130009,33,33,30,33,"{""matched_building_and_group"": 30, ""matched_group_only"": 3}",,,p_43113_11500_0_2752_0000
+43113-16,삼일원앙,A36174116,16,16,16,16,"{""matched_building_and_group"": 16}",,,p_43113_11300_0_1514_0000
+43113-17,세원2차,A36173320,19,19,17,19,"{""matched_building_and_group"": 17, ""matched_group_only"": 2}",,,p_43113_11300_0_1190_0000
+43113-18,세원가경골,A36174324,41,41,36,41,"{""matched_building_and_group"": 36, ""matched_group_only"": 5}",,,p_43113_11300_0_1510_0000
+43113-19,신라,A36173105,8,8,6,8,"{""matched_building_and_group"": 6, ""matched_group_only"": 2}",,,p_43113_11300_0_0768_0000
+43113-20,진로,A36173502,15,15,13,15,"{""matched_building_and_group"": 13, ""matched_group_only"": 2}",,,p_43113_11300_0_1506_0000
+43113-21,태암수정,A36174013,22,22,21,22,"{""matched_building_and_group"": 21, ""matched_group_only"": 1}",,,p_43113_11300_0_1516_0000
+43113-22,형석1,A36173419,42,42,37,42,"{""matched_building_and_group"": 37, ""matched_group_only"": 5}",,,p_43113_11300_0_1189_0000
+43113-23,형석2,A36173206,7,7,7,7,"{""matched_building_and_group"": 7}",,,p_43113_11300_0_0766_0000
+43113-24,효성,A36173603,13,13,13,13,"{""matched_building_and_group"": 13}",,,p_43113_11300_0_1507_0000
+43113-25,대원,A36181010,53,53,48,53,"{""matched_building_and_group"": 48, ""matched_group_only"": 5}",,,p_43113_11400_0_0221_0007
+43113-26,덕성,A36181106,33,0,0,0,"{""review_source_conflict"": 33}",building_label_disagrees,,p_43113_11400_0_0095_0001
+43113-28,덕일,A36184301,8,8,7,8,"{""matched_building_and_group"": 7, ""matched_group_only"": 1}",,,p_43113_11400_0_0993_0000
+43113-29,두진하트리움,A36181509,39,39,36,39,"{""matched_building_and_group"": 36, ""matched_group_only"": 3}",,,p_43113_11400_0_2459_0000
+43113-31,벽산,A36181502,9,7,7,0,"{""matched_building_only"": 7, ""review_group_scope"": 2}",,kapt_households_disagrees,p_43113_11400_0_2606_0000
+43113-34,성광아파트,A10020756,8,4,4,4,"{""matched_building_and_group"": 4, ""review_source_conflict"": 4}",built_year_disagrees_or_ambiguous,,p_43113_11400_0_0824_0004
+43113-36,세원느티마을,A36181508,37,37,34,37,"{""matched_building_and_group"": 34, ""matched_group_only"": 3}",,,p_43113_11400_0_2461_0000
+43113-37,세원테마빌,A36181504,17,17,17,17,"{""matched_building_and_group"": 17}",,,p_43113_11400_0_2607_0000
+43113-388,가경주공8단지,A36184804,24,24,19,24,"{""matched_building_and_group"": 19, ""matched_group_only"": 5}",,,p_43113_11300_0_1579_0000
+43113-389,가경주공7단지,A36184807,23,23,22,23,"{""matched_building_and_group"": 22, ""matched_group_only"": 1}",,,p_43113_11300_0_1581_0000
+43113-390,가경푸르지오,A36184617,32,32,29,32,"{""matched_building_and_group"": 29, ""matched_group_only"": 3}",,,p_43113_11300_0_1695_0000
+43113-394,그린나래,A10021149,9,9,9,0,"{""matched_building_only"": 9}",,kapt_residential_buildings_disagrees,p_43113_25030_0_0621_0004
+43113-396,비하동계룡리슈빌,A36185805,30,30,26,30,"{""matched_building_and_group"": 26, ""matched_group_only"": 4}",,,p_43113_13800_0_0125_0000
+43113-4,진양,A36179801,9,2,2,2,"{""matched_building_and_group"": 2, ""review_source_conflict"": 7}",built_year_disagrees_or_ambiguous,,p_43113_10400_0_0677_0001
+43113-400,우림필유,A36183902,10,10,10,10,"{""matched_building_and_group"": 10}",,,p_43113_10500_0_0177_0000
+43113-403,청원쌍용예가1단지,A36389205,8,5,5,0,"{""matched_building_only"": 5, ""review_group_scope"": 3}",,kapt_households_disagrees | kapt_residential_buildings_disagrees,p_43113_31034_0_0428_0000
+43113-405,대주피오레1차,A10022495,9,9,7,9,"{""matched_building_and_group"": 7, ""matched_group_only"": 2}",,,p_43113_13800_0_0295_0040
+43113-407,가로수마을선광로즈웰,A36126001,18,18,13,18,"{""matched_building_and_group"": 13, ""matched_group_only"": 5}",,,p_43113_11300_0_1758_0000
+43113-408,가로수마을호반베르디움,A36126015,26,26,20,26,"{""matched_building_and_group"": 20, ""matched_group_only"": 6}",,,p_43113_11300_0_1759_0000
+43113-409,가로수마을한라비발디,A36126011,28,28,25,28,"{""matched_building_and_group"": 25, ""matched_group_only"": 3}",,,p_43113_11300_0_1761_0000
+43113-411,가로수마을대원칸타빌,A36186925,19,19,17,19,"{""matched_building_and_group"": 17, ""matched_group_only"": 2}",,,p_43113_11300_0_1762_0000
+43113-412,가경이-편한세상,A36126009,13,13,11,13,"{""matched_building_and_group"": 11, ""matched_group_only"": 2}",,,p_43113_11300_0_1764_0000
+43113-413,대주피오레2차,A36182502,7,7,7,7,"{""matched_building_and_group"": 7}",,,p_43113_13800_0_0367_0000
+43113-414,신성청원미소지움,A36389303,18,18,18,18,"{""matched_building_and_group"": 18}",,,p_43113_31031_0_0388_0000
+43113-416,어울림,A36127001,50,38,38,0,"{""matched_building_only"": 38, ""review_group_scope"": 12}",,kapt_households_disagrees | kapt_residential_buildings_disagrees,p_43113_11400_0_3366_0000
+43113-42,하복대삼일,A36127105,24,24,23,24,"{""matched_building_and_group"": 23, ""matched_group_only"": 1}",,,p_43113_11400_0_3034_0000
+43113-420,오송경남아너스빌,A36395101,21,21,19,21,"{""matched_building_and_group"": 19, ""matched_group_only"": 2}",,,p_43113_25025_0_0549_0000
+43113-421,신영지웰,A36175501,52,52,47,52,"{""matched_building_and_group"": 47, ""matched_group_only"": 5}",,,p_43113_11400_0_3377_0000
+43113-422,청주비하계룡리슈빌2차,A36185806,29,29,23,29,"{""matched_building_and_group"": 23, ""matched_group_only"": 6}",,,p_43113_13800_0_0809_0000
+43113-426,신영지웰시티1차,A36175502,241,241,206,241,"{""matched_building_and_group"": 206, ""matched_group_only"": 35}",,,p_43113_11400_0_3379_0000
+43113-427,오송호반베르디움,A36395102,32,32,29,32,"{""matched_building_and_group"": 29, ""matched_group_only"": 3}",,,p_43113_25026_0_0736_0000
+43113-428,오송상록롯데캐슬,A36395104,37,37,32,37,"{""matched_building_and_group"": 32, ""matched_group_only"": 5}",,,p_43113_25026_0_0731_0000
+43113-429,오송힐데스하임,A36395103,17,17,16,17,"{""matched_building_and_group"": 16, ""matched_group_only"": 1}",,,p_43113_25026_0_0700_0000
+43113-43,하복대현대1,A36181503,13,13,13,0,"{""matched_building_only"": 13}",,recap_households_disagrees,p_43113_11400_0_3098_0000
+43113-430,모아미래도,A36395105,25,25,22,25,"{""matched_building_and_group"": 22, ""matched_group_only"": 3}",,,p_43113_25026_0_0726_0000
+43113-432,오송대원칸타빌,A36395106,24,24,23,24,"{""matched_building_and_group"": 23, ""matched_group_only"": 1}",,,p_43113_25026_0_0740_0000
+43113-455,경성하늘샵,A36138101,9,9,9,9,"{""matched_building_and_group"": 9}",,,p_43113_11700_0_0473_0000
+43113-46,현대2,A36181512,122,47,47,0,"{""matched_building_only"": 47, ""review_source_conflict"": 75}",built_year_disagrees_or_ambiguous,recap_households_disagrees,p_43113_11400_0_3029_0000
+43113-467,미소랑,A10028122,5,5,5,0,"{""matched_building_only"": 5}",,kapt_households_disagrees,p_43113_11700_0_0466_0000
+43113-47,형석(2442),A10021484,8,8,7,8,"{""matched_building_and_group"": 7, ""matched_group_only"": 1}",,,p_43113_11400_0_2442_0000
+43113-474,두산위브지웰시티2차,A10027970,180,180,159,180,"{""matched_building_and_group"": 159, ""matched_group_only"": 21}",,,p_43113_11400_0_3381_0000
+43113-476,하이젠시티,A10027827,25,25,25,25,"{""matched_building_and_group"": 25}",,,p_43113_11500_0_0757_0000
+43113-481,복대두진하트리움,A10027850,56,56,43,56,"{""matched_building_and_group"": 43, ""matched_group_only"": 13}",,,p_43113_11400_0_3382_0000
+43113-482,강서베리굿,A10027727,14,14,14,14,"{""matched_building_and_group"": 14}",,,p_43113_11700_0_0503_0000
+43113-484,미소랑2차아파트,A10021298,5,5,5,0,"{""matched_building_only"": 5}",,recap_households_disagrees,p_43113_11700_0_0500_0000
+43113-486,운천동거성하모니,A10027360,11,11,11,11,"{""matched_building_and_group"": 11}",,,p_43113_10400_0_0556_0003
+43113-49,주은,A36181001,15,15,15,0,"{""matched_building_only"": 15}",,missing_recap_for_multiple_buildings,p_43113_11400_0_0221_0012
+43113-493,청주강서동광모닝스카이,A10027266,22,0,0,0,"{""no_eligible_residential_record"": 22}",no_positive_household_residential_title,,p_43113_11700_0_0458_0000
+43113-496,강서베리굿2차,A10027345,11,11,11,11,"{""matched_building_and_group"": 11}",,,p_43113_11700_0_0482_0000
+43113-497,우양센트럴,A10027305,23,23,23,23,"{""matched_building_and_group"": 23}",,,p_43113_11700_0_0472_0000
+43113-499,흥덕코오롱하늘채아파트,A10027292,81,81,74,81,"{""matched_building_and_group"": 74, ""matched_group_only"": 7}",,,p_43113_32025_0_0953_0000
+43113-50,백봉,A10020048,8,7,7,0,"{""matched_building_only"": 7, ""review_group_scope"": 1}",,kapt_households_missing,p_43113_11500_0_2043_0000
+43113-500,포빌,A10027167,17,17,17,17,"{""matched_building_and_group"": 17}",,,p_43113_11400_0_0853_0005
+43113-503,IJFOCUS,A10027018,2,2,2,2,"{""matched_building_and_group"": 2}",,,p_43113_11500_0_0795_0000
+43113-512,강서베리굿3차,A10021958,9,9,9,9,"{""matched_building_and_group"": 9}",,,p_43113_11700_0_0502_0000
+43113-515,신해블루지움,A10026655,20,0,0,0,"{""no_eligible_residential_record"": 20}",no_positive_household_residential_title,,p_43113_11700_0_0459_0000
+43113-52,삼정백조,A36130001,9,9,8,9,"{""matched_building_and_group"": 8, ""matched_group_only"": 1}",,,p_43113_11500_0_0087_0000
+43113-521,테크노폴리스우미린,A10026112,83,83,69,83,"{""matched_building_and_group"": 69, ""matched_group_only"": 14}",,,p_43113_13400_0_0850_0000
+43113-522,강내두진하트리움,A10026115,19,19,18,19,"{""matched_building_and_group"": 18, ""matched_group_only"": 1}",,,p_43113_31034_0_0126_0008 | p_43113_31034_0_0432_0000
+43113-523,청주복대2차두진하트리움아파트,A10025910,30,30,24,30,"{""matched_building_and_group"": 24, ""matched_group_only"": 6}",,,p_43113_11400_0_3403_0000
+43113-524,청주테크노폴리스우방아이유쉘1단지,A10024559,37,28,28,0,"{""matched_building_only"": 28, ""review_group_scope"": 9}",,kapt_households_disagrees | kapt_residential_buildings_disagrees,p_43113_13400_0_0842_0000
+43113-526,청주테크노폴리스푸르지오,A10025889,72,72,56,72,"{""matched_building_and_group"": 56, ""matched_group_only"": 16}",,,p_43113_13400_0_0851_0000
+43113-528,청주가경IPARK1차,A10025425,73,73,58,73,"{""matched_building_and_group"": 58, ""matched_group_only"": 15}",,,p_43113_11300_0_2220_0000
+43113-529,청주리버파크자이,A10025357,110,110,93,110,"{""matched_building_and_group"": 93, ""matched_group_only"": 17}",,,p_43113_32025_0_0265_0000 | p_43113_32025_0_0981_0000
+43113-530,이랜드타운힐스싱글스위트청주,A10025189,17,17,17,17,"{""matched_building_and_group"": 17}",,,p_43113_11700_0_0460_0000
+43113-531,서청주파크자이,A10025262,119,119,98,119,"{""matched_building_and_group"": 98, ""matched_group_only"": 21}",,,p_43113_13800_0_0422_0000 | p_43113_13800_0_0824_0000
+43113-532,청주지웰시티푸르지오,A10025156,60,60,52,60,"{""matched_building_and_group"": 52, ""matched_group_only"": 8}",,,p_43113_11400_0_3404_0000
+43113-533,청주테크노폴리스지웰아파트,A10025044,32,32,29,32,"{""matched_building_and_group"": 29, ""matched_group_only"": 3}",,,p_43113_13400_0_0690_0000
+43113-534,청주가경아이파크2단지,A10025027,53,53,42,53,"{""matched_building_and_group"": 42, ""matched_group_only"": 11}",,,p_43113_11300_0_2236_0000
+43113-538,오송역동아라이크텐,A10024867,31,31,24,31,"{""matched_building_and_group"": 24, ""matched_group_only"": 7}",,,p_43113_25031_0_1527_0000
+43113-539,봉명베리굿,A10024571,15,1,1,1,"{""matched_building_and_group"": 1, ""review_source_conflict"": 14}",building_label_disagrees,,p_43113_11500_0_0197_0011
+43113-54,세원,A36130004,11,11,10,11,"{""matched_building_and_group"": 10, ""matched_group_only"": 1}",,,p_43113_11500_0_2193_0000
+43113-540,가경자이,A10024555,81,81,64,81,"{""matched_building_and_group"": 64, ""matched_group_only"": 17}",,,p_43113_11300_0_0635_0000 | p_43113_11300_0_2258_0000
+43113-541,나보나시티,A10024293,15,15,15,15,"{""matched_building_and_group"": 15}",,,p_43113_11700_0_0470_0000
+43113-542,청주가경아이파크3단지,A10024286,54,54,43,54,"{""matched_building_and_group"": 43, ""matched_group_only"": 11}",,,p_43113_11300_0_2276_0000
+43113-543,청주가경아이파크4단지,A10023877,33,33,29,33,"{""matched_building_and_group"": 29, ""matched_group_only"": 4}",,,p_43113_11300_0_2251_0000
+43113-544,청주테크노폴리스신영지웰푸르지오,A10023812,120,120,92,120,"{""matched_building_and_group"": 92, ""matched_group_only"": 28}",,,p_43113_13300_0_0213_0000
+43113-548,가경아이파크5단지,A10023353,84,84,72,84,"{""matched_building_and_group"": 72, ""matched_group_only"": 12}",,,p_43113_11700_0_0583_0000
+43113-551,리치먼드시티,A10022870,7,7,7,7,"{""matched_building_and_group"": 7}",,,p_43113_11500_0_1857_0001
+43113-552,봉명베리굿2차,A10023136,18,0,0,0,"{""review_source_conflict"": 18}",building_label_disagrees,,p_43113_11500_0_1833_0000
+43113-553,오송역파라곤센트럴시티,A10023149,243,243,215,243,"{""matched_building_and_group"": 215, ""matched_group_only"": 28}",,,p_43113_25031_0_0798_0000
+43113-555,HS포레,A10022917,7,7,7,7,"{""matched_building_and_group"": 7}",,,p_43113_11500_0_1831_0000
+43113-564,청주SKVIEW자이,A10022569,71,71,55,71,"{""matched_building_and_group"": 55, ""matched_group_only"": 16}",,,p_43113_11500_0_0193_0000 | p_43113_11500_0_2934_0000
+43113-565,흥덕칸타빌더뉴,A10020969,30,30,28,30,"{""matched_building_and_group"": 28, ""matched_group_only"": 2}",,,p_43113_31034_0_0082_0001 | p_43113_31034_0_0438_0000
+43113-57,주공2,A36130006,18,18,18,18,"{""matched_building_and_group"": 18}",,,p_43113_11500_0_1602_0000
+43113-6,두진하트리움,A36183901,12,12,12,12,"{""matched_building_and_group"": 12}",,,p_43113_10500_0_0035_0001
+43113-61,초원,A36130003,11,10,10,0,"{""matched_building_only"": 10, ""review_group_scope"": 1}",,kapt_households_disagrees,p_43113_11500_0_2044_0000
+43113-62,푸른,A36130008,38,38,36,38,"{""matched_building_and_group"": 36, ""matched_group_only"": 2}",,,p_43113_11500_0_1855_0000
+43113-64,대림,A36138003,12,12,12,0,"{""matched_building_only"": 12}",,recap_households_disagrees,p_43113_11700_0_0037_0001
+43113-66,우림,A10021725,9,9,9,9,"{""matched_building_and_group"": 9}",,,p_43113_11700_0_0045_0001
+43113-67,우정,A36138002,36,36,36,36,"{""matched_building_and_group"": 36}",,,p_43113_11700_0_0033_0007
+43113-68,청도,A36138001,8,8,8,8,"{""matched_building_and_group"": 8}",,,p_43113_11700_0_0045_0004
+43113-7,삼성레미안,A36179604,20,20,18,20,"{""matched_building_and_group"": 18, ""matched_group_only"": 2}",,,p_43113_10500_0_0159_0000
+43113-70,삼일,A36182503,19,19,18,19,"{""matched_building_and_group"": 18, ""matched_group_only"": 1}",,,p_43113_13800_0_0238_0001
+43113-71,송곡그린,A36182501,11,7,7,7,"{""matched_building_and_group"": 7, ""review_source_conflict"": 4}",road_disagrees_or_missing,,p_43113_13800_0_0311_0004
+43113-73,평화,A10021430,6,6,6,0,"{""matched_building_only"": 6}",,kapt_households_disagrees | kapt_residential_buildings_disagrees,p_43113_13800_0_0075_0032
+43113-75,효성2차,A36177304,39,39,39,0,"{""matched_building_only"": 39}",,kapt_households_disagrees | multiple_parcel_recaps,p_43113_13800_0_0362_0000
+43113-76,선광한빛,A36389402,8,8,8,8,"{""matched_building_and_group"": 8}",,,p_43113_31031_0_0322_0001
+43113-77,주은반석,A10028050,6,6,6,6,"{""matched_building_and_group"": 6}",,,p_43113_31031_0_0301_0001
+43113-78,서호이타운,A36389301,28,28,28,28,"{""matched_building_and_group"": 28}",,,p_43113_31029_0_0003_0001
+43113-79,태암수정,A36389304,38,38,38,38,"{""matched_building_and_group"": 38}",,,p_43113_31030_0_0090_0000
+43113-8,삼정백조,A36179503,15,15,14,15,"{""matched_building_and_group"": 14, ""matched_group_only"": 1}",,,p_43113_10500_0_0310_0000
+43113-80,두진,A10021371,4,4,4,4,"{""matched_building_and_group"": 4}",,,p_43113_31034_0_0263_0002
+43113-810,더샵청주센트럴,A10022698,43,31,31,0,"{""matched_building_only"": 31, ""review_group_scope"": 12}",,kapt_households_missing,p_43113_11400_0_3405_0000
+43113-812,힐스테이트청주센트럴2차,A10020644,1,1,1,0,"{""matched_building_only"": 1}",,kapt_households_missing | kapt_residential_buildings_disagrees,p_43113_11300_0_1416_0001
+43113-814,오송역서한이다음노블리스,A10020632,5,4,4,0,"{""matched_building_only"": 4, ""review_group_scope"": 1}",,kapt_households_missing,p_43113_25031_0_1530_0000
+43113-90,삼부청솔,A36395302,5,5,5,0,"{""matched_building_only"": 5}",,kapt_households_disagrees,p_43113_25031_0_0612_0006
+43113-91,개나리,A10021228,3,3,3,3,"{""matched_building_and_group"": 3}",,,p_43113_25032_0_0562_0008
+43113-92,금정2,A36391403,4,4,4,4,"{""matched_building_and_group"": 4}",,,p_43113_32021_0_0589_0005
+43113-97,한울1,A10021250,2,2,2,0,"{""matched_building_only"": 2}",,kapt_residential_buildings_disagrees,p_43113_32021_0_0160_0001
+43113-98,한울2,A36391401,5,5,4,5,"{""matched_building_and_group"": 4, ""matched_group_only"": 1}",,,p_43113_32021_0_0247_0001
+43113-99,화인테크노빌,A36391104,12,12,11,12,"{""matched_building_and_group"": 11, ""matched_group_only"": 1}",,,p_43113_32025_0_0455_0001

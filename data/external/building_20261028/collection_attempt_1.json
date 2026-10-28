@@ -1,0 +1,5623 @@
+{
+  "retrieved_at": "2026-10-28T16:11:09.747360+09:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BldRgstHubService",
+  "targets_sha256": "6a44c715c3cc9f2e2dfebdfa1bb6e5de037fc1286e40f096b000078ea8e74fbc",
+  "target_parcels": 142,
+  "requested_operations": [
+    "getBrTitleInfo",
+    "getBrRecapTitleInfo"
+  ],
+  "complete_requests": 269,
+  "failed_requests": 15,
+  "complete": false,
+  "empty_is_not_absence_proof": true,
+  "key_persisted": false,
+  "results": [
+    {
+      "target_id": "p_43113_10400_0_0556_0003",
+      "name": "운천동거성하모니",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10400",
+        "platGbCd": "0",
+        "bun": "0556",
+        "ji": "0003"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_10400_0_0556_0003/getBrTitleInfo/page1.json",
+          "sha256": "9f4cff6bceb4bab6e4a8aeea7ce19bf10864a15ecc3f48a66d75c57be6e18060"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10400_0_0556_0003",
+      "name": "운천동거성하모니",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10400",
+        "platGbCd": "0",
+        "bun": "0556",
+        "ji": "0003"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_10400_0_0556_0003/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10400_0_0577_0000",
+      "name": "삼일무지개",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10400",
+        "platGbCd": "0",
+        "bun": "0577",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 9,
+      "files": [
+        {
+          "path": "responses/p_43113_10400_0_0577_0000/getBrTitleInfo/page1.json",
+          "sha256": "24aa7ae836ac1dac620d8725053fd5b940045808b4657e374ea2ec76af5a36dd"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10400_0_0577_0000",
+      "name": "삼일무지개",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10400",
+        "platGbCd": "0",
+        "bun": "0577",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_10400_0_0577_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "8a01f64859d510398a35f27ae0a30df3ce770d2d101ecc6a0b364fa8cad7be4d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10400_0_0677_0001",
+      "name": "진양",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10400",
+        "platGbCd": "0",
+        "bun": "0677",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 14,
+      "files": [
+        {
+          "path": "responses/p_43113_10400_0_0677_0001/getBrTitleInfo/page1.json",
+          "sha256": "7836083c9319c31998d92a2c4c69cfdfd64716360ba7bede23cb7b7cd17e0420"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10400_0_0677_0001",
+      "name": "진양",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10400",
+        "platGbCd": "0",
+        "bun": "0677",
+        "ji": "0001"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_10500_0_0035_0001",
+      "name": "두진하트리움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0035",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 16,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0035_0001/getBrTitleInfo/page1.json",
+          "sha256": "b281bd0a9251f0f3f1a72d324101dd096f7c5163e2d2b2b1a0dc408b34097624"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0035_0001",
+      "name": "두진하트리움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0035",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0035_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "324401bed26ee78207f152ac7ebfac8ecc89b14a4b24a62489d83557009055f0"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0159_0000",
+      "name": "삼성레미안",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0159",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 19,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0159_0000/getBrTitleInfo/page1.json",
+          "sha256": "90141f158dc73a902b5471bdafeb641858280cb8e4b84ee5dc5d40def433c70d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0159_0000",
+      "name": "삼성레미안",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0159",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0159_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "8baa17ef281cebf0564629bfc248c66671a5e34f767c37a36569eb42cd04e087"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0177_0000",
+      "name": "우림필유",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0177",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0177_0000/getBrTitleInfo/page1.json",
+          "sha256": "7d4fa4a0b6251784ba0dbb8ae29fe113cc29ab4850519aa2d90c2f5bc1a68186"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0177_0000",
+      "name": "우림필유",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0177",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0177_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "2f93b07670956073533fd3d1ed61ac9f3293d7649450b30ec95c165dcc0253e9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0310_0000",
+      "name": "삼정백조",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0310",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 38,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0310_0000/getBrTitleInfo/page1.json",
+          "sha256": "31aa11d1a2035a959162f77d370cc4733d5ca1a6093472c5bc9f8e2d05ad16d6"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_10500_0_0310_0000",
+      "name": "삼정백조",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "10500",
+        "platGbCd": "0",
+        "bun": "0310",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_10500_0_0310_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "1147b44d16e8239b912f2ee5055551e92a79258aa45c1ac2e63475400f13d97d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0635_0000",
+      "name": "가경자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0635",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0635_0000/getBrTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0635_0000",
+      "name": "가경자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0635",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0635_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0762_0000",
+      "name": "벽산",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0762",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 12,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0762_0000/getBrTitleInfo/page1.json",
+          "sha256": "2626fcb428440c5bd94c4616656e25e7834e2138978be9c10d5cb4c6042e5af6"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0762_0000",
+      "name": "벽산",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0762",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0762_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "1e3b6f999ba87d5eca53d3c509364e9866407dafce846eed6ab334f16abd07d7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0764_0000",
+      "name": "대림",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0764",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 11,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0764_0000/getBrTitleInfo/page1.json",
+          "sha256": "770fe59df58ae7c87ade6e134fbf3bcf9098270476ffa37116f3e0c1f4bf106c"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0764_0000",
+      "name": "대림",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0764",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0764_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c8cfbe4b89dcac3c16805eddbbc3d661730f78d603bd249c8b6adaea307a1853"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0766_0000",
+      "name": "형석2",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0766",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 28,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0766_0000/getBrTitleInfo/page1.json",
+          "sha256": "fd081d255399781a4c10ec08fd1bb6f503a1ba15d0d1224c519edd37fc98d5e1"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0766_0000",
+      "name": "형석2",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0766",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0766_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "25e5e1a948e804ddd3fec21a696756b73b5a6c87e28e7412be0ee30378b4f752"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0768_0000",
+      "name": "신라",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0768",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0768_0000/getBrTitleInfo/page1.json",
+          "sha256": "423f3af9dd1b579d3d5d3162d889a2c205c1b54323b0ff92b6dfb6483892093d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_0768_0000",
+      "name": "신라",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "0768",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_0768_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "d9886ce791c26f66fe7a843aaf4de7f1e5a5097037cdd0b20241dbc9fe3766ee"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1189_0000",
+      "name": "형석1",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1189",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 23,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1189_0000/getBrTitleInfo/page1.json",
+          "sha256": "2faa4919198641efe2774a64e9c2104f3ad7363b66acff0ea6c1f7064cec0fa8"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1189_0000",
+      "name": "형석1",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1189",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1189_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "5329755c5dd1818986fd624fbb47271e2e6d0fb80bc2f34c8a3ef5316f4df48d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1190_0000",
+      "name": "세원2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1190",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 12,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1190_0000/getBrTitleInfo/page1.json",
+          "sha256": "29ddf83e03e387882c2c8b9ed28a009bc56434e14f9773ca0b6240bde17e0862"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1190_0000",
+      "name": "세원2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1190",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1190_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "e6da8cd270a480069ed842b0d6595258f5687eac9a532e8aa22037101a010236"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1416_0001",
+      "name": "힐스테이트청주센트럴2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1416",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1416_0001/getBrTitleInfo/page1.json",
+          "sha256": "0d76f6e5fb078cf2c6b06a578d8c535253bf52db871152ef1eb7d4c1d9eadc93"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1416_0001",
+      "name": "힐스테이트청주센트럴2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1416",
+        "ji": "0001"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1416_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1506_0000",
+      "name": "진로",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1506",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 12,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1506_0000/getBrTitleInfo/page1.json",
+          "sha256": "8d3732512a865ce387add4f7d2c65b0daed666b288c19036ebf9622b5b710baa"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1506_0000",
+      "name": "진로",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1506",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1506_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "32e2263d98c95147a3e4bb7d31e7d1b3de69f98e97f649ad3f1ffe061e0a2c86"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1507_0000",
+      "name": "효성",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1507",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 12,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1507_0000/getBrTitleInfo/page1.json",
+          "sha256": "17d22f6b2738b0d214c0d14567a175d4edf25dd3453218be027096a03d9d65b7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1507_0000",
+      "name": "효성",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1507",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1507_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "3bb67c6b56231c6c27b31f62f556457e7cceaf9b9f93493e156d636f915749e1"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1510_0000",
+      "name": "세원가경골",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1510",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 11,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1510_0000/getBrTitleInfo/page1.json",
+          "sha256": "1ebe19ea50767ddbb3520714dc982fffa5c5a2efe6b1ef20eaade6c86fb80a4c"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1510_0000",
+      "name": "세원가경골",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1510",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1510_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "14129b8d2cd45a93080fbca51d23c9c72cf1f9f03b8a780b2b2058e4d8f82d63"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1511_0000",
+      "name": "대원",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1511",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 38,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1511_0000/getBrTitleInfo/page1.json",
+          "sha256": "c6854f731995a4014cd55a84304bd89134888605eed8f17bf9fa2a6f30870f77"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1511_0000",
+      "name": "대원",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1511",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1511_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "0e1436cc212dfd1c7c56e58e0ae432a61a48d662d2e31393e366b31ae42938f6"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1514_0000",
+      "name": "삼일원앙",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1514",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 9,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1514_0000/getBrTitleInfo/page1.json",
+          "sha256": "44d934abdb06593e81ce8f48c384431cc0c438b06511e81c1602cb789a3be62a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1514_0000",
+      "name": "삼일원앙",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1514",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1514_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "09defe8719046b11f9d598837dff7a4fba39f0f4743ca4e1fe9ac6d28b3d4f8b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1515_0000",
+      "name": "덕일한마음",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1515",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "Invalid JSON/XML response"
+    },
+    {
+      "target_id": "p_43113_11300_0_1515_0000",
+      "name": "덕일한마음",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1515",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_11300_0_1516_0000",
+      "name": "태암수정",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1516",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 21,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1516_0000/getBrTitleInfo/page1.json",
+          "sha256": "4bee41da6591a603379d8f4e5006464bffd09e81e4361ce77caa97ae86d87bda"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1516_0000",
+      "name": "태암수정",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1516",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1516_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "fd6cc495da5d83171967b3ad987dd8d88c8a554be2d3920e8757c831482e34cb"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1517_0000",
+      "name": "동부",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1517",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 13,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1517_0000/getBrTitleInfo/page1.json",
+          "sha256": "44e3b003b28ed65f883e00c983cd9f408b9aa19bf666451f2e6620534d32c0d7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1517_0000",
+      "name": "동부",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1517",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_11300_0_1550_0000",
+      "name": "2단지주공",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1550",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 17,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1550_0000/getBrTitleInfo/page1.json",
+          "sha256": "73a84139af3c3249c7d7f02d370d9976fb659c382e729a2511d8340d2b297042"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1550_0000",
+      "name": "2단지주공",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1550",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1550_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "e903f0381403795178d3a5f18e544bc845da076a87ee92665f991069e1a8465e"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1579_0000",
+      "name": "가경주공8단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1579",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 11,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1579_0000/getBrTitleInfo/page1.json",
+          "sha256": "779e5be80e7211e3bfbe715453fac524b519a49a8ee95581fd33ad34ad4a3036"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1579_0000",
+      "name": "가경주공8단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1579",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1579_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "bb3346afa1455e058c2a15d9e0f0a930a5d3ea41259845ec3f92461667b684b2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1581_0000",
+      "name": "가경주공7단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1581",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 16,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1581_0000/getBrTitleInfo/page1.json",
+          "sha256": "427c0d1e0304c1323161e095480f4d1907b8ce9849b60b2811d9428b61739895"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1581_0000",
+      "name": "가경주공7단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1581",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1581_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "de74eb03bf926b8ab2f1a7139039e5a251de7407a75b3378023696405e0048aa"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1695_0000",
+      "name": "가경푸르지오",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1695",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 17,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1695_0000/getBrTitleInfo/page1.json",
+          "sha256": "98c5907207913183ad0d4be13023f04997587a3532609fa978ac7f4653e35d2b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1695_0000",
+      "name": "가경푸르지오",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1695",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1695_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "0e0469693d5791bff33eb9f0ecfa00122ce81f60adbcf907daf59fb223f76366"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1758_0000",
+      "name": "가로수마을선광로즈웰",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1758",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1758_0000/getBrTitleInfo/page1.json",
+          "sha256": "968e7c658f7948a33b88ac4f4bdbdb3d80ea3136169e91c531c80f76fd1ae6bc"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1758_0000",
+      "name": "가로수마을선광로즈웰",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1758",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1758_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "5182d3dc064e20e8941ad2e89c1dee3cf539662db80b943f6064f8a0d817cd14"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1759_0000",
+      "name": "가로수마을호반베르디움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1759",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 16,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1759_0000/getBrTitleInfo/page1.json",
+          "sha256": "89af7ba13b29fffd753062f50911eca8fdb35cb66f94a46496e4ca91a489a7de"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1759_0000",
+      "name": "가로수마을호반베르디움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1759",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1759_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "5a4551dc0f1dc914608d44072078f7b3f6064713daa2a01c750e96b95e86c67f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1761_0000",
+      "name": "가로수마을한라비발디",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1761",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 14,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1761_0000/getBrTitleInfo/page1.json",
+          "sha256": "015081d0030c11a8c434b7fb341836995e6631281214c2d3c3620962629b27ce"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1761_0000",
+      "name": "가로수마을한라비발디",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1761",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1761_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "d0257e4717d931e6072de05ac05307f206899014e124ae31a71a4f325b14d058"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1762_0000",
+      "name": "가로수마을대원칸타빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1762",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 13,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1762_0000/getBrTitleInfo/page1.json",
+          "sha256": "a47d9399f1b3be7f51840cce6a7efe4816ac5542e08634788bf9e3bf010ab428"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1762_0000",
+      "name": "가로수마을대원칸타빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1762",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1762_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c4d4e1115aa775057341930f2080ed0e7506c7eb3cf018b56b564ce5ae7e217e"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1764_0000",
+      "name": "가경이-편한세상",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1764",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1764_0000/getBrTitleInfo/page1.json",
+          "sha256": "d2b44fadac94e43791461d4cf7c570e048de709bbc5fd12a82c14e5eec5901a5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_1764_0000",
+      "name": "가경이-편한세상",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "1764",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_1764_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "202319d779843dbe5617fec1d5204f599fef7cee499de21ffa2c9104e59fb334"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2220_0000",
+      "name": "청주가경IPARK1차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2220",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 21,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2220_0000/getBrTitleInfo/page1.json",
+          "sha256": "8e5a8b2dee7e1357ddc3692bd173222ed4496730ca10e203739e4716b1fd0ec7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2220_0000",
+      "name": "청주가경IPARK1차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2220",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2220_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "718da0df357ec360d0a610db0d1a759381f1bc2ad1cb952c5f735399b285197f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2236_0000",
+      "name": "청주가경아이파크2단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2236",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 17,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2236_0000/getBrTitleInfo/page1.json",
+          "sha256": "ccbad8a42494212505c461ffef6cc33d8c0a574a8a52270510c85f3f614465ee"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2236_0000",
+      "name": "청주가경아이파크2단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2236",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2236_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "dc2f14cf29ad04bec5298841c305dc86549060aa84c8d66ea6fc42f0880ec244"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2251_0000",
+      "name": "청주가경아이파크4단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2251",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2251_0000/getBrTitleInfo/page1.json",
+          "sha256": "b9fe56690fe1bd4931cc28d48f38a423ad5707c5363e2bd041bd930675e19bdf"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2251_0000",
+      "name": "청주가경아이파크4단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2251",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2251_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "d7d6d68433210ef53b2139c7bb585bbb2b4bf1d8d72505c8f1da5ea042bc4969"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2258_0000",
+      "name": "가경자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2258",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 20,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2258_0000/getBrTitleInfo/page1.json",
+          "sha256": "786daa3fe25324b592c58b572d7e97d298ab0e93dc5fcb964a59684f7fff1e61"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2258_0000",
+      "name": "가경자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2258",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2258_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "9b28b69e201f8418853a46484b449bfeb32c435ad9b1f6e4c3c1cbc228fcbd90"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2276_0000",
+      "name": "청주가경아이파크3단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2276",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 18,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2276_0000/getBrTitleInfo/page1.json",
+          "sha256": "650a5f0931c872b4d6ea89bbee0d3ddfb80929e03912b90dde2d824732039d60"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11300_0_2276_0000",
+      "name": "청주가경아이파크3단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11300",
+        "platGbCd": "0",
+        "bun": "2276",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11300_0_2276_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f6c865607d53ec42914dc85fc5ad325e1a72cc2a3be3e98f749b9eb30b3f0399"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0095_0001",
+      "name": "덕성",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0095",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 6,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0095_0001/getBrTitleInfo/page1.json",
+          "sha256": "80967dd8a0976163ceaa2cf75478515fb4bb57e6db46c704584bef43dfac0be9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0095_0001",
+      "name": "덕성",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0095",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0095_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "47d3196b8662ca2cbc0660ce10723a6bef647ec911b3b3df92aa1dd5aa7238f7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0221_0007",
+      "name": "대원",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0221",
+        "ji": "0007"
+      },
+      "status": "complete_nonempty",
+      "rows": 24,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0221_0007/getBrTitleInfo/page1.json",
+          "sha256": "28e5b7619d304f8d2938728dfcff9e8a4b9ed8ce794c603ebf84a29a434f7dfa"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0221_0007",
+      "name": "대원",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0221",
+        "ji": "0007"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0221_0007/getBrRecapTitleInfo/page1.json",
+          "sha256": "5184685fb4beb6ea47a685073806ee1f5d4b0798b685d38185bc019800206d3a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0221_0012",
+      "name": "주은",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0221",
+        "ji": "0012"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0221_0012/getBrTitleInfo/page1.json",
+          "sha256": "22020fd38a69c1d9c8588c8af61ca8f2342d938d04591db43d1902a9de1a57b2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0221_0012",
+      "name": "주은",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0221",
+        "ji": "0012"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0221_0012/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0824_0004",
+      "name": "성광아파트",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0824",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 4,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0824_0004/getBrTitleInfo/page1.json",
+          "sha256": "b8c03dc5a2bc5c3a374054c95891d2f22d93e17dfef8a0cfd8bb74e0df411529"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0824_0004",
+      "name": "성광아파트",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0824",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0824_0004/getBrRecapTitleInfo/page1.json",
+          "sha256": "46cc9e6320bc102e216e3aec2adbd4aecdfb957c028acdf23db99cb8cc8b0c33"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0853_0005",
+      "name": "포빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0853",
+        "ji": "0005"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0853_0005/getBrTitleInfo/page1.json",
+          "sha256": "4abccd42c2b2dee7fe931e19bbaff841b69379686576e5162caab95ed5d33c8c"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0853_0005",
+      "name": "포빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0853",
+        "ji": "0005"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0853_0005/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0992_0000",
+      "name": "형석(992)",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0992",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 9,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0992_0000/getBrTitleInfo/page1.json",
+          "sha256": "43892c18827eaafe813554a86fa1de8ed69ce745bb95965d10b3fbe01b368bde"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0992_0000",
+      "name": "형석(992)",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0992",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0992_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c9dc1e4b9af60ae17e6917844bece27c6a88e5a432580fb1c8fadc571a8e4131"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0993_0000",
+      "name": "덕일",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0993",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 8,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0993_0000/getBrTitleInfo/page1.json",
+          "sha256": "2519bf059c979ef712b4cc97f98e5f3610d8d89a551b7cfc8cb62e44df1313d8"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_0993_0000",
+      "name": "덕일",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0993",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_0993_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "5d1c9e34ada6ac9e35ddfd9862e906af3d4dbd9671a824fad133ca28bee9be28"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2442_0000",
+      "name": "형석(2442)",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2442",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 4,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2442_0000/getBrTitleInfo/page1.json",
+          "sha256": "6d73f15f853235f9c8f90e7a16ae0b10d4f2478b18c30eadc7f04f5474b09ea7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2442_0000",
+      "name": "형석(2442)",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2442",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2442_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "1b1325439262984873d019167734817e7a385a49471059c1f0108098eb1e1961"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2456_0000",
+      "name": "아름다운나날영조1",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2456",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 23,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2456_0000/getBrTitleInfo/page1.json",
+          "sha256": "dff9fd95052fc2db8c28c5429768fa2e0b0e62da1da5883c546165d7492d4079"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2456_0000",
+      "name": "아름다운나날영조1",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2456",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2456_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a84ec9789120e30c118608a815efca3018567e414c96db154f920461888e6990"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2459_0000",
+      "name": "두진하트리움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2459",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 7,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2459_0000/getBrTitleInfo/page1.json",
+          "sha256": "89f417110e74742d53f963e6e5026c4b53a099edf6f218824eaf522e590f4abd"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2459_0000",
+      "name": "두진하트리움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2459",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2459_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "d6516042633ed8abecc9c379af860194ec8ebf1a475dc030b3337d286e131673"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2461_0000",
+      "name": "세원느티마을",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2461",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_11400_0_2461_0000",
+      "name": "세원느티마을",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2461",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_11400_0_2606_0000",
+      "name": "벽산",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2606",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_11400_0_2606_0000",
+      "name": "벽산",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2606",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2606_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "86b4632616182bb91e299177124fc6796f630c60258799492dca5fafa852fc41"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2607_0000",
+      "name": "세원테마빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2607",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2607_0000/getBrTitleInfo/page1.json",
+          "sha256": "4e39f2ab007e75928718f0a9d5e1eb0f3a0d35286a37d8f665340a8cc1ce9a95"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_2607_0000",
+      "name": "세원테마빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "2607",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_2607_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "cdd5340ae92e4af5864182e20f3f3a624e37e17bef39048f52fdac5f6fc22c28"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3029_0000",
+      "name": "현대2",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3029",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 47,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3029_0000/getBrTitleInfo/page1.json",
+          "sha256": "2da88e511cdf1e583230a7804cb839d7ad5c9bb1b0e2d3db0f714e454a8988b5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3029_0000",
+      "name": "현대2",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3029",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3029_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a6c2d2e1f9b731ba8466adeb67f353542c777cf3ae2563d0a0f34d6b90ee58ae"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3033_0000",
+      "name": "아름다운나날2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3033",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 17,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3033_0000/getBrTitleInfo/page1.json",
+          "sha256": "0e0dcf6d9c1b5a68a46c93e93ef975b49173f637295c12d2336b06e48533d73f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3033_0000",
+      "name": "아름다운나날2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3033",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3033_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "55b981678d4420119f1e016182b7c4f1dd9a38deb6c331623527a8785d6211de"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3034_0000",
+      "name": "하복대삼일",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3034",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 24,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3034_0000/getBrTitleInfo/page1.json",
+          "sha256": "199a81db07b9b0dd561f48493f84ec0e6f0a18a5fc527491913c7445fb4eff15"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3034_0000",
+      "name": "하복대삼일",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3034",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3034_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "be84f2fe8112e52ba69f4d0c080b3a1aecdd557a6eda3ecd21cd47e2f57bed2e"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3098_0000",
+      "name": "하복대현대1",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3098",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 20,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3098_0000/getBrTitleInfo/page1.json",
+          "sha256": "270d3da68d4f156547702025318ba66b092dac070a67968f385af0cfc233c344"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3098_0000",
+      "name": "하복대현대1",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3098",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3098_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "97533c788222d11e6bfb282b3c4e31bb362cfedd60a9e211048e198f7bd7462f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3366_0000",
+      "name": "어울림",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3366",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 18,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3366_0000/getBrTitleInfo/page1.json",
+          "sha256": "75fa782134e2150702af740994f5f455c0512268571654eb71b0ed300a8f05e1"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3366_0000",
+      "name": "어울림",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3366",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3366_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "be4b4e5f9384fd94b2db444631b1fe945be78bc81db294464717f5ecce678bb3"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3377_0000",
+      "name": "신영지웰",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3377",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 20,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3377_0000/getBrTitleInfo/page1.json",
+          "sha256": "609f6df63c3eb5fea42affa0993b311e917a691f8e43bcf0e9c896ff06b06347"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3377_0000",
+      "name": "신영지웰",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3377",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3377_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "26416efbc41c55cefec8311afc0ed07188b11c90a7fcfc4893556085f08175bf"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3379_0000",
+      "name": "신영지웰시티1차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3379",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 18,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3379_0000/getBrTitleInfo/page1.json",
+          "sha256": "6642553c2229e206f518cb519e36b0b802e41cd1174517e83f444bd36eeff7cb"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3379_0000",
+      "name": "신영지웰시티1차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3379",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3379_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "7e8b2d2976fffd17e9ba91eb4eba97abef8412368108ea9120707d77d3e58c66"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3381_0000",
+      "name": "두산위브지웰시티2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3381",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 22,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3381_0000/getBrTitleInfo/page1.json",
+          "sha256": "5e70cf8b864aa9dd9cfb1197214a6bd3b8bc0f9fcaf1c4aac532b4b6505caa88"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3381_0000",
+      "name": "두산위브지웰시티2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3381",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3381_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c16e2c52bd84203fa341f42fb935df1ab71cff68efb57031b145e64cedb2035f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3382_0000",
+      "name": "복대두진하트리움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3382",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3382_0000/getBrTitleInfo/page1.json",
+          "sha256": "1cf646bd391e3cc246dabd0823989097f2d869d3529f57fc85333c8f91930755"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3382_0000",
+      "name": "복대두진하트리움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3382",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3382_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "1811b09a55a2417b82d257c4198da9f41ae46daad8c11074d2ce66d979951d82"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3403_0000",
+      "name": "청주복대2차두진하트리움아파트",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3403",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 11,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3403_0000/getBrTitleInfo/page1.json",
+          "sha256": "8026744693bbd371cadfe687d9c661869b90a92b7ae0a3a839098bf2305f6e73"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3403_0000",
+      "name": "청주복대2차두진하트리움아파트",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3403",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3403_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "0cdcca316a6727a04b6b8687549d6570b8e188d496a7aa84909e01ee14865580"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3404_0000",
+      "name": "청주지웰시티푸르지오",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3404",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 9,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3404_0000/getBrTitleInfo/page1.json",
+          "sha256": "54f13cf25922950aff2dbc04eceedbb4b6b44634ead1a89d0bb0c423c878ec95"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3404_0000",
+      "name": "청주지웰시티푸르지오",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3404",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3404_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "dce25ffc15656dc65d7ae29f86bbea07a6c976ed715c34b1b8b37d9ba729d38d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3405_0000",
+      "name": "더샵청주센트럴",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3405",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 18,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3405_0000/getBrTitleInfo/page1.json",
+          "sha256": "ec584ef9136b95623da9c50e93e4914c8475d5bac3514e230c96cdd4350e2b08"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11400_0_3405_0000",
+      "name": "더샵청주센트럴",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3405",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11400_0_3405_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "bb8e27d9c57cced859bf9f8a501d514d09e9d18986eec29d9a4b9b10d6dc3dce"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0087_0000",
+      "name": "삼정백조",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0087",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 11,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0087_0000/getBrTitleInfo/page1.json",
+          "sha256": "6bcc6ca3e22dd22500fc504302866470755fa8b17f045c7a330431eee115639b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0087_0000",
+      "name": "삼정백조",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0087",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0087_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "8c523e828853c3b063a2b2eeea1c83a3d9957f1b74b5a0e25a6bcde57e7b95e5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0193_0000",
+      "name": "청주SKVIEW자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0193",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0193_0000/getBrTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0193_0000",
+      "name": "청주SKVIEW자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0193",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0193_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0197_0011",
+      "name": "봉명베리굿",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0197",
+        "ji": "0011"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0197_0011/getBrTitleInfo/page1.json",
+          "sha256": "242d823381db4b5681ab3f486c2b3dd99a6deb09f4d9b6b26f8997d6484c0516"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0197_0011",
+      "name": "봉명베리굿",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0197",
+        "ji": "0011"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0197_0011/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0757_0000",
+      "name": "하이젠시티",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0757",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0757_0000/getBrTitleInfo/page1.json",
+          "sha256": "feef8aaa380ec767ed05e5e898c1c46231582697e525e9d8f481e17842cd576f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0757_0000",
+      "name": "하이젠시티",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0757",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0757_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0795_0000",
+      "name": "IJFOCUS",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0795",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0795_0000/getBrTitleInfo/page1.json",
+          "sha256": "8281d188ea138412b123daa3227382419dec6a0446bd830c4989314d4dced764"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_0795_0000",
+      "name": "IJFOCUS",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "0795",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_0795_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1602_0000",
+      "name": "주공2",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1602",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 20,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1602_0000/getBrTitleInfo/page1.json",
+          "sha256": "42b606275b6fdad0259322c33f99dbb5b4b8034ff29e71de205c2bc130c3a31a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1602_0000",
+      "name": "주공2",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1602",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1602_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "74b267eefbc57f862e2934ad010dc7d5caa31520416ca648d07ee082e34f0b66"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1831_0000",
+      "name": "HS포레",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1831",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1831_0000/getBrTitleInfo/page1.json",
+          "sha256": "511637e6389f371c4a249827df4977adf73bca1f4629ae3001d4684ae750803d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1831_0000",
+      "name": "HS포레",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1831",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1831_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1833_0000",
+      "name": "봉명베리굿2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1833",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "The read operation timed out"
+    },
+    {
+      "target_id": "p_43113_11500_0_1833_0000",
+      "name": "봉명베리굿2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1833",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1833_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1855_0000",
+      "name": "푸른",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1855",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 14,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1855_0000/getBrTitleInfo/page1.json",
+          "sha256": "244e81be93b18bcb786dd694055704b5c145e3dd23182216659fe9e717cb4c9a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1855_0000",
+      "name": "푸른",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1855",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1855_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "54b7d8f0c1ff80ac4b55ddb8ea3b2104b53d19a37956f1a8c427788f5b6c43c0"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1857_0001",
+      "name": "리치먼드시티",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1857",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1857_0001/getBrTitleInfo/page1.json",
+          "sha256": "c7a5f5327949131a573730e515586a0437fa46be1f14ae9ba03f8620ce62db48"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_1857_0001",
+      "name": "리치먼드시티",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "1857",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_1857_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "3049e9da8f0cc877bdafe0d1f4faaddf6fc60fa28a1286707ed88c308f326e96"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2043_0000",
+      "name": "백봉",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2043",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 4,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2043_0000/getBrTitleInfo/page1.json",
+          "sha256": "3dea22161973ca949668eb83c38532434e7f84e34d7e5bf9c0143ca1cd97548a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2043_0000",
+      "name": "백봉",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2043",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2043_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "be197fa31a6fad288ce081111121fb1f57e1ede567cc3b492b5fbf5754db80f3"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2044_0000",
+      "name": "초원",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2044",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 6,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2044_0000/getBrTitleInfo/page1.json",
+          "sha256": "df5323f0b5f660edb0f7dc49788f402780f72d197b1630099e6111a6b5bdb7eb"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2044_0000",
+      "name": "초원",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2044",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2044_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "9c7b20c16b8b036313135dfe27355559c06ec7aa6b9505ace632a60b8357df2a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2193_0000",
+      "name": "세원",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2193",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 7,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2193_0000/getBrTitleInfo/page1.json",
+          "sha256": "2bab31266628273b39756f98e6d27178d8eed8b5f6de1b7707c547254b8b5c63"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2193_0000",
+      "name": "세원",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2193",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2193_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a7f219be8901db470946ed69346b89444f2830ba1a7c8441c88450fb74309883"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2752_0000",
+      "name": "봉명아이파크",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2752",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 41,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2752_0000/getBrTitleInfo/page1.json",
+          "sha256": "715a66178a50c69fba7d572dc6b976cd07bad736f70c19dc6636d55ba2a32b93"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2752_0000",
+      "name": "봉명아이파크",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2752",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2752_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "8496bc6fe6d8a3e83691197eff44b10e7751ad39d95225cf473f289446d2ac38"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2758_0000",
+      "name": "두진하트리움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2758",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2758_0000/getBrTitleInfo/page1.json",
+          "sha256": "7f17f452fa3e833d6a8da973c53f3c2bfa54b47c25edc6e060f17c373cfc027e"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2758_0000",
+      "name": "두진하트리움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2758",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2758_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "cdb67743519e255daf906231df55aee3588fdd2b5e43d2713893b803b410d44b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2934_0000",
+      "name": "청주SKVIEW자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2934",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 38,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2934_0000/getBrTitleInfo/page1.json",
+          "sha256": "1efdc038623e4c095ed76465d61be2112502ca21a663e110e32a313b047b2c2d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11500_0_2934_0000",
+      "name": "청주SKVIEW자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11500",
+        "platGbCd": "0",
+        "bun": "2934",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11500_0_2934_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f9efac49c50c0019b7039ba4e9cbce20d279ac78b451a69e3e9484aeeacbdcb2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0033_0007",
+      "name": "우정",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0033",
+        "ji": "0007"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0033_0007/getBrTitleInfo/page1.json",
+          "sha256": "c3033cd360498d03fe60d11378eebfa07f62307dc88ae2e8f5fe68e6b62b36d6"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0033_0007",
+      "name": "우정",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0033",
+        "ji": "0007"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_11700_0_0037_0001",
+      "name": "대림",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0037",
+        "ji": "0001"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "Invalid JSON/XML response"
+    },
+    {
+      "target_id": "p_43113_11700_0_0037_0001",
+      "name": "대림",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0037",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0037_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "a0472a7764e1cb0fd5730a94ae6b9c29dff0347fee324230ab49bfaa515a9600"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0045_0001",
+      "name": "우림",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0045",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0045_0001/getBrTitleInfo/page1.json",
+          "sha256": "583827b3e038bd337264a3e48eb4599089e978b30d11271f6f541b40cff5a34f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0045_0001",
+      "name": "우림",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0045",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0045_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "4eb31c2c0d06224567e8fc64399697c45cf4d483d8444d230d54354f3ce871d1"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0045_0004",
+      "name": "청도",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0045",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 14,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0045_0004/getBrTitleInfo/page1.json",
+          "sha256": "206f172052273aa8b8e479a891101a8c4c5014923a3a86823f915ade28b20a70"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0045_0004",
+      "name": "청도",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0045",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0045_0004/getBrRecapTitleInfo/page1.json",
+          "sha256": "57b8b2690b61426ec54f87d14852a0934bbeecb6b5ea8036c18c52f0024196d2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0458_0000",
+      "name": "청주강서동광모닝스카이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0458",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0458_0000/getBrTitleInfo/page1.json",
+          "sha256": "159ab09f16717bc9443a3fbf2412bdd4c3b38145ebead93a480150a8532c1a79"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0458_0000",
+      "name": "청주강서동광모닝스카이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0458",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0458_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0459_0000",
+      "name": "신해블루지움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0459",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0459_0000/getBrTitleInfo/page1.json",
+          "sha256": "47b8f26d5c8c1a4135c524a2ef1ff694f9b20568465ad021b19b6c7b4a501fe5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0459_0000",
+      "name": "신해블루지움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0459",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0459_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0460_0000",
+      "name": "이랜드타운힐스싱글스위트청주",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0460",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0460_0000/getBrTitleInfo/page1.json",
+          "sha256": "0593e73cdc98bed008136ed6feb9fc495eded731ce0d22521f737ccff5f7648b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0460_0000",
+      "name": "이랜드타운힐스싱글스위트청주",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0460",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0460_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0466_0000",
+      "name": "미소랑",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0466",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0466_0000/getBrTitleInfo/page1.json",
+          "sha256": "bbf89a3723a7a626eab79fb415cdb44694ca56a746b514208a0c0d355762d826"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0466_0000",
+      "name": "미소랑",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0466",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0466_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0470_0000",
+      "name": "나보나시티",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0470",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0470_0000/getBrTitleInfo/page1.json",
+          "sha256": "7920c551439210e322fbbebdec658d03c442be4240298b6d99ef80a0d56e41b9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0470_0000",
+      "name": "나보나시티",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0470",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0470_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0472_0000",
+      "name": "우양센트럴",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0472",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0472_0000/getBrTitleInfo/page1.json",
+          "sha256": "390b5f4dc17902af5306ddd383c3973568ec40d444d0134019854df29576ccfa"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0472_0000",
+      "name": "우양센트럴",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0472",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0472_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0473_0000",
+      "name": "경성하늘샵",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0473",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0473_0000/getBrTitleInfo/page1.json",
+          "sha256": "7d05dced8904cae72fd8bda23a021e05aeea29d370f7e819adb7aa15a35085b4"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0473_0000",
+      "name": "경성하늘샵",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0473",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0473_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0482_0000",
+      "name": "강서베리굿2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0482",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0482_0000/getBrTitleInfo/page1.json",
+          "sha256": "783354ff99788ab6b5de004813f5d47650b297cd9a73904a23637c21502462a6"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0482_0000",
+      "name": "강서베리굿2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0482",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0482_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0500_0000",
+      "name": "미소랑2차아파트",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0500",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0500_0000/getBrTitleInfo/page1.json",
+          "sha256": "d04d1383790eb9b69b51daf73fed9aa2b18598c9a35fb783ee4eeed7bffe8cae"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0500_0000",
+      "name": "미소랑2차아파트",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0500",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0500_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "5af66fb0fd72a5b5915b556c13d89f53749bca6e5436017ae0e977f9a2d0dd50"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0502_0000",
+      "name": "강서베리굿3차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0502",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0502_0000/getBrTitleInfo/page1.json",
+          "sha256": "90aa06dfbd92e86f2233ba82da1969223e453e40bf4a476677ab92e037bab7d5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0502_0000",
+      "name": "강서베리굿3차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0502",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0502_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0503_0000",
+      "name": "강서베리굿",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0503",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0503_0000/getBrTitleInfo/page1.json",
+          "sha256": "c29c2676e1e8ddbcb6d4a984690014a288edd4119ad15205eead9051cd32a3d0"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0503_0000",
+      "name": "강서베리굿",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0503",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0503_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0583_0000",
+      "name": "가경아이파크5단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0583",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 20,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0583_0000/getBrTitleInfo/page1.json",
+          "sha256": "c86d0dc230ff68f02c1416b238c0c2de763c9e8f4189a3023893f99ced19657e"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_11700_0_0583_0000",
+      "name": "가경아이파크5단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11700",
+        "platGbCd": "0",
+        "bun": "0583",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_11700_0_0583_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "fb6188a2f4927671a8f2272fbed82cd878b5b2e098ce9e971c407697be1de994"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13300_0_0213_0000",
+      "name": "청주테크노폴리스신영지웰푸르지오",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13300",
+        "platGbCd": "0",
+        "bun": "0213",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 30,
+      "files": [
+        {
+          "path": "responses/p_43113_13300_0_0213_0000/getBrTitleInfo/page1.json",
+          "sha256": "d0034516ba5de68949d5454aa4093a31611755f40c916430427da41015200b5d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13300_0_0213_0000",
+      "name": "청주테크노폴리스신영지웰푸르지오",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13300",
+        "platGbCd": "0",
+        "bun": "0213",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13300_0_0213_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c23857a565f0bd804c42724c34e903d08fb3ad2b56eeb3d0ad7fa9708789bc9f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0690_0000",
+      "name": "청주테크노폴리스지웰아파트",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0690",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 17,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0690_0000/getBrTitleInfo/page1.json",
+          "sha256": "0a34b0161a0286640b5a4d8fee1f8bfb30055c7562b7b4515ea218ef9296212c"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0690_0000",
+      "name": "청주테크노폴리스지웰아파트",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0690",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0690_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f409f0bbb46672f6f588f3c3b557b4c38e9dcb94708280d19d36b9cef49b1de8"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0842_0000",
+      "name": "청주테크노폴리스우방아이유쉘1단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0842",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 8,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0842_0000/getBrTitleInfo/page1.json",
+          "sha256": "924e7c9aa1b0107c04e30ed0926243e3a95ad127a1734da4c3e2b697e4f53489"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0842_0000",
+      "name": "청주테크노폴리스우방아이유쉘1단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0842",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0842_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "6546f301f45bebd564db2dc1a19dff4a7d5e246d392598427be2e1c56d86a3b5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0850_0000",
+      "name": "테크노폴리스우미린",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0850",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 27,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0850_0000/getBrTitleInfo/page1.json",
+          "sha256": "9b1b553b01418f1d646428b207e4d72a72719bb5bee021243359ae6836050734"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0850_0000",
+      "name": "테크노폴리스우미린",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0850",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0850_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f7a38a4c36a6803c0939878f68cf038a1dbc080b3c9c277b65d53c0c783cae39"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0851_0000",
+      "name": "청주테크노폴리스푸르지오",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0851",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 24,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0851_0000/getBrTitleInfo/page1.json",
+          "sha256": "c45d9eb161b7ab7676cb594c7dcff16ad03c914a774f52c80f39099e5c65a3ab"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13400_0_0851_0000",
+      "name": "청주테크노폴리스푸르지오",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13400",
+        "platGbCd": "0",
+        "bun": "0851",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13400_0_0851_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "9dc34c5414ad460bedb4c4b1853a466160fd8e80e18b253af9ec5168135301fb"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0075_0032",
+      "name": "평화",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0075",
+        "ji": "0032"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0075_0032/getBrTitleInfo/page1.json",
+          "sha256": "21e5cad996e55b757afa02ce908250fcc989a938d5623aba40b47c39cf5afa77"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0075_0032",
+      "name": "평화",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0075",
+        "ji": "0032"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0075_0032/getBrRecapTitleInfo/page1.json",
+          "sha256": "bba7f965710c12ac1ae0d152741af4950aa38a637635fffbd9fc11b5ec8467db"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0125_0000",
+      "name": "비하동계룡리슈빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0125",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0125_0000/getBrTitleInfo/page1.json",
+          "sha256": "dcd641689684e67e7b4b6682ed70d90b5d47d5f47044f760d0459943886069b9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0125_0000",
+      "name": "비하동계룡리슈빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0125",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_13800_0_0238_0001",
+      "name": "삼일",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0238",
+        "ji": "0001"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "Invalid JSON/XML response"
+    },
+    {
+      "target_id": "p_43113_13800_0_0238_0001",
+      "name": "삼일",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0238",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0238_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "b43e30fb2bab42758e60d78b2b403070ff187587ea9558aed2505855d1ed1947"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0295_0040",
+      "name": "대주피오레1차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0295",
+        "ji": "0040"
+      },
+      "status": "complete_nonempty",
+      "rows": 6,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0295_0040/getBrTitleInfo/page1.json",
+          "sha256": "df10f83d5aa92a4575906bf1b9c3cd477b1521cb7cc9c4f4092709026a577d88"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0295_0040",
+      "name": "대주피오레1차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0295",
+        "ji": "0040"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0295_0040/getBrRecapTitleInfo/page1.json",
+          "sha256": "d3d9231d89470b74465d4b633ba6c5d613a0bf838d41d3b6d0a557aca2e3593b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0300_0000",
+      "name": "효성아파트",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0300",
+        "ji": "0000"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "Invalid JSON/XML response"
+    },
+    {
+      "target_id": "p_43113_13800_0_0300_0000",
+      "name": "효성아파트",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0300",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0300_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "edda6118f5aa9dd27bcb5e79bdf2255121dcb7a2ffe5792f2e5bfb67c8db8e43"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0311_0004",
+      "name": "송곡그린",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0311",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0311_0004/getBrTitleInfo/page1.json",
+          "sha256": "009dbf9944a1f16eaf744d26858e8b7f0167d35c597c44e785f361d0028a4f80"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0311_0004",
+      "name": "송곡그린",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0311",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0311_0004/getBrRecapTitleInfo/page1.json",
+          "sha256": "a66d95c9cc00d7405d4bb225437b027835561308489df14f15ce8e60db20709b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0362_0000",
+      "name": "효성2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0362",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0362_0000/getBrTitleInfo/page1.json",
+          "sha256": "ac50c9cb3a4f507e97c559d669b3ea6cbb7566d1fb6a32a7055034bf753f95a5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0362_0000",
+      "name": "효성2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0362",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0362_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f746ae7e4041474e6af2fe5e1026cb61ed5ab25b99f1e02f551339c69be6523c"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0367_0000",
+      "name": "대주피오레2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0367",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 8,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0367_0000/getBrTitleInfo/page1.json",
+          "sha256": "f29add4aaf3d30fe90e53fa255e80f129744e86e3317d63c6cd4b9fafb57292f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0367_0000",
+      "name": "대주피오레2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0367",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0367_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "548f48b709fa0ded6ba2b5849a151b4ed0d9260f96d6459da09b2aa5ff4d5efc"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0422_0000",
+      "name": "서청주파크자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0422",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0422_0000/getBrTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0422_0000",
+      "name": "서청주파크자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0422",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0422_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0809_0000",
+      "name": "청주비하계룡리슈빌2차",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0809",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 21,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0809_0000/getBrTitleInfo/page1.json",
+          "sha256": "96bd6ca4bb715bd03a006b9cc668fa1f3fb0d82dafbdf8a094dd5b4bcdc4f8b0"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0809_0000",
+      "name": "청주비하계룡리슈빌2차",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0809",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0809_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a3c4a0ea56cb046094bf5f5e4537a58d429ab09637f85ffb3a17e7e877151a81"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0824_0000",
+      "name": "서청주파크자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0824",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 35,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0824_0000/getBrTitleInfo/page1.json",
+          "sha256": "965e943de4e4297c32147b53fc7ae246bf11865264abf0d8c88462ab12394fc9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_13800_0_0824_0000",
+      "name": "서청주파크자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "13800",
+        "platGbCd": "0",
+        "bun": "0824",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_13800_0_0824_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f738623847d5664b1e69f59f8a90477b3dddc4553f8029809f499679d2867752"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25025_0_0549_0000",
+      "name": "오송경남아너스빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25025",
+        "platGbCd": "0",
+        "bun": "0549",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 18,
+      "files": [
+        {
+          "path": "responses/p_43113_25025_0_0549_0000/getBrTitleInfo/page1.json",
+          "sha256": "4b7a54d9dfdfc8f30a10250c4d5658e943140e7ef4c5b981a6d77cdbc53d8bb1"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25025_0_0549_0000",
+      "name": "오송경남아너스빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25025",
+        "platGbCd": "0",
+        "bun": "0549",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25025_0_0549_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "872c1bd548721ea7fd7746aefdc845854e1e62c8ead540878feaf5c0d84f6fd9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0700_0000",
+      "name": "오송힐데스하임",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0700",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 18,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0700_0000/getBrTitleInfo/page1.json",
+          "sha256": "7d4aa775a7a73178c626f891842e53a5f683f6105330472c2dd2ecc57bc903e0"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0700_0000",
+      "name": "오송힐데스하임",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0700",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0700_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "d6c5ed17876fe0a39a30ea24c3d8efa746f4daede1600b95f3ac4579e36e4bd0"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0726_0000",
+      "name": "모아미래도",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0726",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0726_0000/getBrTitleInfo/page1.json",
+          "sha256": "aa6bb627044d0b7d4644dccf7566554af7fe54c4c38cb0b3519998641b4a2fcf"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0726_0000",
+      "name": "모아미래도",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0726",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0726_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "f922b9a6df62b3de0431f757df460a20e20f8887ee5137a9fd9cf73fd0884e2a"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0731_0000",
+      "name": "오송상록롯데캐슬",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0731",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 13,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0731_0000/getBrTitleInfo/page1.json",
+          "sha256": "6df65769c33572f30fcc2d1ab89ec33a832e5a628264ae901cff5af48205acc6"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0731_0000",
+      "name": "오송상록롯데캐슬",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0731",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0731_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "61ee58a5c71211403f98df0b2e97bef869e7dae9d45226d7a3ef07083b3a307d"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0736_0000",
+      "name": "오송호반베르디움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0736",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 13,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0736_0000/getBrTitleInfo/page1.json",
+          "sha256": "180edb69a272f01f0442a63cbad8254e4d07275d596c42f3f44ad91e9a2ed5b2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0736_0000",
+      "name": "오송호반베르디움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0736",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0736_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c5b4ce91ec610dcd3b5ffce9f835641087a68d7c455e12642f8331c7eaaa2606"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0740_0000",
+      "name": "오송대원칸타빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0740",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0740_0000/getBrTitleInfo/page1.json",
+          "sha256": "e937efeb7d47234cfaae6e53643ebb2277a7cc290b2aca1a24d1f1651d635e3b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25026_0_0740_0000",
+      "name": "오송대원칸타빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25026",
+        "platGbCd": "0",
+        "bun": "0740",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25026_0_0740_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "92cbb23090b5847db564796f95535076441b53f13b2d21f6278d6a6e6c39b5f4"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25030_0_0621_0004",
+      "name": "그린나래",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25030",
+        "platGbCd": "0",
+        "bun": "0621",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 5,
+      "files": [
+        {
+          "path": "responses/p_43113_25030_0_0621_0004/getBrTitleInfo/page1.json",
+          "sha256": "073081118e0d78ab36c9707f682527ae91d7f724854df773e67358952262c9f5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25030_0_0621_0004",
+      "name": "그린나래",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25030",
+        "platGbCd": "0",
+        "bun": "0621",
+        "ji": "0004"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25030_0_0621_0004/getBrRecapTitleInfo/page1.json",
+          "sha256": "49e8297521ef4277b38fa15909e450999fbfc2014fa0e1ceea0c4faf61d68c22"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_0612_0006",
+      "name": "삼부청솔",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "0612",
+        "ji": "0006"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_0612_0006/getBrTitleInfo/page1.json",
+          "sha256": "6b3ff32b241d7cc42429aa251d690c4f0439ada1d98f4c3e24914b41f25ee934"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_0612_0006",
+      "name": "삼부청솔",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "0612",
+        "ji": "0006"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_25031_0_0798_0000",
+      "name": "오송역파라곤센트럴시티",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "0798",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 32,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_0798_0000/getBrTitleInfo/page1.json",
+          "sha256": "11b61f5439bab23ce87d87f2bb0f8d10be42b105b0a55a5f145fe524f54d5447"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_0798_0000",
+      "name": "오송역파라곤센트럴시티",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "0798",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_0798_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "e563e49c0a80ed3673e086806e6e8843a34d0cbfa8544b74935d9334ec945d0f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_1527_0000",
+      "name": "오송역동아라이크텐",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "1527",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 22,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_1527_0000/getBrTitleInfo/page1.json",
+          "sha256": "1dcde1bd22a294d50ae63866a1925c9f0c1909c76da00bb0061ccfdc62c57948"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_1527_0000",
+      "name": "오송역동아라이크텐",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "1527",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_1527_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "e934c397007a7ca56337365c567babd269d976c34d8d7a780b745804a9f517f2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_1530_0000",
+      "name": "오송역서한이다음노블리스",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "1530",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 30,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_1530_0000/getBrTitleInfo/page1.json",
+          "sha256": "5f22a52ebd0c2852412d8bff81bb3c4e046c54272f8edc184ebe23bad81713e4"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25031_0_1530_0000",
+      "name": "오송역서한이다음노블리스",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25031",
+        "platGbCd": "0",
+        "bun": "1530",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25031_0_1530_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "fbeabc499b8b4a88662d239fa2074c4dea25488c9c2c85268fd7509f61096ef1"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25032_0_0562_0008",
+      "name": "개나리",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25032",
+        "platGbCd": "0",
+        "bun": "0562",
+        "ji": "0008"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_25032_0_0562_0008/getBrTitleInfo/page1.json",
+          "sha256": "88388ba20a643bad5448c4f6c0e31cb11c1d45f218aa64e22bc6430cde66ee13"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_25032_0_0562_0008",
+      "name": "개나리",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "25032",
+        "platGbCd": "0",
+        "bun": "0562",
+        "ji": "0008"
+      },
+      "status": "failed",
+      "rows": null,
+      "error": "HTTP 503"
+    },
+    {
+      "target_id": "p_43113_31029_0_0003_0001",
+      "name": "서호이타운",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31029",
+        "platGbCd": "0",
+        "bun": "0003",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_31029_0_0003_0001/getBrTitleInfo/page1.json",
+          "sha256": "f9e1dbab7c363f3d88d3f7f25344221dc4e9fa6f80e71e75666e20692dcea858"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31029_0_0003_0001",
+      "name": "서호이타운",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31029",
+        "platGbCd": "0",
+        "bun": "0003",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31029_0_0003_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "48fd7df8843964d35afef7ea628a7de0673e1c88bd70130b296a7d3cc97d11e5"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31030_0_0090_0000",
+      "name": "태암수정",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31030",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 4,
+      "files": [
+        {
+          "path": "responses/p_43113_31030_0_0090_0000/getBrTitleInfo/page1.json",
+          "sha256": "a23a3a53a05f299f72069e743b85bfc52eb7e17cbe345209d19cca3685dca810"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31030_0_0090_0000",
+      "name": "태암수정",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31030",
+        "platGbCd": "0",
+        "bun": "0090",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31030_0_0090_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "ac03f673f45b5d3f91aa3e0b40f43583906ded8b46fc4732472f6fbc2a7bb125"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31031_0_0301_0001",
+      "name": "주은반석",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31031",
+        "platGbCd": "0",
+        "bun": "0301",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_31031_0_0301_0001/getBrTitleInfo/page1.json",
+          "sha256": "c204c942d505f11669f8c31257a696f6c1dc14e89dd8034ca23055d5f64830dd"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31031_0_0301_0001",
+      "name": "주은반석",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31031",
+        "platGbCd": "0",
+        "bun": "0301",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31031_0_0301_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "fa71ef25cb5b4e5cbdb59609062d3164a4a0c43f4063a4ad58f71b2f62153818"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31031_0_0322_0001",
+      "name": "선광한빛",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31031",
+        "platGbCd": "0",
+        "bun": "0322",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 4,
+      "files": [
+        {
+          "path": "responses/p_43113_31031_0_0322_0001/getBrTitleInfo/page1.json",
+          "sha256": "6b368c9af3a24e2b6b8bcbf0e87a1614f014fa291af21250d28e6d1b9d7a01bc"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31031_0_0322_0001",
+      "name": "선광한빛",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31031",
+        "platGbCd": "0",
+        "bun": "0322",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31031_0_0322_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "ed910cd99840ae312e0956f7b5c92d3d9004b07e8ba3c8ab1a330d4f2e59e732"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31031_0_0388_0000",
+      "name": "신성청원미소지움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31031",
+        "platGbCd": "0",
+        "bun": "0388",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 10,
+      "files": [
+        {
+          "path": "responses/p_43113_31031_0_0388_0000/getBrTitleInfo/page1.json",
+          "sha256": "a6811c750450fc045f53f5070df3a1312d11942e6478266847b7203d0ac14115"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31031_0_0388_0000",
+      "name": "신성청원미소지움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31031",
+        "platGbCd": "0",
+        "bun": "0388",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31031_0_0388_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "bb6a7b9e13f613c161441254a044983de1a8b050178bfae47d4a1974d307618b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0082_0001",
+      "name": "흥덕칸타빌더뉴",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0082",
+        "ji": "0001"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0082_0001/getBrTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0082_0001",
+      "name": "흥덕칸타빌더뉴",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0082",
+        "ji": "0001"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0082_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0126_0008",
+      "name": "강내두진하트리움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0126",
+        "ji": "0008"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0126_0008/getBrTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0126_0008",
+      "name": "강내두진하트리움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0126",
+        "ji": "0008"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0126_0008/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0263_0002",
+      "name": "두진",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0263",
+        "ji": "0002"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0263_0002/getBrTitleInfo/page1.json",
+          "sha256": "24efd8489f608098c8a6511b6bea8dc3680ab6b8095672d947b1c6b6771c22e8"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0263_0002",
+      "name": "두진",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0263",
+        "ji": "0002"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0263_0002/getBrRecapTitleInfo/page1.json",
+          "sha256": "f58ed012878568df48c08bfbc3c40d1cd78085d0698db1dbe16f06fafb032eb9"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0428_0000",
+      "name": "청원쌍용예가1단지",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0428",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 8,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0428_0000/getBrTitleInfo/page1.json",
+          "sha256": "2da23c92c2b1ac75eccd36a9a9a29964bcbb2fa32708ce125cc624906e9a9f9f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0428_0000",
+      "name": "청원쌍용예가1단지",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0428",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0428_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c9655d315bf694ff16cc13a70b08a563431307dab781fee3779dae9b2641c639"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0432_0000",
+      "name": "강내두진하트리움",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0432",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 15,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0432_0000/getBrTitleInfo/page1.json",
+          "sha256": "c511a695c4c6d6a8e09a161454ff231ee61abb2f5366e4b9c5a51ca7dabaa406"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0432_0000",
+      "name": "강내두진하트리움",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0432",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0432_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "3baea11d32b41a8bd09025b3b07b1332f1cb43f863d11aa9cdbae3da9ae97253"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0438_0000",
+      "name": "흥덕칸타빌더뉴",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0438",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 9,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0438_0000/getBrTitleInfo/page1.json",
+          "sha256": "a9d30b11b797f1bf6500dedb54ae5294e06efb7d47bc9d0f3b67d190b3448633"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_31034_0_0438_0000",
+      "name": "흥덕칸타빌더뉴",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "31034",
+        "platGbCd": "0",
+        "bun": "0438",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_31034_0_0438_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "9832cf8d451a41b5724441bd8b51956d523f92c9d9679b1360a62871fb6742ff"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0160_0001",
+      "name": "한울1",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0160",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0160_0001/getBrTitleInfo/page1.json",
+          "sha256": "749035e2503515efb9094febe9d090ca4c6b861ecb50e7f6ec6d5fa06545f706"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0160_0001",
+      "name": "한울1",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0160",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0160_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "c914028a902db0a45e07ffa5f5a8097141a1639b0de1917a77c771d5d4886fe7"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0247_0001",
+      "name": "한울2",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0247",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0247_0001/getBrTitleInfo/page1.json",
+          "sha256": "e8f5c48d015b8a0935ae9526f0bb0d68b56c924c419f5a447740715630d2986f"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0247_0001",
+      "name": "한울2",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0247",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0247_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "09694e33477349ada0d432f669e7490b41ed138ebdbc6884a4b8b2b8503248c2"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0589_0001",
+      "name": "옥산금정",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0589",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0589_0001/getBrTitleInfo/page1.json",
+          "sha256": "36a8d03baf210ab5a1e99ba63950fc2bc15ed6b1e55e1ac92252da49414631c8"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0589_0001",
+      "name": "옥산금정",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0589",
+        "ji": "0001"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0589_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0589_0005",
+      "name": "금정2",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0589",
+        "ji": "0005"
+      },
+      "status": "complete_nonempty",
+      "rows": 3,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0589_0005/getBrTitleInfo/page1.json",
+          "sha256": "acb1cc0fd2fde7d70af4fe0c7d8c7600830b7b063f950daf218b2386a7d977de"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0589_0005",
+      "name": "금정2",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0589",
+        "ji": "0005"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0589_0005/getBrRecapTitleInfo/page1.json",
+          "sha256": "12e7d41ca474685df594639f0c86acbb0ef0816d1b4bc6759b7e9320b5b4039b"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0590_0001",
+      "name": "아트빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0590",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 7,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0590_0001/getBrTitleInfo/page1.json",
+          "sha256": "2959f6ae02b09ec7dde54a6e52ee5c6be450cac8e46eae72d33a2686560ff5fc"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32021_0_0590_0001",
+      "name": "아트빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32021",
+        "platGbCd": "0",
+        "bun": "0590",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32021_0_0590_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "93cc4892f520fb38b44d6db5cbe76eaf2877c49132bfe8dc41b29aec4631b4eb"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0265_0000",
+      "name": "청주리버파크자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0265",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0265_0000/getBrTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0265_0000",
+      "name": "청주리버파크자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0265",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0265_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0455_0001",
+      "name": "화인테크노빌",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0455",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 2,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0455_0001/getBrTitleInfo/page1.json",
+          "sha256": "0d1e7b2136df3e55e92adb6532a9848f5b14ed1b2e4b883bc55e77cb786b3284"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0455_0001",
+      "name": "화인테크노빌",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0455",
+        "ji": "0001"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0455_0001/getBrRecapTitleInfo/page1.json",
+          "sha256": "53b4149a357b0cbc38c24c381d45ea539162308e86ef74669bb2dfdbeb7fd3bd"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0953_0000",
+      "name": "흥덕코오롱하늘채아파트",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0953",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 34,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0953_0000/getBrTitleInfo/page1.json",
+          "sha256": "5c771c2a62371cfea40aefa79620aec052881fa5846e1532114257c86cd0f4bc"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0953_0000",
+      "name": "흥덕코오롱하늘채아파트",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0953",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0953_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "c05f73fc9903372bb77e01db9303023708babc95081239adb0077afe0a0f4113"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0981_0000",
+      "name": "청주리버파크자이",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0981",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 38,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0981_0000/getBrTitleInfo/page1.json",
+          "sha256": "07a5b18ec1cdd5ad999a6bdec4e67c5a8062a123f8ec4a825bf231ecbe0a405c"
+        }
+      ]
+    },
+    {
+      "target_id": "p_43113_32025_0_0981_0000",
+      "name": "청주리버파크자이",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "32025",
+        "platGbCd": "0",
+        "bun": "0981",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/p_43113_32025_0_0981_0000/getBrRecapTitleInfo/page1.json",
+          "sha256": "4203017c4fab41bdad130505ad3c35abfb4fbc54e1beca763442cc8e7192d672"
+        }
+      ]
+    }
+  ],
+  "csv_file": "registers_partial.csv"
+}
