@@ -31,7 +31,7 @@ K-APT 연락처 삭제 후 검토 파일의 스냅샷 해시와 연결 보고서
 python3 model_training/publication_audit.py --worktree
 # 실제 커밋에 들어갈 내용 확인
 python3 model_training/publication_audit.py --staged
-# 내려받은 이력의 이메일 등도 별도로 확인 (이력 정리 전에는 실패)
+# main/front 이력의 이메일 등도 확인 (GitHub의 별도 PR 참조는 포함하지 않음)
 python3 model_training/publication_audit.py --history
 # 새 체크아웃의 로컬 훅 활성화
 git config --local core.hooksPath .githooks
@@ -39,8 +39,16 @@ git config --local core.hooksPath .githooks
 
 로컬 작업 폴더의 개인 경로가 있는 파일 정리 목록, 계획용 엑셀과 중복 생성 차트도 기본 업로드에서 제외했다. 별도 검토 없이 바이너리를 새로 공개하지 않는다.
 
-## 공개 전 남은 사항
+## main/front 이력 정리 반영 (2026-10-29)
 
-현재 파일에서 연락처를 지워도 과거 커밋에는 이전 사본이 남는다. 공개 전에는 개인 이메일과 해당 연락처가 포함된 이력을 정리해야 한다. 이력 재작성은 커밋 식별값과 협업자의 기존 체크아웃에 영향을 주므로, 비공개 복구 백업과 정리 대상 브랜치를 확인한 뒤 별도 승인 후 반영한다. 그 전까지 저장소를 공개 가능 상태라고 표시하지 않는다. GitHub에 남은 이전 참조·다른 복제본까지 자동 삭제되는 것으로 보지 않는다.
+사용자의 명시적 승인 후 `main`과 `front`를 정리된 이력으로 교체했다. 두 원격 브랜치가 검증 당시 값과 일치할 때만 한 번에 반영하도록 보호했다. 재작성 전 22개 커밋을 대상으로 개인 커밋 이메일을 GitHub noreply로 바꾸고 불필요한 단지 연락처와 저장된 노트북 출력을 제거했다. 최신 main의 파일 트리는 교체 전과 같았다. 새 이력의 634개 파일 버전 검사에서 발견 사항과 개인 이메일 기록은 0건이었다. 검토 스냅샷·요약의 각 8개 버전의 해시 연결과 노트북 36개 버전의 출력 제거도 확인했다.
+
+로컬 게시용 체크아웃도 새 main/front에 맞췄다. 기본 작업 폴더는 기존 621개 작업 파일의 해시가 바뀌지 않도록 파일을 보존하면서 Git의 기준 이력과 인덱스만 대응하는 새 이력에 맞췄다. 복구용 이전 이력·원본 백업은 저장소 밖 접근 제한 폴더에 유지한다. 이후의 이 문서 갱신 커밋은 위 22개 커밋 집계와 별도다.
+
+## 아직 공개 전 남은 사항
+
+닫힌 PR #1의 GitHub 내부 참조는 이전 커밋을 계속 가리킨다. 이력 교체 후 GitHub API로 재확인했으며 해당 PR의 커밋에서 noreply가 아닌 작성자·커미터 이메일 기록 2개가 조회됐다. 실제 이메일 문자열은 기록하거나 재공개하지 않는다. 현재 저장소는 비공개이며 이 잔여 참조를 처리하기 전까지 공개 가능 상태로 표시하지 않는다.
+
+GitHub의 PR 내부 참조는 읽기 전용이므로 브랜치를 다시 푸시해서 제거할 수 없다. GitHub 지원팀에 개인 이메일과 관련된 이전 PR 참조·캐시 제거 검토를 요청해야 하며, 처리 여부는 GitHub의 민감정보 판단에 달려 있다. 지원 요청 초안만 로컬로 준비했고 외부 문의를 보내지는 않았다. 다른 사람의 기존 복제본도 자동 정리되지 않으므로, 협업자는 기존 이력을 다시 병합·푸시하지 않고 작업 파일을 별도로 보존한 뒤 새로 복제하는 방식으로 전환해야 한다.
 
 [GitHub의 민감정보 이력 삭제 안내](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) · [커밋 이메일 설정](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
