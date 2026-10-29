@@ -20,6 +20,17 @@ OPERATIONS = {
     'list': ('AptListService4', 'getSigunguAptList4'),
     'basis': ('AptBasisInfoServiceV5', 'getAphusBassInfoV5'),
 }
+PUBLIC_OMITTED_FIELDS = ('kaptTel', 'kaptFax', 'kaptUrl')
+
+
+def public_basis_response(text):
+    """Keep prediction/identity fields, omit unnecessary management contacts."""
+    payload = json.loads(text)
+    item = payload.get('response', {}).get('body', {}).get('item')
+    if isinstance(item, dict):
+        for field in PUBLIC_OMITTED_FIELDS:
+            item.pop(field, None)
+    return json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
 
 
 def unpack(text):
@@ -42,6 +53,8 @@ def request(kind, params, key, context):
             text = response.read().decode('utf-8-sig')
         # Raw response files may not contain a key, even if a gateway echoes it.
         text = text.replace(key, '[REDACTED]').replace(urllib.parse.unquote(key), '[REDACTED]')
+        if kind == 'basis':
+            text = public_basis_response(text)
         return text, unpack(text)
     except urllib.error.HTTPError as error:
         raise RuntimeError(f'HTTP {error.code}') from None
@@ -91,7 +104,9 @@ def collect(date, region, interval, retries):
         destination = target / 'basis' / (code + '.json')
         if destination.exists():
             try:
-                if unpack(destination.read_text())['item']['kaptCode'] == code:
+                text = public_basis_response(destination.read_text())
+                if unpack(text)['item']['kaptCode'] == code:
+                    destination.write_text(text, encoding='utf-8')
                     successes += 1
                     cached += 1
                     continue
@@ -133,6 +148,7 @@ def collect(date, region, interval, retries):
         'reused_valid_files': cached, 'request_failures': failures,
         'failed_or_unchecked': len(records) - valid_files,
         'key_persisted': False, 'operations': OPERATIONS,
+        'public_omitted_fields': list(PUBLIC_OMITTED_FIELDS),
     }
     (target / 'collection_manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     key = None

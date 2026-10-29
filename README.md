@@ -20,6 +20,10 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 
 [주소 충돌 검토 결과](reports/kapt_review_20261027/README.md) · [최초 자동 연결 기록](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
 
+## 공개 전 점검
+
+실제 인증정보·내비게이션 원본·실제 좌표와 거리 결과는 업로드하지 않습니다. 현재 파일에서 불필요한 연락처와 노트북 출력을 제거하고 커밋 전 검사와 GitHub 자동 검사를 추가했습니다. **과거 커밋의 이메일은 별도 이력 정리가 필요하며, 이번 작업으로 저장소를 공개 전환하지 않았습니다.** [자료별 판단·검사 결과·사용법](reports/publication_audit_20261029/README.md)
+
 ## Python으로 전체 과정 실행
 
 코랩 노트북의 수집·전처리·EDA·학습·평가를 `.py`로 정리했습니다. Python 3.10 이상에서 저장소 최상위 폴더를 기준으로 실행합니다.

@@ -40,3 +40,43 @@ reports/spatial_features_local/
 trades_with_macro_features.csv
 reports/macro_features_local/
 data/external/macro_source_cache/
+
+# Private credentials, signed applications, local inventories and deliveries
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+.aws/
+.ssh/
+credentials*.json
+service-account*.json
+*보안서약*
+*서약서*
+*신청서*
+*스크린샷*
+*스크린샷*
+Screenshot*
+Screen\ Shot*
+docs/file_organization_manifest.json
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.bundle
+
+# New trained artifacts need a separate publication review.
+# Existing reviewed baseline artifacts remain tracked and hash-checked.
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.h5
+*.keras
+
+# Local planning workbook and duplicate generated charts (review before publishing)
+docs/planning/*.xlsx
+reports/figures/

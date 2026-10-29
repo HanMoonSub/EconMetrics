@@ -16,5 +16,11 @@
       "AptBasisInfoServiceV5",
       "getAphusBassInfoV5"
     ]
-  }
+  },
+  "public_omitted_fields": [
+    "kaptTel",
+    "kaptFax",
+    "kaptUrl"
+  ],
+  "public_redaction_date": "2026-10-29"
 }
