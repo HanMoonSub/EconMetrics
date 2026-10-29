@@ -1,6 +1,47 @@
+/* 화면 전체 */
 .app {
   min-height: 100vh;
-  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: #f3f6f4;
 }
 
+/* 입력창을 담는 카드 */
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  background-color: white;
+  border-radius: 16px;
+}
+
+.card h1 {
+  megin-top: 0;
+  front-size: 24px;
+  color: #174b3c
+}
+
+/* 입력창의 설명 */
+.area-form label {
+  display: block;
+  margin: 24px 0 8px;
+  font-weight: 600;
+}
+
+/* 입력창 */
+.area-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b8c5bd;
+  border-radius: 8px;
+}
+
+/* 확인 결과 */
+.result {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #eaf3ee;
+}
 /* 화면 스타일을 여기에 추가하세요. */
