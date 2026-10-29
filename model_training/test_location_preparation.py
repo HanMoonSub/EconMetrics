@@ -26,6 +26,15 @@ class LocationFixture:
 
 
 class LocationPreparationTests(LocationFixture,unittest.TestCase):
+    def test_unreviewed_terms_block_processing_before_coordinate_file_is_opened(self):
+        reviewed={'terms_reviewed':True,'local_processing_allowed':True,
+                  'terms_reference':'Synthetic test terms only'}
+        for field,value in [('terms_reviewed',False),('local_processing_allowed',None),
+                            ('terms_reference','')]:
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'terms'):
+                coordinate_index(self.root/'must_not_be_opened.csv',
+                                 {**reviewed,field:value},set())
+
     def test_actual_coordinates_are_not_invented(self):
         self.assertEqual(self.summary['source_trade_rows'],4666)
         self.assertEqual(self.summary['target_addresses'],138)
@@ -60,6 +69,9 @@ class LocationJoinTests(LocationFixture,unittest.TestCase):
                     'x':str(x),'y':str(y),'record_status':'active'}
         self.metadata={'dataset_name':'synthetic_test_only','source_url':'https://example.invalid/test-only',
             'reference_period':'2026-09','crs':'EPSG:5179','point_type':'address_main_entrance',
+            'terms_reviewed':True,'local_processing_allowed':True,
+            'terms_reference':'Synthetic test terms only; not permission for real data',
+            'external_upload_allowed':False,'private_data_root':str(self.root),
             'storage_allowed':True,'training_allowed':False}
 
     def coordinate_file(self,rows,name='points.csv'):
@@ -72,6 +84,24 @@ class LocationJoinTests(LocationFixture,unittest.TestCase):
         points=coordinate_index(self.coordinate_file([self.point]),self.metadata,{self.key})
         self.assertAlmostEqual(points[self.key][0][3],127.4,places=7)
         self.assertAlmostEqual(points[self.key][0][4],36.6,places=7)
+
+    def test_coordinate_outputs_and_symlinks_cannot_escape_private_root(self):
+        path=self.coordinate_file([self.point])
+        meta=self.root/'private-metadata.json';meta.write_text(json.dumps(self.metadata))
+        with tempfile.TemporaryDirectory() as outside:
+            output=Path(outside)/'public-report'
+            with self.assertRaisesRegex(ValueError,'private data root'):
+                join(SOURCE,self.prepared,path,meta,output)
+            self.assertFalse(output.exists())
+            link=self.root/'escaping-link';link.symlink_to(outside,target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'private data root'):
+                coordinate_index(link/'points.csv',self.metadata,{self.key})
+            inside=self.root/'linked-output';inside.mkdir(exist_ok=True)
+            outside_file=Path(outside)/'must-stay-empty.csv'
+            (inside/'trades_with_locations.csv').symlink_to(outside_file)
+            with self.assertRaisesRegex(ValueError,'private data root'):
+                join(SOURCE,self.prepared,path,meta,inside)
+            self.assertFalse(outside_file.exists())
 
     def test_unknown_storage_or_different_point_type_rejected(self):
         path=self.coordinate_file([self.point])

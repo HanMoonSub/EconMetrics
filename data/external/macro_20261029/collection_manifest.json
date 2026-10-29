@@ -1,0 +1,20 @@
+{
+  "retrieved_at": "2026-10-29T11:19:27.526632+09:00",
+  "rate_events": 6,
+  "archived_workbooks_listed": 18,
+  "snapshots": {
+    "bok_rates": {
+      "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
+      "sha256": "76c501708bb2849713ad9c6445f6a54842ed9436dedb148fb1f23ae12c7808eb"
+    },
+    "housing_archive": {
+      "url": "https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1241",
+      "sha256": "0dc34761a7a1ce4f18e19cb2737deb9eeafaa29484ac666126b9dc2b12543d04"
+    }
+  },
+  "rate_observation_start": "2024-01-01",
+  "rate_unit": "percent",
+  "credentials_used": false,
+  "restricted_location_inputs_used": false,
+  "html_redistribution_reviewed": false
+}

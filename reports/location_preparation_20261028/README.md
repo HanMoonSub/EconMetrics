@@ -2,7 +2,9 @@
 
 확인일: 2026-10-28. 건축물대장 대조를 통과한 거래 4,116건의 도로명주소 식별정보를 정리하고, 실제 출입구 좌표 파일이 준비되면 연결할 수 있도록 표준 입력 처리·검증 코드를 추가했다.
 
-**실제 좌표 자료는 아직 확보하지 않았다.** 사용자가 2026년 9월 내비게이션용DB를 신청했고, 제공한 화면의 상태는 `처리 중`, 다운로드는 `-`였다. 이번 결과의 위도·경도는 모두 공란이고 실제 연결 좌표는 0건이다. 승인·파일 다운로드·실제 좌표 대조 완료로 해석하면 안 된다.
+**2026-10-28 준비 결과를 만들 당시 실제 좌표 자료는 확보하지 않았다.** 당시 신청 화면의 상태는 `처리 중`, 다운로드는 `-`였다. 이 폴더의 위도·경도는 모두 공란이고 실제 연결 좌표는 0건이다. 이 준비 결과를 승인·파일 다운로드·실제 좌표 대조 완료로 해석하면 안 된다.
+
+2026-10-29에는 사용자가 내비게이션용DB 압축파일을 제공했다. 최초에는 처리를 보류했고, 이후 사용자가 제시한 취급 제한·공식 근거와 작업 진행 요청을 검토해 로컬 주소 연결 검증만 진행했다. 138개 주소와 대상 거래 4,116건에 실제 주출입구를 연결했으며 실제 좌표는 저장소에 포함하지 않는다. 기존 `summary.json`은 2026-10-28 준비 실행의 기록으로 유지한다. [최신 연결 결과 집계](../location_join_20261029/README.md) · [공개 여부 판단·취급 기준](../../docs/LOCATION_DATA_HANDLING.md)
 
 ## 준비 결과
 
@@ -59,20 +61,21 @@
 python3 model_training/prepare_location_data.py prepare
 ```
 
-실제 파일이 도착하면 먼저 압축 안의 건물정보 TXT, 제공 범위, 인코딩, 열 수·구분자, 삭제 레코드, 좌표계, 이용조건을 확인한다. 현재 코드는 아래 **정규화된 CSV 입력**을 지원하며, 실제 원문 TXT를 직접 읽는 어댑터는 실제 파일 구조 확인 후 추가한다.
+준비 당시에는 실제 파일이 도착한 뒤 건물정보 TXT, 제공 범위, 인코딩, 열 수·구분자, 삭제 레코드, 좌표계, 이용조건을 확인하도록 했다. 연결 코드는 아래 **정규화된 CSV 입력**을 사용한다. 2026-10-29 실제 파일을 확인한 뒤 추가한 원문 어댑터는 `model_training/import_navigation_data.py`이며 [최신 검증 기록](../location_join_20261029/README.md)을 따른다.
 
 ```text
 road_code,underground_code,main_number,sub_number,source_feature_id,x,y,record_status
 ```
 
-`source_feature_id`는 건물관리번호 등 원천 식별값을 문자열로 보존한다. `record_status`는 `active` 또는 `deleted`이고 삭제 레코드는 좌표 연결에서 제외한다. `x`, `y`는 일관된 주출입구 좌표만 사용한다. 메타데이터에서 저장 허용이 확인되지 않으면 입력을 거부하고, 학습 허용·과거 시점 이용 가능 여부는 별도로 관리한다.
+`source_feature_id`는 건물관리번호 등 원천 식별값을 문자열로 보존한다. `record_status`는 `active` 또는 `deleted`이고 삭제 레코드는 좌표 연결에서 제외한다. `x`, `y`는 일관된 주출입구 좌표만 사용한다. 실제 조건을 확인한 근거인 `terms_reference`, 검토 완료인 `terms_reviewed=true`, 로컬 가공 허용인 `local_processing_allowed=true`, 저장 허용인 `storage_allowed=true`가 확인되지 않으면 좌표 파일을 읽기 전에 거부한다. 학습 허용·과거 시점 이용 가능 여부는 별도로 관리한다. 실행을 위해 미확인 허용 값을 임의 변경하면 안 된다.
 
 ```bash
 python -m pip install -r model_training/requirements-geo.txt
-python model_training/prepare_location_data.py join --coordinates data/external/address_location/entrances.csv --metadata data/external/address_location/source_metadata.json
+ECON_LOCATION_DIR="/private/tmp/econmetrics-address-${UID}-20261029"
+python model_training/prepare_location_data.py join --coordinates "$ECON_LOCATION_DIR/entrances.csv" --metadata "$ECON_LOCATION_DIR/source_metadata.json" --output "$ECON_LOCATION_DIR/joined"
 ```
 
-실제 원자료와 기본 좌표 연결 출력 폴더는 Git 제외 대상으로 뒀다. 원자료·파생 좌표의 공유 가능 여부는 제공 조건을 확인한 뒤 결정한다. 위치 자료를 확보한 것처럼 빈 양식에 좌표를 임의로 채우면 안 된다.
+위 명령은 승인 조건을 검토한 입력과 실제 로컬 메타데이터가 이미 준비된 macOS 작업 환경의 예시다. `UID`는 현재 사용자의 번호이고, 실제 승인된 비공개 저장 루트와 경로를 일치시켜야 한다. 예시 JSON의 미확인 허용 값을 실행 목적으로 임의 변경하지 않는다. 실제 입력·출력은 Git 작업 폴더 밖의 접근 제한 경로만 사용하며 Git 제외 규칙은 추가 보호로 유지한다. 원자료·파생 좌표의 공유 가능 여부는 제공 조건을 확인한 뒤 결정한다. 빈 양식에 좌표를 임의로 채우면 안 된다.
 
 ## 검증과 다음 작업
 

@@ -23,3 +23,20 @@ outputs/
 # Locally received address coordinates; review source terms before sharing
 data/external/address_location/
 reports/location_join_local/
+
+# Restricted navigation archives and derived location artifacts
+*.7z
+*내비게이션*
+*내비게이션*
+trades_with_locations.csv
+artifacts/location_private/
+match_build_*.txt
+match_jibun_*.txt
+match_rs_entrc*.txt
+entrances.csv
+trades_with_spatial_features.csv
+data/external/facilities_local/
+reports/spatial_features_local/
+trades_with_macro_features.csv
+reports/macro_features_local/
+data/external/macro_source_cache/

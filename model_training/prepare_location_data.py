@@ -10,6 +10,7 @@ from datetime import datetime
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 from zoneinfo import ZoneInfo
@@ -117,9 +118,38 @@ def prepare(source, building_snapshot, building_targets, output):
     return summary
 
 
-def coordinate_index(path, metadata, wanted):
+def verify_local_processing(metadata):
+    # Receipt/approval alone does not establish the permitted processing scope.
+    if (metadata.get('terms_reviewed') is not True
+            or metadata.get('local_processing_allowed') is not True
+            or not str(metadata.get('terms_reference') or '').strip()):
+        raise ValueError('Source terms and local processing permission are not verified')
     if metadata.get('storage_allowed') is not True:
         raise ValueError('Source storage permission is not verified')
+
+
+def private_location_path(path, metadata):
+    if metadata.get('external_upload_allowed') is not False:
+        raise ValueError('Restricted source must explicitly prohibit external upload')
+    declared = str(metadata.get('private_data_root') or '')
+    root = Path(declared)
+    if not declared or not root.is_absolute():
+        raise ValueError('Declare a private absolute data root')
+    root = root.resolve()
+    if root == ROOT.resolve() or ROOT.resolve() in root.parents or root in ROOT.resolve().parents:
+        raise ValueError('Actual location data must remain outside the Git checkout')
+    details = root.stat()
+    if not root.is_dir() or details.st_uid != os.getuid() or details.st_mode & 0o077:
+        raise ValueError('Private data root must be owned by the user and deny group/other access')
+    path = path.resolve()
+    if root not in path.parents:
+        raise ValueError('Location path escapes the private data root')
+    return path
+
+
+def coordinate_index(path, metadata, wanted):
+    verify_local_processing(metadata)
+    path = private_location_path(path, metadata)
     if metadata.get('point_type') != 'address_main_entrance':
         raise ValueError('Only a consistent main-entrance point type is supported')
     if metadata.get('crs') not in ('EPSG:5179', 'EPSG:4326'):
@@ -166,6 +196,7 @@ def join(source, prepared, coordinates, metadata_path, output):
     target_rows=read_csv(prepared/'address_targets.csv')
     target_keys={r['address_target_id']:normalize_address(*(r[k] for k in ADDRESS_FIELDS)) for r in target_rows}
     metadata=json.loads(metadata_path.read_text())
+    output=private_location_path(output,metadata)
     points=coordinate_index(coordinates,metadata,set(target_keys.values()))
     from pyproj import Geod
     geod=Geod(ellps='WGS84')
@@ -191,7 +222,11 @@ def join(source, prepared, coordinates, metadata_path, output):
     if not all(all(a[k]==b[k] for k in a) for a,b in zip(rows,enriched)):
         raise ValueError('Original trade values changed')
     output.mkdir(parents=True,exist_ok=True)
-    write_csv(output/'trades_with_locations.csv',enriched,list(enriched[0]))
+    output.chmod(0o700)
+    trades_path=private_location_path(output/'trades_with_locations.csv',metadata)
+    summary_path=private_location_path(output/'summary.json',metadata)
+    write_csv(trades_path,enriched,list(enriched[0]))
+    trades_path.chmod(0o600)
     result={'generated_at':datetime.now(ZoneInfo('Asia/Seoul')).isoformat(),'trade_rows':len(rows),
         'location_status_counts':dict(Counter(r['location_status'] for r in enriched)),
         'matched_trade_rows':sum(r['location_status']=='matched_main_entrance' for r in enriched),
@@ -199,7 +234,8 @@ def join(source, prepared, coordinates, metadata_path, output):
         'source_metadata':{k:metadata[k] for k in ('dataset_name','source_url','reference_period','crs','point_type','storage_allowed','training_allowed') if k in metadata},
         'original_trade_values_preserved':True,
         'historical_availability_verified':False,'model_retrained':False}
-    (output/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    summary_path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    summary_path.chmod(0o600)
     print(json.dumps(result,ensure_ascii=False,indent=2));return result
 
 
