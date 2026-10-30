@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from collect_kapt_snapshot import public_basis_response, PUBLIC_OMITTED_FIELDS
-from publication_audit import scan_content, private_path, audit
+from publication_audit import scan_content, private_path, audit, published_revisions, push_findings
 
 
 class PublicationAuditTests(unittest.TestCase):
@@ -90,6 +90,49 @@ class PublicationAuditTests(unittest.TestCase):
             self.assertIn(('.env','credential-literal'), findings)
             self.assertNotIn(secret, str(findings))
             self.assertEqual(identities, 0)
+
+
+class PushAuditTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.git('init', '-q')
+        self.git('config', 'user.name', 'Synthetic')
+        self.git('config', 'user.email', '1+synthetic'+'@'+'users.noreply.github.com')
+        (self.root/'notes.txt').write_text('Synthetic public file')
+        self.git('add', 'notes.txt')
+        self.git('commit', '-qm', 'Synthetic clean commit')
+        self.clean = self.git('rev-parse', 'HEAD').decode().strip()
+        tree = self.git('rev-parse', 'HEAD^{tree}').decode().strip()
+        # An orphan recovery record must never enter a published branch history.
+        self.private = self.git('-c', 'user.email=synthetic'+'@'+'private.invalid',
+                                'commit-tree', tree, '-m', 'Synthetic recovery record').decode().strip()
+        self.git('update-ref', 'refs/codex/synthetic-recovery', self.private)
+
+    def git(self, *args):
+        return subprocess.check_output(['git', '-C', str(self.root), *args], stderr=subprocess.DEVNULL)
+
+    def test_internal_recovery_refs_remain_visible_to_full_audit(self):
+        _, _, all_identities = audit(self.root, history=True)
+        _, _, branch_identities = audit(self.root, history=True,
+                                       history_revisions=published_revisions(self.root))
+        self.assertEqual(all_identities, 2)
+        self.assertEqual(branch_identities, 0)
+        self.assertEqual(self.git('rev-parse', 'refs/codex/synthetic-recovery').decode().strip(), self.private)
+
+    def test_push_checks_the_pushed_commit_and_its_history(self):
+        zero = '0'*40
+        clean = f'refs/heads/main {self.clean} refs/heads/main {zero}\n'
+        private = f'refs/heads/other {self.private} refs/heads/other {zero}\n'
+        self.assertEqual(push_findings(self.root, [clean]), [])
+        self.assertIn(('push', 'historical-personal-email'), push_findings(self.root, [private]))
+
+    def test_push_rejects_internal_refs_and_malformed_updates(self):
+        zero = '0'*40
+        internal = f'refs/codex/synthetic-recovery {self.private} refs/codex/synthetic-recovery {zero}\n'
+        self.assertIn(('push', 'internal-ref-push-blocked'), push_findings(self.root, [internal]))
+        self.assertIn(('push', 'invalid-push-input'), push_findings(self.root, ['malformed']))
 
 
 if __name__ == '__main__':

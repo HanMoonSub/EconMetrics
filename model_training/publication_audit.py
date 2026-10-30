@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTACT_FIELDS = {'kaptTel', 'kaptFax', 'kaptUrl'}
@@ -159,7 +160,7 @@ def tree_entries(root, revision):
     return entries
 
 
-def audit(root, mode='tree', revision='HEAD', history=False):
+def audit(root, mode='tree', revision='HEAD', history=False, history_revisions=None, fallback_allowlist=None):
     entries = indexed(root) if mode == 'staged' else tree_entries(root, revision)
     working = mode == 'worktree'
     if working:
@@ -167,13 +168,14 @@ def audit(root, mode='tree', revision='HEAD', history=False):
         entries = [('100644', '', n.decode()) for n in names if n and (root/n.decode()).exists()]
     allow_path = 'docs/publication_allowlist.json'
     allow_entry = next((e for e in entries if e[2] == allow_path), None)
-    allowlist = {}
+    allowlist = fallback_allowlist or {}
     if allow_entry:
         raw = (root/allow_path).read_bytes() if working else git(root, 'cat-file', 'blob', allow_entry[1])
         allowlist = json.loads(raw)
     if history:
+        revisions = history_revisions if history_revisions is not None else ['--all']
         seen = {(oid, name) for _, oid, name in entries}
-        for line in git(root, 'rev-list', '--objects', '--all').decode().splitlines():
+        for line in git(root, 'rev-list', '--objects', *revisions).decode().splitlines():
             oid, _, name = line.partition(' ')
             if name and (oid, name) not in seen:
                 entries.append(('history', oid, name))
@@ -203,10 +205,51 @@ def audit(root, mode='tree', revision='HEAD', history=False):
         proc.stdin.close();proc.stdout.close();proc.wait()
     identity_count = 0
     if history:
-        for email in git(root, 'log', '--all', '--format=%ae%n%ce').decode().splitlines():
+        for email in git(root, 'log', '--format=%ae%n%ce', *revisions).decode().splitlines():
             if email and email.lower() not in SAFE_SYSTEM_EMAILS and not email.lower().endswith('@users.noreply.github.com') and not email.lower().endswith('@noreply.github.com'):
                 identity_count += 1
     return checked, sorted(set(findings)), identity_count
+
+
+def published_revisions(root, revision='HEAD'):
+    """Exclude local tool/backup refs, while retaining the conservative --history mode."""
+    refs = git(root, 'for-each-ref', '--format=%(refname)',
+               'refs/heads/', 'refs/remotes/', 'refs/tags/').decode().splitlines()
+    return list(dict.fromkeys([revision, *refs]))
+
+
+def push_findings(root, lines):
+    """Inspect exactly the pushed histories; never upload tool-owned internal refs."""
+    updates = []
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 4:
+            return [('push', 'invalid-push-input')]
+        _, local_oid, remote_ref, _ = parts
+        if not remote_ref.startswith(('refs/heads/', 'refs/tags/')):
+            return [('push', 'internal-ref-push-blocked')]
+        if not re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})', local_oid):
+            return [('push', 'invalid-push-input')]
+        if set(local_oid) != {'0'}:
+            updates.append(local_oid)
+    # The reviewed baseline also exists on the older front tree, which predates
+    # the allowlist. Read the fallback policy from committed main, never a file
+    # changed only in the working directory.
+    policy = {}
+    for ref in ('refs/heads/main', 'HEAD'):
+        probe = subprocess.run(['git', '-C', str(root), 'show',
+                                ref+':docs/publication_allowlist.json'], capture_output=True)
+        if probe.returncode == 0:
+            policy = json.loads(probe.stdout)
+            break
+    findings = []
+    for oid in dict.fromkeys(updates):
+        _, issues, identities = audit(root, revision=oid, history=True,
+                                     history_revisions=[oid], fallback_allowlist=policy)
+        findings.extend(issues)
+        if identities:
+            findings.append(('push', 'historical-personal-email'))
+    return sorted(set(findings))
 
 
 def main():
@@ -215,10 +258,21 @@ def main():
     group.add_argument('--staged', action='store_true', help='Check the entire index, including force-added files')
     group.add_argument('--worktree', action='store_true', help='Include local untracked, non-ignored candidates')
     group.add_argument('--tree', default='HEAD', help='Git tree to inspect; default HEAD')
-    parser.add_argument('--history', action='store_true', help='Also check locally reachable history and commit emails')
+    group.add_argument('--push-check', action='store_true', help='Read pre-push updates from stdin and check their complete histories')
+    histories = parser.add_mutually_exclusive_group()
+    histories.add_argument('--history', action='store_true', help='Check all local refs, including private recovery snapshots')
+    histories.add_argument('--published-history', action='store_true', help='Check branch/remote/tag histories; local tool snapshots remain separate')
     args = parser.parse_args()
+    if args.push_check:
+        findings = push_findings(ROOT, sys.stdin)
+        for path, kind in findings:
+            print(f'{kind}: {path}')
+        print(f'Push audit: {len(findings)} findings. Matched values are never printed.')
+        return 1 if findings else 0
     mode = 'staged' if args.staged else 'worktree' if args.worktree else 'tree'
-    checked, findings, identities = audit(ROOT, mode, args.tree, args.history)
+    revisions = published_revisions(ROOT, args.tree) if args.published_history else None
+    checked, findings, identities = audit(ROOT, mode, args.tree,
+                                         args.history or args.published_history, revisions)
     print(f'Checked {checked} file versions; {len(findings)} file findings; {identities} historical non-noreply identity records.')
     for path, kind in findings:
         print(f'{kind}: {path}')

@@ -19,7 +19,7 @@ K-APT 연락처 삭제 후 검토 파일의 스냅샷 해시와 연결 보고서
 ## 검사와 재발 방지
 
 - 공개 후보 3개 노트북의 코드와 마크다운이 원본과 동일한지 확인했다.
-- 기존 동작·데이터 보존·공개 차단에 관한 테스트 **71개를 통과**했다.
+- 기존 동작·데이터 보존·공개 차단에 관한 테스트 **74개를 통과**했다.
 - 최초 이력 점검은 21개 커밋·585개 고유 파일 객체를 대상으로 했다. 실제 인증키·비밀키·제한 좌표 파일은 발견되지 않았지만 과거 K-APT 이메일과 커밋 작성자 이메일은 남아 있다.
 - `.gitignore`에 인증서·서약서·스크린샷·압축본·새 학습 파일 등의 제외 규칙을 추가했다. 이미 추적된 파일에는 무시 규칙만으로 효과가 생기지 않으므로 실제 파일도 정리했다.
 - `publication_audit.py --staged`는 강제로 추가된 파일도 포함해 전체 스테이징 내용을 읽는다. 민감한 문자열은 출력하지 않고 종류와 파일 경로만 알린다.
@@ -31,7 +31,9 @@ K-APT 연락처 삭제 후 검토 파일의 스냅샷 해시와 연결 보고서
 python3 model_training/publication_audit.py --worktree
 # 실제 커밋에 들어갈 내용 확인
 python3 model_training/publication_audit.py --staged
-# main/front 이력의 이메일 등도 확인 (GitHub의 별도 PR 참조는 포함하지 않음)
+# 공개 후보 브랜치·원격 추적·태그의 이력 확인 (GitHub PR 참조는 별도)
+python3 model_training/publication_audit.py --published-history
+# 로컬 복구용 내부 참조까지 검사 (보존된 과거 사본이 있으면 경고)
 python3 model_training/publication_audit.py --history
 # 새 체크아웃의 로컬 훅 활성화
 git config --local core.hooksPath .githooks
@@ -52,3 +54,11 @@ git config --local core.hooksPath .githooks
 GitHub의 PR 내부 참조는 읽기 전용이므로 브랜치를 다시 푸시해서 제거할 수 없다. GitHub 지원팀에 개인 이메일과 관련된 이전 PR 참조·캐시 제거 검토를 요청해야 하며, 처리 여부는 GitHub의 민감정보 판단에 달려 있다. 지원 요청 초안만 로컬로 준비했고 외부 문의를 보내지는 않았다. 다른 사람의 기존 복제본도 자동 정리되지 않으므로, 협업자는 기존 이력을 다시 병합·푸시하지 않고 작업 파일을 별도로 보존한 뒤 새로 복제하는 방식으로 전환해야 한다.
 
 [GitHub의 민감정보 이력 삭제 안내](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) · [커밋 이메일 설정](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+## 푸시 차단 보강 (2026-10-30)
+
+기본 작업 폴더의 전체 참조 검사에서는 로컬 도구가 보관한 복구용 내부 참조 6개도 확인됐다. 이 참조에는 과거 연락처와 로컬 파일 정리 목록 등이 남아 있으므로 공개하지 않는다. 현재 작업 파일의 연락처는 제거됐고, 해당 정리 목록·계획용 엑셀은 무시 규칙으로 제외돼 있다. 내부 참조를 삭제해 복구 기능을 손상시키지 않고, 저장소 밖 소유자 전용 Git 묶음에도 보존했다. 이들은 원격 main/front의 검사 통과와 구분한다.
+
+`--history`는 내부 복구 참조까지 포함하는 보수적인 검사를 유지한다. `--published-history`는 공개 후보 브랜치·원격 추적·태그의 이력을 검사하며, GitHub의 PR 내부 참조를 확인했다는 뜻은 아니다. 전체 로컬 검사 경고를 없애기 위해 과거 사본을 몰래 제외하거나 삭제하지 않는다.
+
+새 `pre-push` 훅은 실제로 보낼 커밋과 그 조상 전체를 검사하고, 개인 커밋 이메일 또는 금지 파일 등이 포함되면 차단한다. 브랜치·태그 이외의 내부 참조 전송도 차단하므로 내부 복구 참조를 포함한 `--mirror` 푸시는 허용하지 않는다. 복구 참조가 로컬에 있어도 정리된 브랜치의 정상 푸시는 가능하도록 검사 대상을 실제 전송 이력에 맞췄다. 단, 훅을 끄거나 다른 도구로 외부 업로드하는 행위까지 통제하지는 않는다.
