@@ -48,6 +48,7 @@ EMAIL = re.compile(r'[A-Za-z0-9_.+%-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})')
 SAFE_EMAIL_DOMAINS = {'users.noreply.github.com', 'noreply.github.com', 'example.com',
                       'example.org', 'example.net', 'example.invalid', 'example.test'}
 SAFE_SYSTEM_EMAILS = {'noreply@github.com'}
+SAFE_COMMIT_EMAILS = SAFE_SYSTEM_EMAILS | {'redacted@example.invalid'}
 
 
 def private_path(path):
@@ -206,7 +207,7 @@ def audit(root, mode='tree', revision='HEAD', history=False, history_revisions=N
     identity_count = 0
     if history:
         for email in git(root, 'log', '--format=%ae%n%ce', *revisions).decode().splitlines():
-            if email and email.lower() not in SAFE_SYSTEM_EMAILS and not email.lower().endswith('@users.noreply.github.com') and not email.lower().endswith('@noreply.github.com'):
+            if email and email.lower() not in SAFE_COMMIT_EMAILS and not email.lower().endswith('@users.noreply.github.com') and not email.lower().endswith('@noreply.github.com'):
                 identity_count += 1
     return checked, sorted(set(findings)), identity_count
 
@@ -273,7 +274,7 @@ def main():
     revisions = published_revisions(ROOT, args.tree) if args.published_history else None
     checked, findings, identities = audit(ROOT, mode, args.tree,
                                          args.history or args.published_history, revisions)
-    print(f'Checked {checked} file versions; {len(findings)} file findings; {identities} historical non-noreply identity records.')
+    print(f'Checked {checked} file versions; {len(findings)} file findings; {identities} historical personal-email records.')
     for path, kind in findings:
         print(f'{kind}: {path}')
     return 1 if findings or identities else 0

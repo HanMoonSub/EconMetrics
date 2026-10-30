@@ -134,6 +134,13 @@ class PushAuditTests(unittest.TestCase):
         self.assertIn(('push', 'internal-ref-push-blocked'), push_findings(self.root, [internal]))
         self.assertIn(('push', 'invalid-push-input'), push_findings(self.root, ['malformed']))
 
+    def test_unverified_account_uses_explicit_redaction_without_invented_attribution(self):
+        tree = self.git('rev-parse', 'HEAD^{tree}').decode().strip()
+        redacted = self.git('-c', 'user.email=redacted@example.invalid', 'commit-tree', tree,
+                            '-m', 'Synthetic redacted identity').decode().strip()
+        line = f'refs/heads/main {redacted} refs/heads/main '+('0'*40)+'\n'
+        self.assertEqual(push_findings(self.root, [line]), [])
+
 
 if __name__ == '__main__':
     unittest.main()
