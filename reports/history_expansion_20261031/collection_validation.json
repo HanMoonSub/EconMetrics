@@ -1,0 +1,376 @@
+{
+  "collection": {
+    "mode": "api",
+    "region_code": "43113",
+    "start_month": "202401",
+    "end_month": "202609",
+    "complete": true,
+    "rows": 12258,
+    "raw_csv": "apt_trade_heungdeok_raw.csv",
+    "access_denied": false,
+    "attempted_months": 33,
+    "requested_months": 33,
+    "generated_at": "2026-10-31T23:26:29.466003+09:00"
+  },
+  "source_sha256": "7aa4474b9f6b48d44c5cc94bd2fb3a5d2494367b1b3c288b31094d2c69aa40cb",
+  "xml_pages_sha256": {
+    "202401_page1.xml": "0affbb4cbcf99b530888723459bdfe65083ff0e418b468b7a1a1ef10290a2d6c",
+    "202402_page1.xml": "c6c4e5f6fc0405a534009b74bbb4769ad03e6956ff2269c49f6392fadaddf6b0",
+    "202403_page1.xml": "2a6dafa023448e1cbc9ba94281cfd6bc08c1ad0ead840e53af4b1a38f92b8834",
+    "202404_page1.xml": "7534e0f38f61e5e1c7d7d3be22686116384c3387b57197837fa0900e8e61c25c",
+    "202405_page1.xml": "9e3b37a0353227d50ef7869f25fd608bc622a36aa39bbcef3825ca086811577d",
+    "202406_page1.xml": "5da4b732d35bcbcf73c2326123a768c44eabc03f84bf913b7a610994d6107cef",
+    "202407_page1.xml": "0c9c01a65e6380b300de30ffc25efc7a59b0c280960de125a9d6ac6e28e6bc07",
+    "202408_page1.xml": "2d820d92d3eac4d1072d9e9240265a725093b6c9abaf4c67002344955068944e",
+    "202409_page1.xml": "126b3664198c9b4b802a4ad4c52906e856a304a8ed834fd13aa9db5a645e3975",
+    "202410_page1.xml": "e585909e20ce9113cce53ac068a59e852a9ea63e1034ee5dd7e7b13c564cb99e",
+    "202411_page1.xml": "7b190c5dc96f125db885c15eb44f7733b2796afb06c267f0b76b04a242de1908",
+    "202412_page1.xml": "b0df1f17ba85c95e833a07442c9a7b192bca2c53aea038846d06bd06cad7ceb2",
+    "202501_page1.xml": "c2ebd64bd297d93bd5f351663abf881de8cad3f0e3f755d9b6d5ece819145863",
+    "202502_page1.xml": "450b4c8401ee8dae22c04a6409eb32f67ca55eca8a9a4ed873f6574af9469c33",
+    "202503_page1.xml": "71a976038af44a47bc3493db18fb86d52a82f34a599edabef9f88ce1cc51590b",
+    "202504_page1.xml": "9e0a6988ca1360a4c9292db3740dfff0d6824a5734d79a9442acc822ddee9050",
+    "202505_page1.xml": "966ba01b2a70b3b17abdb214797835ba7dc57f3a87433c8a34e8edba869c4950",
+    "202506_page1.xml": "327d3bdefdfa4181fb4523d8b9d8bfc8c9916f9dece1da8e30131c530ddbdec1",
+    "202507_page1.xml": "bdea6377ec4828ddc80d5525d9f60b7551bb0bc34109bcbc4bfd3bfc2fbf2344",
+    "202508_page1.xml": "dfa1e8a99ca499bb6dfd52ec8d5305435f8845bd72a7c4a5e454eac717a0fb3e",
+    "202509_page1.xml": "1d1008761b7738320e8c1fde28180177c10aa8500c8e69dee84b6836d6ca6e8b",
+    "202510_page1.xml": "8d01b68d3970a5becaa1303f04bdf494b2015b85de5415cbc357089bbc2707bb",
+    "202511_page1.xml": "37ad517564756b7572c6a3450838fba80408675f58ac86eebb5a19fe7c82c727",
+    "202512_page1.xml": "7ad9a869812d5c01baaa8585482866b07c7b1df997500a760501e50024967195",
+    "202601_page1.xml": "7b21a984c236303f7c17dff57b1a18c78d973a1aa4dd0076b035b0f4a52e5052",
+    "202602_page1.xml": "cf70636ff0fb582c0c07d3a87002fb5fe5ccc7f27182cf47a04e78bdf686d26f",
+    "202603_page1.xml": "f954b9b7da5c4f8dff799465cf22d3f6ba94cd0f547a3f861989b4216aea6a62",
+    "202604_page1.xml": "f97a210f8c36dda0ba2de9a4a0604c82cd30288e4c7e27c502245083023f9dd7",
+    "202605_page1.xml": "45a1776c85076fd33e28ad6d3c48ebd433caa5a417a9e4c2d8a0c4274ae88346",
+    "202606_page1.xml": "7b1b53c672ef6a2bc418bef9bce3d1d87cc9e54067d87f945af2b7498541c514",
+    "202607_page1.xml": "eccd30905824b47c3348724bf1d12f3ade690d7d657f4bcd0e679622cbcd63e9",
+    "202608_page1.xml": "f6db3397430455d7b517e4f921bce53408da13b76a3f6552e70116fc23904793",
+    "202609_page1.xml": "f8847a8c47ad1db52442812c945b4aac46a8cef1369e0011e0ed2fa8f3f3c830"
+  },
+  "raw_rows": 12258,
+  "clean_rows": 11661,
+  "cancelled_rows": 597,
+  "duplicates_deleted": false,
+  "monthly": [
+    {
+      "month": "202401",
+      "api_total": "259",
+      "collected_count": "259",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 250,
+      "cancelled_rows": 9
+    },
+    {
+      "month": "202402",
+      "api_total": "288",
+      "collected_count": "288",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 274,
+      "cancelled_rows": 14
+    },
+    {
+      "month": "202403",
+      "api_total": "353",
+      "collected_count": "353",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 328,
+      "cancelled_rows": 25
+    },
+    {
+      "month": "202404",
+      "api_total": "322",
+      "collected_count": "322",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 295,
+      "cancelled_rows": 27
+    },
+    {
+      "month": "202405",
+      "api_total": "316",
+      "collected_count": "316",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 302,
+      "cancelled_rows": 14
+    },
+    {
+      "month": "202406",
+      "api_total": "286",
+      "collected_count": "286",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 276,
+      "cancelled_rows": 10
+    },
+    {
+      "month": "202407",
+      "api_total": "311",
+      "collected_count": "311",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 299,
+      "cancelled_rows": 12
+    },
+    {
+      "month": "202408",
+      "api_total": "336",
+      "collected_count": "336",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 320,
+      "cancelled_rows": 16
+    },
+    {
+      "month": "202409",
+      "api_total": "269",
+      "collected_count": "269",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 253,
+      "cancelled_rows": 16
+    },
+    {
+      "month": "202410",
+      "api_total": "373",
+      "collected_count": "373",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 357,
+      "cancelled_rows": 16
+    },
+    {
+      "month": "202411",
+      "api_total": "297",
+      "collected_count": "297",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 283,
+      "cancelled_rows": 14
+    },
+    {
+      "month": "202412",
+      "api_total": "348",
+      "collected_count": "348",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 333,
+      "cancelled_rows": 15
+    },
+    {
+      "month": "202501",
+      "api_total": "283",
+      "collected_count": "283",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 261,
+      "cancelled_rows": 22
+    },
+    {
+      "month": "202502",
+      "api_total": "320",
+      "collected_count": "320",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 304,
+      "cancelled_rows": 16
+    },
+    {
+      "month": "202503",
+      "api_total": "461",
+      "collected_count": "461",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 434,
+      "cancelled_rows": 27
+    },
+    {
+      "month": "202504",
+      "api_total": "440",
+      "collected_count": "440",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 412,
+      "cancelled_rows": 28
+    },
+    {
+      "month": "202505",
+      "api_total": "581",
+      "collected_count": "581",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 549,
+      "cancelled_rows": 32
+    },
+    {
+      "month": "202506",
+      "api_total": "469",
+      "collected_count": "469",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 447,
+      "cancelled_rows": 22
+    },
+    {
+      "month": "202507",
+      "api_total": "425",
+      "collected_count": "425",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 395,
+      "cancelled_rows": 30
+    },
+    {
+      "month": "202508",
+      "api_total": "374",
+      "collected_count": "374",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 355,
+      "cancelled_rows": 19
+    },
+    {
+      "month": "202509",
+      "api_total": "378",
+      "collected_count": "378",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 362,
+      "cancelled_rows": 16
+    },
+    {
+      "month": "202510",
+      "api_total": "383",
+      "collected_count": "383",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 369,
+      "cancelled_rows": 14
+    },
+    {
+      "month": "202511",
+      "api_total": "442",
+      "collected_count": "442",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 424,
+      "cancelled_rows": 18
+    },
+    {
+      "month": "202512",
+      "api_total": "389",
+      "collected_count": "389",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 377,
+      "cancelled_rows": 12
+    },
+    {
+      "month": "202601",
+      "api_total": "423",
+      "collected_count": "423",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 410,
+      "cancelled_rows": 13
+    },
+    {
+      "month": "202602",
+      "api_total": "429",
+      "collected_count": "429",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 414,
+      "cancelled_rows": 15
+    },
+    {
+      "month": "202603",
+      "api_total": "458",
+      "collected_count": "458",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 435,
+      "cancelled_rows": 23
+    },
+    {
+      "month": "202604",
+      "api_total": "442",
+      "collected_count": "442",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 415,
+      "cancelled_rows": 27
+    },
+    {
+      "month": "202605",
+      "api_total": "459",
+      "collected_count": "459",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 435,
+      "cancelled_rows": 24
+    },
+    {
+      "month": "202606",
+      "api_total": "423",
+      "collected_count": "423",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 402,
+      "cancelled_rows": 21
+    },
+    {
+      "month": "202607",
+      "api_total": "370",
+      "collected_count": "370",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 351,
+      "cancelled_rows": 19
+    },
+    {
+      "month": "202608",
+      "api_total": "276",
+      "collected_count": "276",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 268,
+      "cancelled_rows": 8
+    },
+    {
+      "month": "202609",
+      "api_total": "275",
+      "collected_count": "275",
+      "status": "성공",
+      "error": "",
+      "clean_rows": 272,
+      "cancelled_rows": 3
+    }
+  ],
+  "published_columns": [
+    "area",
+    "floor",
+    "built_year",
+    "price_manwon",
+    "contract_date",
+    "sggCd",
+    "umdCd",
+    "aptSeq",
+    "cdealType",
+    "cdealDay",
+    "source_month",
+    "collected_at",
+    "source_csv_row",
+    "identical_raw_row_flag"
+  ],
+  "restricted_inputs_read": false,
+  "original_snapshots_overwritten": false,
+  "historical_label_vintages_verified": false,
+  "newest_month_provisional": true,
+  "newest_month_used_for_model_selection": false,
+  "prepared_sha256": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57"
+}
