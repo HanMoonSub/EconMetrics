@@ -1,0 +1,461 @@
+{
+  "protocol": {
+    "name": "public_feature_development_comparison",
+    "region_code": "43113",
+    "development_start": "2025-09-01",
+    "development_end_exclusive": "2026-07-01",
+    "reserved_start": "2026-07-01",
+    "reserved_end_exclusive": "2026-09-01",
+    "training_gap_days": 30,
+    "gap_interpretation": "Contract-date buffer assumption; historical reporting and correction vintages remain unverified.",
+    "validation_windows": [
+      [
+        "2026-01-01",
+        "2026-03-01"
+      ],
+      [
+        "2026-03-01",
+        "2026-05-01"
+      ],
+      [
+        "2026-05-01",
+        "2026-07-01"
+      ]
+    ],
+    "candidates": [
+      "baseline",
+      "dong",
+      "market",
+      "dong_market"
+    ],
+    "forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 5,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "ranking_metric": "pooled_validation_mae_manwon",
+    "advance_rule": {
+      "minimum_relative_mae_reduction": 0.05,
+      "require_lower_mae_in_every_window": true,
+      "require_no_lower_pooled_within_10_percent_rate": true
+    },
+    "rule_interpretation": "Predeclared screening rule for further research, not a statistical significance test or deployment approval.",
+    "serialize_models": false,
+    "score_reserved_rows": false,
+    "change_serving_model": false
+  },
+  "sklearn_version": "1.6.1",
+  "inputs_sha256": {
+    "model_training/data/apt_trade_heungdeok_clean.csv": "a65657f3faad7196ecbaaafe23a3183c5bcb804007a8be93f0eed20cd6a0364f",
+    "data/external/macro_20261029/bok_rate_events.csv": "636be2a46016b4c031f9c67f05ae7983b934918c6439cd8e37d95925ec7fe7f5",
+    "data/external/macro_20261029/heungdeok_market_events.csv": "eb17a65a8bf6e3447b79764cb8ae70c0a7ce0511162645f92bb73756bf870538",
+    "model_training/feature_experiment_protocol.json": "4fde057b69d3f733d09c774fdd6d1f156456eda7091c910191ec85ae6694b348"
+  },
+  "eligibility": {
+    "development_rows": 4045,
+    "reserved_rows_not_scored": 621,
+    "development_rate_levels": [
+      2.5
+    ],
+    "macro_date_alignment_violations": 0,
+    "market_revision_history_verified": false,
+    "label_reporting_and_correction_vintages_verified": false,
+    "feature_groups": [
+      {
+        "group": "area_floor_built_year",
+        "status": "development_comparison",
+        "reason": "Original public trade attributes; label-vintage limitations still apply."
+      },
+      {
+        "group": "legal_dong",
+        "status": "development_comparison",
+        "reason": "Coarse location already in each public trade, not navigation-derived coordinates."
+      },
+      {
+        "group": "market_changes",
+        "status": "provisional_development_comparison",
+        "reason": "Last verified archived edition available before contract; incomplete release/revision history."
+      },
+      {
+        "group": "base_rate",
+        "status": "excluded_constant_in_development",
+        "reason": "No variation in the existing development period; extend earlier trade history."
+      },
+      {
+        "group": "kapt",
+        "status": "excluded_historical_availability_unverified",
+        "snapshot_after_contract_rows": 4666
+      },
+      {
+        "group": "building_register",
+        "status": "excluded_historical_availability_unverified",
+        "historical_availability_verified": false
+      },
+      {
+        "group": "school_bus_distances",
+        "status": "excluded_not_read",
+        "reason": "Current snapshots lack historical facility state; restricted training/publication scope unresolved."
+      },
+      {
+        "group": "transport_development_events",
+        "status": "excluded_no_verified_event_dataset",
+        "reason": "Need announcement dates, stage changes and historical project scope; no causal claim."
+      }
+    ],
+    "restricted_inputs_read": false
+  },
+  "results": {
+    "baseline": {
+      "features": [
+        "area",
+        "floor",
+        "built_year"
+      ],
+      "folds": [
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2025-09-01",
+          "train_end": "2025-12-01",
+          "train_rows": 1164,
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 14,
+          "rows": 824,
+          "mae_manwon": 3397.5296774358635,
+          "rmse_manwon": 5474.543410200489,
+          "r2": 0.9526566561444578,
+          "within_10_percent_count": 519,
+          "within_10_percent_rate": 0.6298543689320388
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-01-29",
+          "train_rows": 1903,
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 10,
+          "rows": 851,
+          "mae_manwon": 3106.266920603409,
+          "rmse_manwon": 5410.579252211514,
+          "r2": 0.9561957012157455,
+          "within_10_percent_count": 591,
+          "within_10_percent_rate": 0.6944770857814336
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-03-31",
+          "train_rows": 2791,
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 10,
+          "rows": 838,
+          "mae_manwon": 4632.212725488437,
+          "rmse_manwon": 8218.270243263081,
+          "r2": 0.9321353007118302,
+          "within_10_percent_count": 520,
+          "within_10_percent_rate": 0.6205250596658711
+        }
+      ],
+      "pooled": {
+        "rows": 2513,
+        "mae_manwon": 3710.621515161147,
+        "rmse_manwon": 6500.995479866412,
+        "r2": 0.9456547761274118,
+        "within_10_percent_count": 1630,
+        "within_10_percent_rate": 0.6486271388778353
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 2479,
+          "mae_manwon": 3715.3735286954156,
+          "rmse_manwon": 6501.863406928821,
+          "r2": 0.9454924057778469,
+          "within_10_percent_count": 1623,
+          "within_10_percent_rate": 0.654699475594998
+        },
+        "unseen_complex": {
+          "rows": 34,
+          "mae_manwon": 3364.1438224713897,
+          "rmse_manwon": 6437.398084169572,
+          "r2": 0.7768168035687089,
+          "within_10_percent_count": 7,
+          "within_10_percent_rate": 0.20588235294117646
+        }
+      }
+    },
+    "dong": {
+      "features": [
+        "area",
+        "floor",
+        "built_year",
+        "dong_code"
+      ],
+      "folds": [
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2025-09-01",
+          "train_end": "2025-12-01",
+          "train_rows": 1164,
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 14,
+          "rows": 824,
+          "mae_manwon": 2847.086487011058,
+          "rmse_manwon": 4843.115851123722,
+          "r2": 0.9629478992031831,
+          "within_10_percent_count": 573,
+          "within_10_percent_rate": 0.6953883495145631
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-01-29",
+          "train_rows": 1903,
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 10,
+          "rows": 851,
+          "mae_manwon": 2752.331211414632,
+          "rmse_manwon": 5014.2652415669,
+          "r2": 0.9623778324251159,
+          "within_10_percent_count": 628,
+          "within_10_percent_rate": 0.7379553466509988
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-03-31",
+          "train_rows": 2791,
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 10,
+          "rows": 838,
+          "mae_manwon": 4353.815448700118,
+          "rmse_manwon": 7958.65915878494,
+          "r2": 0.9363552031874006,
+          "within_10_percent_count": 565,
+          "within_10_percent_rate": 0.6742243436754176
+        }
+      ],
+      "pooled": {
+        "rows": 2513,
+        "mae_manwon": 3317.4414931244182,
+        "rmse_manwon": 6109.599213424613,
+        "r2": 0.9520015627865648,
+        "within_10_percent_count": 1766,
+        "within_10_percent_rate": 0.7027457222443295
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 2479,
+          "mae_manwon": 3323.0283143266174,
+          "rmse_manwon": 6111.366904250321,
+          "r2": 0.9518431526896104,
+          "within_10_percent_count": 1759,
+          "within_10_percent_rate": 0.709560306575232
+        },
+        "unseen_complex": {
+          "rows": 34,
+          "mae_manwon": 2910.096500175851,
+          "rmse_manwon": 5979.305790709868,
+          "r2": 0.8074505469422952,
+          "within_10_percent_count": 7,
+          "within_10_percent_rate": 0.20588235294117646
+        }
+      }
+    },
+    "market": {
+      "features": [
+        "area",
+        "floor",
+        "built_year",
+        "macro_heungdeok_apt_sale_mom_pct",
+        "macro_heungdeok_apt_sale_3m_pct"
+      ],
+      "folds": [
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2025-09-01",
+          "train_end": "2025-12-01",
+          "train_rows": 1164,
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 14,
+          "rows": 824,
+          "mae_manwon": 3529.3242264747546,
+          "rmse_manwon": 5618.941595950655,
+          "r2": 0.9501262347048578,
+          "within_10_percent_count": 504,
+          "within_10_percent_rate": 0.6116504854368932
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-01-29",
+          "train_rows": 1903,
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 10,
+          "rows": 851,
+          "mae_manwon": 3366.867960596159,
+          "rmse_manwon": 5876.87684361272,
+          "r2": 0.9483200141184267,
+          "within_10_percent_count": 562,
+          "within_10_percent_rate": 0.6603995299647474
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-03-31",
+          "train_rows": 2791,
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 10,
+          "rows": 838,
+          "mae_manwon": 4996.476569337507,
+          "rmse_manwon": 9016.150434135163,
+          "r2": 0.9183181827573341,
+          "within_10_percent_count": 513,
+          "within_10_percent_rate": 0.6121718377088305
+        }
+      ],
+      "pooled": {
+        "rows": 2513,
+        "mae_manwon": 3963.5555758803653,
+        "rmse_manwon": 7011.137250897008,
+        "r2": 0.9367910476827332,
+        "within_10_percent_count": 1579,
+        "within_10_percent_rate": 0.6283326701154
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 2479,
+          "mae_manwon": 3970.8230475396995,
+          "rmse_manwon": 7016.316199900624,
+          "r2": 0.9365254490716894,
+          "within_10_percent_count": 1571,
+          "within_10_percent_rate": 0.6337232755143203
+        },
+        "unseen_complex": {
+          "rows": 34,
+          "mae_manwon": 3433.6713922483045,
+          "rmse_manwon": 6622.6271673841875,
+          "r2": 0.7637883174596685,
+          "within_10_percent_count": 8,
+          "within_10_percent_rate": 0.23529411764705882
+        }
+      }
+    },
+    "dong_market": {
+      "features": [
+        "area",
+        "floor",
+        "built_year",
+        "macro_heungdeok_apt_sale_mom_pct",
+        "macro_heungdeok_apt_sale_3m_pct",
+        "dong_code"
+      ],
+      "folds": [
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2025-09-01",
+          "train_end": "2025-12-01",
+          "train_rows": 1164,
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 14,
+          "rows": 824,
+          "mae_manwon": 2924.850042412689,
+          "rmse_manwon": 4931.350009210954,
+          "r2": 0.9615855360115346,
+          "within_10_percent_count": 570,
+          "within_10_percent_rate": 0.691747572815534
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-01-29",
+          "train_rows": 1903,
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 10,
+          "rows": 851,
+          "mae_manwon": 3007.7733748949854,
+          "rmse_manwon": 5503.129023004564,
+          "r2": 0.9546843099944964,
+          "within_10_percent_count": 601,
+          "within_10_percent_rate": 0.7062279670975323
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2025-09-01",
+          "train_end": "2026-03-31",
+          "train_rows": 2791,
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 10,
+          "rows": 838,
+          "mae_manwon": 4698.674513798448,
+          "rmse_manwon": 8754.923608787803,
+          "r2": 0.9229827841930506,
+          "within_10_percent_count": 543,
+          "within_10_percent_rate": 0.6479713603818615
+        }
+      ],
+      "pooled": {
+        "rows": 2513,
+        "mae_manwon": 3544.441233405009,
+        "rmse_manwon": 6617.3287383745,
+        "r2": 0.9436923925210141,
+        "within_10_percent_count": 1714,
+        "within_10_percent_rate": 0.6820533227218464
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 2479,
+          "mae_manwon": 3552.4898981716665,
+          "rmse_manwon": 6624.945608020118,
+          "r2": 0.9434091828244715,
+          "within_10_percent_count": 1707,
+          "within_10_percent_rate": 0.6885841064945543
+        },
+        "unseen_complex": {
+          "rows": 34,
+          "mae_manwon": 2957.598881741997,
+          "rmse_manwon": 6036.126075399647,
+          "r2": 0.803773632276181,
+          "within_10_percent_count": 7,
+          "within_10_percent_rate": 0.20588235294117646
+        }
+      }
+    }
+  },
+  "screening": {
+    "dong": {
+      "relative_mae_reduction": 0.1059606916065794,
+      "lower_mae_in_every_window": true,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": true
+    },
+    "market": {
+      "relative_mae_reduction": -0.06816487741629285,
+      "lower_mae_in_every_window": false,
+      "no_lower_pooled_within_10_percent_rate": false,
+      "advance_for_further_research": false
+    },
+    "dong_market": {
+      "relative_mae_reduction": 0.04478502619497715,
+      "lower_mae_in_every_window": false,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": false
+    }
+  },
+  "serving_artifacts_unchanged": true,
+  "serving_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f"
+  },
+  "model_files_written": false,
+  "per_trade_predictions_written": false,
+  "limits": [
+    "Development screening only; no untouched future evaluation.",
+    "July/August was already evaluated for the old model; not a new blind test.",
+    "Latest collected trade labels may contain later reports/corrections.",
+    "30-day training buffer is an assumption, not verified label availability.",
+    "Market vintage revision history and missing release months remain unresolved.",
+    "Repeated trades and temporal dependence limit independence of validation observations.",
+    "No inference of causal effects or statistical significance.",
+    "Production input/API compatibility requires a separate implementation."
+  ]
+}

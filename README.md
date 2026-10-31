@@ -16,7 +16,8 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 - 기준금리와 공식 월별 보관본의 흥덕구 아파트 매매지수 변화율도 4,666건에 연결했습니다. 확인한 공표·게시일 다음 날부터 적용해 날짜 연결 규칙 위반은 0건이며, 통계 보관본의 일부 월 누락·전체 수정 이력은 별도로 관리합니다. 기존 학습 구간 금리는 모두 2.50%라 거래 기간을 확장한 뒤 성능 비교가 필요합니다. [시점 연결 결과·공개 금리 및 시장지표](reports/macro_features_20261029/README.md)
 - `front`의 입력 카드와 스타일을 바탕으로 면적·층수·건축년도 입력, 실제 API 예측 결과, 로딩·입력 검증·오류·재시도를 `main`에 연결했습니다. [프론트엔드 안내](frontend/README.md) · [화면 연결 검증](reports/prediction_ui_20261031/README.md)
 - 기존 3변수 모델을 호출하는 FastAPI `/health`·`/predict`를 구현했습니다. API 테스트 11개와 기존 평가 621건의 저장 예측값 재현을 통과했습니다. [실행 안내](backend/README.md) · [API 명세](docs/API_SPEC.md) · [검증 결과](reports/prediction_api_20261031/README.md)
-- 추가 특성을 넣은 모델 재학습과 운영 배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 계산입니다.
+- 2026-10-31에는 기존 평가 621건을 제외하고 앞선 기간의 시간순 검증 2,513건에서 공개 변수 네 조합을 비교했습니다. 법정동 추가 후보는 같은 조건의 기본 모델 대비 MAE가 10.6% 감소했지만, 처음 보는 단지는 34건뿐이라 추가 검증이 필요합니다. 현재 서비스 모델은 그대로 유지했습니다. [변수 적격성·비교 결과·재현 방법](reports/feature_comparison_20261031/README.md)
+- 추가 특성 모델의 검증·서비스 반영과 운영 배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 계산입니다.
 - 가격 예측은 랜덤 포레스트를 사용하며, 실행되는 서비스에 LLM을 연결한 상태는 아닙니다.
 
 [주소 충돌 검토 결과](reports/kapt_review_20261027/README.md) · [최초 자동 연결 기록](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
