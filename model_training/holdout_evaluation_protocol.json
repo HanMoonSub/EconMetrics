@@ -1,0 +1,54 @@
+{
+  "name": "frozen_candidate_holdout_and_group_stress_evaluation",
+  "region_code": "43113",
+  "selected_candidate": "dong_rate",
+  "controls": [
+    "baseline",
+    "dong"
+  ],
+  "selection_source": "reports/history_expansion_20261031/model_comparison.json",
+  "inputs_sha256": {
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/external/macro_expanded_20261031/bok_rate_events.csv": "b4aff8be978d5b35a98fdab1da5c782d1f3c462ff72b817f9e32b0b1b18da478",
+    "reports/history_expansion_20261031/model_comparison.json": "405249104ec2e79e207ab5d82ffe8e229135a48b4be791a479ab2cb897d450fa",
+    "model_training/history_experiment_protocol.json": "b9923ef6541848d763d3172d1ff060fb96357c4376617bc71a743f36979aa8d1"
+  },
+  "temporal": {
+    "train_start": "2024-01-01",
+    "evaluation_start": "2026-07-01",
+    "evaluation_end_exclusive": "2026-10-01",
+    "training_gap_days": 30,
+    "fresh_month": "2026-09",
+    "previously_evaluated_months": [
+      "2026-07",
+      "2026-08"
+    ],
+    "interpretation": "Frozen predictor estimates each contract using the rate available before that contract; not a July-origin forecast with advance knowledge of later rates."
+  },
+  "group_stress": {
+    "train_start": "2024-01-01",
+    "evaluation_start": "2026-01-01",
+    "evaluation_end_exclusive": "2026-07-01",
+    "training_gap_days": 30,
+    "groups": 5,
+    "assignment": "sha256(seed + separator + public aptSeq) modulo groups",
+    "seed": "heungdeok-complex-stress-20261031",
+    "group_key": "aptSeq",
+    "interpretation": "Development-only diagnostic on identifier-disjoint groups, not a new blind final test or proof of physical-complex identity."
+  },
+  "forest": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "comparison_rule": {
+    "minimum_relative_mae_reduction": 0.05,
+    "require_no_lower_within_10_percent_rate": true,
+    "require_lower_mae_in_each_temporal_month": true
+  },
+  "interpretation": "Report preselected candidate versus fixed controls; do not choose or tune another model using holdout outcomes. Relative screening is not a statistical significance test or a deployment guarantee.",
+  "serialize_models": false,
+  "write_per_trade_predictions": false,
+  "change_serving_model": false
+}

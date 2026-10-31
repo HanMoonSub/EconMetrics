@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-10-31T23:59:08.782653+09:00",
+  "decision": "do_not_replace_serving_model_with_dong_rate_candidate",
+  "selected_candidate": "dong_rate",
+  "candidate_changed_after_holdout": false,
+  "serving_model_replaced": false,
+  "model_files_written": false,
+  "reason_codes": [
+    "reserved_mae_worse_than_both_fixed_controls",
+    "reserved_within_10_percent_rate_lower_than_both_fixed_controls",
+    "fresh_september_did_not_confirm_development_result",
+    "identifier_disjoint_stress_generalization_insufficient",
+    "predeclared_relative_checks_failed"
+  ],
+  "fresh_september_now_scored": true,
+  "september_can_be_claimed_unseen_in_future_experiments": false,
+  "next_experiment": "Past-only apartment price-per-area statistics with a reporting buffer, plus verified historical attributes for cold-start apartments; select using development data.",
+  "new_tests_passed": 10,
+  "new_tests_failed": 0,
+  "actual_partition_counts_verified": true,
+  "restricted_inputs_read": false,
+  "candidate_evidence": {
+    "reserved_rows": 891,
+    "reserved_mae_manwon": 3783.6326004666216,
+    "reserved_within_10_percent_rate": 0.6644219977553311,
+    "fresh_september_rows": 272,
+    "fresh_september_within_10_percent_rate": 0.5919117647058824,
+    "stress_rows": 2511,
+    "stress_complex_ids": 170,
+    "stress_within_10_percent_rate": 0.3201911589008363
+  }
+}
