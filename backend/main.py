@@ -1,0 +1,160 @@
+"""Serve the existing three-feature model; never collect data or retrain here."""
+from contextlib import asynccontextmanager
+from datetime import date
+import json
+import logging
+import math
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import joblib
+import numpy as np
+import pandas as pd
+import sklearn
+from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from sklearn.ensemble import RandomForestRegressor
+
+DIRECTORY = Path(__file__).resolve().parent
+FEATURES = ['area', 'floor', 'built_year']
+REGION_CODE = '43113'
+PRICE_UNIT = '만원'
+LOGGER = logging.getLogger(__name__)
+DEFAULT_ORIGINS = ('http://localhost:5173', 'http://127.0.0.1:5173')
+
+
+class PredictionInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra='forbid', allow_inf_nan=False)
+
+    area: float = Field(gt=0, le=1000, description='전용면적(㎡)')
+    floor: int = Field(ge=1, le=100, description='지상 층수')
+    built_year: int = Field(ge=1900, description='건축년도')
+
+    @field_validator('built_year')
+    @classmethod
+    def reject_future_year(cls, value):
+        if value > date.today().year:
+            raise ValueError('건축년도는 올해를 넘을 수 없습니다.')
+        return value
+
+
+class PredictionOutput(BaseModel):
+    predicted_price: float = Field(gt=0, allow_inf_nan=False, description='예상 매매금액(만원)')
+
+
+class Predictor:
+    def __init__(self, model_path, metadata_path):
+        self.metadata = json.loads(Path(metadata_path).read_text(encoding='utf-8'))
+        expected = {'features': FEATURES, 'target': 'price_manwon', 'region_code': REGION_CODE,
+                    'price_unit': PRICE_UNIT, 'model_name': 'RandomForestRegressor',
+                    'sklearn_version': sklearn.__version__}
+        if any(self.metadata.get(key) != value for key, value in expected.items()):
+            raise ValueError('Model metadata is incompatible with this API')
+        # Only a trusted local artifact is loaded, once at startup. Request data
+        # cannot select a file, upload a model, or cause a download.
+        self.model = joblib.load(model_path)
+        if not isinstance(self.model, RandomForestRegressor):
+            raise ValueError('Unexpected model type')
+        if (getattr(self.model, 'n_features_in_', None) != len(FEATURES)
+                or list(getattr(self.model, 'feature_names_in_', [])) != FEATURES):
+            raise ValueError('Model input schema disagrees with metadata')
+        # HTTP workers already handle concurrent requests. A single prediction
+        # must not create a second pool using every CPU; fitted trees are unchanged.
+        self.model.set_params(n_jobs=1)
+        self.predict(PredictionInput(area=84.5, floor=10, built_year=2015))
+
+    def predict(self, values):
+        row = pd.DataFrame([{name: getattr(values, name) for name in FEATURES}], columns=FEATURES)
+        result = np.asarray(self.model.predict(row))
+        if result.shape != (1,):
+            raise ValueError('Unexpected prediction shape')
+        price = float(result[0])
+        if not math.isfinite(price) or price <= 0:
+            raise ValueError('Invalid model output')
+        return price
+
+
+def cors_origins(explicit=None):
+    if explicit is None:
+        configured = os.environ.get('CORS_ALLOWED_ORIGINS')
+        explicit = configured.split(',') if configured is not None else DEFAULT_ORIGINS
+    result = []
+    for value in explicit:
+        origin = value.strip().rstrip('/')
+        parsed = urlsplit(origin)
+        if (parsed.scheme not in ('http', 'https') or not parsed.hostname
+                or parsed.username is not None or parsed.password is not None
+                or parsed.path or parsed.query or parsed.fragment):
+            raise ValueError('CORS_ALLOWED_ORIGINS must contain explicit HTTP(S) origins')
+        # Accessing .port also validates malformed/out-of-range ports.
+        _ = parsed.port
+        if origin not in result:
+            result.append(origin)
+    return result
+
+
+def unavailable():
+    return HTTPException(status_code=503, detail={
+        'code': 'model_unavailable', 'message': '예측 모델을 사용할 수 없습니다. 잠시 후 다시 시도해주세요.'})
+
+
+def create_app(model_path=None, metadata_path=None, allowed_origins=None):
+    # Factory arguments are developer/test configuration, never HTTP parameters.
+    model_path = Path(model_path) if model_path is not None else DIRECTORY / 'model.pkl'
+    metadata_path = Path(metadata_path) if metadata_path is not None else DIRECTORY / 'metadata.json'
+
+    @asynccontextmanager
+    async def lifespan(application):
+        application.state.predictor = None
+        try:
+            application.state.predictor = Predictor(model_path, metadata_path)
+        except Exception as error:
+            # Do not expose file paths, model contents, or arbitrary exception text.
+            LOGGER.error('Model initialization failed (%s)', type(error).__name__)
+        yield
+        application.state.predictor = None
+
+    application = FastAPI(title='EconMetrics prediction API', version='1.0.0', lifespan=lifespan)
+    application.state.predictor = None
+    application.add_middleware(CORSMiddleware, allow_origins=cors_origins(allowed_origins),
+                               allow_credentials=False, allow_methods=['GET', 'POST'],
+                               allow_headers=['Content-Type'])
+
+    @application.exception_handler(RequestValidationError)
+    async def validation_error(request, error):
+        # FastAPI's default errors include rejected input values. Return only
+        # known field names so accidental credentials in extra fields are not echoed.
+        fields = sorted({part for item in error.errors() for part in item.get('loc', [])
+                         if isinstance(part, str) and part in FEATURES})
+        return JSONResponse(status_code=422, content={'detail': {
+            'code': 'invalid_input', 'message': '입력 형식과 범위를 확인해주세요.', 'fields': fields}})
+
+    @application.get('/health')
+    def health():
+        ready = application.state.predictor is not None
+        body = {'status': 'ok' if ready else 'unavailable', 'model_ready': ready,
+                'model_name': 'RandomForestRegressor', 'region_code': REGION_CODE,
+                'price_unit': PRICE_UNIT, 'features': FEATURES}
+        return JSONResponse(status_code=200 if ready else 503, content=body)
+
+    @application.post('/predict', response_model=PredictionOutput)
+    def predict(values: PredictionInput):
+        predictor = application.state.predictor
+        if predictor is None:
+            raise unavailable()
+        try:
+            price = predictor.predict(values)
+        except Exception as error:
+            application.state.predictor = None
+            LOGGER.error('Model prediction failed (%s)', type(error).__name__)
+            raise unavailable() from None
+        return PredictionOutput(predicted_price=price)
+
+    return application
+
+
+app = create_app()

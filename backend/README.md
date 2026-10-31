@@ -1,0 +1,65 @@
+# EconMetrics 예측 API
+
+기존 `model.pkl`을 불러와 청주시 흥덕구 아파트의 예상 매매금액을 반환한다. 모델을 새로 학습하거나 공공 API·제한된 좌표 자료를 조회하지 않는다. 현재 모델 입력은 전용면적·층·건축년도 세 개다.
+
+## 준비와 실행
+
+Python **3.11 이상**이 필요하며, Python 3.13.6에서 검증했다. 새 서버 패키지의 요구 조건으로, 기존 학습 코드의 Python 안내와 구분한다. 모든 명령은 **저장소 최상위 폴더**에서 실행한다.
+
+```bash
+python3 -m venv .venv
+```
+
+macOS/Linux에서는 다음과 같이 활성화한다.
+
+```bash
+source .venv/bin/activate
+```
+
+Windows PowerShell에서는 `.venv\Scripts\Activate.ps1`로 활성화한다. 활성화 후:
+
+```bash
+python -m pip install -r backend/requirements.txt
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload --no-access-log
+```
+
+- 상태 확인: `http://127.0.0.1:8000/health`
+- 직접 요청해볼 수 있는 API 문서: `http://127.0.0.1:8000/docs`
+- 요청·응답 규칙: [API 명세](../docs/API_SPEC.md)
+
+공공데이터 인증키는 필요하지 않다. 모델·메타데이터는 실행 위치와 관계없이 이 모듈 옆의 파일을 읽는다. 검증된 로컬 모델 파일만 사용하며, 외부에서 받은 pickle을 이 위치에 넣지 않는다.
+
+## 요청 예시
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"area":84.5,"floor":10,"built_year":2015}'
+```
+
+응답의 `predicted_price`는 **만원** 단위의 숫자다. 서비스는 원래 모델 값을 반올림하지 않고 반환한다. 원 단위 표시나 한국어 금액 표시는 프론트에서 처리한다. 실제 거래를 보장하는 감정가격이나 미래 가격 상승 예측값으로 해석하지 않는다.
+
+## 프론트 연결
+
+`frontend/src/api/predict.js`는 기본적으로 `http://localhost:8000`에 요청하며 이 API의 형식과 호환된다. 프론트 입력 폼의 제출 이벤트에서 기존 `predictPrice` 함수를 호출하고 로딩·성공·실패 화면을 연결하는 작업은 별도다.
+
+개발 기본 CORS 허용 주소는 `http://localhost:5173`, `http://127.0.0.1:5173`이다. Vite가 다른 포트에서 실행되면 실제 주소를 명시해 서버를 다시 시작한다.
+
+```bash
+export CORS_ALLOWED_ORIGINS='http://localhost:5174,http://127.0.0.1:5174'
+```
+
+환경변수를 설정하지 않으면 기본 주소를 사용하고, 직접 설정하면 목록 전체를 대체한다. `*`, 경로·쿼리·인증정보가 들어간 주소는 허용하지 않는다. CORS는 브라우저의 응답 접근 정책이며 사용자 인증 기능은 아니다. `.env`를 자동으로 읽지는 않는다.
+
+## 검증
+
+```bash
+python -m pip install -r backend/requirements-dev.txt
+python -m unittest discover -s backend/tests -p 'test_*.py' -v
+```
+
+API 테스트 11개에는 저장된 평가 표본 **621건 전체**의 예측값 비교가 포함된다. 입력 키 순서가 달라도 모델 입력 열 순서는 고정한다. 잘못된 입력은 422, 모델을 사용할 수 없으면 503으로 반환한다. 에러 응답에 거절된 입력값·로컬 파일 경로·예외 원문을 싣지 않는다.
+
+모델은 시작 시 한 번 로드하고 메타데이터·학습 라이브러리 버전·입력 열을 검사한다. 모델 누락·손상이나 예측 실패 시 `/health`도 503을 반환하며, 파일을 고친 뒤 서버를 다시 시작해야 한다. 예시 가격으로 대체하지 않는다. 요청마다 CPU 전체를 중첩 사용하지 않도록 추론의 `n_jobs`만 1로 설정하며 학습된 트리와 저장 파일은 바꾸지 않는다.
+
+[실제 검증 결과](../reports/prediction_api_20261031/README.md)

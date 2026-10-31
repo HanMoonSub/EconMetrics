@@ -41,11 +41,11 @@ frontend/
 
 팀원이 별도의 React 프로젝트를 각각 만들 필요는 없습니다. 이 프로젝트 안에서 컴포넌트별로 나누고, `App.jsx`와 공통 스타일을 함께 바꿀 때는 담당자를 조율하세요.
 
-## 나중에 모델 연결하기
+## 예측 API 연결하기
 
-`src/api/predict.js`에 `predictPrice` 함수를 준비했습니다. 현재 화면에서는 호출하지 않으며, 실제 API 서버는 아직 구현되지 않았습니다.
+`src/api/predict.js`에 `predictPrice` 함수를 준비했습니다. 현재 화면에서는 호출하지 않습니다. 서버 실행은 [백엔드 안내](../backend/README.md), 요청·응답 규칙은 [API 명세](../docs/API_SPEC.md)를 참고하세요.
 
-API 준비 후 입력값을 **숫자형으로 변환**해서 전달하세요. HTML 입력창에서 읽은 값은 보통 문자열입니다.
+백엔드를 실행한 뒤 입력값을 **숫자형으로 변환**해서 전달하세요. HTML 입력창에서 읽은 값은 보통 문자열입니다.
 
 ```jsx
 import { predictPrice } from './api/predict.js'

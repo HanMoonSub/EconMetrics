@@ -14,8 +14,9 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 - 2026-10-29 내비게이션용DB를 로컬에서 검증해 대상 주소 138개, 거래 4,116건에 주출입구 좌표를 연결했습니다. 원래 4,666행·가격·기존 값은 보존했고, 기존 범위 밖 550건은 유지했습니다. 실제 좌표와 원본은 저장소에 포함하지 않습니다. [좌표 없는 연결 결과 집계](reports/location_join_20261029/README.md) · [공개 여부 판단·자료 취급 기준](docs/LOCATION_DATA_HANDLING.md)
 - 같은 날 학교 12,004개와 청주·인접 지역 정류소 ID 7,789개를 대조해, 흥덕구 거래 4,116건에 학교·버스 직선거리와 반경 내 개수 변수 12개를 로컬에서 추가했습니다. 학교의 공개 경위도는 WGS84로 해석한 근사 거리입니다. 현재 자료의 과거 이용 가능성이 확인되지 않아 기존 모델 재학습에는 사용하지 않았습니다. 실제 거리 결과는 공개하지 않고 [전체 집계와 검증 범위](reports/spatial_features_20261029/README.md)만 제공합니다.
 - 기준금리와 공식 월별 보관본의 흥덕구 아파트 매매지수 변화율도 4,666건에 연결했습니다. 확인한 공표·게시일 다음 날부터 적용해 날짜 연결 규칙 위반은 0건이며, 통계 보관본의 일부 월 누락·전체 수정 이력은 별도로 관리합니다. 기존 학습 구간 금리는 모두 2.50%라 거래 기간을 확장한 뒤 성능 비교가 필요합니다. [시점 연결 결과·공개 금리 및 시장지표](reports/macro_features_20261029/README.md)
-- React + Vite 기본 프로젝트와 빈 화면을 `frontend/`에 준비했습니다. [프론트엔드 실행·개발 안내](frontend/README.md)를 참고해 화면 코드를 추가할 수 있습니다.
-- 단지 특성을 추가한 모델 재학습, 실제 예측 API·React 화면 연동·배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 프로토타입입니다.
+- React + Vite 기반과 API 호출 함수를 준비했고, front 브랜치에는 면적 입력·확인 UI가 있습니다. 실제 예측 화면 연동은 다음 단계입니다. [프론트엔드 안내](frontend/README.md)
+- 기존 3변수 모델을 호출하는 FastAPI `/health`·`/predict`를 구현했습니다. API 테스트 11개와 기존 평가 621건의 저장 예측값 재현을 통과했습니다. [실행 안내](backend/README.md) · [API 명세](docs/API_SPEC.md) · [검증 결과](reports/prediction_api_20261031/README.md)
+- 추가 특성을 넣은 모델 재학습, React의 실제 예측 화면 연결·배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 계산입니다.
 - 가격 예측은 랜덤 포레스트를 사용하며, 실행되는 서비스에 LLM을 연결한 상태는 아닙니다.
 
 [주소 충돌 검토 결과](reports/kapt_review_20261027/README.md) · [최초 자동 연결 기록](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
@@ -112,7 +113,7 @@ flowchart LR
 | 영역 | 기술 |
 | --- | --- |
 | 프론트엔드 | React, Vite, JavaScript (JSX), CSS, Fetch API |
-| 백엔드 | Python 3.10+, FastAPI, uvicorn |
+| 백엔드 | Python 3.11+, FastAPI, uvicorn |
 | 데이터 수집 | requests, xml.etree.ElementTree |
 | 데이터 처리 | pandas, NumPy |
 | 시각화 | Matplotlib |
