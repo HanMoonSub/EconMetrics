@@ -1,0 +1,99 @@
+{
+  "name": "past_only_trade_statistics_development_comparison",
+  "region_code": "43113",
+  "development_start": "2024-01-01",
+  "development_end_exclusive": "2026-07-01",
+  "reserved_end_exclusive": "2026-10-01",
+  "validation_windows": [
+    [
+      "2025-01-01",
+      "2025-03-01"
+    ],
+    [
+      "2025-03-01",
+      "2025-05-01"
+    ],
+    [
+      "2025-05-01",
+      "2025-07-01"
+    ],
+    [
+      "2025-07-01",
+      "2025-09-01"
+    ],
+    [
+      "2025-09-01",
+      "2025-11-01"
+    ],
+    [
+      "2025-11-01",
+      "2026-01-01"
+    ],
+    [
+      "2026-01-01",
+      "2026-03-01"
+    ],
+    [
+      "2026-03-01",
+      "2026-05-01"
+    ],
+    [
+      "2026-05-01",
+      "2026-07-01"
+    ]
+  ],
+  "training_gap_days": 30,
+  "history_features": {
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_complex_trades": 3,
+    "minimum_dong_trades": 5,
+    "minimum_region_trades": 20,
+    "lower_bound_inclusive": true,
+    "upper_bound_strict": true
+  },
+  "reference_policy": "Use only the fold training rows. Both training-row and evaluation-row statistics must use reference contracts strictly earlier than query date minus 30 days and no older than 365 days. Do not add evaluation rows to the reference pool.",
+  "candidates": [
+    "baseline",
+    "dong",
+    "history_anchor",
+    "history_forest"
+  ],
+  "forest": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "anchor_policy": "Complex median unit price when supported; otherwise dong then region median. If unavailable, use a global unit-price median fitted only from training labels. Multiply by query area.",
+  "forest_policy": "area, floor, built_year, dong and past-only numeric statistics; train-only median imputation with missing indicators; no interest-rate variable or apartment ID input.",
+  "stress": {
+    "train_start": "2024-01-01",
+    "evaluation_start": "2026-01-01",
+    "evaluation_end_exclusive": "2026-07-01",
+    "training_gap_days": 30,
+    "groups": 5,
+    "assignment": "sha256(seed + separator + public aptSeq) modulo groups",
+    "seed": "heungdeok-complex-stress-20261031",
+    "group_key": "aptSeq",
+    "interpretation": "Development-only diagnostic on identifier-disjoint groups, not a new blind final test or proof of physical-complex identity."
+  },
+  "stress_reference_policy": "Exclude the held identifier group from model training and the price-statistics reference pool; use development dates only.",
+  "advance_rule": {
+    "minimum_relative_mae_reduction": 0.05,
+    "require_lower_mae_in_every_window": true,
+    "require_no_lower_pooled_within_10_percent_rate": true
+  },
+  "primary_comparator": "dong",
+  "interpretation": "Development comparison after prior diagnostics. Report relative evidence, not new blind performance or deployment approval. Do not score July-September again.",
+  "inputs_sha256": {
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "model_training/history_experiment_protocol.json": "b9923ef6541848d763d3172d1ff060fb96357c4376617bc71a743f36979aa8d1",
+    "model_training/holdout_evaluation_protocol.json": "67b0771eb88f194a0c5560a3cd0d562dcf8cbcacf72398771f32ee4cc160f4bb"
+  },
+  "score_reserved_rows": false,
+  "use_reserved_rows_as_reference": false,
+  "write_per_trade_features_or_predictions": false,
+  "serialize_models": false,
+  "change_serving_model": false
+}

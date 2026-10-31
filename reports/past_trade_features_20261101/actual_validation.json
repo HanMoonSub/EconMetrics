@@ -1,0 +1,15 @@
+{
+  "independent_bruteforce_actual_queries_checked": 216,
+  "maximum_feature_difference": 0.0,
+  "temporal_control_metrics_reproduced": true,
+  "group_stress_control_metrics_reproduced": true,
+  "temporal_validation_rows": 7200,
+  "group_stress_rows": 2511,
+  "group_stress_complex_ids": 170,
+  "held_complex_reference_history_rows": 0,
+  "reserved_rows_not_scored_or_used_as_reference": 891,
+  "protected_sources_and_serving_model_unchanged": true,
+  "restricted_inputs_read": false,
+  "synthetic_tests_passed": 12,
+  "synthetic_tests_failed": 0
+}
