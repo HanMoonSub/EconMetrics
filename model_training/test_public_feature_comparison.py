@@ -125,5 +125,13 @@ class PublicFeatureComparisonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             screen({'baseline': baseline, 'dong': candidate}, self.protocol)
 
+    def test_zero_baseline_error_is_not_a_division_or_an_improvement(self):
+        def result(value):
+            return {'pooled': {'mae_manwon': value, 'within_10_percent_rate': 1.0},
+                    'folds': [{'mae_manwon': value}]}
+        decision = screen({'baseline': result(0), 'dong': result(0)}, self.protocol)['dong']
+        self.assertIsNone(decision['relative_mae_reduction'])
+        self.assertFalse(decision['advance_for_further_research'])
+
 if __name__ == '__main__':
     unittest.main()

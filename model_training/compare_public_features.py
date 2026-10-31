@@ -145,7 +145,8 @@ def screen(results, protocol):
             continue
         if len(result['folds']) != len(baseline['folds']) or not result['folds']:
             raise ValueError('Candidates must use the same nonempty validation windows')
-        reduction = 1 - result['pooled']['mae_manwon'] / baseline['pooled']['mae_manwon']
+        base_mae = baseline['pooled']['mae_manwon']
+        reduction = 1 - result['pooled']['mae_manwon'] / base_mae if base_mae > 0 else None
         every_window = all(a['mae_manwon'] < b['mae_manwon']
                            for a, b in zip(result['folds'], baseline['folds']))
         coverage = result['pooled']['within_10_percent_rate'] >= baseline['pooled']['within_10_percent_rate']
@@ -153,7 +154,7 @@ def screen(results, protocol):
                            'lower_mae_in_every_window': every_window,
                            'no_lower_pooled_within_10_percent_rate': coverage,
                            'advance_for_further_research': bool(
-                               reduction >= rule['minimum_relative_mae_reduction']
+                               reduction is not None and reduction >= rule['minimum_relative_mae_reduction']
                                and (every_window or not rule['require_lower_mae_in_every_window'])
                                and (coverage or not rule['require_no_lower_pooled_within_10_percent_rate']))}
     return decisions

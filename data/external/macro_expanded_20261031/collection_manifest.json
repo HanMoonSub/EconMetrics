@@ -1,0 +1,9 @@
+{
+  "retrieved_at": "2026-10-31T23:06:58.958784+09:00",
+  "source_url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
+  "source_sha256": "7454af802740047053c0f83414ed86b1bd5ccfc1c13ef5b867e0a3c14bf1a2fc",
+  "event_count": 7,
+  "earliest_event": "2023-01-13",
+  "credentials_used": false,
+  "source_html_kept_local": true
+}

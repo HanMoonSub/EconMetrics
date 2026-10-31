@@ -1,0 +1,36 @@
+{
+  "updated_at": "2026-10-31T23:19:31.033370+09:00",
+  "stage": "historical_expansion_prepared_awaiting_api_access_verification",
+  "requested_region_code": "43113",
+  "requested_start_month": "202401",
+  "requested_end_month": "202609",
+  "requested_months": 33,
+  "validated_new_trade_rows": 0,
+  "first_attempt": {
+    "http_403_observed": true,
+    "interrupted_before_complete_collection": true
+  },
+  "second_attempt": {
+    "validated_response_obtained": false,
+    "stopped_during_response_wait": true
+  },
+  "cause_confirmed": false,
+  "portal_account_approval_verified": false,
+  "official_endpoint_matches_collector": true,
+  "bok_rate_events_collected": 7,
+  "synthetic_and_regression_tests": {
+    "passed": 29,
+    "failed": 0
+  },
+  "missing_source_cli_guards_verified": true,
+  "expanded_model_training_completed": false,
+  "expanded_model_metrics_reported": false,
+  "restricted_inputs_read": false,
+  "existing_artifacts_unchanged": true,
+  "existing_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "model_training/data/apt_trade_heungdeok_raw.csv": "1d1047c6a6ed7e831c04d14d689e4860d28edd1569517007071d30f4063d8d3e",
+    "model_training/data/apt_trade_heungdeok_clean.csv": "a65657f3faad7196ecbaaafe23a3183c5bcb804007a8be93f0eed20cd6a0364f"
+  }
+}

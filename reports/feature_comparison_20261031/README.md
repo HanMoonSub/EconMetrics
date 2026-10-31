@@ -76,4 +76,6 @@ scikit-learn 1.6.1에서 실험했다. 합성 테스트 10개로 시점 병합, 
 
 [실행 코드](../../model_training/compare_public_features.py) · [설정](../../model_training/feature_experiment_protocol.json) · [집계 결과·입력 해시](validation.json)
 
+이후 확장 기간 파이프라인을 연결하면서 기준 모델의 오차가 0일 때 개선율을 계산하지 않도록 보완하고 테스트 1개를 추가했다. 현재 이 테스트 파일은 총 11개이며, 위 실제 비교의 비영(0 초과) 기준 오차와 결과에는 영향이 없다.
+
 검증 설계 참고: [scikit-learn 시계열 교차검증](https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split), [데이터 누출과 전처리 분리](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
