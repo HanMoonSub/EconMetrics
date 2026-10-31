@@ -1,12 +1,16 @@
 # EconMetrics 프론트엔드
 
-React + Vite + JavaScript(JSX) 기본 프로젝트입니다. 실행하면 흰색 빈 화면이 표시됩니다. 화면 디자인이나 예시 가격은 넣지 않았습니다. 모델과 예측 API가 없어도 화면을 개발할 수 있습니다.
+`front`의 면적 입력 카드와 색상을 바탕으로 전용면적·층수·건축년도 입력을 실제 예측 API에 연결한 React + Vite 화면입니다. 정상 응답의 금액만 표시합니다.
 
 ## 실행
 
-Node.js 20.19 이상(20.x) 또는 22.12 이상이 필요합니다. 팀에서는 같은 Node.js 버전을 사용하는 것을 권장합니다.
+Node.js 20.19 이상(20.x) 또는 22.12 이상과 npm이 필요합니다. 먼저 [백엔드 안내](../backend/README.md)에 따라 저장소 루트에서 서버를 실행합니다.
 
-저장소 루트에서:
+```bash
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload --no-access-log
+```
+
+별도 터미널에서 저장소 루트를 기준으로:
 
 ```bash
 cd frontend
@@ -14,62 +18,43 @@ npm ci
 npm run dev
 ```
 
-터미널에 표시되는 주소를 브라우저에서 엽니다. 기본 주소는 `http://localhost:5173`입니다. 파일을 저장하면 화면에 반영됩니다.
+`http://localhost:5173`을 엽니다. 기본 포트가 사용 중이면 서버가 종료되므로 해당 프로그램을 종료하거나 포트·백엔드 CORS 설정을 함께 변경하세요. 임의의 다음 포트로 넘어가지 않습니다.
 
-## 어디에 코드를 추가하나요?
+## 화면 사용
 
-```text
-frontend/
-├── public/                 # 그대로 제공할 이미지 등 정적 파일
-├── src/
-│   ├── api/
-│   │   └── predict.js      # 예측 API 요청 함수
-│   ├── assets/             # 코드에서 import할 이미지 등
-│   ├── components/         # 입력 폼, 결과 카드, 그래프 등
-│   ├── App.jsx             # 메인 화면: 여기부터 수정
-│   ├── App.css             # 화면 스타일
-│   ├── index.css           # 공통 스타일
-│   └── main.jsx            # React 시작 지점
-├── .env.example            # API 주소 설정 예시
-├── index.html              # 페이지 제목과 React 진입 HTML
-├── package.json            # 실행 명령과 사용 패키지
-├── package-lock.json       # 팀원 간 설치 버전 고정
-└── vite.config.js          # 개발 서버 설정
-```
+1. 전용면적(0 초과~1,000㎡), 지상 층수(1~100 정수), 건축년도(1900~현재 연도 정수)를 입력합니다.
+2. **예상 가격 확인**을 누르면 숫자로 변환한 세 값만 `POST /predict`로 전송합니다.
+3. API의 `predicted_price`는 만원 단위입니다. 화면에서는 만원 단위로 반올림해 억·만 원으로 표시합니다. 예를 들어 `49871.77757030839`는 `4억 9,872만 원`입니다. 매우 작은 금액은 원 단위로 표시합니다.
 
-`src/App.jsx`의 `<main>` 안에 JSX를 추가하면 됩니다. 화면이 커지면 `src/components/`에 컴포넌트를 만들고 `App.jsx`에서 가져와 배치하세요. 새 패키지가 필요하면 설치한 뒤 `package.json`과 `package-lock.json`을 함께 커밋합니다.
+빈 값·범위 밖 입력은 각 항목 아래에 안내하고 첫 오류 항목으로 이동합니다. 요청 중에는 버튼을 비활성화하고 중복 제출을 막습니다. 입력을 변경하면 진행 중인 요청을 취소하고 이전 결과를 지웁니다. 통신 오류·모델 사용 불가·응답 형식 오류·15초 시간 초과 시 오류 안내와 재시도 버튼을 표시합니다. 새 요청 또는 입력 변경 후에는 이전 응답을 표시하지 않습니다.
 
-팀원이 별도의 React 프로젝트를 각각 만들 필요는 없습니다. 이 프로젝트 안에서 컴포넌트별로 나누고, `App.jsx`와 공통 스타일을 함께 바꿀 때는 담당자를 조율하세요.
+현재 모델은 흥덕구의 과거 실거래로 학습한 세 변수 기준 모델입니다. 개별 단지 확인, 미래 상승률, 단지·입지·금리 변수를 반영한 재학습과 운영 배포는 별도 작업입니다.
 
-## 예측 API 연결하기
+## 파일 역할
 
-`src/api/predict.js`에 `predictPrice` 함수를 준비했습니다. 현재 화면에서는 호출하지 않습니다. 서버 실행은 [백엔드 안내](../backend/README.md), 요청·응답 규칙은 [API 명세](../docs/API_SPEC.md)를 참고하세요.
+| 파일 | 역할 |
+| --- | --- |
+| `src/App.jsx` | 입력 폼, 요청 상태, 결과·오류 표시 |
+| `src/App.css` | 기존 카드 디자인과 작은 화면 대응 |
+| `src/api/predict.js` | API 요청, 응답 검사, 취소·시간 초과·오류 처리 |
+| `src/utils/prediction.js` | 입력 검증과 한국어 금액 변환 |
+| `src/main.jsx`, `src/index.css` | React 시작과 공통 스타일 |
+| `tests/` | 입력·금액·요청·오류 처리 테스트 |
+| `vite.config.js` | 5173 개발 포트 고정 |
 
-백엔드를 실행한 뒤 입력값을 **숫자형으로 변환**해서 전달하세요. HTML 입력창에서 읽은 값은 보통 문자열입니다.
+## API 주소와 CORS
 
-```jsx
-import { predictPrice } from './api/predict.js'
+기본 API 주소는 `http://localhost:8000`입니다. 다른 주소를 쓰려면 `.env.example`을 `.env.local`로 복사해 `VITE_API_BASE_URL`을 수정하고 개발 서버를 다시 시작하세요. 빌드 시에도 해당 주소가 포함됩니다. `VITE_` 값은 브라우저에 공개되므로 비밀키를 넣지 않습니다.
 
-// 제출 이벤트 등에서 실행
-const result = await predictPrice({
-  area: Number(area),
-  floor: Number(floor),
-  built_year: Number(builtYear),
-})
-// result.predicted_price의 단위는 만원입니다.
-```
+백엔드는 기본적으로 `http://localhost:5173`과 `http://127.0.0.1:5173`을 허용합니다. 프론트를 다른 주소에서 실행하면 백엔드의 `CORS_ALLOWED_ORIGINS`도 설정해야 합니다. 미리보기 포트 4173도 별도 허용이 필요합니다. [API 규칙](../docs/API_SPEC.md)을 참고하세요.
 
-입력 검증, 로딩 표시, `try/catch` 오류 처리와 결과 표시는 화면 개발 시 추가해야 합니다. 이 함수에는 예시 가격을 반환하는 대체 동작이 없습니다.
-
-기본 서버 주소는 `http://localhost:8000`입니다. 다른 주소를 쓰려면 `frontend/.env.example`을 `frontend/.env.local`로 복사하고 `VITE_API_BASE_URL`을 수정한 뒤 개발 서버를 다시 시작하세요. `VITE_` 설정은 브라우저에 공개되므로 비밀키를 넣지 않습니다. 백엔드에서는 프론트엔드 주소에 대한 CORS 허용 설정이 필요합니다.
-
-## 빌드 확인
+## 검증과 빌드
 
 ```bash
+npm test
 npm run build
-npm run preview
 ```
 
-배포용 결과는 `dist/`에 생성됩니다. `node_modules/`, `dist/`, 개인 환경설정 파일은 Git에 올리지 않습니다.
+테스트는 Node 내장 도구로 실행하며 별도 테스트 패키지가 필요하지 않습니다. API 오류 테스트는 모의 응답을 사용하고, 실제 브라우저·모델 연결 결과와 구분합니다. [검증 기록](../reports/prediction_ui_20261031/README.md)
 
-참고: [Vite 시작 안내](https://vite.dev/guide/), [React 프로젝트 구성 안내](https://react.dev/learn/build-a-react-app-from-scratch).
+배포용 파일은 `dist/`에 생성됩니다. `node_modules/`, `dist/`, 개인 환경설정은 Git에 올리지 않습니다. 현재 확인 범위는 로컬 통합이며 운영 배포는 포함하지 않습니다.

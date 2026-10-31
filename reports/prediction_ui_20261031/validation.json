@@ -1,0 +1,48 @@
+{
+  "scope": "Local React form integration with the existing three-feature prediction API; no retraining or deployment",
+  "frontend_tests": {
+    "command": "npm test",
+    "passed": 11,
+    "failed": 0,
+    "uses_mock_fetch": true
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true
+  },
+  "browser": {
+    "actual_model_prediction": {
+      "input": {
+        "area": 84.5,
+        "floor": 10,
+        "built_year": 2015
+      },
+      "predicted_price_manwon": 49871.77757030839,
+      "display": "4억 9,872만 원"
+    },
+    "empty_form_validation": true,
+    "first_invalid_field_focused": true,
+    "empty_form_sent_no_request": true,
+    "loading_button_disabled": true,
+    "repeated_enter_sent_no_duplicate": true,
+    "editing_clears_result_and_loading": true,
+    "pending_request_cancelled_on_edit": true,
+    "simulated_503_removes_old_result": true,
+    "retry_after_simulated_503": true,
+    "simulated_delay_shows_timeout": true,
+    "retry_after_timeout": true,
+    "responsive": {
+      "viewport_width": 375,
+      "viewport_height": 812,
+      "single_column_fields": true,
+      "horizontal_overflow": false
+    }
+  },
+  "limits": [
+    "Browser checks used a local test harness around the real API; 503 and delays were simulated.",
+    "Network and malformed-response cases were checked with mocked fetch in Node tests.",
+    "Input bounds are service validation rules, not proof of model accuracy throughout the range.",
+    "No restricted source data or location features were read for this change.",
+    "No production deployment or enriched-model training was performed."
+  ]
+}

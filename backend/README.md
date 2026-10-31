@@ -41,7 +41,7 @@ curl -X POST http://127.0.0.1:8000/predict \
 
 ## 프론트 연결
 
-`frontend/src/api/predict.js`는 기본적으로 `http://localhost:8000`에 요청하며 이 API의 형식과 호환된다. 프론트 입력 폼의 제출 이벤트에서 기존 `predictPrice` 함수를 호출하고 로딩·성공·실패 화면을 연결하는 작업은 별도다.
+`frontend/src/api/predict.js`는 기본적으로 `http://localhost:8000`에 요청하며 이 API의 형식과 호환된다. 프론트 입력 폼의 제출 이벤트에서 `predictPrice` 함수를 호출하며 로딩·성공·실패·재시도 화면을 연결했다. [실행 안내](../frontend/README.md)를 참고한다.
 
 개발 기본 CORS 허용 주소는 `http://localhost:5173`, `http://127.0.0.1:5173`이다. Vite가 다른 포트에서 실행되면 실제 주소를 명시해 서버를 다시 시작한다.
 

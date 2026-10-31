@@ -50,7 +50,8 @@
 
 - 개발 기본 허용 출처는 localhost 또는 127.0.0.1의 5173 포트다. 다른 주소는 `CORS_ALLOWED_ORIGINS`로 명시한다.
 - 백엔드는 공개된 기존 모델로만 추론한다. 현재 버전은 외부 데이터 API 호출·모델 재학습·모델 업로드를 지원하지 않는다.
-- 실제 React 화면 이벤트 연결, 배포 및 운영용 인증·요청 제한은 다음 단계에서 다룬다.
+- React 입력 폼에서 숫자 변환·검증 후 실제 요청하며, 결과 표시·취소·15초 시간 초과·재시도를 처리한다. [프론트 안내](../frontend/README.md)
+- 운영 배포·인증·요청 제한은 다음 단계에서 다룬다.
 - [실행·의존성·테스트 안내](../backend/README.md)
 
 구현 참고: [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/), [CORS](https://fastapi.tiangolo.com/tutorial/cors/), [Pydantic 자료형](https://docs.pydantic.dev/latest/api/standard_library_types/).

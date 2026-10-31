@@ -14,9 +14,9 @@ EconMetrics는 전용면적, 층, 건축년도를 입력하면 예상 매매가�
 - 2026-10-29 내비게이션용DB를 로컬에서 검증해 대상 주소 138개, 거래 4,116건에 주출입구 좌표를 연결했습니다. 원래 4,666행·가격·기존 값은 보존했고, 기존 범위 밖 550건은 유지했습니다. 실제 좌표와 원본은 저장소에 포함하지 않습니다. [좌표 없는 연결 결과 집계](reports/location_join_20261029/README.md) · [공개 여부 판단·자료 취급 기준](docs/LOCATION_DATA_HANDLING.md)
 - 같은 날 학교 12,004개와 청주·인접 지역 정류소 ID 7,789개를 대조해, 흥덕구 거래 4,116건에 학교·버스 직선거리와 반경 내 개수 변수 12개를 로컬에서 추가했습니다. 학교의 공개 경위도는 WGS84로 해석한 근사 거리입니다. 현재 자료의 과거 이용 가능성이 확인되지 않아 기존 모델 재학습에는 사용하지 않았습니다. 실제 거리 결과는 공개하지 않고 [전체 집계와 검증 범위](reports/spatial_features_20261029/README.md)만 제공합니다.
 - 기준금리와 공식 월별 보관본의 흥덕구 아파트 매매지수 변화율도 4,666건에 연결했습니다. 확인한 공표·게시일 다음 날부터 적용해 날짜 연결 규칙 위반은 0건이며, 통계 보관본의 일부 월 누락·전체 수정 이력은 별도로 관리합니다. 기존 학습 구간 금리는 모두 2.50%라 거래 기간을 확장한 뒤 성능 비교가 필요합니다. [시점 연결 결과·공개 금리 및 시장지표](reports/macro_features_20261029/README.md)
-- React + Vite 기반과 API 호출 함수를 준비했고, front 브랜치에는 면적 입력·확인 UI가 있습니다. 실제 예측 화면 연동은 다음 단계입니다. [프론트엔드 안내](frontend/README.md)
+- `front`의 입력 카드와 스타일을 바탕으로 면적·층수·건축년도 입력, 실제 API 예측 결과, 로딩·입력 검증·오류·재시도를 `main`에 연결했습니다. [프론트엔드 안내](frontend/README.md) · [화면 연결 검증](reports/prediction_ui_20261031/README.md)
 - 기존 3변수 모델을 호출하는 FastAPI `/health`·`/predict`를 구현했습니다. API 테스트 11개와 기존 평가 621건의 저장 예측값 재현을 통과했습니다. [실행 안내](backend/README.md) · [API 명세](docs/API_SPEC.md) · [검증 결과](reports/prediction_api_20261031/README.md)
-- 추가 특성을 넣은 모델 재학습, React의 실제 예측 화면 연결·배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 계산입니다.
+- 추가 특성을 넣은 모델 재학습과 운영 배포는 후속 작업입니다. `docs/prototype.html`은 별도의 시연용 계산입니다.
 - 가격 예측은 랜덤 포레스트를 사용하며, 실행되는 서비스에 LLM을 연결한 상태는 아닙니다.
 
 [주소 충돌 검토 결과](reports/kapt_review_20261027/README.md) · [최초 자동 연결 기록](reports/kapt_matching_20261026/README.md) · [파일 구조와 실행 안내](docs/KAPT_UPLOAD_GUIDE.md) · [추가 공공데이터 조사](docs/PUBLIC_DATA_RESEARCH_20261026.md)
@@ -249,9 +249,9 @@ python3 model_training/collect_kapt_snapshot.py --date 20261026
 
 이 데이터는 현재 단지 정보 스냅샷입니다. 과거 거래 당시의 공개 여부·변경 이력을 검토하기 전이며, 기존 모델의 학습 입력에 아직 반영하지 않았습니다.
 
-## 예측 API 규격 (구현 예정)
+## 예측 API 규격
 
-프론트엔드와 백엔드를 연결할 요청·응답 규격입니다. 현재 저장소에는 예측 API 서버 코드가 없으므로 아래 호출은 구현 후 사용할 예시입니다.
+FastAPI 서버와 React 입력 폼에 적용한 요청·응답 규격입니다. [전체 명세와 오류 규칙](docs/API_SPEC.md)을 참고하세요.
 
 ### `POST /predict`
 
@@ -293,22 +293,25 @@ curl -X POST http://localhost:8000/predict \
 
 ## 프로젝트 구조
 
-현재 저장소에 포함된 주요 파일입니다. React 기본 프로젝트는 빈 화면으로 실행할 수 있으며, 예측 API와 실제 서비스 화면·모델 연동은 구현 예정입니다.
+현재 저장소에 포함된 주요 파일입니다. React 입력 폼에서 FastAPI를 거쳐 저장 모델의 예상 가격을 확인할 수 있습니다.
 
 ```text
 EconMetrics/
 ├── .gitignore
 ├── README.md
 ├── backend/
+│   ├── main.py                    # 모델 로드·검증·예측 API
+│   ├── requirements.txt
+│   ├── tests/
 │   ├── model.pkl
 │   └── metadata.json
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   │   ├── api/predict.js          # 향후 예측 API 요청 함수
+│   │   ├── api/predict.js          # 예측 API 요청·취소·오류 처리
 │   │   ├── assets/
 │   │   ├── components/
-│   │   ├── App.jsx                 # 빈 화면 — 화면 코드 추가 위치
+│   │   ├── App.jsx                 # 입력·예측 결과·오류 화면
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
@@ -358,7 +361,7 @@ EconMetrics/
 
 ## 실행 방법
 
-단지 정보 수집·연결 명령은 위 절을 참고하세요. React 빈 화면은 아래 4번 안내로 바로 실행할 수 있습니다. 백엔드 의존성 설치와 서버 실행은 API 코드 구현 후 사용할 목표 구성입니다.
+단지 정보 수집·연결 명령은 위 절을 참고하세요. 서버는 Python 3.11 이상을 사용하며, 아래 3·4번을 별도 터미널에서 실행하면 실제 모델의 예측을 확인할 수 있습니다.
 
 ### 1. 저장소 및 Python 환경 준비
 
@@ -401,15 +404,14 @@ python -m pip install -r backend/requirements.txt
 ### 3. 백엔드 실행
 
 ```bash
-cd backend
-python -m uvicorn main:app --reload --port 8000
+python -m uvicorn backend.main:app --host 127.0.0.1 --reload --port 8000 --no-access-log
 ```
 
 API 주소는 `http://localhost:8000`입니다. FastAPI의 기본 자동 문서 설정을 사용하는 경우 [Swagger UI](http://localhost:8000/docs)에서 요청을 확인할 수 있습니다.
 
 ### 4. 프론트엔드 실행
 
-[Vite](https://vite.dev/guide/) 기반 React 프로젝트에서 Node.js 20.19 이상(20.x) 또는 22.12 이상과 npm을 사용합니다. 저장소 루트를 기준으로 별도 터미널에서 실행합니다. 백엔드 없이 빈 화면부터 개발할 수 있습니다.
+[Vite](https://vite.dev/guide/) 기반 React 프로젝트에서 Node.js 20.19 이상(20.x) 또는 22.12 이상과 npm을 사용합니다. 저장소 루트를 기준으로 별도 터미널에서 실행합니다. 예측 결과를 확인하려면 백엔드도 함께 실행해야 합니다.
 
 ```bash
 cd frontend
@@ -417,9 +419,9 @@ npm ci
 npm run dev -- --port 5173
 ```
 
-브라우저에서 터미널에 표시된 개발 서버 주소를 엽니다. 기본 예시는 `http://localhost:5173`입니다. 사용 중인 포트가 있으면 표시된 실제 주소를 확인합니다.
+브라우저에서 터미널에 표시된 개발 서버 주소를 엽니다. 기본 예시는 `http://localhost:5173`입니다. 5173이 사용 중이면 서버가 종료됩니다. 다른 포트를 쓰면 백엔드 CORS 허용 주소도 맞춰주세요.
 
-`frontend/src/App.jsx`에 화면 코드를, `App.css`에 스타일을 추가합니다. 나중에 `src/api/predict.js`의 `predictPrice` 함수로 모델을 연결합니다. 기본 API 주소는 `http://localhost:8000`이며, `VITE_API_BASE_URL` 설정으로 변경할 수 있습니다. 실제 연결 시 백엔드 CORS 설정에 프론트엔드 출처를 허용해야 합니다.
+`frontend/src/App.jsx`의 제출 이벤트가 `src/api/predict.js`의 `predictPrice` 함수를 호출합니다. `App.css`에서 화면 스타일을 수정할 수 있습니다. 기본 API 주소는 `http://localhost:8000`이며, `VITE_API_BASE_URL` 설정으로 변경할 수 있습니다. 실제 연결 시 백엔드 CORS 설정에 프론트엔드 출처를 허용해야 합니다.
 
 입력 폼과 결과 화면은 React 컴포넌트에서 구성합니다. `index.html`은 React를 불러오는 진입 HTML이며, `docs/prototype.html`은 독립된 화면 참고용 프로토타입입니다.
 
