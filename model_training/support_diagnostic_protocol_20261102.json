@@ -1,0 +1,41 @@
+{
+  "name": "fixed_candidate_history_support_diagnosis",
+  "recorded_before_diagnostic_scores_at": "2026-11-02T12:06:42.141244+09:00",
+  "candidate": "split_residual",
+  "analysis_period_end_exclusive": "2026-07-01",
+  "history_groups": [
+    "zero",
+    "one",
+    "two",
+    "three_or_more"
+  ],
+  "history_threshold": 3,
+  "peer_scopes": [
+    "training_fallback",
+    "region",
+    "broad_dong",
+    "similar_dong",
+    "similar_road"
+  ],
+  "model_policy": "Reuse all parameters and all nine development folds from segmented_protocol_20261102.json without modification.",
+  "threshold_origin": "Inherited minimum own-history rows (3), not selected from diagnostic outcomes.",
+  "scoring_policy": "Post-hoc subgroup diagnosis only; no ranking, threshold optimization, or fresh future accuracy claim.",
+  "oracle": "Independent full-array date and apartment ID filters for every evaluation history count.",
+  "stress_policy": "No stress refit; the prior ID-disjoint diagnostic already routes all rows through zero own history.",
+  "inputs_sha256": {
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+    "reports/segmented_model_20261102/validation.json": "e4be626b73bb1fe68bb8f35516c1e9cf42eaf3c227001a6a141a7c192a446d10",
+    "model_training/segmented_trade_models.py": "634d2e92c6b5ae0e71960f9c97d3a889cd9bd5e1602c2fc73088020e75b63b77",
+    "model_training/past_trade_features.py": "a8160d34e965609ed4648051540d83e45680b4d7769b6457e358073e8a2f7f1e",
+    "model_training/peer_trade_features.py": "0bafeac8d718b23c9763b09e03b30635386f7025dc89545e257c76cc5b95c5c2",
+    "model_training/prediction_support.py": "b685833b9dcfec9f6d88fcc05b290110bbf9eaa6bb17e4bd251d80047b4e974d",
+    "model_training/diagnose_history_support.py": "fe2def235dac2a8c9db96a2f4aa059fe131c86ed473596adf81c1ff91ad34de4"
+  },
+  "tune_models": false,
+  "select_new_candidate": false,
+  "score_reserved_rows": false,
+  "use_reserved_rows_as_reference": false,
+  "serialize_models": false,
+  "write_per_trade_rows": false,
+  "change_serving_model": false
+}

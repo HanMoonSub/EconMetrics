@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-11-02T12:12:03.239443+09:00",
+  "decision": "retain_serving_model_and_record_support_categories_before_future_integration",
+  "research_candidate_unchanged": "split_residual",
+  "new_candidate_selected": false,
+  "history_threshold_unchanged": 3,
+  "scope_interpretation": "The 3-row routing threshold is inherited; any proposed supported-only service scope is post-hoc and requires prospective confirmation.",
+  "zero_history": {
+    "rows": 72,
+    "within_10_percent_count": 4,
+    "mae_manwon": 6170.072805983725
+  },
+  "limited_one_or_two_history": {
+    "rows": 111,
+    "within_10_percent_count": 38
+  },
+  "sufficient_history": {
+    "rows": 7017,
+    "within_10_percent_count": 6018
+  },
+  "enable_experimental_price_api": false,
+  "serving_model_replaced": false,
+  "new_future_accuracy_confirmed": false,
+  "restricted_inputs_read": false,
+  "next_focus": [
+    "Prepare a reviewed apartment selection and public-ID linkage list.",
+    "Distinguish reference lookup failure from a successful zero-history lookup.",
+    "Freeze a model/data-update policy and supported scope before a genuinely new future evaluation."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "development_rows": 10770,
+  "excluded_reserved_rows": 891,
+  "diagnosed_rows": 7200,
+  "independent_history_counts_checked": 7200,
+  "independent_count_mismatches": 0,
+  "pooled_nine_folds_and_supported_unsupported_metrics_reproduced": true,
+  "all_history_and_peer_cells_reconcile": true,
+  "previous_and_new_unit_tests_passed": 21,
+  "unit_tests_failed": 0,
+  "existing_serving_model_and_inputs_unchanged": true,
+  "restricted_inputs_read": false,
+  "model_files_written": false,
+  "validation_report_sha256": "31a019a810395b6777c2de080e3f813821b0869b130613dc0d03c31e5d53776e"
+}
