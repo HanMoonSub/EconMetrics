@@ -103,7 +103,7 @@ export default function ApartmentLookup({ onContextChange }) {
           <select id="apartment-choice" value={selectedId} onChange={(event) => { clearSupport(); setSelectedId(event.target.value) }}>
             <option value="">단지를 선택해주세요</option>
             {list.items.map((item) => <option key={item.apartment_id} value={item.apartment_id}>
-              {item.dong_name} · {item.name} · {item.built_year}년
+              {item.dong_name} · {item.display_name} · {item.built_year}년
             </option>)}
           </select>
           <div className="catalog-pagination">
@@ -117,6 +117,8 @@ export default function ApartmentLookup({ onContextChange }) {
           </div>
         </>)}
       <p className="field-help">식별 정보 확인이 필요한 단지는 목록에서 제외됩니다.</p>
+      {selected?.identity_review_status === 'selection_group_reviewed_year_unavailable'
+        && <p className="field-help">건축연도는 실거래 기재값입니다. 대장의 사용승인일이 없어 연도는 대조하지 못했습니다.</p>}
       <form className="catalog-date-form" onSubmit={handleSupport}>
         <label htmlFor="reference-date">과거 조회일</label>
         <div className="search-row">
@@ -130,7 +132,7 @@ export default function ApartmentLookup({ onContextChange }) {
       {support.status === 'loading' && <p className="request-status" role="status">선택한 단지의 과거 이력을 확인하고 있어요.</p>}
       {support.status === 'error' && <div className="request-error" role="alert">{support.error}</div>}
       {support.data && <section className="history-result" role="status" aria-label="단지 이력 조회 결과">
-        <p className="history-name">{selected?.dong_name} · {selected?.name}</p>
+        <p className="history-name">{selected?.dong_name} · {selected?.display_name}</p>
         <p className="history-count">같은 단지 참조 이력 {support.data.own_trade_rows.toLocaleString('ko-KR')}건</p>
         <p>{supportLabels[support.data.history_status]}</p>
         <p className="field-help">3건 이상도 예측 정확도를 보장하지 않습니다.</p>

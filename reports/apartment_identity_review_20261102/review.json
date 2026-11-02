@@ -1,0 +1,294 @@
+{
+  "reviewed_ids": [
+    "43113-115",
+    "43113-30",
+    "43113-401",
+    "43113-416",
+    "43113-417",
+    "43113-55"
+  ],
+  "groups": {
+    "43113-55": {
+      "display_name": "신라 1·2·3동",
+      "official_building_names": [
+        "신라아파트"
+      ],
+      "register_pks": [
+        "1152199195",
+        "1152199198",
+        "1152199199"
+      ],
+      "building_dongs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "households": 180,
+      "source": "shilla",
+      "target": "bongmyeong_1603",
+      "source_retrieved_at": "2026-10-27T15:29:25.720370+09:00",
+      "development_rows_checked": 10,
+      "approval_year_verified": true,
+      "approval_date": "19851115",
+      "reported_year": 1985,
+      "reported_year_changed": false,
+      "missing_trade_building_label_rows": 1,
+      "interpretation": "Selection group only; no public-ID merge, ownership verification or management-code assignment."
+    },
+    "43113-115": {
+      "display_name": "신라(임대) 5·6·7동",
+      "official_building_names": [
+        "신라아파트"
+      ],
+      "register_pks": [
+        "1152199194",
+        "1152199196",
+        "1152199197"
+      ],
+      "building_dongs": [
+        "5",
+        "6",
+        "7"
+      ],
+      "households": 97,
+      "source": "shilla",
+      "target": "bongmyeong_1603",
+      "source_retrieved_at": "2026-10-27T15:29:25.720370+09:00",
+      "development_rows_checked": 11,
+      "approval_year_verified": true,
+      "approval_date": "19910709",
+      "reported_year": 1991,
+      "reported_year_changed": false,
+      "missing_trade_building_label_rows": 0,
+      "interpretation": "Selection group only; no public-ID merge, ownership verification or management-code assignment."
+    },
+    "43113-30": {
+      "display_name": "명성 A동",
+      "official_building_names": [
+        "명성아파트"
+      ],
+      "register_pks": [
+        "11521108273"
+      ],
+      "building_dongs": [
+        "A"
+      ],
+      "households": 40,
+      "source": "new",
+      "target": "myeongseong_a",
+      "source_retrieved_at": "2026-11-02T22:34:59.179482+09:00",
+      "development_rows_checked": 1,
+      "approval_year_verified": false,
+      "approval_date": null,
+      "reported_year": 1988,
+      "reported_year_changed": false,
+      "missing_trade_building_label_rows": 0,
+      "interpretation": "Selection group only; no public-ID merge, ownership verification or management-code assignment."
+    },
+    "43113-401": {
+      "display_name": "명성 B동",
+      "official_building_names": [
+        "명성아파트"
+      ],
+      "register_pks": [
+        "11521135961"
+      ],
+      "building_dongs": [
+        "B"
+      ],
+      "households": 60,
+      "source": "new",
+      "target": "myeongseong_b",
+      "source_retrieved_at": "2026-11-02T22:34:59.179482+09:00",
+      "development_rows_checked": 4,
+      "approval_year_verified": false,
+      "approval_date": null,
+      "reported_year": 1988,
+      "reported_year_changed": false,
+      "missing_trade_building_label_rows": 0,
+      "interpretation": "Selection group only; no public-ID merge, ownership verification or management-code assignment."
+    },
+    "43113-416": {
+      "display_name": "금호어울림1단지",
+      "official_building_names": [
+        "금호어울림1단지"
+      ],
+      "register_pks": [
+        "11521100188110",
+        "11521100188145",
+        "11521100188204",
+        "11521100188239",
+        "11521100188307",
+        "11521100188364",
+        "11521100188440",
+        "11521100188475",
+        "11521100188534",
+        "11521100188610",
+        "11521100188645",
+        "11521100188712"
+      ],
+      "building_dongs": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112"
+      ],
+      "households": 648,
+      "source": "eoullim1",
+      "target": "p_43113_11400_0_3366_0000",
+      "source_retrieved_at": "2026-10-28T16:12:56.330518+09:00",
+      "development_rows_checked": 105,
+      "approval_year_verified": true,
+      "approval_date": "20090227",
+      "reported_year": 2009,
+      "reported_year_changed": false,
+      "missing_trade_building_label_rows": 5,
+      "interpretation": "Selection group only; no public-ID merge, ownership verification or management-code assignment."
+    },
+    "43113-417": {
+      "display_name": "금호어울림2단지",
+      "official_building_names": [
+        "금호어울림2단지"
+      ],
+      "register_pks": [
+        "11521100188777",
+        "11521100188812",
+        "11521100188871",
+        "11521100188940",
+        "11521100189007",
+        "11521100189047",
+        "11521100189103",
+        "11521100189168",
+        "11521100189208",
+        "11521100189259",
+        "11521100189334"
+      ],
+      "building_dongs": [
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208",
+        "209",
+        "210",
+        "211"
+      ],
+      "households": 586,
+      "source": "new",
+      "target": "eoullim_2",
+      "source_retrieved_at": "2026-11-02T22:34:59.179482+09:00",
+      "development_rows_checked": 92,
+      "approval_year_verified": true,
+      "approval_date": "20090227",
+      "reported_year": 2009,
+      "reported_year_changed": false,
+      "missing_trade_building_label_rows": 4,
+      "interpretation": "Selection group only; no public-ID merge, ownership verification or management-code assignment."
+    }
+  },
+  "shared_aliases": {
+    "두진하트리움": [
+      "43113-103",
+      "43113-29",
+      "43113-6"
+    ],
+    "대림": [
+      "43113-11",
+      "43113-64"
+    ],
+    "신라아파트": [
+      "43113-115",
+      "43113-55"
+    ],
+    "대원": [
+      "43113-12",
+      "43113-25"
+    ],
+    "벽산": [
+      "43113-15",
+      "43113-31"
+    ],
+    "신라": [
+      "43113-19",
+      "43113-55"
+    ],
+    "세원": [
+      "43113-2",
+      "43113-35",
+      "43113-54"
+    ],
+    "태암수정": [
+      "43113-21",
+      "43113-79"
+    ],
+    "효성": [
+      "43113-24",
+      "43113-48"
+    ],
+    "명성": [
+      "43113-30",
+      "43113-401"
+    ],
+    "명성아파트": [
+      "43113-30",
+      "43113-401"
+    ],
+    "삼일": [
+      "43113-33",
+      "43113-70"
+    ],
+    "재원": [
+      "43113-39",
+      "43113-72",
+      "43113-86"
+    ],
+    "어울림": [
+      "43113-416",
+      "43113-417"
+    ],
+    "삼정백조": [
+      "43113-52",
+      "43113-8"
+    ]
+  },
+  "alias_policy": "Shared aliases return multiple labeled results; never choose or merge an ID automatically.",
+  "inputs_sha256": {
+    "data/reviews/apartment_identity_rules_20261102.json": "4354d0dafbb60a4d2f88dfab282863effc1e129f119c61373e1e913388942aad",
+    "data/processed/apartment_catalog_20261102.json": "efeaa66c54be48711ecf8ee65efc65396753d1a14ebdbd28668724fe924d2d6f",
+    "reports/apartment_catalog_20261102/validation.json": "ad6587a3b1f9799d8aa7a785ea239225153121d66c71c4a48f5dd0b6b9f1988a",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/external/building_review_20261027/collection_manifest.json": "fa7094ef8766243dd7912ed930db46b90a7e5fa9649610da70a12db60d550e6d",
+    "data/reviews/building_review_targets_20261027.json": "cf846f99d27d97c11906870fc685497616727037f8a7effe8dfdbdabacb5b632",
+    "data/external/building_review_20261027/responses/bongmyeong_1603/getBrTitleInfo/page1.json": "56871cc3b0f1cd48c045fbdf90ec7259ce611250486f4618d3fa18d89618bda1",
+    "data/external/building_review_20261027/responses/bongmyeong_1603/getBrRecapTitleInfo/page1.json": "b2514eab734b02f09789451a5f62e7a830e79a24114dcfecfde337b5a709b8eb",
+    "data/external/building_identity_20261102/collection_manifest.json": "88259eb31060fb2e80ad3a5a778b4ac011c001b8a019b177232afc29e08c926e",
+    "data/reviews/apartment_identity_targets_20261102.json": "5087442d5a70edfee812455e1957587a0831a776d04347508b9239c094c000f1",
+    "data/external/building_identity_20261102/responses/myeongseong_a/getBrTitleInfo/page1.json": "0f9c76ea90941de7f9e047c293c7bc064ee4658fc8d20e8256c563bf538bc592",
+    "data/external/building_identity_20261102/responses/myeongseong_a/getBrRecapTitleInfo/page1.json": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df",
+    "data/external/building_identity_20261102/responses/myeongseong_b/getBrTitleInfo/page1.json": "9913669926ec2b8301cde94c382767ca75c2771e349fdd358f461ac0f9d8e2c3",
+    "data/external/building_identity_20261102/responses/myeongseong_b/getBrRecapTitleInfo/page1.json": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df",
+    "data/external/building_20261028/collection_manifest.json": "9f743acbad66e4e28d04d520abfa20fe153b118ee84f4117dc8f7790c40ee7b4",
+    "data/reviews/building_targets_20261028.json": "6a44c715c3cc9f2e2dfebdfa1bb6e5de037fc1286e40f096b000078ea8e74fbc",
+    "data/external/building_20261028/responses/p_43113_11400_0_3366_0000/getBrTitleInfo/page1.json": "75fa782134e2150702af740994f5f455c0512268571654eb71b0ed300a8f05e1",
+    "data/external/building_20261028/responses/p_43113_11400_0_3366_0000/getBrRecapTitleInfo/page1.json": "be4b4e5f9384fd94b2db444631b1fe945be78bc81db294464717f5ecce678bb3",
+    "data/external/building_identity_20261102/responses/eoullim_2/getBrTitleInfo/page1.json": "b95592337c060bbe7724ad8f501b2de5666599e3e9e517bfb65fe7ae6f607de1",
+    "data/external/building_identity_20261102/responses/eoullim_2/getBrRecapTitleInfo/page1.json": "06e89b98a073b69628876484d1ea97502ef0c3c1c684880a0571b5ec59cf0104"
+  },
+  "expanded_raw_source_sha256": "7aa4474b9f6b48d44c5cc94bd2fb3a5d2494367b1b3c288b31094d2c69aa40cb",
+  "original_ids_preserved": true,
+  "trade_rows_merged": 0,
+  "kapt_mapping_changed": false,
+  "model_training_performed": false,
+  "restricted_inputs_read": false
+}

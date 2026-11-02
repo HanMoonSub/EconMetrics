@@ -60,11 +60,14 @@
 
 ## GET /apartments
 
-검증된 공개 실거래 ID 목록에서 선택 가능한 항목만 반환한다. `q`는 단지명·법정동명 검색(최대 80자), `limit`은 1~100(기본 20), `offset`은 0 이상(기본 0)이다. 같은 공개 지번을 공유하거나 화면의 이름·법정동·건축년도 조합이 중복되는 항목은 보류하며 검색 결과에서 제외한다.
+검증된 공개 실거래 ID 목록에서 선택 가능한 항목만 반환한다. `q`는 단지명·검토한 별칭·법정동명 검색(최대 80자), `limit`은 1~100(기본 20), `offset`은 0 이상(기본 0)이다. 식별 정보가 미해결인 항목은 선택 결과에서 제외한다. 기존 보류 6개는 공식 건축물대장 근거로 동·주거동 그룹·단지 차수를 구분해 선택을 허용했다. 공통 별칭 검색은 복수 후보를 반환하며 ID를 자동 병합하지 않는다.
 
-응답에는 `items`, `total`, `limit`, `offset`, `region_code`, `catalog_version`, `source_snapshot_date`, `inventory_end_exclusive`, `physical_complex_identity_verified`, `experimental_price_available`가 있다. 항목은 `apartment_id`, `name`, `dong_name`, `dong_code`, `built_year`, `selection_status`를 포함한다. 공개 지번·좌표·가격·원본 거래 행은 반환하지 않는다.
+응답에는 `items`, `total`, `limit`, `offset`, `region_code`, `catalog_version`, `source_snapshot_date`, `inventory_end_exclusive`, `physical_complex_identity_verified`, `experimental_price_available`가 있다. 항목은 `apartment_id`, 원래 `name`, 검토한 `display_name`, `dong_name`, `dong_code`, `built_year`, `selection_status`, `identity_review_status`를 포함한다. 공개 지번·좌표·가격·원본 거래 행은 반환하지 않는다.
 
-현재 목록은 **2026-10-31 스냅샷에서 2024-01~2026-06 거래에 등장한 공개 ID**다. 189개 중 183개를 선택 가능 상태로 분류하고 6개를 보류했다. 흥덕구의 모든 현존 아파트 목록이나 물리 단지 단위의 별칭 검증 완료를 뜻하지 않는다. `physical_complex_identity_verified=false`, `experimental_price_available=false`를 명시한다.
+현재 목록은 **2026-10-31 스냅샷에서 2024-01~2026-06 거래에 등장한 공개 ID**다. 보류 6개 검토 후 189개 ID를 각각 선택할 수 있다. 목록 스키마는 2, `catalog_version`은 `20261102-reviewed`다. 흥덕구의 모든 현존 아파트 목록이나 물리 단지 단위의 별칭 검증 완료를 뜻하지 않는다. `physical_complex_identity_verified=false`, `experimental_price_available=false`를 명시한다.
+
+
+`identity_review_status`는 `not_individually_reviewed`, `selection_group_reviewed`, `selection_group_reviewed_year_unavailable` 중 하나다. 마지막 상태인 명성 A·B동은 대장 사용승인일이 공란이다. 기재 건축연도 1988은 수정하지 않고 미확인 안내를 표시한다. 6개 선택 그룹의 검토를 나머지 183개의 개별 대장 전수 검증으로 확대 해석하지 않는다. [항목별 근거](../reports/apartment_identity_review_20261102/README.md)
 
 ## GET /apartments/{apartment_id}/history-support
 

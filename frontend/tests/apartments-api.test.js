@@ -4,11 +4,11 @@ import { ApartmentError, getHistorySupport, searchApartments } from '../src/api/
 
 afterEach(() => mock.restoreAll())
 const item = { apartment_id: '43113-1', name: '합성아파트', dong_name: '합성동', dong_code: '4311312345',
-  built_year: 2000, selection_status: 'selectable' }
-const listing = { region_code: '43113', catalog_version: '20261102', source_snapshot_date: '2026-10-31',
+  built_year: 2000, selection_status: 'selectable', display_name: '합성아파트', identity_review_status: 'not_individually_reviewed' }
+const listing = { region_code: '43113', catalog_version: '20261102-reviewed', source_snapshot_date: '2026-10-31',
   inventory_end_exclusive: '2026-07-01', physical_complex_identity_verified: false,
   experimental_price_available: false, total: 1, limit: 20, offset: 0, items: [item] }
-const support = { apartment_id: '43113-1', region_code: '43113', as_of_date: '2026-06-30', catalog_version: '20261102',
+const support = { apartment_id: '43113-1', region_code: '43113', as_of_date: '2026-06-30', catalog_version: '20261102-reviewed',
   mode: 'historical_reference_only', source_snapshot_date: '2026-10-31', reference_start_inclusive: '2025-06-30',
   reference_end_exclusive: '2026-05-31', reference_pool_end_exclusive: '2026-04-01', own_trade_rows: 0,
   history_status: 'no_recent_history', same_complex_minimum_met: false,
@@ -36,6 +36,8 @@ test('held duplicate or malformed inventory rows are not selectable', async () =
   for (const result of [null, [], { ...listing, items: [item, item], total: 2 },
     { ...listing, items: [{ ...item, selection_status: 'review_required' }] },
     { ...listing, region_code: 'different-region' }, { ...listing, experimental_price_available: true },
+    { ...listing, items: [{ ...item, display_name: '' }] },
+    { ...listing, items: [{ ...item, identity_review_status: 'invented_status' }] },
     { ...listing, total: 0 }, { ...listing, items: [] }, { ...listing, catalog_version: 'unknown' }]) {
     mock.restoreAll()
     mock.method(globalThis, 'fetch', async () => Response.json(result))

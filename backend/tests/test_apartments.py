@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 import numpy as np
@@ -27,14 +28,15 @@ class ApartmentApiTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.context.__exit__(None, None, None)
 
-    def test_real_inventory_pagination_and_search_exclude_six_held_ids(self):
+    def test_real_inventory_pagination_and_search_include_six_reviewed_ids(self):
         first = self.client.get('/apartments', params={'limit': 100}).json()
         second = self.client.get('/apartments', params={'limit': 100, 'offset': 100}).json()
-        self.assertEqual((first['total'], len(first['items']), len(second['items'])), (183, 100, 83))
+        self.assertEqual((first['total'], len(first['items']), len(second['items'])), (189, 100, 89))
         ids = {item['apartment_id'] for item in first['items'] + second['items']}
         held = {key for key, item in self.catalog.items.items() if item['selection_status'] == 'review_required'}
-        self.assertEqual(len(ids), 183)
-        self.assertFalse(ids & held)
+        self.assertEqual(len(ids), 189)
+        self.assertFalse(held)
+        self.assertTrue({'43113-115','43113-55','43113-30','43113-401','43113-416','43113-417'} <= ids)
         name = first['items'][0]['name']
         found = self.client.get('/apartments', params={'q': name}).json()['items']
         self.assertTrue(found)
@@ -62,7 +64,7 @@ class ApartmentApiTests(unittest.TestCase):
                 self.assertFalse(result['experimental_price_available'])
                 self.assertNotIn('predicted_price', result)
                 checked += 1
-        self.assertEqual(checked, 11163)
+        self.assertEqual(checked, 11529)
 
     def test_http_support_for_every_selectable_id_agrees_with_local_lookup(self):
         for identifier, item in self.catalog.items.items():
@@ -72,12 +74,23 @@ class ApartmentApiTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json(), self.catalog.history_support(identifier, date(2026, 6, 30)))
 
+    def test_shared_aliases_return_distinct_reviewed_choices_without_merging_ids(self):
+        expected = {'명성': {'43113-30','43113-401'}, '금호어울림': {'43113-416','43113-417'}}
+        for query, identifiers in expected.items():
+            result = self.client.get('/apartments', params={'q':query}).json()['items']
+            self.assertEqual({i['apartment_id'] for i in result}, identifiers)
+            self.assertEqual(len({i['display_name'] for i in result}),2)
+        for identifier in ['43113-30','43113-401']:
+            item=self.catalog.items[identifier]
+            self.assertEqual(item['built_year'],1988)
+            self.assertEqual(item['identity_review_status'],'selection_group_reviewed_year_unavailable')
+
     def test_unknown_held_invalid_date_and_bad_queries_are_not_zero_history(self):
-        for identifier, item in self.catalog.items.items():
-            if item['selection_status'] == 'review_required':
-                response = self.client.get(f'/apartments/{identifier}/history-support', params={'as_of_date': '2026-05-01'})
-                self.assertEqual(response.status_code, 409)
-                self.assertNotIn('own_trade_rows', response.text)
+        identifier, item = next(iter(self.catalog.items.items()))
+        with patch.dict(item, {'selection_status': 'review_required', 'review_reasons': ['ambiguous_display_label']}):
+            response = self.client.get(f'/apartments/{identifier}/history-support', params={'as_of_date': '2026-05-01'})
+            self.assertEqual(response.status_code, 409)
+            self.assertNotIn('own_trade_rows', response.text)
         response = self.client.get('/apartments/43113-999999999/history-support', params={'as_of_date': '2026-05-01'})
         self.assertEqual(response.status_code, 404)
         identifier = next(key for key, item in self.catalog.items.items() if item['selection_status'] == 'selectable')
@@ -109,15 +122,18 @@ class ApartmentCatalogFailureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp); manifest = json.loads(MANIFEST_FILE.read_text())
             data = json.loads(CATALOG_FILE.read_text())
-            for mutation in ['duplicate_id', 'extra_field', 'select_held']:
+            for mutation in ['duplicate_id', 'extra_field', 'select_held', 'hide_year_warning']:
                 changed = json.loads(json.dumps(data))
                 if mutation == 'duplicate_id':
                     changed['items'].append(changed['items'][0])
                 elif mutation == 'extra_field':
                     changed['items'][0]['unreviewed_attribute'] = 'private-marker'
+                elif mutation == 'select_held':
+                    item = changed['items'][0]
+                    item['selection_status'] = 'review_required'
                 else:
-                    item = next(i for i in changed['items'] if i['selection_status'] == 'review_required')
-                    item['selection_status'] = 'selectable'
+                    item = next(i for i in changed['items'] if i['apartment_id'] == '43113-30')
+                    item['identity_review_status'] = 'selection_group_reviewed'
                 payload = json.dumps(changed).encode()
                 (folder / 'catalog.json').write_bytes(payload)
                 (folder / 'manifest.json').write_text(json.dumps({**manifest, 'catalog_sha256': hashlib.sha256(payload).hexdigest()}))

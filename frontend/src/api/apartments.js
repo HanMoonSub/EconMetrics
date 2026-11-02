@@ -54,7 +54,7 @@ export async function searchApartments(query = '', { offset = 0, signal, timeout
   if (q.length > 80 || !integer(offset)) throw new ApartmentError('검색 조건을 확인해주세요.', 'invalid_input')
   const params = new URLSearchParams({ q, limit: '20', offset: String(offset) })
   const result = await getJson(`/apartments?${params}`, { signal, timeoutMs })
-  if (!result || result.region_code !== '43113' || result.catalog_version !== '20261102'
+  if (!result || result.region_code !== '43113' || result.catalog_version !== '20261102-reviewed'
       || result.source_snapshot_date !== '2026-10-31' || result.inventory_end_exclusive !== '2026-07-01'
       || result.physical_complex_identity_verified !== false || result.experimental_price_available !== false
       || !integer(result.total) || result.limit !== 20 || result.offset !== offset
@@ -64,6 +64,8 @@ export async function searchApartments(query = '', { offset = 0, signal, timeout
   for (const item of result.items) {
     if (!item || !ID.test(item.apartment_id) || ids.has(item.apartment_id)
         || typeof item.name !== 'string' || !item.name.trim()
+        || typeof item.display_name !== 'string' || !item.display_name.trim()
+        || !['not_individually_reviewed', 'selection_group_reviewed', 'selection_group_reviewed_year_unavailable'].includes(item.identity_review_status)
         || typeof item.dong_name !== 'string' || !item.dong_name.trim()
         || !/^43113\d{5}$/.test(item.dong_code) || item.selection_status !== 'selectable'
         || !integer(item.built_year) || item.built_year < 1900 || item.built_year > 2026) throw invalidResponse()
@@ -81,7 +83,7 @@ export async function getHistorySupport(apartmentId, day, options = {}) {
   const status = count >= 3 ? 'history_available' : count === 0 ? 'no_recent_history' : 'limited_history'
   const shiftedDay = (days) => new Date(Date.parse(`${day}T00:00:00Z`) - days * 86400000).toISOString().slice(0, 10)
   if (!result || result.apartment_id !== apartmentId || result.as_of_date !== day || result.region_code !== '43113'
-      || result.catalog_version !== '20261102' || result.mode !== 'historical_reference_only'
+      || result.catalog_version !== '20261102-reviewed' || result.mode !== 'historical_reference_only'
       || result.source_snapshot_date !== '2026-10-31' || !integer(count)
       || result.history_status !== status || result.same_complex_minimum_met !== (count >= 3)
       || result.reference_start_inclusive !== shiftedDay(365) || result.reference_end_exclusive !== shiftedDay(30)

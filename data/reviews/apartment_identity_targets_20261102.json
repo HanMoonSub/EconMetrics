@@ -1,0 +1,41 @@
+{
+  "scope": "Held public apartment-ID identity review only; no price matching or training.",
+  "targets": [
+    {
+      "id": "myeongseong_a",
+      "name": "명성 A동",
+      "aptSeqs": [
+        "43113-30"
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0168",
+      "ji": "0000"
+    },
+    {
+      "id": "myeongseong_b",
+      "name": "명성 B동",
+      "aptSeqs": [
+        "43113-401"
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0167",
+      "ji": "0003"
+    },
+    {
+      "id": "eoullim_2",
+      "name": "어울림 200번대 주거동",
+      "aptSeqs": [
+        "43113-417"
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3367",
+      "ji": "0000"
+    }
+  ]
+}

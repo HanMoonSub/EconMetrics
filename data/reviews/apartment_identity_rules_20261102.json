@@ -1,0 +1,116 @@
+{
+  "scope": "Resolve only the six original selection holds without merging public IDs, changing source years, or assigning management codes.",
+  "groups": [
+    {
+      "apartment_id": "43113-55",
+      "source": "shilla",
+      "target": "bongmyeong_1603",
+      "display_name": "신라 1·2·3동",
+      "approval_date": "19851115",
+      "expected_dongs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "expected_households": 180,
+      "allow_missing_approval_date": false
+    },
+    {
+      "apartment_id": "43113-115",
+      "source": "shilla",
+      "target": "bongmyeong_1603",
+      "display_name": "신라(임대) 5·6·7동",
+      "approval_date": "19910709",
+      "expected_dongs": [
+        "5",
+        "6",
+        "7"
+      ],
+      "expected_households": 97,
+      "allow_missing_approval_date": false
+    },
+    {
+      "apartment_id": "43113-30",
+      "source": "new",
+      "target": "myeongseong_a",
+      "display_name": "명성 A동",
+      "approval_date": "",
+      "expected_dongs": [
+        "A"
+      ],
+      "expected_households": 40,
+      "allow_missing_approval_date": true
+    },
+    {
+      "apartment_id": "43113-401",
+      "source": "new",
+      "target": "myeongseong_b",
+      "display_name": "명성 B동",
+      "approval_date": "",
+      "expected_dongs": [
+        "B"
+      ],
+      "expected_households": 60,
+      "allow_missing_approval_date": true
+    },
+    {
+      "apartment_id": "43113-416",
+      "source": "eoullim1",
+      "target": "p_43113_11400_0_3366_0000",
+      "display_name": "금호어울림1단지",
+      "approval_date": "20090227",
+      "expected_dongs": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112"
+      ],
+      "expected_households": 648,
+      "allow_missing_approval_date": false
+    },
+    {
+      "apartment_id": "43113-417",
+      "source": "new",
+      "target": "eoullim_2",
+      "display_name": "금호어울림2단지",
+      "approval_date": "20090227",
+      "expected_dongs": [
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208",
+        "209",
+        "210",
+        "211"
+      ],
+      "expected_households": 586,
+      "allow_missing_approval_date": false
+    }
+  ],
+  "sources": {
+    "shilla": {
+      "snapshot": "data/external/building_review_20261027",
+      "targets": "data/reviews/building_review_targets_20261027.json"
+    },
+    "eoullim1": {
+      "snapshot": "data/external/building_20261028",
+      "targets": "data/reviews/building_targets_20261028.json"
+    },
+    "new": {
+      "snapshot": "data/external/building_identity_20261102",
+      "targets": "data/reviews/apartment_identity_targets_20261102.json"
+    }
+  }
+}
