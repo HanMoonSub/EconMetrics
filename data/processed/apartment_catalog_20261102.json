@@ -1,0 +1,1722 @@
+{
+  "schema_version": 1,
+  "region_code": "43113",
+  "source_snapshot_date": "2026-10-31",
+  "inventory_end_exclusive": "2026-07-01",
+  "physical_complex_identity_verified": false,
+  "items": [
+    {
+      "apartment_id": "43113-1",
+      "name": "삼일무지개",
+      "dong_name": "운천동",
+      "dong_code": "4311310400",
+      "built_year": 1994,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-10",
+      "name": "한성",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 1988,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-100",
+      "name": "형석(992)",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-101",
+      "name": "삼성(167)",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-102",
+      "name": "아름다운나날영조1",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2003,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-103",
+      "name": "두진하트리움",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2003,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-105",
+      "name": "2단지주공",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2002,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-107",
+      "name": "현대(881-2)",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1985,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-108",
+      "name": "아름다운나날2차",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2004,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-11",
+      "name": "대림",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-113",
+      "name": "공영한솔빌리지",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-115",
+      "name": "신라(임대)",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1991,
+      "review_reasons": [
+        "shared_public_parcel"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-117",
+      "name": "극동주얼리",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1991,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-118",
+      "name": "효성아파트",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 1995,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-119",
+      "name": "송정",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2002,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-12",
+      "name": "대원",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-120",
+      "name": "옥산금정",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-121",
+      "name": "아트빌",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1998,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-13",
+      "name": "덕일한마음",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-14",
+      "name": "동부",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1998,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-15",
+      "name": "벽산",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-154",
+      "name": "봉명아이파크",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2005,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-16",
+      "name": "삼일원앙",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-17",
+      "name": "세원2차",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-18",
+      "name": "세원가경골",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-19",
+      "name": "신라",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-2",
+      "name": "세원",
+      "dong_name": "운천동",
+      "dong_code": "4311310400",
+      "built_year": 1986,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-20",
+      "name": "진로",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-21",
+      "name": "태암수정",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-22",
+      "name": "형석1",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-23",
+      "name": "형석2",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-24",
+      "name": "효성",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-25",
+      "name": "대원",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-26",
+      "name": "덕성",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1991,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-27",
+      "name": "덕성그린",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1996,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-28",
+      "name": "덕일",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1989,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-29",
+      "name": "두진하트리움",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-3",
+      "name": "일심",
+      "dong_name": "운천동",
+      "dong_code": "4311310400",
+      "built_year": 1984,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-30",
+      "name": "명성",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1988,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-31",
+      "name": "벽산",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-32",
+      "name": "삼보",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1987,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-33",
+      "name": "삼일",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-34",
+      "name": "성광아파트",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1982,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-35",
+      "name": "세원",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-36",
+      "name": "세원느티마을",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-37",
+      "name": "세원테마빌",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2001,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-38",
+      "name": "시영",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1991,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-388",
+      "name": "가경주공8단지",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2005,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-389",
+      "name": "가경주공7단지",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2005,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-39",
+      "name": "재원",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1994,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-390",
+      "name": "가경푸르지오",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2006,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-393",
+      "name": "(161-0)",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2002,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-394",
+      "name": "그린나래",
+      "dong_name": "오송읍 서평리",
+      "dong_code": "4311325030",
+      "built_year": 2006,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-395",
+      "name": "삼덕아파트",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 1998,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-396",
+      "name": "비하동계룡리슈빌",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2006,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-4",
+      "name": "진양",
+      "dong_name": "운천동",
+      "dong_code": "4311310400",
+      "built_year": 1986,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-400",
+      "name": "우림필유",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 2007,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-401",
+      "name": "명성",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1988,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-402",
+      "name": "청원쌍용예가2단지",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 2007,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-403",
+      "name": "청원쌍용예가1단지",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 2007,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-405",
+      "name": "대주피오레1차",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-407",
+      "name": "가로수마을선광로즈웰",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-408",
+      "name": "가로수마을호반베르디움",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-409",
+      "name": "가로수마을한라비발디",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-41",
+      "name": "청송",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1981,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-411",
+      "name": "가로수마을대원칸타빌",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-412",
+      "name": "가경이-편한세상",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-413",
+      "name": "대주피오레2차",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-414",
+      "name": "신성청원미소지움",
+      "dong_name": "강내면 탑연리",
+      "dong_code": "4311331031",
+      "built_year": 2008,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-416",
+      "name": "어울림",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2009,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-417",
+      "name": "어울림",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2009,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-42",
+      "name": "하복대삼일",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1998,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-420",
+      "name": "오송경남아너스빌",
+      "dong_name": "오송읍 만수리",
+      "dong_code": "4311325025",
+      "built_year": 2009,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-421",
+      "name": "신영지웰",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2009,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-422",
+      "name": "청주비하계룡리슈빌2차",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2009,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-426",
+      "name": "신영지웰시티1차",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2010,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-427",
+      "name": "오송호반베르디움",
+      "dong_name": "오송읍 연제리",
+      "dong_code": "4311325026",
+      "built_year": 2010,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-428",
+      "name": "오송상록롯데캐슬",
+      "dong_name": "오송읍 연제리",
+      "dong_code": "4311325026",
+      "built_year": 2010,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-429",
+      "name": "오송힐데스하임",
+      "dong_name": "오송읍 연제리",
+      "dong_code": "4311325026",
+      "built_year": 2010,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-43",
+      "name": "하복대현대1",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-430",
+      "name": "모아미래도",
+      "dong_name": "오송읍 연제리",
+      "dong_code": "4311325026",
+      "built_year": 2010,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-432",
+      "name": "오송대원칸타빌",
+      "dong_name": "오송읍 연제리",
+      "dong_code": "4311325026",
+      "built_year": 2011,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-44",
+      "name": "현대",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1986,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-45",
+      "name": "현대(908-2)",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1984,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-454",
+      "name": "주산휴네스트",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2013,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-455",
+      "name": "경성하늘샵",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2013,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-457",
+      "name": "(1028-0)",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2013,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-46",
+      "name": "현대2",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1999,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-461",
+      "name": "세솔타운",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2013,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-467",
+      "name": "미소랑",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2014,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-47",
+      "name": "형석(2442)",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-474",
+      "name": "두산위브지웰시티2차",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2015,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-476",
+      "name": "하이젠시티",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2015,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-48",
+      "name": "효성",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1985,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-481",
+      "name": "복대두진하트리움",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2015,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-482",
+      "name": "강서베리굿",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2015,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-484",
+      "name": "미소랑2차아파트",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2015,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-486",
+      "name": "운천동거성하모니",
+      "dong_name": "운천동",
+      "dong_code": "4311310400",
+      "built_year": 2016,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-487",
+      "name": "경도펠리스",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2016,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-49",
+      "name": "주은",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2002,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-493",
+      "name": "청주강서동광모닝스카이",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2016,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-496",
+      "name": "강서베리굿2차",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2016,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-497",
+      "name": "우양센트럴",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2016,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-499",
+      "name": "흥덕코오롱하늘채아파트",
+      "dong_name": "옥산면 가락리",
+      "dong_code": "4311332025",
+      "built_year": 2016,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-5",
+      "name": "형석",
+      "dong_name": "운천동",
+      "dong_code": "4311310400",
+      "built_year": 1987,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-50",
+      "name": "백봉",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-500",
+      "name": "포빌",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2017,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-503",
+      "name": "IJFOCUS",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2017,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-51",
+      "name": "삼정아파트",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1988,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-512",
+      "name": "강서베리굿3차",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2017,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-515",
+      "name": "신해블루지움",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2017,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-516",
+      "name": "청주비하1차대광로제비앙",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-517",
+      "name": "청주비하2차대광로제비앙",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-52",
+      "name": "삼정백조",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-521",
+      "name": "테크노폴리스우미린",
+      "dong_name": "송절동",
+      "dong_code": "4311313400",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-522",
+      "name": "강내두진하트리움",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-523",
+      "name": "청주복대2차두진하트리움아파트",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-524",
+      "name": "청주테크노폴리스우방아이유쉘1단지",
+      "dong_name": "송절동",
+      "dong_code": "4311313400",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-525",
+      "name": "청주테크노폴리스우방아이유쉘2단지",
+      "dong_name": "송절동",
+      "dong_code": "4311313400",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-526",
+      "name": "청주테크노폴리스푸르지오",
+      "dong_name": "송절동",
+      "dong_code": "4311313400",
+      "built_year": 2018,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-528",
+      "name": "청주가경IPARK1차",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2019,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-529",
+      "name": "청주리버파크자이",
+      "dong_name": "옥산면 가락리",
+      "dong_code": "4311332025",
+      "built_year": 2019,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-53",
+      "name": "삼정주택",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1987,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-530",
+      "name": "이랜드타운힐스싱글스위트청주",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2019,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-531",
+      "name": "서청주파크자이",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2019,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-532",
+      "name": "청주지웰시티푸르지오",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2019,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-533",
+      "name": "청주테크노폴리스지웰아파트",
+      "dong_name": "송절동",
+      "dong_code": "4311313400",
+      "built_year": 2020,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-534",
+      "name": "청주가경아이파크2단지",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2020,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-538",
+      "name": "오송역동아라이크텐",
+      "dong_name": "오송읍 봉산리",
+      "dong_code": "4311325031",
+      "built_year": 2020,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-539",
+      "name": "봉명베리굿",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2020,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-54",
+      "name": "세원",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-540",
+      "name": "가경자이",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2020,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-541",
+      "name": "나보나시티",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2021,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-542",
+      "name": "청주가경아이파크3단지",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2021,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-543",
+      "name": "청주가경아이파크4단지",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2022,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-544",
+      "name": "청주테크노폴리스신영지웰푸르지오",
+      "dong_name": "문암동",
+      "dong_code": "4311313300",
+      "built_year": 2022,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-548",
+      "name": "가경아이파크5단지",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2023,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-55",
+      "name": "신라",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1985,
+      "review_reasons": [
+        "shared_public_parcel"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-551",
+      "name": "리치먼드시티",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2023,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-552",
+      "name": "봉명베리굿2차",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2023,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-553",
+      "name": "오송역파라곤센트럴시티",
+      "dong_name": "오송읍 봉산리",
+      "dong_code": "4311325031",
+      "built_year": 2023,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-555",
+      "name": "HS포레",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2023,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-564",
+      "name": "청주SKVIEW자이",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 2024,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-565",
+      "name": "흥덕칸타빌더뉴",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 2024,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-57",
+      "name": "주공2",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1985,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-6",
+      "name": "두진하트리움",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-60",
+      "name": "봉명주연맨션",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-61",
+      "name": "초원",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-62",
+      "name": "푸른",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1994,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-63",
+      "name": "낙원",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 1989,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-64",
+      "name": "대림",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-65",
+      "name": "덕흥",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-66",
+      "name": "우림",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2001,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-67",
+      "name": "우정",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-68",
+      "name": "청도",
+      "dong_name": "강서동",
+      "dong_code": "4311311700",
+      "built_year": 2000,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-69",
+      "name": "미림",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-7",
+      "name": "삼성레미안",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-70",
+      "name": "삼일",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 1990,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-71",
+      "name": "송곡그린",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 2000,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-72",
+      "name": "재원",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 1991,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-73",
+      "name": "평화",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 1988,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-75",
+      "name": "효성2차",
+      "dong_name": "비하동",
+      "dong_code": "4311313800",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-76",
+      "name": "선광한빛",
+      "dong_name": "강내면 탑연리",
+      "dong_code": "4311331031",
+      "built_year": 1996,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-77",
+      "name": "주은반석",
+      "dong_name": "강내면 탑연리",
+      "dong_code": "4311331031",
+      "built_year": 2000,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-78",
+      "name": "서호이타운",
+      "dong_name": "강내면 황탄리",
+      "dong_code": "4311331029",
+      "built_year": 2001,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-79",
+      "name": "태암수정",
+      "dong_name": "강내면 월탄리",
+      "dong_code": "4311331030",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-8",
+      "name": "삼정백조",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 1995,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-80",
+      "name": "두진",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 1991,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-81",
+      "name": "월곡조합",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 1985,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-810",
+      "name": "더샵청주센트럴",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2025,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-812",
+      "name": "힐스테이트청주센트럴2차",
+      "dong_name": "가경동",
+      "dong_code": "4311311300",
+      "built_year": 2025,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-814",
+      "name": "오송역서한이다음노블리스",
+      "dong_name": "오송읍 봉산리",
+      "dong_code": "4311325031",
+      "built_year": 2025,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-82",
+      "name": "일송그린",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 1998,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-83",
+      "name": "진흥1",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 1988,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-84",
+      "name": "진흥2",
+      "dong_name": "강내면 월곡리",
+      "dong_code": "4311331034",
+      "built_year": 1989,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-86",
+      "name": "재원",
+      "dong_name": "오송읍 오송리",
+      "dong_code": "4311325028",
+      "built_year": 1996,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-87",
+      "name": "진흥",
+      "dong_name": "오송읍 오송리",
+      "dong_code": "4311325028",
+      "built_year": 1991,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-88",
+      "name": "삼진",
+      "dong_name": "오송읍 궁평리",
+      "dong_code": "4311325027",
+      "built_year": 1996,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-9",
+      "name": "주공",
+      "dong_name": "신봉동",
+      "dong_code": "4311310500",
+      "built_year": 1986,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-90",
+      "name": "삼부청솔",
+      "dong_name": "오송읍 봉산리",
+      "dong_code": "4311325031",
+      "built_year": 1996,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-91",
+      "name": "개나리",
+      "dong_name": "오송읍 정중리",
+      "dong_code": "4311325032",
+      "built_year": 1994,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-92",
+      "name": "금정2",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1997,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-93",
+      "name": "대신",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1993,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-94",
+      "name": "대창",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-95",
+      "name": "삼덕",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-96",
+      "name": "삼영",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1989,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-97",
+      "name": "한울1",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1992,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-98",
+      "name": "한울2",
+      "dong_name": "옥산면 오산리",
+      "dong_code": "4311332021",
+      "built_year": 1994,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    },
+    {
+      "apartment_id": "43113-99",
+      "name": "화인테크노빌",
+      "dong_name": "옥산면 가락리",
+      "dong_code": "4311332025",
+      "built_year": 2002,
+      "review_reasons": [],
+      "selection_status": "selectable"
+    }
+  ]
+}

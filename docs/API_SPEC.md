@@ -2,7 +2,7 @@
 
 대상은 청주시 흥덕구 아파트 매매다. 기존 기준 모델을 그대로 사용하며, 이 단계에는 단지·좌표·금리·시장 변수를 추가하지 않는다. 입력 세 개로 개별 단지의 실제 소재지를 확인하는 기능도 없다.
 
-단지·평가일·거래 이력 충분성을 사용하는 연구 후보의 후속 연동은 [별도 설계 문서](HISTORY_MODEL_API_PLAN.md)에 정리했다. 해당 기능은 아래 현재 API에 아직 구현하지 않았다.
+단지 목록과 과거 이력 수 조회는 아래 읽기 전용 API로 추가했다. 연구 후보의 단지별 가격 예측은 [별도 설계 문서](HISTORY_MODEL_API_PLAN.md)의 후속 작업이며, 현재 `/predict`에 연결하지 않았다.
 
 ## POST /predict
 
@@ -57,3 +57,25 @@
 - [실행·의존성·테스트 안내](../backend/README.md)
 
 구현 참고: [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/), [CORS](https://fastapi.tiangolo.com/tutorial/cors/), [Pydantic 자료형](https://docs.pydantic.dev/latest/api/standard_library_types/).
+
+## GET /apartments
+
+검증된 공개 실거래 ID 목록에서 선택 가능한 항목만 반환한다. `q`는 단지명·법정동명 검색(최대 80자), `limit`은 1~100(기본 20), `offset`은 0 이상(기본 0)이다. 같은 공개 지번을 공유하거나 화면의 이름·법정동·건축년도 조합이 중복되는 항목은 보류하며 검색 결과에서 제외한다.
+
+응답에는 `items`, `total`, `limit`, `offset`, `region_code`, `catalog_version`, `source_snapshot_date`, `inventory_end_exclusive`, `physical_complex_identity_verified`, `experimental_price_available`가 있다. 항목은 `apartment_id`, `name`, `dong_name`, `dong_code`, `built_year`, `selection_status`를 포함한다. 공개 지번·좌표·가격·원본 거래 행은 반환하지 않는다.
+
+현재 목록은 **2026-10-31 스냅샷에서 2024-01~2026-06 거래에 등장한 공개 ID**다. 189개 중 183개를 선택 가능 상태로 분류하고 6개를 보류했다. 흥덕구의 모든 현존 아파트 목록이나 물리 단지 단위의 별칭 검증 완료를 뜻하지 않는다. `physical_complex_identity_verified=false`, `experimental_price_available=false`를 명시한다.
+
+## GET /apartments/{apartment_id}/history-support
+
+필수 쿼리 `as_of_date=YYYY-MM-DD`로 해당 공개 ID의 참조 가능한 과거 거래 **행 수**를 조회한다. 지원 날짜는 **2026-05-01 이상, 2026-07-01 미만**이다. 현재 날짜·임의의 미래 날짜 조회는 지원하지 않는다.
+
+기존 마지막 개발 검증 구간과 맞추기 위해 참조 목록을 **계약일 2026-04-01 미만**인 개발 거래로 고정했다. 그 목록에서 대상일 `D-365일 이상, D-30일 미만`인 같은 ID의 행만 센다. 5~6월에 계약된 검증 거래는 참조 목록에 추가하지 않는다. 원본 중복 행을 독립 거래로 판별한 수가 아니다.
+
+응답의 `own_trade_rows`는 위 조건을 만족하는 행 수다. `history_status`는 0건이면 `no_recent_history`, 1~2건이면 `limited_history`, 3건 이상이면 `history_available`다. `same_complex_minimum_met`는 기존 3건 기준 충족 여부이며 정확도·서비스 적용 승인을 뜻하지 않는다.
+
+자료 버전·참조 기간은 `catalog_version`, `source_snapshot_date`, `reference_start_inclusive`, `reference_end_exclusive`, `reference_pool_end_exclusive`로 반환한다. `mode=historical_reference_only`, `historical_reporting_availability_verified=false`, `experimental_price_available=false`, `serving_approved=false`도 포함한다. 당시 실제 신고·정정 가용성은 미확인이므로 과거에 서비스할 수 있었던 입력을 완전히 복원한 것으로 보지 않는다.
+
+알 수 없는 ID는 404(`apartment_not_found`), 보류 ID는 409(`apartment_review_required`), 잘못되거나 지원하지 않는 날짜는 422(`invalid_input` 또는 `unsupported_reference_date`)다. 목록·참조 파일 누락, 해시·스키마 불일치는 503(`catalog_unavailable`)이다. 이 오류를 정상적인 거래 0건으로 반환하지 않는다. 파일은 서버 시작 시 검증하며 고친 뒤에는 재시작이 필요하다.
+
+목록 기능이 준비되지 않아도 기존 모델이 정상이면 `/health`와 `/predict`는 계속 작동한다. `/health`는 기존 가격 모델의 상태만 나타낸다. 이력 조회 응답에는 **가격, 다른 단지 단가, 예측구간, 신뢰확률이 없다.** 프론트의 단지 선택 화면은 아직 연결하지 않았다.

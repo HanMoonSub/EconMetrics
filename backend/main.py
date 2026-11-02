@@ -1,4 +1,4 @@
-"""Serve the existing three-feature model; never collect data or retrain here."""
+"""Serve the existing model and public historical inventory; never retrain here."""
 from contextlib import asynccontextmanager
 from datetime import date
 import json
@@ -12,12 +12,14 @@ import joblib
 import numpy as np
 import pandas as pd
 import sklearn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sklearn.ensemble import RandomForestRegressor
+
+from backend.apartment_catalog import ApartmentCatalog, CATALOG_FILE, MANIFEST_FILE, TRADES_FILE
 
 DIRECTORY = Path(__file__).resolve().parent
 FEATURES = ['area', 'floor', 'built_year']
@@ -102,7 +104,8 @@ def unavailable():
         'code': 'model_unavailable', 'message': '예측 모델을 사용할 수 없습니다. 잠시 후 다시 시도해주세요.'})
 
 
-def create_app(model_path=None, metadata_path=None, allowed_origins=None):
+def create_app(model_path=None, metadata_path=None, allowed_origins=None,
+               catalog_path=None, catalog_manifest_path=None, catalog_trades_path=None):
     # Factory arguments are developer/test configuration, never HTTP parameters.
     model_path = Path(model_path) if model_path is not None else DIRECTORY / 'model.pkl'
     metadata_path = Path(metadata_path) if metadata_path is not None else DIRECTORY / 'metadata.json'
@@ -110,16 +113,26 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None):
     @asynccontextmanager
     async def lifespan(application):
         application.state.predictor = None
+        application.state.apartment_catalog = None
         try:
             application.state.predictor = Predictor(model_path, metadata_path)
         except Exception as error:
             # Do not expose file paths, model contents, or arbitrary exception text.
             LOGGER.error('Model initialization failed (%s)', type(error).__name__)
+        try:
+            application.state.apartment_catalog = ApartmentCatalog(
+                catalog_path if catalog_path is not None else CATALOG_FILE,
+                catalog_manifest_path if catalog_manifest_path is not None else MANIFEST_FILE,
+                catalog_trades_path if catalog_trades_path is not None else TRADES_FILE)
+        except Exception as error:
+            LOGGER.error('Apartment inventory initialization failed (%s)', type(error).__name__)
         yield
         application.state.predictor = None
+        application.state.apartment_catalog = None
 
     application = FastAPI(title='EconMetrics prediction API', version='1.0.0', lifespan=lifespan)
     application.state.predictor = None
+    application.state.apartment_catalog = None
     application.add_middleware(CORSMiddleware, allow_origins=cors_origins(allowed_origins),
                                allow_credentials=False, allow_methods=['GET', 'POST'],
                                allow_headers=['Content-Type'])
@@ -129,7 +142,7 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None):
         # FastAPI's default errors include rejected input values. Return only
         # known field names so accidental credentials in extra fields are not echoed.
         fields = sorted({part for item in error.errors() for part in item.get('loc', [])
-                         if isinstance(part, str) and part in FEATURES})
+                         if isinstance(part, str) and part in FEATURES + ['q', 'limit', 'offset', 'as_of_date']})
         return JSONResponse(status_code=422, content={'detail': {
             'code': 'invalid_input', 'message': '입력 형식과 범위를 확인해주세요.', 'fields': fields}})
 
@@ -153,6 +166,34 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None):
             LOGGER.error('Model prediction failed (%s)', type(error).__name__)
             raise unavailable() from None
         return PredictionOutput(predicted_price=price)
+
+    def inventory():
+        result = application.state.apartment_catalog
+        if result is None:
+            raise HTTPException(status_code=503, detail={
+                'code': 'catalog_unavailable', 'message': '단지 자료를 확인할 수 없습니다.'})
+        return result
+
+    @application.get('/apartments')
+    def apartments(q: str = Query(default='', max_length=80),
+                   limit: int = Query(default=20, ge=1, le=100), offset: int = Query(default=0, ge=0)):
+        return inventory().search(q, limit, offset)
+
+    @application.get('/apartments/{apartment_id}/history-support')
+    def apartment_history_support(apartment_id: str, as_of_date: str = Query(pattern=r'^\d{4}-\d{2}-\d{2}$')):
+        catalog = inventory()
+        try:
+            day = date.fromisoformat(as_of_date)
+            return catalog.history_support(apartment_id, day)
+        except KeyError:
+            raise HTTPException(status_code=404, detail={
+                'code': 'apartment_not_found', 'message': '등록된 단지를 찾을 수 없습니다.'}) from None
+        except PermissionError:
+            raise HTTPException(status_code=409, detail={
+                'code': 'apartment_review_required', 'message': '단지 식별 정보 확인이 필요합니다.'}) from None
+        except ValueError:
+            raise HTTPException(status_code=422, detail={
+                'code': 'unsupported_reference_date', 'message': '지원하는 과거 조회일을 확인해주세요.'}) from None
 
     return application
 

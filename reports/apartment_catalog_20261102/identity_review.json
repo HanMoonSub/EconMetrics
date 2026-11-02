@@ -1,0 +1,71 @@
+{
+  "interpretation": "Conservative identity/display holds, not proven duplicate physical complexes.",
+  "held_items": [
+    {
+      "apartment_id": "43113-115",
+      "name": "신라(임대)",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1991,
+      "review_reasons": [
+        "shared_public_parcel"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-30",
+      "name": "명성",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1988,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-401",
+      "name": "명성",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 1988,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-416",
+      "name": "어울림",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2009,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-417",
+      "name": "어울림",
+      "dong_name": "복대동",
+      "dong_code": "4311311400",
+      "built_year": 2009,
+      "review_reasons": [
+        "ambiguous_display_label"
+      ],
+      "selection_status": "review_required"
+    },
+    {
+      "apartment_id": "43113-55",
+      "name": "신라",
+      "dong_name": "봉명동",
+      "dong_code": "4311311500",
+      "built_year": 1985,
+      "review_reasons": [
+        "shared_public_parcel"
+      ],
+      "selection_status": "review_required"
+    }
+  ]
+}
