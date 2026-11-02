@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import ApartmentLookup from './components/ApartmentLookup.jsx'
 import { PredictionError, predictPrice } from './api/predict.js'
 import { formatPriceManwon, validatePredictionInput } from './utils/prediction.js'
 import './App.css'
@@ -14,6 +15,14 @@ export default function App() {
   const isLoading = status === 'loading'
 
   useEffect(() => () => activeRequest.current?.abort(), [])
+
+  const clearPrediction = useCallback(() => {
+    activeRequest.current?.abort()
+    activeRequest.current = null
+    setResult(null)
+    setError('')
+    setStatus('idle')
+  }, [])
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -64,6 +73,11 @@ export default function App() {
         <p className="eyebrow">청주시 흥덕구 · 아파트 매매</p>
         <h1 id="prediction-title">아파트 매매가격 예측</h1>
         <p className="description">아파트 조건을 입력하고 예상 매매금액을 확인해보세요.</p>
+
+        <ApartmentLookup onContextChange={clearPrediction} />
+
+        <h2 className="prediction-heading">기본 조건으로 가격 예측</h2>
+        <p className="field-help">면적·층·건축년도만 사용하는 기존 모델입니다.</p>
 
         <form className="area-form" onSubmit={handleSubmit} noValidate aria-busy={isLoading}>
           <label htmlFor="area">전용면적 (㎡)</label>

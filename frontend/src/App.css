@@ -48,6 +48,30 @@
 .result .result-inputs { margin-top: 10px; color: #345d4a; line-height: 1.6; }
 .result .result-note { margin-top: 8px; color: #52635b; font-size: .8rem; line-height: 1.5; }
 .model-note { margin: 22px 0 0; font-size: .8rem; }
+.catalog-section { margin: 26px 0; padding: 24px 0; border-top: 1px solid #e1e9e4; border-bottom: 1px solid #e1e9e4; }
+.catalog-section h2, .prediction-heading { margin: 0; color: #174b3c; font-size: 1.15rem; line-height: 1.5; }
+.catalog-section label { display: block; margin: 18px 0 8px; font-weight: 600; }
+.catalog-section input, .catalog-section select {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px;
+  color: #1f2937; background: #fff; border: 1px solid #aebfb4; border-radius: 8px;
+}
+.search-row { display: flex; gap: 8px; align-items: stretch; }
+.search-row input { flex: 1; }
+.search-row button { flex: 0 0 auto; padding: 10px 14px; color: #fff; background: #174b3c; border: 0; border-radius: 8px; cursor: pointer; }
+.catalog-section button:disabled { opacity: .55; cursor: default; }
+.catalog-section input:focus-visible, .catalog-section select:focus-visible, .catalog-section button:focus-visible,
+.history-result summary:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; }
+.catalog-pagination { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; color: #52635b; font-size: .8rem; }
+.catalog-pagination div { display: flex; gap: 6px; }
+.secondary-button { min-height: 36px; padding: 6px 10px; border: 1px solid #aebfb4; border-radius: 6px; color: #174b3c; background: #fff; cursor: pointer; }
+.request-error p { margin: 0 0 10px; }
+.catalog-note { margin: 16px 0 0; color: #52635b; font-size: .8rem; line-height: 1.65; }
+.history-result { margin-top: 20px; padding: 16px; background: #f3f6f4; border: 1px solid #d9e5dd; border-radius: 8px; color: #345d4a; line-height: 1.65; }
+.history-result p { margin: 6px 0 0; }
+.history-result .history-name { margin-top: 0; font-weight: 600; }
+.history-count { font-size: 1.05rem; font-weight: 700; }
+.history-result details { margin-top: 12px; font-size: .8rem; }
+.history-result summary { cursor: pointer; }
 @media (max-width: 420px) {
   .app { padding: 20px 14px; }
   .card { padding: 24px 20px; }
