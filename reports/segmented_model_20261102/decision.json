@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-11-02T10:10:53.438730+09:00",
+  "decision": "retain_serving_model_and_select_split_residual_for_future_evaluation",
+  "research_candidate": "split_residual",
+  "selection_context": "Lowest development pooled MAE among the predeclared candidates passing relative checks; assess the ID-disjoint diagnostic too. No independent future confirmation.",
+  "development_rows_scored": 7200,
+  "development_mae_manwon": 1853.6234557709734,
+  "development_within_10_percent_rate": 0.8416666666666667,
+  "mae_reduction_against_prior_history_forest": 0.10607768384283722,
+  "all_nine_window_mae_improvement": true,
+  "unsupported_history_rows": 183,
+  "unsupported_history_within_10_percent_rate": 0.22950819672131148,
+  "identifier_disjoint_rows": 2511,
+  "identifier_disjoint_within_10_percent_rate": 0.36081242532855434,
+  "reserved_rows_reused_for_scoring_or_reference": 0,
+  "reserved_rows_excluded": 891,
+  "model_files_written": false,
+  "serving_model_replaced": false,
+  "restricted_inputs_read": false,
+  "synthetic_tests_passed": 13,
+  "actual_peer_queries_independently_checked": 72,
+  "next_focus": [
+    "Distinguish zero history from one/two prior records in development experiments.",
+    "Define supported-scope/API metadata before any experimental model integration.",
+    "Freeze settings before a genuinely new future evaluation period."
+  ]
+}

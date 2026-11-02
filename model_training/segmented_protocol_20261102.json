@@ -1,0 +1,111 @@
+{
+  "region_code": "43113",
+  "development_start": "2024-01-01",
+  "development_end_exclusive": "2026-07-01",
+  "reserved_end_exclusive": "2026-10-01",
+  "validation_windows": [
+    [
+      "2025-01-01",
+      "2025-03-01"
+    ],
+    [
+      "2025-03-01",
+      "2025-05-01"
+    ],
+    [
+      "2025-05-01",
+      "2025-07-01"
+    ],
+    [
+      "2025-07-01",
+      "2025-09-01"
+    ],
+    [
+      "2025-09-01",
+      "2025-11-01"
+    ],
+    [
+      "2025-11-01",
+      "2026-01-01"
+    ],
+    [
+      "2026-01-01",
+      "2026-03-01"
+    ],
+    [
+      "2026-03-01",
+      "2026-05-01"
+    ],
+    [
+      "2026-05-01",
+      "2026-07-01"
+    ]
+  ],
+  "training_gap_days": 30,
+  "history_features": {
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_complex_trades": 3,
+    "minimum_dong_trades": 5,
+    "minimum_region_trades": 20,
+    "lower_bound_inclusive": true,
+    "upper_bound_strict": true
+  },
+  "stress": {
+    "train_start": "2024-01-01",
+    "evaluation_start": "2026-01-01",
+    "evaluation_end_exclusive": "2026-07-01",
+    "training_gap_days": 30,
+    "groups": 5,
+    "assignment": "sha256(seed + separator + public aptSeq) modulo groups",
+    "seed": "heungdeok-complex-stress-20261031",
+    "group_key": "aptSeq",
+    "interpretation": "Development-only diagnostic on identifier-disjoint groups, not a new blind final test or proof of physical-complex identity."
+  },
+  "forest": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "advance_rule": {
+    "minimum_relative_mae_reduction": 0.05,
+    "require_lower_mae_in_every_window": true,
+    "require_no_lower_pooled_within_10_percent_rate": true
+  },
+  "name": "segmented_history_residual_and_other_complex_peers",
+  "peer_features": {
+    "area_tolerance_fraction": 0.2,
+    "built_year_tolerance": 10,
+    "minimum_road_rows": 5,
+    "minimum_similar_dong_rows": 10,
+    "minimum_broad_dong_rows": 5,
+    "minimum_region_rows": 20,
+    "minimum_other_complex_ids": 2
+  },
+  "minimum_warm_training_rows": 30,
+  "candidates": [
+    "history_forest",
+    "peer_ratio",
+    "residual_all",
+    "split_residual"
+  ],
+  "primary_comparator": "history_forest",
+  "reference_policy": "Only fold training rows, query date -365 days <= reference date < query date -30 days. All peer summaries exclude the query apartment identifier.",
+  "warm_policy": "Supported own-complex history: learn price / (query area * past own-complex median unit price).",
+  "cold_policy": "Fit all training rows using only other-complex peer features, physical inputs and dong. Learn price / peer anchor price; no own-complex history fields or raw road/complex ID in this model.",
+  "peer_anchor_policy": "Similar road peers, similar dong peers, broad dong peers, broad region peers; train-only global unit-price fallback if no supported anchor.",
+  "stress_reference_policy": "Remove held group from both model training and all own/peer reference histories.",
+  "interpretation": "Development-only comparison after earlier diagnostics; no reserved July-September scoring or feature references; no causal or deployment claim.",
+  "inputs_sha256": {
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/processed/trade_road_attributes_20261102.csv": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+    "reports/segmented_model_20261102/road_source_validation.json": "637db509513240f114c21c0174fdafc0a8cef77f794f320ca32d1a630b31629c",
+    "model_training/past_trade_protocol_20261101.json": "ffb520fc48bf1d2a80c0518e407099a657fc36c013206b95fa343224f40078b7"
+  },
+  "score_reserved_rows": false,
+  "use_reserved_rows_as_reference": false,
+  "write_per_trade_features_or_predictions": false,
+  "serialize_models": false,
+  "change_serving_model": false
+}
