@@ -1,0 +1,29 @@
+{
+  "policy_tests_passed": 12,
+  "policy_tests_failed": 0,
+  "hypothetical_request_checks": 378,
+  "independent_reference_count_mismatches": 0,
+  "candidate_prices_enabled": 0,
+  "future_training_eligible_source_rows": 11370,
+  "future_reference_source_rows": 11642,
+  "known_conflict_rows_excluded": 19,
+  "october_targets_read": false,
+  "models_fitted": false,
+  "predictions_computed": false,
+  "accuracy_evaluated": false,
+  "live_api_or_frontend_changed": false,
+  "restricted_inputs_read": false,
+  "automations_created": false,
+  "protected_artifacts_sha256": {
+    "backend/main.py": "4d478a0063fce2fbd4eb9fe977841c50984885bf100955b9710af37c0f4648c3",
+    "backend/apartment_catalog.py": "bb609a221eb34a9b5d53f366ed54ccbaabfc8f06dc26c1ef5f138ad03c2b358a",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "frontend/src/App.jsx": "d2b243cc298aa5cf62b783b81ab4a10c8fb920e954e6f5247aa7ec0fc38f3bb3",
+    "frontend/src/components/ApartmentLookup.jsx": "810dd9a7207f89e84702e20cce118698a3bed547acc99c1c66d354749bb3a80c",
+    "data/processed/apartment_catalog_reviewed_20261102.json": "1e3b37883fae3c7009c119b25edaaa5150ad8e6574014a9e9afb6cdaf8ca7996",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264"
+  },
+  "prior_development_metrics_reused_for_new_policy_performance": false
+}

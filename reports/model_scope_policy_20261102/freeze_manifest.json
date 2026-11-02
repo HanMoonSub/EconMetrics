@@ -1,0 +1,9 @@
+{
+  "policy_id": "final-evaluation-scope-20261102",
+  "policy_sha256": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+  "recorded_before_uninspected_targets": true,
+  "october_targets_read": false,
+  "source_eligible_training_rows": 11370,
+  "source_eligible_reference_rows": 11642,
+  "serving_activation_allowed": false
+}
