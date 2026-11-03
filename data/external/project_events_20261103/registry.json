@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "region_code": "43113",
+  "reviewed_on": "2026-11-03",
+  "sources": [
+    {
+      "source_id": "ctx_plan_20240216",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148925956",
+      "publisher": "대한민국 정책브리핑·과학기술정보통신부",
+      "published_on": "2024-02-16",
+      "date_text": "2024.02.16",
+      "markers": [
+        "CTX",
+        "최초제안서"
+      ],
+      "status": "candidate"
+    },
+    {
+      "source_id": "ctx_feasibility_20251104",
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148953949",
+      "publisher": "대한민국 정책브리핑·국토교통부",
+      "published_on": "2025-11-04",
+      "date_text": "2025.11.04",
+      "markers": [
+        "민자적격성",
+        "통과"
+      ],
+      "status": "candidate"
+    },
+    {
+      "source_id": "osong_review_20250512",
+      "url": "https://www.chungbuk.go.kr/www/selectBbsNttView.do?bbsNo=65&key=429&nttNo=308283&pageIndex=247&searchCnd=all&searchCtgry=&searchKrwd=",
+      "publisher": "충청북도",
+      "published_on": "2025-05-12",
+      "date_text": "2025-05-12",
+      "markers": [
+        "오송읍",
+        "심의"
+      ],
+      "status": "candidate"
+    },
+    {
+      "source_id": "osong_report_20250827",
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148948272",
+      "publisher": "대한민국 정책브리핑·국토교통부",
+      "published_on": "2025-08-27",
+      "date_text": "2025.08.27",
+      "markers": [
+        "산업단지계획",
+        "승인"
+      ],
+      "status": "candidate"
+    },
+    {
+      "source_id": "osong_notice_20250828",
+      "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=618070",
+      "publisher": "토지이음·국토교통부",
+      "published_on": "2025-08-28",
+      "date_text": "2025-08-28",
+      "markers": [
+        "제2025-456호",
+        "승인"
+      ],
+      "status": "candidate"
+    },
+    {
+      "source_id": "gagyeong_notice_20260313",
+      "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=633123",
+      "publisher": "토지이음·청주시",
+      "published_on": "2026-03-13",
+      "date_text": "2026-03-13",
+      "markers": [
+        "가경동",
+        "주택건설"
+      ],
+      "status": "candidate"
+    },
+    {
+      "source_id": "ctx_province_date_conflict",
+      "url": "https://www.chungbuk.go.kr/www/selectBbsNttView.do?bbsNo=65&key=429&nttNo=321802",
+      "publisher": "충청북도",
+      "published_on": "2025-11-04",
+      "date_text": "2025-11-04",
+      "markers": [
+        "2025년 11월 14일"
+      ],
+      "status": "held_date_conflict",
+      "reason": "표시 게시일은 11월4일이나 본문 사건일은 11월14일. 다른 공식 자료로 날짜를 확인하되 이 행을 자동 보정하지 않음."
+    },
+    {
+      "source_id": "rail_current_undated",
+      "url": "https://www.kr.or.kr/sub/info.do?m=05010302",
+      "publisher": "국가철도공단",
+      "published_on": null,
+      "date_text": null,
+      "markers": [
+        "천안",
+        "청주공항"
+      ],
+      "status": "held_no_publication_date",
+      "reason": "현재 사업현황 페이지의 과거 최초 공개일과 수정 이력이 미확인. 최신 상태를 과거에 적용하지 않음."
+    }
+  ],
+  "projects": [
+    {
+      "project_id": "ctx",
+      "name": "충청권 광역급행철도 CTX",
+      "scope_kind": "city_context",
+      "scope_name": "청주시",
+      "category": "transport",
+      "spatial_effect_verified": false
+    },
+    {
+      "project_id": "osong3",
+      "name": "오송 제3생명과학 국가산업단지",
+      "scope_kind": "admin_context",
+      "scope_name": "오송읍",
+      "category": "industrial",
+      "spatial_effect_verified": false
+    },
+    {
+      "project_id": "gagyeong_2026_132",
+      "name": "가경동 주거복합 주택건설 사업계획",
+      "scope_kind": "admin_context",
+      "scope_name": "가경동",
+      "category": "housing_supply",
+      "spatial_effect_verified": false
+    }
+  ],
+  "events": [
+    {
+      "event_id": "ctx_plan",
+      "project_id": "ctx",
+      "source_id": "ctx_plan_20240216",
+      "stage": "proposal_preparation",
+      "milestone_on": null,
+      "scope_source_ids": [
+        "ctx_plan_20240216"
+      ],
+      "fact_summary": "사업 제안 준비와 적격성조사 추진 계획이 공개됨. 착공·개통 사실이 아님."
+    },
+    {
+      "event_id": "ctx_feasibility",
+      "project_id": "ctx",
+      "source_id": "ctx_feasibility_20251104",
+      "stage": "feasibility_passed",
+      "milestone_on": "2025-11-04",
+      "scope_source_ids": [
+        "ctx_plan_20240216"
+      ],
+      "fact_summary": "민자적격성조사 통과 발표. 후속 공고·협상·설계와 착공은 별도 단계."
+    },
+    {
+      "event_id": "osong_committee",
+      "project_id": "osong3",
+      "source_id": "osong_review_20250512",
+      "stage": "committee_reviewed",
+      "milestone_on": null,
+      "scope_source_ids": [
+        "osong_review_20250512"
+      ],
+      "fact_summary": "계획 심의를 마쳤다는 발표. 공식 승인·고시 단계와 구분."
+    },
+    {
+      "event_id": "osong_approval_report",
+      "project_id": "osong3",
+      "source_id": "osong_report_20250827",
+      "stage": "approval_reported",
+      "milestone_on": null,
+      "scope_source_ids": [
+        "osong_review_20250512"
+      ],
+      "fact_summary": "산업단지계획 승인 관련 발표. 보도일과 다음 날 고시일을 별도로 보존."
+    },
+    {
+      "event_id": "osong_approval_notice",
+      "project_id": "osong3",
+      "source_id": "osong_notice_20250828",
+      "stage": "approval_notified",
+      "milestone_on": "2025-08-28",
+      "scope_source_ids": [
+        "osong_review_20250512"
+      ],
+      "fact_summary": "국토교통부 고시 제2025-456호의 계획 승인·지형도면 고시."
+    },
+    {
+      "event_id": "gagyeong_approval",
+      "project_id": "gagyeong_2026_132",
+      "source_id": "gagyeong_notice_20260313",
+      "stage": "approval_notified",
+      "milestone_on": "2026-03-13",
+      "scope_source_ids": [
+        "gagyeong_notice_20260313"
+      ],
+      "fact_summary": "청주시 고시 제2026-132호의 가경동 주거복합 주택건설 사업계획 승인."
+    }
+  ],
+  "timing_rule": "Use the day after the latest displayed publication date among event and geographic-context sources. Never use milestone date alone.",
+  "history_complete": false,
+  "price_direction_assigned": false,
+  "model_integration_status": "research_context_only"
+}
