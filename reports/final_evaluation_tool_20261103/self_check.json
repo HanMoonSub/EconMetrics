@@ -1,0 +1,12 @@
+{
+  "synthetic_fixtures_only": true,
+  "tests_run": 23,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "real_october_targets_read": false,
+  "credentials_or_network_used": false,
+  "model_training_performed": false,
+  "candidate_prices_enabled": false,
+  "final_evaluation_complete": false
+}

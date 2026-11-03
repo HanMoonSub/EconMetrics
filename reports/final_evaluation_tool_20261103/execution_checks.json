@@ -1,0 +1,20 @@
+{
+  "checked_on": "2026-11-03",
+  "actual_collection_cli_exit_code": 1,
+  "actual_evaluation_cli_exit_code": 1,
+  "blocked_before_collection_date": true,
+  "new_october_collection_folder_exists": false,
+  "target_access_receipt_exists": false,
+  "final_evaluation_result_exists": false,
+  "protected_hash_checks": {
+    "backend/model.pkl": true,
+    "backend/metadata.json": true,
+    "model_training/candidate_scope_policy_20261102.json": true,
+    "reports/model_scope_policy_20261102/freeze_manifest.json": true,
+    "outputs/frozen_candidate_20261103/candidate.joblib": true
+  },
+  "actual_october_targets_read": false,
+  "restricted_inputs_read": false,
+  "serving_model_changed": false,
+  "actual_final_evaluation_performed": false
+}

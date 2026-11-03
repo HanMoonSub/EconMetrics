@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-11-03",
+  "artifact_version": "split-residual-20261103-policy-20261102",
+  "operation": "readiness_only_no_target_access",
+  "protocol_sha256": "9869543456d370755d5e9aa616c8a06e3ab00ce06f302f12068f31d82dbe0b39",
+  "candidate_bundle_sha256": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+  "models_loadable": true,
+  "collection_not_before": "2026-11-30",
+  "real_collection_allowed_by_date": false,
+  "real_october_targets_collected_read_or_scored": false,
+  "target_access_receipt_created": false,
+  "candidate_prices_enabled": false,
+  "prior_access_receipt_present": false,
+  "uninspected_status_reset_by_preflight": false,
+  "external_target_access_history_verifiable": false
+}
