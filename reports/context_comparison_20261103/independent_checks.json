@@ -1,0 +1,13 @@
+{
+  "development_rows_checked": 10752,
+  "evaluation_rows_checked_per_candidate": 7189,
+  "rate_and_calendar_values_checked": 53760,
+  "max_absolute_feature_difference": 0.0,
+  "candidate_aggregate_and_screen_checks": 4,
+  "protocol_matches_pre_run_lock": true,
+  "protected_artifacts_unchanged": true,
+  "models_fitted_or_loaded_in_this_audit": false,
+  "reserved_target_values_parsed": false,
+  "restricted_inputs_read": false,
+  "validation_sha256": "1827460319ce62505f7048232dcf8b09a59ec591e9915b0735cc40924a899bd5"
+}

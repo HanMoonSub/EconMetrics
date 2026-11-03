@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-11-03T10:35:43.492905+09:00",
+  "protocol_sha256": "2e96502bc189235b9da4ba92e7a09daec19d0b491b66d2e18475f6ca06a64d32",
+  "purpose": "Settings and code recorded before this experiment fits or scores any model.",
+  "october_targets_read": false,
+  "serving_activation_allowed": false
+}
