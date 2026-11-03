@@ -72,8 +72,28 @@
 .history-count { font-size: 1.05rem; font-weight: 700; }
 .history-result details { margin-top: 12px; font-size: .8rem; }
 .history-result summary { cursor: pointer; }
+.input-review { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e1e9e4; }
+.input-review h2 { margin: 0; color: #174b3c; font-size: 1.15rem; }
+.input-review label { display: block; margin: 18px 0 8px; font-weight: 600; }
+.input-review input { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px;
+  color: #1f2937; background: #fff; border: 1px solid #aebfb4; border-radius: 8px; }
+.input-review button:disabled { opacity: .55; cursor: default; }
+.input-review input:focus-visible, .input-review button:focus-visible, .input-review summary:focus-visible {
+  outline: 3px solid #90baaa; outline-offset: 2px;
+}
+.review-selection { color: #345d4a; line-height: 1.6; font-size: .9rem; }
+.input-review-result { margin-top: 18px; padding: 16px; background: #f7f5ed; border: 1px solid #e6dfc9;
+  border-radius: 8px; color: #514a35; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
+.input-review-result p { margin: 8px 0 0; }
+.input-review-result .review-title { margin-top: 0; font-weight: 700; }
+.input-review-result ul { padding-left: 20px; margin: 8px 0; }
+.input-review-result details { margin-top: 12px; font-size: .8rem; }
+.input-review-result summary { cursor: pointer; }
 @media (max-width: 420px) {
   .app { padding: 20px 14px; }
   .card { padding: 24px 20px; }
   .field-grid { grid-template-columns: 1fr; gap: 0; }
+  .input-review .search-row { flex-wrap: wrap; }
+  .input-review .search-row input { flex-basis: 100%; }
+  .input-review .search-row button { width: 100%; min-height: 44px; }
 }

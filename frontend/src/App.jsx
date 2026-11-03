@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
+import ModelInputReview from './components/ModelInputReview.jsx'
 import { PredictionError, predictPrice } from './api/predict.js'
 import { formatPriceManwon, validatePredictionInput } from './utils/prediction.js'
 import './App.css'
@@ -10,6 +11,8 @@ export default function App() {
   const [status, setStatus] = useState('idle')
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
+  const [selectedApartment, setSelectedApartment] = useState(null)
+  const [contextVersion, setContextVersion] = useState(0)
   const activeRequest = useRef(null)
   const currentYear = new Date().getFullYear()
   const isLoading = status === 'loading'
@@ -17,6 +20,7 @@ export default function App() {
   useEffect(() => () => activeRequest.current?.abort(), [])
 
   const clearPrediction = useCallback(() => {
+    setContextVersion((previous) => previous + 1)
     activeRequest.current?.abort()
     activeRequest.current = null
     setResult(null)
@@ -74,7 +78,7 @@ export default function App() {
         <h1 id="prediction-title">아파트 매매가격 예측</h1>
         <p className="description">아파트 조건을 입력하고 예상 매매금액을 확인해보세요.</p>
 
-        <ApartmentLookup onContextChange={clearPrediction} />
+        <ApartmentLookup onContextChange={clearPrediction} onSelectionChange={setSelectedApartment} />
 
         <h2 className="prediction-heading">기본 조건으로 가격 예측</h2>
         <p className="field-help">면적·층·건축년도만 사용하는 기존 모델입니다.</p>
@@ -124,6 +128,8 @@ export default function App() {
           </section>
         )}
         <p className="model-note">흥덕구의 과거 실거래로 학습한 모델의 예상 가격이며, 실제 거래금액과 다를 수 있습니다.</p>
+        <ModelInputReview selected={selectedApartment} form={form} contextVersion={contextVersion}
+          onFieldErrors={setFieldErrors} onDateChange={clearPrediction} />
       </section>
     </main>
   )

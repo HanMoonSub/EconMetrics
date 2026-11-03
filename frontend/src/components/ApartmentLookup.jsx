@@ -9,7 +9,7 @@ const supportLabels = {
   history_available: '같은 단지 과거 거래 3건 이상을 참조합니다.',
 }
 
-export default function ApartmentLookup({ onContextChange }) {
+export default function ApartmentLookup({ onContextChange, onSelectionChange }) {
   const [query, setQuery] = useState('')
   const [list, setList] = useState(initialList)
   const [selectedId, setSelectedId] = useState('')
@@ -30,6 +30,7 @@ export default function ApartmentLookup({ onContextChange }) {
     listRequest.current?.abort()
     clearSupport()
     setSelectedId('')
+    onSelectionChange(null)
     const controller = new AbortController()
     listRequest.current = controller
     setList({ ...initialList, status: 'loading', query: search, offset })
@@ -44,7 +45,7 @@ export default function ApartmentLookup({ onContextChange }) {
     } finally {
       if (listRequest.current === controller) listRequest.current = null
     }
-  }, [clearSupport])
+  }, [clearSupport, onSelectionChange])
 
   useEffect(() => {
     loadPage('', 0)
@@ -86,7 +87,7 @@ export default function ApartmentLookup({ onContextChange }) {
           <input id="apartment-query" type="search" maxLength="80" value={query} placeholder="단지명이나 동 이름"
             onChange={(event) => {
               listRequest.current?.abort(); listRequest.current = null
-              clearSupport(); setSelectedId(''); setList(initialList); setQuery(event.target.value)
+              clearSupport(); setSelectedId(''); onSelectionChange(null); setList(initialList); setQuery(event.target.value)
             }} />
           <button type="submit" disabled={list.status === 'loading'}>검색</button>
         </div>
@@ -100,7 +101,10 @@ export default function ApartmentLookup({ onContextChange }) {
         ? <p className="request-status" role="status">조건에 맞는 단지가 없습니다. 다른 이름이나 동으로 검색해주세요.</p>
         : <>
           <label htmlFor="apartment-choice">단지 선택</label>
-          <select id="apartment-choice" value={selectedId} onChange={(event) => { clearSupport(); setSelectedId(event.target.value) }}>
+          <select id="apartment-choice" value={selectedId} onChange={(event) => {
+            clearSupport(); setSelectedId(event.target.value)
+            onSelectionChange(list.items.find((item) => item.apartment_id === event.target.value) || null)
+          }}>
             <option value="">단지를 선택해주세요</option>
             {list.items.map((item) => <option key={item.apartment_id} value={item.apartment_id}>
               {item.dong_name} · {item.display_name} · {item.built_year}년
@@ -144,7 +148,7 @@ export default function ApartmentLookup({ onContextChange }) {
           <p>위 기간 중 2026.04.01 이전 거래만 집계했습니다. 당시 신고·정정 상태까지 확인된 자료는 아닙니다.</p>
         </details>
       </section>}
-      <p className="catalog-note">선택한 단지는 거래 이력 조회에만 사용됩니다. 아래 가격 예측에는 아직 단지 정보가 반영되지 않습니다.</p>
+      <p className="catalog-note">선택한 단지는 거래 이력 조회와 입력 조건 검토에 사용됩니다. 기본 가격 예측에는 단지 정보가 반영되지 않습니다.</p>
     </section>
   )
 }
