@@ -53,4 +53,6 @@ python model_training/review_overfitting.py
 
 과적합 진단에서 학습과 이후 기간의 오차 차이가 확인됐다. 정책·범위와 최종 평가 전제는 유지하며 ‘과적합 해결’이나 ‘배포 준비 완료’로 표시하지 않는다. 학습 파일이 있다는 사실과 모델의 미래 성능이 검증됐다는 사실을 구분한다.
 
+후속 [복잡도 규제 비교](../reports/regularization_20261103/README.md)에서 깊이·최소 잎 표본을 제한한 두 후보는 검증 성능이 악화돼 채택하지 않았다. 이 저장본의 가중치와 설정은 변경하지 않았다. 날짜만 본 참조 나이 진단도 함께 기록했으며 실제 10월의 성능 개선이나 과적합 해소를 뜻하지 않는다.
+
 [학습 계획](../model_training/frozen_candidate_plan_20261103.json) · [실행·과적합 진단 결과](../reports/frozen_candidate_20261103/README.md) · [기존 범위 정책](MODEL_SCOPE_AND_UPDATES.md)
