@@ -1,0 +1,16 @@
+{
+  "independent_method": "SQLite GROUP BY on ordered full-field vectors; XML position lookup",
+  "raw_rows_grouped": 12260,
+  "previous_rows_grouped": 12258,
+  "group_ledger_positions_checked": 85,
+  "clean_flagged_rows_matched": 65,
+  "stable_previous_clean_group_multiplicities": 26,
+  "all_sql_counts_match": true,
+  "all_ledger_xml_positions_match": true,
+  "source_files_hash_checked": 176,
+  "protected_model_policy_hashes_match": true,
+  "actual_october_targets_read": false,
+  "models_fitted_or_scored": false,
+  "audit_implementation_sha256": "54c60ec9b39d1e595f5c3868f097aebf2b60479522673dc53737e6491c834e51",
+  "test_implementation_sha256": "16fcfa81bf7f78e7b53044466285c63dbe7009e30f7f149fad25c77f1fd005d5"
+}
