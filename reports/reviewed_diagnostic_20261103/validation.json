@@ -1,0 +1,957 @@
+{
+  "automatic_selection_or_activation": false,
+  "candidate_bundle_sha256": "291b94f2f539d6f94b81901bab031dffb640c17fe2785185ce6295dbf29179a5",
+  "candidate_retrained": false,
+  "completed_at": "2026-11-03T21:57:23.521077+09:00",
+  "diagnostic_id": "reviewed-september-retrospective-20261103-v1",
+  "final_evaluation_complete": false,
+  "historical_publication_times_proven": false,
+  "kind": "retrospective_previously_available_snapshot_diagnostic_not_final_evaluation",
+  "modes": {
+    "contract_lag": {
+      "all_admitted_rows_diagnostic_only": {
+        "reviewed_candidate": {
+          "mae_manwon": 1754.6212519499302,
+          "r2": 0.989549383559694,
+          "rmse_manwon": 2553.415765702065,
+          "rows": 270,
+          "within_10_percent_count": 223,
+          "within_10_percent_rate": 0.825925925925926
+        },
+        "same_training_baseline": {
+          "mae_manwon": 3859.877138772841,
+          "r2": 0.9046242704142805,
+          "rmse_manwon": 7713.820308491818,
+          "rows": 270,
+          "within_10_percent_count": 178,
+          "within_10_percent_rate": 0.6592592592592592
+        },
+        "serving_baseline": {
+          "mae_manwon": 3235.3058927907377,
+          "r2": 0.9421846529412939,
+          "rmse_manwon": 6005.81775894197,
+          "rows": 270,
+          "within_10_percent_count": 190,
+          "within_10_percent_rate": 0.7037037037037037
+        }
+      },
+      "distinct_supported_ids": 98,
+      "paired_supported_rows": {
+        "reviewed_candidate": {
+          "mae_manwon": 1754.6709814981273,
+          "r2": 0.9894501350012673,
+          "rmse_manwon": 2563.187933226726,
+          "rows": 265,
+          "within_10_percent_count": 221,
+          "within_10_percent_rate": 0.8339622641509434
+        },
+        "same_training_baseline": {
+          "mae_manwon": 3916.786308750858,
+          "r2": 0.9026892684994031,
+          "rmse_manwon": 7784.61909824322,
+          "rows": 265,
+          "within_10_percent_count": 174,
+          "within_10_percent_rate": 0.6566037735849056
+        },
+        "serving_baseline": {
+          "mae_manwon": 3281.0157397638463,
+          "r2": 0.9410243222407652,
+          "rmse_manwon": 6060.29086950417,
+          "rows": 265,
+          "within_10_percent_count": 186,
+          "within_10_percent_rate": 0.7018867924528301
+        }
+      },
+      "reference_trace": [
+        {
+          "latest_assumed_available_on": "2026-09-01",
+          "queries": 4,
+          "reference_rows": 11052
+        },
+        {
+          "latest_assumed_available_on": "2026-09-02",
+          "queries": 8,
+          "reference_rows": 11056
+        },
+        {
+          "latest_assumed_available_on": "2026-09-03",
+          "queries": 8,
+          "reference_rows": 11065
+        },
+        {
+          "latest_assumed_available_on": "2026-09-04",
+          "queries": 8,
+          "reference_rows": 11069
+        },
+        {
+          "latest_assumed_available_on": "2026-09-05",
+          "queries": 13,
+          "reference_rows": 11078
+        },
+        {
+          "latest_assumed_available_on": "2026-09-06",
+          "queries": 11,
+          "reference_rows": 11084
+        },
+        {
+          "latest_assumed_available_on": "2026-09-07",
+          "queries": 10,
+          "reference_rows": 11094
+        },
+        {
+          "latest_assumed_available_on": "2026-09-08",
+          "queries": 12,
+          "reference_rows": 11108
+        },
+        {
+          "latest_assumed_available_on": "2026-09-09",
+          "queries": 10,
+          "reference_rows": 11114
+        },
+        {
+          "latest_assumed_available_on": "2026-09-10",
+          "queries": 8,
+          "reference_rows": 11128
+        },
+        {
+          "latest_assumed_available_on": "2026-09-11",
+          "queries": 7,
+          "reference_rows": 11145
+        },
+        {
+          "latest_assumed_available_on": "2026-09-12",
+          "queries": 12,
+          "reference_rows": 11153
+        },
+        {
+          "latest_assumed_available_on": "2026-09-13",
+          "queries": 8,
+          "reference_rows": 11158
+        },
+        {
+          "latest_assumed_available_on": "2026-09-14",
+          "queries": 14,
+          "reference_rows": 11170
+        },
+        {
+          "latest_assumed_available_on": "2026-09-15",
+          "queries": 12,
+          "reference_rows": 11181
+        },
+        {
+          "latest_assumed_available_on": "2026-09-16",
+          "queries": 7,
+          "reference_rows": 11182
+        },
+        {
+          "latest_assumed_available_on": "2026-09-17",
+          "queries": 4,
+          "reference_rows": 11188
+        },
+        {
+          "latest_assumed_available_on": "2026-09-18",
+          "queries": 15,
+          "reference_rows": 11191
+        },
+        {
+          "latest_assumed_available_on": "2026-09-19",
+          "queries": 10,
+          "reference_rows": 11197
+        },
+        {
+          "latest_assumed_available_on": "2026-09-20",
+          "queries": 15,
+          "reference_rows": 11205
+        },
+        {
+          "latest_assumed_available_on": "2026-09-21",
+          "queries": 8,
+          "reference_rows": 11214
+        },
+        {
+          "latest_assumed_available_on": "2026-09-22",
+          "queries": 13,
+          "reference_rows": 11225
+        },
+        {
+          "latest_assumed_available_on": "2026-09-23",
+          "queries": 9,
+          "reference_rows": 11234
+        },
+        {
+          "latest_assumed_available_on": "2026-09-24",
+          "queries": 2,
+          "reference_rows": 11244
+        },
+        {
+          "latest_assumed_available_on": "2026-09-25",
+          "queries": 1,
+          "reference_rows": 11252
+        },
+        {
+          "latest_assumed_available_on": "2026-09-26",
+          "queries": 1,
+          "reference_rows": 11262
+        },
+        {
+          "latest_assumed_available_on": "2026-09-27",
+          "queries": 5,
+          "reference_rows": 11270
+        },
+        {
+          "latest_assumed_available_on": "2026-09-28",
+          "queries": 11,
+          "reference_rows": 11282
+        },
+        {
+          "latest_assumed_available_on": "2026-09-29",
+          "queries": 16,
+          "reference_rows": 11295
+        },
+        {
+          "latest_assumed_available_on": "2026-09-30",
+          "queries": 8,
+          "reference_rows": 11299
+        }
+      ],
+      "relative_supported_mae_reduction": {
+        "same_training_baseline": 0.5520125829745031,
+        "serving_baseline": 0.4652049485064582
+      },
+      "rows": 270,
+      "segments": {
+        "area_60_to_85": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1837.7244862811299,
+              "r2": 0.9797509140143874,
+              "rmse_manwon": 2486.514710888824,
+              "rows": 122,
+              "within_10_percent_count": 105,
+              "within_10_percent_rate": 0.860655737704918
+            },
+            "same_training_baseline": {
+              "mae_manwon": 3488.058335118642,
+              "r2": 0.9133052293272989,
+              "rmse_manwon": 5144.992804975206,
+              "rows": 122,
+              "within_10_percent_count": 83,
+              "within_10_percent_rate": 0.680327868852459
+            },
+            "serving_baseline": {
+              "mae_manwon": 2950.182912627634,
+              "r2": 0.9386735196650094,
+              "rmse_manwon": 4327.253529473946,
+              "rows": 122,
+              "within_10_percent_count": 93,
+              "within_10_percent_rate": 0.7622950819672131
+            }
+          },
+          "rows": 122
+        },
+        "area_over_85": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 3605.533637154745,
+              "r2": 0.9811000479707362,
+              "rmse_manwon": 4653.191759886903,
+              "rows": 37,
+              "within_10_percent_count": 30,
+              "within_10_percent_rate": 0.8108108108108109
+            },
+            "same_training_baseline": {
+              "mae_manwon": 12010.857683206968,
+              "r2": 0.7129814172765574,
+              "rmse_manwon": 18133.24824951706,
+              "rows": 37,
+              "within_10_percent_count": 17,
+              "within_10_percent_rate": 0.4594594594594595
+            },
+            "serving_baseline": {
+              "mae_manwon": 9653.904688956027,
+              "r2": 0.8361458148829682,
+              "rmse_manwon": 13700.908585432342,
+              "rows": 37,
+              "within_10_percent_count": 17,
+              "within_10_percent_rate": 0.4594594594594595
+            }
+          },
+          "rows": 37
+        },
+        "area_up_to_60": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1046.3117668960158,
+              "r2": 0.9890041159807833,
+              "rmse_manwon": 1358.8360757536714,
+              "rows": 111,
+              "within_10_percent_count": 88,
+              "within_10_percent_rate": 0.7927927927927928
+            },
+            "same_training_baseline": {
+              "mae_manwon": 1551.5493360858993,
+              "r2": 0.9640425953740165,
+              "rmse_manwon": 2457.231996758909,
+              "rows": 111,
+              "within_10_percent_count": 78,
+              "within_10_percent_rate": 0.7027027027027027
+            },
+            "serving_baseline": {
+              "mae_manwon": 1409.151371365358,
+              "r2": 0.9726950266634351,
+              "rmse_manwon": 2141.277095996722,
+              "rows": 111,
+              "within_10_percent_count": 80,
+              "within_10_percent_rate": 0.7207207207207207
+            }
+          },
+          "rows": 111
+        },
+        "own_0": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1693.253076251812,
+              "r2": -2.0256489033025527,
+              "rmse_manwon": 1878.809122960511,
+              "rows": 3,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.3333333333333333
+            },
+            "same_training_baseline": {
+              "mae_manwon": 621.6760780993936,
+              "r2": 0.6441888244327524,
+              "rmse_manwon": 644.2926649914532,
+              "rows": 3,
+              "within_10_percent_count": 3,
+              "within_10_percent_rate": 1.0
+            },
+            "serving_baseline": {
+              "mae_manwon": 381.10967260017424,
+              "r2": 0.8227250482968941,
+              "rmse_manwon": 454.77552373336556,
+              "rows": 3,
+              "within_10_percent_count": 3,
+              "within_10_percent_rate": 1.0
+            }
+          },
+          "rows": 3
+        },
+        "own_1": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1840.0843503610326,
+              "r2": 0.585334558685725,
+              "rmse_manwon": 2092.821952264939,
+              "rows": 2,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.5
+            },
+            "same_training_baseline": {
+              "mae_manwon": 1176.7137076957147,
+              "r2": 0.7399749069603387,
+              "rmse_manwon": 1657.261308675075,
+              "rows": 2,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.5
+            },
+            "serving_baseline": {
+              "mae_manwon": 1460.0454991396646,
+              "r2": 0.7372791454037959,
+              "rmse_manwon": 1665.8298312469992,
+              "rows": 2,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.5
+            }
+          },
+          "rows": 2
+        },
+        "own_2": {
+          "metrics": null,
+          "rows": 0
+        },
+        "own_3_or_more": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1754.6709814981273,
+              "r2": 0.9894501350012673,
+              "rmse_manwon": 2563.187933226726,
+              "rows": 265,
+              "within_10_percent_count": 221,
+              "within_10_percent_rate": 0.8339622641509434
+            },
+            "same_training_baseline": {
+              "mae_manwon": 3916.786308750858,
+              "r2": 0.9026892684994031,
+              "rmse_manwon": 7784.61909824322,
+              "rows": 265,
+              "within_10_percent_count": 174,
+              "within_10_percent_rate": 0.6566037735849056
+            },
+            "serving_baseline": {
+              "mae_manwon": 3281.0157397638463,
+              "r2": 0.9410243222407652,
+              "rmse_manwon": 6060.29086950417,
+              "rows": 265,
+              "within_10_percent_count": 186,
+              "within_10_percent_rate": 0.7018867924528301
+            }
+          },
+          "rows": 265
+        }
+      },
+      "supported_fraction": 0.9814814814814815,
+      "supported_rows": 265,
+      "unsupported_rows": 5
+    },
+    "monthly_mature": {
+      "all_admitted_rows_diagnostic_only": {
+        "reviewed_candidate": {
+          "mae_manwon": 1799.5854564984747,
+          "r2": 0.9894671700741362,
+          "rmse_manwon": 2563.4397659413908,
+          "rows": 270,
+          "within_10_percent_count": 219,
+          "within_10_percent_rate": 0.8111111111111111
+        },
+        "same_training_baseline": {
+          "mae_manwon": 3859.877138772841,
+          "r2": 0.9046242704142805,
+          "rmse_manwon": 7713.820308491818,
+          "rows": 270,
+          "within_10_percent_count": 178,
+          "within_10_percent_rate": 0.6592592592592592
+        },
+        "serving_baseline": {
+          "mae_manwon": 3235.3058927907377,
+          "r2": 0.9421846529412939,
+          "rmse_manwon": 6005.81775894197,
+          "rows": 270,
+          "within_10_percent_count": 190,
+          "within_10_percent_rate": 0.7037037037037037
+        }
+      },
+      "distinct_supported_ids": 98,
+      "paired_supported_rows": {
+        "reviewed_candidate": {
+          "mae_manwon": 1798.3713734407233,
+          "r2": 0.9893876627757809,
+          "rmse_manwon": 2570.765835868636,
+          "rows": 265,
+          "within_10_percent_count": 217,
+          "within_10_percent_rate": 0.8188679245283019
+        },
+        "same_training_baseline": {
+          "mae_manwon": 3916.786308750858,
+          "r2": 0.9026892684994031,
+          "rmse_manwon": 7784.61909824322,
+          "rows": 265,
+          "within_10_percent_count": 174,
+          "within_10_percent_rate": 0.6566037735849056
+        },
+        "serving_baseline": {
+          "mae_manwon": 3281.0157397638463,
+          "r2": 0.9410243222407652,
+          "rmse_manwon": 6060.29086950417,
+          "rows": 265,
+          "within_10_percent_count": 186,
+          "within_10_percent_rate": 0.7018867924528301
+        }
+      },
+      "reference_trace": [
+        {
+          "latest_assumed_available_on": "2026-08-31",
+          "queries": 270,
+          "reference_rows": 11040
+        }
+      ],
+      "relative_supported_mae_reduction": {
+        "same_training_baseline": 0.5408553769137688,
+        "serving_baseline": 0.4518857829160665
+      },
+      "rows": 270,
+      "segments": {
+        "area_60_to_85": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1861.2061501328876,
+              "r2": 0.9798041008328779,
+              "rmse_manwon": 2483.246988985218,
+              "rows": 122,
+              "within_10_percent_count": 106,
+              "within_10_percent_rate": 0.8688524590163934
+            },
+            "same_training_baseline": {
+              "mae_manwon": 3488.058335118642,
+              "r2": 0.9133052293272989,
+              "rmse_manwon": 5144.992804975206,
+              "rows": 122,
+              "within_10_percent_count": 83,
+              "within_10_percent_rate": 0.680327868852459
+            },
+            "serving_baseline": {
+              "mae_manwon": 2950.182912627634,
+              "r2": 0.9386735196650094,
+              "rmse_manwon": 4327.253529473946,
+              "rows": 122,
+              "within_10_percent_count": 93,
+              "within_10_percent_rate": 0.7622950819672131
+            }
+          },
+          "rows": 122
+        },
+        "area_over_85": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 3640.1805040790255,
+              "r2": 0.981617931710232,
+              "rmse_manwon": 4588.997139747388,
+              "rows": 37,
+              "within_10_percent_count": 29,
+              "within_10_percent_rate": 0.7837837837837838
+            },
+            "same_training_baseline": {
+              "mae_manwon": 12010.857683206968,
+              "r2": 0.7129814172765574,
+              "rmse_manwon": 18133.24824951706,
+              "rows": 37,
+              "within_10_percent_count": 17,
+              "within_10_percent_rate": 0.4594594594594595
+            },
+            "serving_baseline": {
+              "mae_manwon": 9653.904688956027,
+              "r2": 0.8361458148829682,
+              "rmse_manwon": 13700.908585432342,
+              "rows": 37,
+              "within_10_percent_count": 17,
+              "within_10_percent_rate": 0.4594594594594595
+            }
+          },
+          "rows": 37
+        },
+        "area_up_to_60": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1118.3265251121798,
+              "r2": 0.9869770973766042,
+              "rmse_manwon": 1478.7879050542024,
+              "rows": 111,
+              "within_10_percent_count": 84,
+              "within_10_percent_rate": 0.7567567567567568
+            },
+            "same_training_baseline": {
+              "mae_manwon": 1551.5493360858993,
+              "r2": 0.9640425953740165,
+              "rmse_manwon": 2457.231996758909,
+              "rows": 111,
+              "within_10_percent_count": 78,
+              "within_10_percent_rate": 0.7027027027027027
+            },
+            "serving_baseline": {
+              "mae_manwon": 1409.151371365358,
+              "r2": 0.9726950266634351,
+              "rmse_manwon": 2141.277095996722,
+              "rows": 111,
+              "within_10_percent_count": 80,
+              "within_10_percent_rate": 0.7207207207207207
+            }
+          },
+          "rows": 111
+        },
+        "own_0": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1683.6890698903906,
+              "r2": -1.9839065177105581,
+              "rmse_manwon": 1865.803920743634,
+              "rows": 3,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.3333333333333333
+            },
+            "same_training_baseline": {
+              "mae_manwon": 621.6760780993936,
+              "r2": 0.6441888244327524,
+              "rmse_manwon": 644.2926649914532,
+              "rows": 3,
+              "within_10_percent_count": 3,
+              "within_10_percent_rate": 1.0
+            },
+            "serving_baseline": {
+              "mae_manwon": 381.10967260017424,
+              "r2": 0.8227250482968941,
+              "rmse_manwon": 454.77552373336556,
+              "rows": 3,
+              "within_10_percent_count": 3,
+              "within_10_percent_rate": 1.0
+            }
+          },
+          "rows": 3
+        },
+        "own_1": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 2134.2960415626776,
+              "r2": 0.4108944945686591,
+              "rmse_manwon": 2494.4792845639226,
+              "rows": 2,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.5
+            },
+            "same_training_baseline": {
+              "mae_manwon": 1176.7137076957147,
+              "r2": 0.7399749069603387,
+              "rmse_manwon": 1657.261308675075,
+              "rows": 2,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.5
+            },
+            "serving_baseline": {
+              "mae_manwon": 1460.0454991396646,
+              "r2": 0.7372791454037959,
+              "rmse_manwon": 1665.8298312469992,
+              "rows": 2,
+              "within_10_percent_count": 1,
+              "within_10_percent_rate": 0.5
+            }
+          },
+          "rows": 2
+        },
+        "own_2": {
+          "metrics": null,
+          "rows": 0
+        },
+        "own_3_or_more": {
+          "metrics": {
+            "reviewed_candidate": {
+              "mae_manwon": 1798.3713734407233,
+              "r2": 0.9893876627757809,
+              "rmse_manwon": 2570.765835868636,
+              "rows": 265,
+              "within_10_percent_count": 217,
+              "within_10_percent_rate": 0.8188679245283019
+            },
+            "same_training_baseline": {
+              "mae_manwon": 3916.786308750858,
+              "r2": 0.9026892684994031,
+              "rmse_manwon": 7784.61909824322,
+              "rows": 265,
+              "within_10_percent_count": 174,
+              "within_10_percent_rate": 0.6566037735849056
+            },
+            "serving_baseline": {
+              "mae_manwon": 3281.0157397638463,
+              "r2": 0.9410243222407652,
+              "rmse_manwon": 6060.29086950417,
+              "rows": 265,
+              "within_10_percent_count": 186,
+              "within_10_percent_rate": 0.7018867924528301
+            }
+          },
+          "rows": 265
+        }
+      },
+      "supported_fraction": 0.9814814814814815,
+      "supported_rows": 265,
+      "unsupported_rows": 5
+    }
+  },
+  "no_historical_live_forecast_claim": true,
+  "october_targets_read": false,
+  "plan_sha256": "8092cf133c5d505d716542c9bc263f7cdc08dba2ef458844797071c665a2b389",
+  "protected_files_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "model_training/reviewed_evaluation_protocol_20261103.json": "fc40ab41f835cfd0437194d52de631c5a12147b885d035e8ae309b82ebee8af9",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "outputs/reviewed_candidate_20261103/COMMITTED.json": "d6b9acc9b0e1b82a1a111e74a17e0c297141cb2af91ecaf13695a0a48bd606cd",
+    "outputs/reviewed_candidate_20261103/candidate.joblib": "291b94f2f539d6f94b81901bab031dffb640c17fe2785185ce6295dbf29179a5",
+    "outputs/reviewed_candidate_20261103/metadata.json": "b427f35aebf2caeda5e46a2282d11f130f70615943959bd426ab16c0218ec97c",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "reports/reviewed_evaluation_20261103/preflight.json": "33e17cf867ff750134539561328988ae00c43b77a18cee26523d81c566fb9f45",
+    "reports/reviewed_evaluation_20261103/protocol_lock.json": "16633a5a04014c209f2522c5204a40d3030ccb9c8a1e8e5e396149d8b004526f",
+    "reports/reviewed_evaluation_20261103/validation.json": "c871b4cadb641e6c2bac3784ed4b0f2ec5b3b1e7813c56c5854245ba2721988f"
+  },
+  "quarantined_identical_flag_rows": 2,
+  "reference_rows_used": 11308,
+  "same_training_baseline_fitted_in_memory_only": true,
+  "scope": "Price-free retrospective feature calculation; all-admitted cold-route results are diagnostic only, not serving scope.",
+  "september_admitted_rows": 270,
+  "september_clean_rows": 272,
+  "september_quarantined_rows": 2,
+  "september_rows_used_as_feature_references": 0,
+  "serving_enabled": false,
+  "training_in_sample_diagnostic": {
+    "all_admitted_rows_diagnostic_only": {
+      "reviewed_candidate": {
+        "mae_manwon": 995.2510623603721,
+        "r2": 0.9937541057304604,
+        "rmse_manwon": 1879.864237012026,
+        "rows": 11308,
+        "within_10_percent_count": 10456,
+        "within_10_percent_rate": 0.9246551114255395
+      },
+      "same_training_baseline": {
+        "mae_manwon": 1931.8226546333806,
+        "r2": 0.9733460221185382,
+        "rmse_manwon": 3883.382670189711,
+        "rows": 11308,
+        "within_10_percent_count": 9566,
+        "within_10_percent_rate": 0.8459497700742837
+      },
+      "serving_baseline": {
+        "mae_manwon": 2872.2648987404555,
+        "r2": 0.9541438898203641,
+        "rmse_manwon": 5093.634493161796,
+        "rows": 11308,
+        "within_10_percent_count": 7884,
+        "within_10_percent_rate": 0.6972055182171913
+      }
+    },
+    "distinct_supported_ids": 169,
+    "paired_supported_rows": {
+      "reviewed_candidate": {
+        "mae_manwon": 945.9851000140185,
+        "r2": 0.9944683984065927,
+        "rmse_manwon": 1784.77707407308,
+        "rows": 10349,
+        "within_10_percent_count": 9785,
+        "within_10_percent_rate": 0.9455019808677166
+      },
+      "same_training_baseline": {
+        "mae_manwon": 1968.3627870227713,
+        "r2": 0.9727531570804806,
+        "rmse_manwon": 3961.1074756781422,
+        "rows": 10349,
+        "within_10_percent_count": 8854,
+        "within_10_percent_rate": 0.8555415982220504
+      },
+      "serving_baseline": {
+        "mae_manwon": 2897.5242770629548,
+        "r2": 0.9542143567112533,
+        "rmse_manwon": 5134.795978075149,
+        "rows": 10349,
+        "within_10_percent_count": 7342,
+        "within_10_percent_rate": 0.7094405256546527
+      }
+    },
+    "relative_supported_mae_reduction": {
+      "same_training_baseline": 0.5194051085242983,
+      "serving_baseline": 0.673519525788786
+    },
+    "rows": 11308,
+    "segments": {
+      "area_60_to_85": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 1010.5224402625192,
+            "r2": 0.9895602708080502,
+            "rmse_manwon": 1641.7756917358906,
+            "rows": 5102,
+            "within_10_percent_count": 4893,
+            "within_10_percent_rate": 0.9590356722853783
+          },
+          "same_training_baseline": {
+            "mae_manwon": 2111.1532054890376,
+            "r2": 0.9537625711054926,
+            "rmse_manwon": 3455.143130067196,
+            "rows": 5102,
+            "within_10_percent_count": 4510,
+            "within_10_percent_rate": 0.8839670717365739
+          },
+          "serving_baseline": {
+            "mae_manwon": 3314.1547003391083,
+            "r2": 0.9083502820180877,
+            "rmse_manwon": 4864.461506306248,
+            "rows": 5102,
+            "within_10_percent_count": 3559,
+            "within_10_percent_rate": 0.6975695805566444
+          }
+        },
+        "rows": 5102
+      },
+      "area_over_85": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 2413.9662969959318,
+            "r2": 0.9837650534574633,
+            "rmse_manwon": 3988.1629020526534,
+            "rows": 1433,
+            "within_10_percent_count": 1339,
+            "within_10_percent_rate": 0.9344033496161898
+          },
+          "same_training_baseline": {
+            "mae_manwon": 5048.2747414446285,
+            "r2": 0.9270505220072162,
+            "rmse_manwon": 8453.928144663721,
+            "rows": 1433,
+            "within_10_percent_count": 1082,
+            "within_10_percent_rate": 0.755059316120028
+          },
+          "serving_baseline": {
+            "mae_manwon": 7205.213696133655,
+            "r2": 0.8860168998878932,
+            "rmse_manwon": 10567.388892210756,
+            "rows": 1433,
+            "within_10_percent_count": 858,
+            "within_10_percent_rate": 0.5987438939288207
+          }
+        },
+        "rows": 1433
+      },
+      "area_up_to_60": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 552.9855058362759,
+            "r2": 0.9933717736815846,
+            "rmse_manwon": 846.066807776337,
+            "rows": 4773,
+            "within_10_percent_count": 4224,
+            "within_10_percent_rate": 0.884978001257071
+          },
+          "same_training_baseline": {
+            "mae_manwon": 804.4771044833536,
+            "r2": 0.9860138692399102,
+            "rmse_manwon": 1229.0082132221328,
+            "rows": 4773,
+            "within_10_percent_count": 3974,
+            "within_10_percent_rate": 0.8326000419023675
+          },
+          "serving_baseline": {
+            "mae_manwon": 1099.0326769887733,
+            "r2": 0.9754862846300459,
+            "rmse_manwon": 1627.0862037439738,
+            "rows": 4773,
+            "within_10_percent_count": 3467,
+            "within_10_percent_rate": 0.7263775403310287
+          }
+        },
+        "rows": 4773
+      },
+      "own_0": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 1873.2881733463964,
+            "r2": 0.9690324576489207,
+            "rmse_manwon": 3192.355294804982,
+            "rows": 466,
+            "within_10_percent_count": 313,
+            "within_10_percent_rate": 0.6716738197424893
+          },
+          "same_training_baseline": {
+            "mae_manwon": 1806.8251461633163,
+            "r2": 0.9621992221681006,
+            "rmse_manwon": 3527.022405348819,
+            "rows": 466,
+            "within_10_percent_count": 355,
+            "within_10_percent_rate": 0.7618025751072961
+          },
+          "serving_baseline": {
+            "mae_manwon": 3063.0416761244537,
+            "r2": 0.909504149149077,
+            "rmse_manwon": 5457.229072838043,
+            "rows": 466,
+            "within_10_percent_count": 277,
+            "within_10_percent_rate": 0.5944206008583691
+          }
+        },
+        "rows": 466
+      },
+      "own_1": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 1485.1209763594827,
+            "r2": 0.9747089781625673,
+            "rmse_manwon": 2640.013565191227,
+            "rows": 266,
+            "within_10_percent_count": 173,
+            "within_10_percent_rate": 0.650375939849624
+          },
+          "same_training_baseline": {
+            "mae_manwon": 1551.2661806942906,
+            "r2": 0.9748304952073548,
+            "rmse_manwon": 2633.6636255524536,
+            "rows": 266,
+            "within_10_percent_count": 178,
+            "within_10_percent_rate": 0.6691729323308271
+          },
+          "serving_baseline": {
+            "mae_manwon": 2403.256196044588,
+            "r2": 0.9370137989194914,
+            "rmse_manwon": 4166.253368281063,
+            "rows": 266,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.5112781954887218
+          }
+        },
+        "rows": 266
+      },
+      "own_2": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 864.7786107267298,
+            "r2": 0.9933841309840444,
+            "rmse_manwon": 1314.466904498579,
+            "rows": 227,
+            "within_10_percent_count": 185,
+            "within_10_percent_rate": 0.8149779735682819
+          },
+          "same_training_baseline": {
+            "mae_manwon": 968.4879890696989,
+            "r2": 0.9913899768510046,
+            "rmse_manwon": 1499.5410751801435,
+            "rows": 227,
+            "within_10_percent_count": 179,
+            "within_10_percent_rate": 0.788546255506608
+          },
+          "serving_baseline": {
+            "mae_manwon": 1878.6306714127686,
+            "r2": 0.9657748795501163,
+            "rmse_manwon": 2989.7074898949827,
+            "rows": 227,
+            "within_10_percent_count": 129,
+            "within_10_percent_rate": 0.5682819383259912
+          }
+        },
+        "rows": 227
+      },
+      "own_3_or_more": {
+        "metrics": {
+          "reviewed_candidate": {
+            "mae_manwon": 945.9851000140185,
+            "r2": 0.9944683984065927,
+            "rmse_manwon": 1784.77707407308,
+            "rows": 10349,
+            "within_10_percent_count": 9785,
+            "within_10_percent_rate": 0.9455019808677166
+          },
+          "same_training_baseline": {
+            "mae_manwon": 1968.3627870227713,
+            "r2": 0.9727531570804806,
+            "rmse_manwon": 3961.1074756781422,
+            "rows": 10349,
+            "within_10_percent_count": 8854,
+            "within_10_percent_rate": 0.8555415982220504
+          },
+          "serving_baseline": {
+            "mae_manwon": 2897.5242770629548,
+            "r2": 0.9542143567112533,
+            "rmse_manwon": 5134.795978075149,
+            "rows": 10349,
+            "within_10_percent_count": 7342,
+            "within_10_percent_rate": 0.7094405256546527
+          }
+        },
+        "rows": 10349
+      }
+    },
+    "supported_fraction": 0.9151927838698267,
+    "supported_rows": 10349,
+    "unsupported_rows": 959
+  },
+  "training_rows": 11308,
+  "unseen_final_test": false
+}

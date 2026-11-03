@@ -1,0 +1,13 @@
+{
+  "candidate_retrained": false,
+  "checked_at": "2026-11-03T22:09:11.003377+09:00",
+  "final_evaluation_complete": false,
+  "independent_history_statistics_checked": 84,
+  "independent_metric_fields_checked": 72,
+  "independent_saved_pipeline_rows_checked": 42,
+  "no_october_targets_read": true,
+  "protected_files_checked": 16,
+  "serving_enabled": false,
+  "unit_tests_passed": 6,
+  "unseen_final_test": false
+}
