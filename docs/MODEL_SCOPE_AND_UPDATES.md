@@ -63,3 +63,5 @@
 [정책 파일](../model_training/candidate_scope_policy_20261102.json)과 [동결 해시](../reports/model_scope_policy_20261102/freeze_manifest.json)에 조건을 기록했다. [검사 코드](../model_training/candidate_scope_policy.py)는 고정한 로컬 자료에서 이력 수·충돌·입력 범위를 직접 계산한다. 요청자가 보낸 과거 거래 개수나 적용 승인 값을 믿지 않는다. 정책·출처 해시가 바뀌면 로딩을 중단한다.
 
 API나 프론트에는 아직 이 후보 정책을 연결하지 않았다. 기존 5~6월 과거 이력 조회도 그대로다. [사전 점검 보고서](../reports/model_scope_policy_20261102/README.md)의 가상 요청은 실제 10월 거래·가격·정확도 지표가 아니다.
+
+2026-11-03 후속 작업에서 이 정책을 유지한 채 후보를 학습·로컬 저장하고 새 프로세스 재로딩을 확인했다. 위의 ‘이번 코드’·‘후속 학습’ 설명은 11월2일 정책 고정 시점의 기록이다. 이후 학습 11,370행·추론 참조 11,642행을 실제로 사용했지만 10월 최종 평가는 여전히 미수행이다. [저장본·추론 규칙](FROZEN_CANDIDATE.md) · [학습과 과적합 위험 진단](../reports/frozen_candidate_20261103/README.md)

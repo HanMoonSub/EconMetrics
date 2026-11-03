@@ -1,0 +1,78 @@
+{
+  "artifact_version": "split-residual-20261103-policy-20261102",
+  "recorded_at": "2026-11-03T11:45:25.072945+09:00",
+  "policy_id": "final-evaluation-scope-20261102",
+  "reference": {
+    "start_inclusive": "2024-01-01",
+    "pool_end_exclusive": "2026-10-01",
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_own_rows": 3,
+    "training_end_exclusive": "2026-09-01"
+  },
+  "model": {
+    "forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 5,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "history_features": {
+      "lookback_days": 365,
+      "minimum_age_days": 30,
+      "minimum_complex_trades": 3,
+      "minimum_dong_trades": 5,
+      "minimum_region_trades": 20,
+      "lower_bound_inclusive": true,
+      "upper_bound_strict": true
+    },
+    "peer_features": {
+      "area_tolerance_fraction": 0.2,
+      "built_year_tolerance": 10,
+      "minimum_road_rows": 5,
+      "minimum_similar_dong_rows": 10,
+      "minimum_broad_dong_rows": 5,
+      "minimum_region_rows": 20,
+      "minimum_other_complex_ids": 2
+    },
+    "minimum_warm_training_rows": 30
+  },
+  "fit_references": "training_rows_only",
+  "road_lookup": "unique_nonempty_code_in_eligible_own_history_else_missing",
+  "serving_prices_enabled": false,
+  "october_targets_allowed": false,
+  "prior_evaluated_periods_reused_as_new_scores": false,
+  "overfitting_diagnostic": {
+    "training_end_exclusive": "2026-04-01",
+    "validation_start": "2026-05-01",
+    "validation_end_exclusive": "2026-07-01",
+    "purpose": "In-sample/temporal gap and reproduction of a previously scored fold; no parameter selection."
+  },
+  "digest_policy": "CSV CRLF normalized to LF; exact bytes otherwise.",
+  "inputs_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "data/processed/apartment_catalog_reviewed_20261102.json": "1e3b37883fae3c7009c119b25edaaa5150ad8e6574014a9e9afb6cdaf8ca7996",
+    "data/processed/trade_road_attributes_20261102.csv": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "model_training/candidate_scope_policy.py": "b0ad440a8c2cd293f268c7411343afff141e5e17e8f7b9d5f8ca494b44703a1b",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/compare_context_features.py": "6d9cebfa4571037026401257985934f77d5a667d3066dd2f43aa796ab56a9292",
+    "model_training/compare_past_trade_features.py": "c4307278f6662fb9853b27ff1dc256c5f3104c298e831804074889dc79c66931",
+    "model_training/compare_public_features.py": "1a229fd12000b6514517cbb85b60e764f908dcca7e349f3995c9a9f23fe23ed5",
+    "model_training/compare_segmented_models.py": "5ec2214fbe0ea17e9c49030757a17159f6e40623efe6a350ac3e039c50776403",
+    "model_training/context_feature_protocol_20261103.json": "2e96502bc189235b9da4ba92e7a09daec19d0b491b66d2e18475f6ca06a64d32",
+    "model_training/frozen_candidate.py": "aa161e13256fd4886c94f09b0975a58624cf94f38d4a466d1527d0fb590d8f4d",
+    "model_training/past_trade_features.py": "a8160d34e965609ed4648051540d83e45680b4d7769b6457e358073e8a2f7f1e",
+    "model_training/peer_trade_features.py": "0bafeac8d718b23c9763b09e03b30635386f7025dc89545e257c76cc5b95c5c2",
+    "model_training/review_overfitting.py": "c32f5b8d85138854814053fc98f2e6cd0d4305b79dcd8f08a8e030a345ad939f",
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+    "model_training/segmented_trade_models.py": "634d2e92c6b5ae0e71960f9c97d3a889cd9bd5e1602c2fc73088020e75b63b77",
+    "model_training/train_frozen_candidate.py": "6870296aea1c2be4bfc594b898d2fca6857a843cc252ebcd77166bd961c7979b",
+    "reports/building_review_20261027/trade_register_review.csv": "5cfc861244e22a9668919a277639d0aa804a350c8cf1278d3451b69478510e88",
+    "reports/context_comparison_20261103/validation.json": "1827460319ce62505f7048232dcf8b09a59ec591e9915b0735cc40924a899bd5",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "reports/segmented_model_20261102/road_source_validation.json": "637db509513240f114c21c0174fdafc0a8cef77f794f320ca32d1a630b31629c",
+    "reports/segmented_model_20261102/validation.json": "e4be626b73bb1fe68bb8f35516c1e9cf42eaf3c227001a6a141a7c192a446d10"
+  }
+}
