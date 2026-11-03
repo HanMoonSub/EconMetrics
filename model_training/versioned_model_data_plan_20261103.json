@@ -1,0 +1,24 @@
+{
+  "contract_id": "quarantined-public-trade-model-data-v1",
+  "input_version": "reviewed-public-trades-20261103-827efab9",
+  "dataset_id": "827efab95f1a472294cc4cfb40ae664e",
+  "scope": "separate_offline_research_input_bundle",
+  "reference": {
+    "start_inclusive": "2024-01-01",
+    "pool_end_exclusive": "2026-10-01",
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_own_rows": 3,
+    "training_end_exclusive": "2026-09-01"
+  },
+  "fit_feature_references": "training_partition_only",
+  "quarantine": "all_input_review_blocking_reasons_including_all_identical_occurrences",
+  "road_source": "same_verified_row_public_MOLIT_roadNmSggCd_and_roadNmCd",
+  "consumer_binding": "externally_pinned_contract_id_input_version_and_manifest_sha256",
+  "existing_frozen_model_compatible": false,
+  "model_fitted": false,
+  "serving_enabled": false,
+  "october_targets_allowed": false,
+  "historical_publication_times_proven": false,
+  "interpretation": "Prepared inputs for a separately versioned future candidate; no existing weights, evaluation protocol or performance claims are changed."
+}
