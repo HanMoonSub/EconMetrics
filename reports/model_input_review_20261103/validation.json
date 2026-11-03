@@ -1,0 +1,56 @@
+{
+  "checked_on": "2026-11-03",
+  "contract_id": "prepared-model-input-review-v1",
+  "dataset_id": "827efab95f1a472294cc4cfb40ae664e",
+  "scope": "prepared_input_review_and_nonprice_api_only",
+  "clean_rows_checked": 11662,
+  "independent_row_decision_checks": 11662,
+  "summary": {
+    "admitted_reference_rows": 11578,
+    "clean_rows": 11662,
+    "quarantined_rows": 84,
+    "reason_counts": {
+      "identical_rows_require_review": 65,
+      "known_identity_source_conflict": 19
+    }
+  },
+  "admitted_reference_ids": 188,
+  "row_review_changes_frozen_model_policy": false,
+  "quarantined_rows_deleted_from_dataset": false,
+  "api_catalog_request_checks": 189,
+  "actual_api_blocking_reason_counts": {
+    "dataset_selection_pending": 189,
+    "reference_months_missing": 189,
+    "snapshot_unavailable_on_requested_date": 189,
+    "known_identity_source_conflict": 1
+  },
+  "api_transport": "FastAPI TestClient ASGI; actual local prepared-data inventory",
+  "new_tests_passed": 13,
+  "existing_backend_tests_passed": 18,
+  "saved_baseline_predictions_reproduced": 621,
+  "test_runtime_warning": "Existing Starlette TestClient httpx deprecation warning; dependency versions unchanged",
+  "actual_selection_recorded": false,
+  "candidate_price_available_in_any_response": false,
+  "model_trained_scored_or_activated": false,
+  "actual_october_targets_read": false,
+  "historical_publication_times_proven": false,
+  "restricted_inputs_read": false,
+  "protected_files_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2"
+  },
+  "inventory_sha256": "f66baf971647633fa3f82117ba31786b8a3232475b1931e2211ccb5a81a5a1fc",
+  "implementation_sha256": {
+    "backend/model_input_contract.py": "c5ef6f03a58c1f06b46849f084aa03813542bce471cdb11cab0683a40ae56df9",
+    "backend/main.py": "c73319a585b7c6c37cac0da9162c5af1b315695ceddd26882125dd81d2578d41",
+    "backend/tests/test_model_inputs.py": "a4e6391c4d2770cbad6a48cfdea7a2482ad288f2950b70a9525ca76feade236f",
+    "model_training/review_prepared_model_inputs.py": "49b933b31279298f68bb234d96a001226e6e09eeff8799de2643d39e3cb75672"
+  }
+}

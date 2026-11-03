@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sklearn.ensemble import RandomForestRegressor
 
 from backend.apartment_catalog import ApartmentCatalog, CATALOG_FILE, MANIFEST_FILE, TRADES_FILE
+from backend.model_input_contract import PreparedInputReview, DEFAULT_REVIEW_DIR, today_seoul
 
 DIRECTORY = Path(__file__).resolve().parent
 FEATURES = ['area', 'floor', 'built_year']
@@ -46,6 +47,19 @@ class PredictionInput(BaseModel):
 
 class PredictionOutput(BaseModel):
     predicted_price: float = Field(gt=0, allow_inf_nan=False, description='예상 매매금액(만원)')
+
+
+class ModelInputCheck(PredictionInput):
+    region_code: str = Field(pattern=r'^\d{5}$')
+    apartment_id: str = Field(pattern=r'^43113-\d+$', max_length=40)
+    as_of_date: str = Field(pattern=r'^\d{4}-\d{2}-\d{2}$')
+
+    @field_validator('as_of_date')
+    @classmethod
+    def reject_future_date(cls, value):
+        if date.fromisoformat(value) > today_seoul():
+            raise ValueError('미래 조회일은 지원하지 않습니다.')
+        return value
 
 
 class Predictor:
@@ -105,7 +119,8 @@ def unavailable():
 
 
 def create_app(model_path=None, metadata_path=None, allowed_origins=None,
-               catalog_path=None, catalog_manifest_path=None, catalog_trades_path=None):
+               catalog_path=None, catalog_manifest_path=None, catalog_trades_path=None,
+               input_review_dir=None):
     # Factory arguments are developer/test configuration, never HTTP parameters.
     model_path = Path(model_path) if model_path is not None else DIRECTORY / 'model.pkl'
     metadata_path = Path(metadata_path) if metadata_path is not None else DIRECTORY / 'metadata.json'
@@ -114,6 +129,7 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
     async def lifespan(application):
         application.state.predictor = None
         application.state.apartment_catalog = None
+        application.state.input_review = None
         try:
             application.state.predictor = Predictor(model_path, metadata_path)
         except Exception as error:
@@ -126,13 +142,20 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
                 catalog_trades_path if catalog_trades_path is not None else TRADES_FILE)
         except Exception as error:
             LOGGER.error('Apartment inventory initialization failed (%s)', type(error).__name__)
+        try:
+            application.state.input_review = PreparedInputReview(
+                input_review_dir if input_review_dir is not None else DEFAULT_REVIEW_DIR)
+        except Exception as error:
+            LOGGER.error('Prepared input review initialization failed (%s)', type(error).__name__)
         yield
         application.state.predictor = None
         application.state.apartment_catalog = None
+        application.state.input_review = None
 
     application = FastAPI(title='EconMetrics prediction API', version='1.0.0', lifespan=lifespan)
     application.state.predictor = None
     application.state.apartment_catalog = None
+    application.state.input_review = None
     application.add_middleware(CORSMiddleware, allow_origins=cors_origins(allowed_origins),
                                allow_credentials=False, allow_methods=['GET', 'POST'],
                                allow_headers=['Content-Type'])
@@ -142,7 +165,7 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
         # FastAPI's default errors include rejected input values. Return only
         # known field names so accidental credentials in extra fields are not echoed.
         fields = sorted({part for item in error.errors() for part in item.get('loc', [])
-                         if isinstance(part, str) and part in FEATURES + ['q', 'limit', 'offset', 'as_of_date']})
+                         if isinstance(part, str) and part in FEATURES + ['q', 'limit', 'offset', 'as_of_date', 'region_code', 'apartment_id']})
         return JSONResponse(status_code=422, content={'detail': {
             'code': 'invalid_input', 'message': '입력 형식과 범위를 확인해주세요.', 'fields': fields}})
 
@@ -166,6 +189,18 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
             LOGGER.error('Model prediction failed (%s)', type(error).__name__)
             raise unavailable() from None
         return PredictionOutput(predicted_price=price)
+
+    @application.post('/model-inputs/check')
+    def check_model_inputs(values: ModelInputCheck):
+        review = application.state.input_review
+        if review is None:
+            raise HTTPException(status_code=503, detail={
+                'code': 'input_review_unavailable', 'message': '모델 입력 자료를 확인할 수 없습니다.'})
+        try:
+            return review.check(values.model_dump())
+        except (ValueError, TypeError, ArithmeticError):
+            raise HTTPException(status_code=422, detail={
+                'code': 'invalid_input_review', 'message': '단지·조회일·입력 조건을 확인해주세요.'}) from None
 
     def inventory():
         result = application.state.apartment_catalog
