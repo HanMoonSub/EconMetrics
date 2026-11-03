@@ -59,3 +59,5 @@ python -m unittest discover -s model_training -p test_trade_snapshot_store.py -v
 ```
 
 [구현 검증 기록](../reports/trade_snapshot_store_20261103/validation.json) · [가용성 실험과 한계](REFERENCE_AVAILABILITY.md) · [남은 작업](REMAINING_WORK.md)
+
+후속 단계에서는 [33개월 배치 수집·버전 고정 전처리](TRADE_SNAPSHOT_PIPELINE.md)를 연결했다. 32개월을 추가 조회하고 기존 당일 6월 버전을 재사용해 원본 12,260행·해제 598행·정제 11,662행을 실제 대조했다. 당일에도 전처리를 준비할 수 있으며, 조회일 사용은 별도의 선택 기록을 요구한다. 현재 모델·최종 평가 규칙은 유지한다.
