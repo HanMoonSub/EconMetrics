@@ -140,6 +140,10 @@ def evaluate_targets(root=ROOT):
     if (receipt['state'] != 'collection_complete' or receipt['synthetic_fixture'] is not False
             or any(receipt[key] != value for key, value in binding(root, protocol, metadata).items())):
         raise ValueError('Evaluation already attempted, or receipt/model/protocol does not match')
+    # Exclusive creation prevents two processes from both observing the prior
+    # receipt state and starting to score. Keep the marker after any failure.
+    with (root / OUTPUT / 'evaluation_attempt.lock').open('x') as marker:
+        marker.write(receipt['protocol_sha256'] + '\n')
     receipt.update(state='evaluation_started', evaluation_started_at=now_seoul().isoformat())
     write_json(root / RECEIPT, receipt)
     try:

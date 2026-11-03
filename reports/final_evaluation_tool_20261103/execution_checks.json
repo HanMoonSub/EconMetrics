@@ -16,5 +16,7 @@
   "actual_october_targets_read": false,
   "restricted_inputs_read": false,
   "serving_model_changed": false,
-  "actual_final_evaluation_performed": false
+  "actual_final_evaluation_performed": false,
+  "implementation_revision": 2,
+  "protocol_sha256": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0"
 }

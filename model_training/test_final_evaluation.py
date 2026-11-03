@@ -250,6 +250,16 @@ class FinalEvaluationTests(unittest.TestCase):
                  patch.object(runner, 'models', return_value=(candidate, metadata, lambda r: [10000.] * len(r))):
                 with self.assertRaises(RuntimeError): runner.evaluate_targets(root)
             self.assertEqual(json.loads((root / runner.RECEIPT).read_text())['state'], 'evaluation_failed')
+            self.assertTrue((root / runner.OUTPUT / 'evaluation_attempt.lock').exists())
+
+    def test_existing_attempt_lock_prevents_concurrent_target_access(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder); candidate, protocol, metadata = self.evaluation_fixture(root)
+            (root / runner.OUTPUT / 'evaluation_attempt.lock').write_text('fictional-prior-attempt')
+            with patch.object(runner, 'now_seoul', return_value=FUTURE), patch.object(runner, 'verify_protocol', return_value=protocol), \
+                 patch.object(runner, 'models', return_value=(candidate, metadata, None)), patch.object(runner, 'snapshot_hashes') as read:
+                with self.assertRaises(FileExistsError): runner.evaluate_targets(root)
+                read.assert_not_called()
 
     def test_synthetic_receipt_cannot_enter_real_evaluation(self):
         with tempfile.TemporaryDirectory() as folder:
