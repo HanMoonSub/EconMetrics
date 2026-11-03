@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-11-03T14:59:28.374752+09:00",
+  "state": "first_live_development_month_snapshot_verified",
+  "source_url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
+  "region_code": "43113",
+  "contract_month": "202606",
+  "snapshot_id": "73a6e5b3947f47529df4390b1d640a88",
+  "authentication": "existing_key_hidden_terminal_input",
+  "live_http_requests": 1,
+  "collected_using_fake_http_or_clock": false,
+  "collection_started_at": "2026-11-03T14:58:05.324900+09:00",
+  "collection_completed_at": "2026-11-03T14:58:05.915064+09:00",
+  "available_from_date": "2026-11-04",
+  "snapshot_manifest_sha256": "a5550223e0c12bb4bc5c2e74a41230beb80c7e797684fe12db2c86fa7bbdcdaf",
+  "xml_pages_sha256": {
+    "page0001.xml": "15b787bb3a86a7248540cfbc5b7235d18f5635f41e523dadb4ac1cdc7780cd96"
+  },
+  "all_pages_counts_scope_and_hashes_independently_checked": true,
+  "preprocessing_accounting": {
+    "raw_rows": 423,
+    "cancelled_rows": 21,
+    "clean_rows": 402,
+    "flagged_identical_clean_rows": 0,
+    "duplicates_deleted": false,
+    "region_code": "43113"
+  },
+  "clean_numeric_values_independently_checked": 402,
+  "same_day_selection_blocked": true,
+  "actual_selection_receipt_created": false,
+  "current_environment_key_persisted": false,
+  "key_saved_to_repository_or_snapshot": false,
+  "previous_archive_comparison": {
+    "earlier_collection_date": "2026-10-31",
+    "same_contract_month": "202606",
+    "earlier_raw_rows": 423,
+    "current_raw_rows": 423,
+    "added_row_occurrences": 2,
+    "removed_row_occurrences": 2,
+    "unchanged_row_occurrences": 421,
+    "old_archive_registered_or_backdated": false,
+    "individual_trade_revisions_inferred": false,
+    "comparison_scope": "all API fields; blank/missing normalized, retrieval metadata excluded",
+    "single_field_exclusions_restoring_multiset_equality": [],
+    "price_values_changed_in_individual_trades_claimed": false,
+    "columns_with_different_value_multisets": [
+      "aptDong",
+      "rgstDate"
+    ],
+    "model_source_fields_compared": [
+      "aptSeq",
+      "sggCd",
+      "umdCd",
+      "excluUseAr",
+      "floor",
+      "buildYear",
+      "dealAmount",
+      "dealYear",
+      "dealMonth",
+      "dealDay",
+      "cdealType",
+      "cdealDay",
+      "roadNmCd",
+      "roadNmSggCd",
+      "roadNmSeq"
+    ],
+    "model_source_field_projection_multisets_equal": true,
+    "excluding_aptDong_and_rgstDate_restores_all_other_field_multiset_equality": true
+  },
+  "restricted_location_inputs_read": false,
+  "actual_october_targets_collected_read_or_scored": false,
+  "model_retrained_or_scored": false,
+  "frozen_inputs_or_serving_model_replaced": false,
+  "automatic_model_activation": false,
+  "historical_first_publication_or_revision_times_proven": false,
+  "protected_files_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2"
+  },
+  "implementation_sha256": {
+    "model_training/trade_snapshot_store.py": "c1cdf8870519fee02ccace2aaf86a798f8a682897d305a49639ed15866a1f606",
+    "model_training/manage_trade_snapshots.py": "f3079a17ffeb304a0ccd5154b8ee876cdf5a027e2b31311451fcee00e46c0c0c",
+    "model_training/preprocess_data.py": "5aa8e48bd5aabd72470bbaf4d648db1a757e01dc8f363d5fb538cf66c12d6a2e"
+  },
+  "prepared_files_sha256": {
+    "raw.csv": "9dfa5d5501d8b3e60bda1e1fb65a045e4e8a5a6bb61292d79ff386847ed14025",
+    "data/apt_trade_heungdeok_clean.csv": "a2c119999cd51fcd7d101032cbeaaa7c10837236a648ba32202be72d67746f73",
+    "data/apt_trade_heungdeok_cancelled.csv": "6701b7a18f1725ce51580eb351825cf00a603ac3b5cd3c0b6fa53321382d5224",
+    "data/preprocessing_summary.json": "c3f1029f7a6bd017d95aaab2eeab867283644852eb15846c85b4bfb1bccb91fb"
+  }
+}
