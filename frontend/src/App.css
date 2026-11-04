@@ -64,6 +64,8 @@
 .catalog-pagination { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; color: #52635b; font-size: .8rem; }
 .catalog-pagination div { display: flex; gap: 6px; }
 .secondary-button { min-height: 36px; padding: 6px 10px; border: 1px solid #aebfb4; border-radius: 6px; color: #174b3c; background: #fff; cursor: pointer; }
+.area-form .secondary-button { margin-top: 10px; color: #174b3c; background: #fff; border: 1px solid #aebfb4; }
+.area-form .secondary-button:hover { background: #f3f6f4; }
 .request-error p { margin: 0 0 10px; }
 .catalog-note { margin: 16px 0 0; color: #52635b; font-size: .8rem; line-height: 1.65; }
 .history-result { margin-top: 20px; padding: 16px; background: #f3f6f4; border: 1px solid #d9e5dd; border-radius: 8px; color: #345d4a; line-height: 1.65; }

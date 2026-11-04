@@ -1,0 +1,16 @@
+{
+  "accuracy_metrics": null,
+  "automatic_collection": false,
+  "checked_at": "2026-11-04T11:06:21.923309+09:00",
+  "collection_allowed_now": false,
+  "deadline": "2026-11-11",
+  "model_adoption_allowed": false,
+  "observation_end_inclusive": "2026-11-11",
+  "observation_start_inclusive": "2026-11-10",
+  "pilot_id": "presentation-provisional-november-20261104-v1",
+  "provisional": true,
+  "registered_requests": 895,
+  "result_exists": false,
+  "target_end_inclusive": "2026-11-08",
+  "target_start_inclusive": "2026-11-05"
+}

@@ -1,0 +1,10 @@
+{
+  "frontend_tests_passed": 42,
+  "backend_tests_passed": 61,
+  "saved_forward_forecasts_matched_over_HTTP": 895,
+  "all_match": true,
+  "manual_browser_interaction_completed": false,
+  "future_performance_claim": false,
+  "example_predicted_price_manwon": 66799.70282290937,
+  "forecast_date": "2026-11-04"
+}

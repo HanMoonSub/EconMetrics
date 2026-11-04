@@ -1,0 +1,37 @@
+{
+  "analysis": "secondary_preregistered_subset_of_unchanged_30_day_point_forecasts",
+  "automatic_collection": false,
+  "criteria": {
+    "minimum_distinct_ids": 20,
+    "minimum_mae_reduction_vs_each": 0.05,
+    "minimum_matched_requests": 100,
+    "minimum_within_10_rate": 0.8
+  },
+  "deadline": "2026-11-11",
+  "future_performance_guaranteed": false,
+  "inputs_sha256": {
+    ".work/prospective_study_20261104/forecasts.json": "fbf52f681863c1a09f8c928024ef31852ade5c1e3310b2931f9625ee677c4529",
+    ".work/prospective_study_20261104/seal.json": "8c970534cf094e3b957577efa8af91e8031a29afebe8a8a769f7231cfde3524e",
+    "model_training/presentation_pilot.py": "11c2bee41ea27aedc71ea8e4a052e757137112031c346762bffcc0c888f6ee4c",
+    "model_training/prospective_study.py": "4fd8440b8e7586ffd65496bcc7f3a237aa180834ecf7bc7122e2b083e4afb53c",
+    "model_training/prospective_study_plan_20261104.json": "8a27d89c86c9ac0b387d6c518c8f223dcb6bed2a4a53eb3c9f5464d0d5f6a2cb",
+    "model_training/test_presentation_pilot.py": "dd25f8e23ddbaad9602b507e9409b2744e4823a4b02fd01297972ce7523e8498",
+    "model_training/trade_snapshot_store.py": "c1cdf8870519fee02ccace2aaf86a798f8a682897d305a49639ed15866a1f606",
+    "reports/prospective_study_20261104/forecast_validation.json": "8c970534cf094e3b957577efa8af91e8031a29afebe8a8a769f7231cfde3524e",
+    "reports/prospective_study_20261104/plan_lock.json": "21fdf96db1ad3e408f13d7d3f345385c60be080bdf0c59b712ce3eb856b3ba62"
+  },
+  "model_adoption_allowed": false,
+  "monthly_guard_changed": false,
+  "observation_end_inclusive": "2026-11-11",
+  "observation_start_inclusive": "2026-11-10",
+  "october_access_allowed": false,
+  "pilot_id": "presentation-provisional-november-20261104-v1",
+  "recorded_at": "2026-11-04T11:03:09.135294+09:00",
+  "region_code": "43113",
+  "registered_requests": 895,
+  "snapshot_status": "provisional_incomplete_reporting_and_revisions",
+  "source_month": "202611",
+  "source_url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
+  "target_end_inclusive": "2026-11-08",
+  "target_start_inclusive": "2026-11-05"
+}

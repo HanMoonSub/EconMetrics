@@ -1,0 +1,79 @@
+{
+  "model": {
+    "service_version": "trial-web-20261104-v1",
+    "model_version": "reviewed-split-residual-20261103-input-v1",
+    "mode": "trial_estimate",
+    "as_of_date": "2026-11-04",
+    "forecast_start_inclusive": "2026-11-05",
+    "forecast_end_inclusive": "2026-12-04",
+    "data_end_date": "2026-09-30",
+    "reference_start_inclusive": "2025-11-04",
+    "reference_end_exclusive": "2026-10-01",
+    "price_unit": "만원",
+    "live_price": false,
+    "final_evaluation_complete": false,
+    "available": true,
+    "region_code": "43113",
+    "minimum_reference_rows": 3,
+    "feature_bounds": {
+      "area": {
+        "min": 14.98,
+        "max": 239.3692
+      },
+      "floor": {
+        "min": 1.0,
+        "max": 49.0
+      },
+      "built_year": {
+        "min": 1981.0,
+        "max": 2025.0
+      }
+    }
+  },
+  "request": {
+    "region_code": "43113",
+    "apartment_id": "43113-540",
+    "area": 84.5,
+    "floor": 10,
+    "built_year": 2020
+  },
+  "response": {
+    "service_version": "trial-web-20261104-v1",
+    "model_version": "reviewed-split-residual-20261103-input-v1",
+    "mode": "trial_estimate",
+    "as_of_date": "2026-11-04",
+    "forecast_start_inclusive": "2026-11-05",
+    "forecast_end_inclusive": "2026-12-04",
+    "data_end_date": "2026-09-30",
+    "reference_start_inclusive": "2025-11-04",
+    "reference_end_exclusive": "2026-10-01",
+    "price_unit": "만원",
+    "live_price": false,
+    "final_evaluation_complete": false,
+    "apartment_id": "43113-540",
+    "inputs": {
+      "area": 84.5,
+      "floor": 10,
+      "built_year": 2020
+    },
+    "predicted_price": 66799.70282290937,
+    "reference_rows": 73
+  },
+  "apartments": {
+    "region_code": "43113",
+    "catalog_version": "20261102-reviewed",
+    "items": [
+      {
+        "apartment_id": "43113-540",
+        "name": "가경자이",
+        "display_name": "가경자이",
+        "dong_name": "가경동",
+        "built_year": 2020,
+        "identity_review_status": "not_individually_reviewed"
+      }
+    ],
+    "total": 1,
+    "limit": 20,
+    "offset": 0
+  }
+}

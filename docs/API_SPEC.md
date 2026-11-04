@@ -1,5 +1,9 @@
 # 아파트 가격 예측 API 명세
 
+## 현재 기본 웹: 개발 모델 v1
+
+기본 웹은 `/api/v1/model`·`/api/v1/apartments`·`/api/v1/predictions`를 사용한다. [리디자인 인계와 오류/화면 계약](redesign_handoff/README.md), [OpenAPI](redesign_handoff/openapi.json), [실제 예제](redesign_handoff/examples.json)를 우선 따른다. 아래 `/demo/*`는 보존한 9월 재현 경로이며 기본 화면은 호출하지 않는다. 기존 `/predict`는 구형 세 입력 모델이다. 미래 검증 상태는 인계 문서와 프로젝트 보고로 전달하고 화면에 별도 배지를 추가하지 않는다.
+
 ## 현재 웹 시연: 9월 기준 새 후보
 
 사용자 결정으로 기본 웹은 **2026-09-30 기준 새 모델 시연**을 사용한다. `backend.web:create_web_app --factory`가 화면과 `/demo/*`를 함께 제공한다. 기존 `backend.main:app`의 `/predict`·입력 검토 API는 별도로 유지한다.

@@ -9,7 +9,7 @@ const supportLabels = {
   history_available: '비교할 거래 기록이 있습니다.',
 }
 
-export default function ApartmentLookup({ onContextChange, onSelectionChange, predictionMode = false }) {
+export default function ApartmentLookup({ onContextChange, onSelectionChange, predictionMode = false, search = searchApartments }) {
   const [query, setQuery] = useState('')
   const [list, setList] = useState(initialList)
   const [selectedId, setSelectedId] = useState('')
@@ -26,26 +26,26 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
     onContextChange()
   }, [onContextChange])
 
-  const loadPage = useCallback(async (search, offset) => {
+  const loadPage = useCallback(async (searchText, offset) => {
     listRequest.current?.abort()
     clearSupport()
     setSelectedId('')
     onSelectionChange(null)
     const controller = new AbortController()
     listRequest.current = controller
-    setList({ ...initialList, status: 'loading', query: search, offset })
+    setList({ ...initialList, status: 'loading', query: searchText, offset })
     try {
-      const result = await searchApartments(search, { offset, signal: controller.signal })
+      const result = await search(searchText, { offset, signal: controller.signal })
       if (listRequest.current !== controller) return
-      setList({ status: 'success', items: result.items, total: result.total, query: search, offset, error: '' })
+      setList({ status: 'success', items: result.items, total: result.total, query: searchText, offset, error: '' })
     } catch (error) {
       if (listRequest.current !== controller) return
-      setList({ ...initialList, status: 'error', query: search, offset,
+      setList({ ...initialList, status: 'error', query: searchText, offset,
         error: error instanceof ApartmentError ? error.message : '단지 목록을 불러오지 못했습니다.' })
     } finally {
       if (listRequest.current === controller) listRequest.current = null
     }
-  }, [clearSupport, onSelectionChange])
+  }, [clearSupport, onSelectionChange, search])
 
   useEffect(() => {
     loadPage('', 0)

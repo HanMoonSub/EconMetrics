@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
 import { PredictionError } from './api/predict.js'
-import { getDemoStatus, predictDemo } from './api/demo.js'
+import { getTrialStatus, predictTrial, searchTrialApartments } from './api/trial.js'
 import { formatPriceManwon, validatePredictionInput } from './utils/prediction.js'
 import './App.css'
 
@@ -15,6 +15,7 @@ export default function App() {
   const [demo, setDemo] = useState(null)
   const [demoError, setDemoError] = useState('')
   const [connectionAttempt, setConnectionAttempt] = useState(0)
+  const [catalogKey, setCatalogKey] = useState(0)
   const activeRequest = useRef(null)
   const currentYear = new Date().getFullYear()
   const isLoading = status === 'loading'
@@ -24,7 +25,7 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController()
     setDemo(null); setDemoError('')
-    getDemoStatus({ signal: controller.signal }).then(setDemo).catch((cause) => {
+    getTrialStatus({ signal: controller.signal }).then(setDemo).catch((cause) => {
       if (!controller.signal.aborted) setDemoError(cause.message)
     })
     return () => controller.abort()
@@ -59,7 +60,7 @@ export default function App() {
     event.preventDefault()
     if (activeRequest.current) return
     if (!demo || !selectedApartment) {
-      setError(!demo ? '시연 모델이 연결되지 않았습니다.' : '단지를 먼저 선택하세요.')
+      setError(!demo ? '예측 모델이 연결되지 않았습니다.' : '단지를 먼저 선택하세요.')
       return
     }
     const { values, errors } = validatePredictionInput(form, currentYear)
@@ -81,17 +82,19 @@ export default function App() {
     activeRequest.current = controller
     setStatus('loading')
     try {
-      const response = await predictDemo({ region_code: '43113', apartment_id: selectedApartment.apartment_id, ...values }, { signal: controller.signal })
+      const response = await predictTrial({ region_code: '43113', apartment_id: selectedApartment.apartment_id, ...values }, { signal: controller.signal, context: demo })
       // An edited form or a newer request must never show an old response.
       if (activeRequest.current !== controller) return
       setResult({ price: response.predicted_price, inputs: values,
-        apartmentName: selectedApartment.display_name, basisDate: response.basis_date })
+        apartmentName: selectedApartment.display_name, asOfDate: response.as_of_date,
+        dataEndDate: response.data_end_date })
       setStatus('success')
     } catch (cause) {
       if (activeRequest.current !== controller) return
       setError(cause instanceof PredictionError
         ? cause.message : '예측 결과를 불러오지 못했습니다. 다시 시도해주세요.')
       setStatus('error')
+      if (cause.code === 'stale_context') setConnectionAttempt((n) => n + 1)
     } finally {
       if (activeRequest.current === controller) activeRequest.current = null
     }
@@ -103,12 +106,11 @@ export default function App() {
         <p className="eyebrow">청주시 흥덕구 · 아파트 매매</p>
         <h1 id="prediction-title">아파트 매매가격 예측</h1>
         <p className="description">전용면적·층수·건축연도를 입력하세요.</p>
-        <p className="field-help">2026년 9월 30일 기준 시연</p>
         {demoError && <div className="request-error" role="alert"><p>{demoError}</p>
           <button type="button" className="secondary-button" onClick={() => setConnectionAttempt((n) => n + 1)}>다시 연결</button>
         </div>}
 
-        <ApartmentLookup predictionMode onContextChange={clearPrediction} onSelectionChange={selectApartment} />
+        <ApartmentLookup key={catalogKey} predictionMode search={searchTrialApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
 
         <h2 className="prediction-heading">예상 매매가 조회</h2>
         <p className="field-help">선택한 단지와 입력 조건으로 계산합니다.</p>
@@ -143,6 +145,10 @@ export default function App() {
           <button type="submit" disabled={isLoading || !demo || !selectedApartment}>
             {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !selectedApartment ? '단지를 선택하세요' : '예상 가격 확인'}
           </button>
+          <button type="button" className="secondary-button" onClick={() => {
+            clearPrediction(); setForm({ area: '', floor: '', built_year: '' }); setFieldErrors({});
+            setSelectedApartment(null); setCatalogKey((n) => n + 1)
+          }}>입력 초기화</button>
         </form>
 
         {isLoading && <p className="request-status" role="status">가격을 계산 중입니다.</p>}
@@ -154,10 +160,10 @@ export default function App() {
             <p className="result-inputs">
               {result.apartmentName} · {result.inputs.area}㎡ · {result.inputs.floor}층 · {result.inputs.built_year}년 건축
             </p>
-            <p className="result-note">금액은 반올림해 표시합니다.</p>
+            <p className="result-note">조회일 {result.asOfDate} · 금액은 반올림해 표시합니다.</p>
           </section>
         )}
-        <p className="model-note">시연 기준일의 참고용 추정 금액입니다. 현재 시세와 차이가 있을 수 있습니다.</p>
+        <p className="model-note">참고용 예상 금액이며 실제 거래와 차이가 있을 수 있습니다.</p>
       </section>
     </main>
   )
