@@ -22,13 +22,13 @@
 .description, .model-note { color: #52635b; line-height: 1.65; }
 .description { margin: 12px 0 0; }
 .area-form label { display: block; margin: 22px 0 8px; font-weight: 600; }
-.area-form input {
+.area-form input, .area-form select {
   width: 100%; min-height: 46px; padding: 11px 12px;
   color: #1f2937; background: #fff; border: 1px solid #aebfb4; border-radius: 8px;
 }
-.area-form input[aria-invalid='true'] { border-color: #a83c35; }
+.area-form input[aria-invalid='true'], .area-form select[aria-invalid='true'] { border-color: #a83c35; }
 .area-form input::placeholder { color: #718078; }
-.area-form input:focus-visible, .area-form button:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; }
+.area-form input:focus-visible, .area-form select:focus-visible, .area-form button:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; }
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field-help { margin: 6px 0 0; color: #52635b; font-size: .8rem; line-height: 1.5; }
 .field-error { margin: 6px 0 0; color: #9b3028; font-size: .85rem; line-height: 1.5; }

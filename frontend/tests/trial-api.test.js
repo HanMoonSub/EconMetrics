@@ -1,6 +1,6 @@
 import test, { afterEach, mock } from 'node:test'
 import assert from 'node:assert/strict'
-import { getTrialStatus, predictTrial, searchTrialApartments } from '../src/api/trial.js'
+import { getTrialStatus, predictTrial, searchTrialApartments, getApartmentAreas } from '../src/api/trial.js'
 
 afterEach(() => mock.restoreAll())
 const input = { region_code: '43113', apartment_id: '43113-540', area: 84.5, floor: 10, built_year: 2020 }
@@ -54,5 +54,34 @@ test('pre-cancelled calls do not fetch stale data', async () => {
   const controller = new AbortController(); controller.abort()
   const fetch = mock.method(globalThis, 'fetch')
   await assert.rejects(predictTrial(input, { signal: controller.signal }), (error) => error.name === 'AbortError')
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+const areaInventory = { apartment_id: '43113-540', region_code: '43113', areas: [75.7676, 84.839],
+  source: 'reviewed_trade_observations', source_start_inclusive: '2024-01-01', source_end_exclusive: '2026-10-01',
+  complete_type_inventory: false }
+test('areas load only for the chosen apartment and preserve exact observed values', async () => {
+  mock.method(globalThis, 'fetch', async (url) => {
+    assert.equal(url, '/api/v1/apartments/43113-540/areas')
+    return Response.json(areaInventory)
+  })
+  assert.deepEqual((await getApartmentAreas('43113-540')).areas, [75.7676, 84.839])
+})
+test('empty area inventories permit explicit manual input without invented types', async () => {
+  mock.method(globalThis, 'fetch', async () => Response.json({ ...areaInventory, areas: [] }))
+  assert.deepEqual((await getApartmentAreas('43113-540')).areas, [])
+})
+test('wrong apartments rounded duplicates unordered values or unproven completeness fail validation', async () => {
+  for (const change of [{ apartment_id: '43113-1' }, { areas: [80, 80] }, { areas: [85, 75] },
+    { areas: [0] }, { areas: ['84.839'] }, { complete_type_inventory: true }, { source_end_exclusive: '2026-12-01' }]) {
+    mock.restoreAll(); mock.method(globalThis, 'fetch', async () => Response.json({ ...areaInventory, ...change }))
+    await assert.rejects(getApartmentAreas('43113-540'), (error) => error.code === 'invalid_response')
+  }
+})
+test('invalid IDs and cancelled area requests never contact the server', async () => {
+  const fetch = mock.method(globalThis, 'fetch')
+  await assert.rejects(getApartmentAreas('../other'), (error) => error.code === 'invalid_input')
+  const controller = new AbortController(); controller.abort()
+  await assert.rejects(getApartmentAreas('43113-540', { signal: controller.signal }), (error) => error.name === 'AbortError')
   assert.equal(fetch.mock.callCount(), 0)
 })

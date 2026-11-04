@@ -28,7 +28,7 @@ from past_trade_features import HistoryConfig, PastTradeIndex
 from peer_trade_features import PeerTradeIndex
 from prospective_study import PLAN as STUDY_PLAN, selected_reference, verify_plan
 from reviewed_candidate import load_candidate
-from versioned_model_data import sha256
+from versioned_model_data import ModelDataBundle, read_csv, sha256
 
 VERSION = 'trial-web-20261104-v1'
 MODEL = 'reviewed-split-residual-20261103-input-v1'
@@ -98,6 +98,16 @@ class ApartmentPage(BaseModel):
     offset: int
 
 
+class ApartmentAreas(BaseModel):
+    apartment_id: str
+    region_code: Literal['43113'] = '43113'
+    areas: list[float] = Field(description='검토된 과거 거래에서 관측한 전용면적(㎡), 중복 제거·오름차순')
+    source: Literal['reviewed_trade_observations'] = 'reviewed_trade_observations'
+    source_start_inclusive: Literal['2024-01-01'] = '2024-01-01'
+    source_end_exclusive: Literal['2026-10-01'] = '2026-10-01'
+    complete_type_inventory: Literal[False] = False
+
+
 class ErrorDetail(BaseModel):
     code: str
     message: str
@@ -114,7 +124,7 @@ ERRORS = {code: {'model': ErrorEnvelope, 'description': description} for code, d
 
 
 class TrialEstimator:
-    def __init__(self, candidate, reference, policy):
+    def __init__(self, candidate, reference, policy, area_reference=None):
         if (policy['service_version'] != VERSION or policy['model_version'] != MODEL
                 or policy['mode'] != 'trial_estimate' or policy['valid_from'] != '2026-11-04'
                 or policy['reference_cap_exclusive'] != '2026-10-01'
@@ -129,6 +139,26 @@ class TrialEstimator:
         self.own = PastTradeIndex(self.reference, config)
         self.peer = PeerTradeIndex(self.reference, config, candidate.plan['model']['peer_features'])
         self.lock = RLock()
+        # Inventory can use older reviewed observations; pricing references keep
+        # their existing one-year window. Never infer types from other IDs.
+        observed = reference if area_reference is None else area_reference
+        if (not observed.contract_date.ge('2024-01-01').all()
+                or not observed.contract_date.lt('2026-10-01').all()
+                or not observed.area.map(lambda v: math.isfinite(float(v)) and float(v) > 0).all()):
+            raise ValueError('Invalid observed area inventory')
+        lower, upper = self.bounds['area']['min'], self.bounds['area']['max']
+        self.area_options = {identifier: sorted({float(value) for value in group.area if lower <= float(value) <= upper})
+            for identifier, group in observed.groupby('aptSeq')}
+
+    def areas(self, identifier):
+        self.context()
+        item = self.candidate.data.review.items.get(identifier)
+        if item is None:
+            raise HTTPException(404, detail={'code': 'apartment_not_found', 'message': '등록된 단지를 찾을 수 없습니다.'})
+        if (item['selection_status'] != 'selectable'
+                or identifier in self.candidate.data.review.policy['scope']['known_conflict_ids']):
+            raise DemoUnavailable('identity_review_required', '단지 정보를 확인할 수 없습니다. 다른 단지를 선택하세요.')
+        return ApartmentAreas(apartment_id=identifier, areas=self.area_options.get(identifier, [])).model_dump()
 
     def context(self):
         day = today_seoul()
@@ -183,7 +213,11 @@ def load_trial():
     p = verify_plan(ROOT)
     reference, _, _ = selected_reference(ROOT, p)
     candidate, _ = load_candidate(policy['model_sha256'], ROOT)
-    return TrialEstimator(candidate, reference, policy)
+    area_path = candidate.data.folder / 'reference.csv'
+    if sha256(area_path) != candidate.plan['data_files_sha256']['reference.csv']:
+        raise ValueError('Observed area source differs from reviewed inputs')
+    observed = ModelDataBundle.frame(read_csv(area_path))
+    return TrialEstimator(candidate, reference, policy, area_reference=observed)
 
 
 def register_trial(application, loader=load_trial):
@@ -235,3 +269,8 @@ def register_trial(application, loader=load_trial):
         result = catalog.search(q, limit, offset)
         return ApartmentPage(items=[ApartmentItem(**item) for item in result['items']],
             total=result['total'], limit=result['limit'], offset=result['offset'])
+
+    @application.get('/api/v1/apartments/{apartment_id}/areas', response_model=ApartmentAreas,
+                     responses={404: {'model': ErrorEnvelope}, **ERRORS}, tags=['시험 서비스'])
+    def apartment_areas(apartment_id: str):
+        return guard(lambda: estimator().areas(apartment_id))

@@ -13,6 +13,12 @@ const error = (res, status, code, message) => send(res, status, { detail: { code
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1:8000')
   if (req.method === 'GET' && url.pathname === '/api/v1/model') return send(res, 200, fixtures.model)
+  const areaMatch = url.pathname.match(/^\/api\/v1\/apartments\/(43113-\d+)\/areas$/)
+  if (req.method === 'GET' && areaMatch) {
+    if (areaMatch[1] !== fixtures.request.apartment_id)
+      return error(res, 404, 'apartment_not_found', '예제에 포함된 단지를 선택하세요.')
+    return send(res, 200, fixtures.area_options)
+  }
   if (req.method === 'GET' && url.pathname === '/api/v1/apartments') {
     const q = (url.searchParams.get('q') || '').trim()
     const limit = Number(url.searchParams.get('limit') || 20), offset = Number(url.searchParams.get('offset') || 0)

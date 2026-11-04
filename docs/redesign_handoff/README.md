@@ -6,11 +6,12 @@
 
 | 파일 | 용도 |
 |---|---|
-| [openapi.json](openapi.json) | 실제 FastAPI 코드에서 생성한 기본 3개 API의 타입·필드·응답 상태 |
+| [openapi.json](openapi.json) | 실제 FastAPI 코드에서 생성한 기본 API의 타입·필드·응답 상태 |
 | [examples.json](examples.json) | 실제 로컬 HTTP로 확인한 모델 상태·검색·요청·응답 예제 |
 | `frontend/src/api/trial.js` | 이미 검증한 실제 API 클라이언트·취소·시간 초과·응답 검사 |
 | `frontend/src/App.jsx` | 입력·결과·재연결·초기화 흐름 |
 | `frontend/src/components/ApartmentLookup.jsx` | 검색·목록·페이지·선택·변경 시 초기화 |
+| `frontend/src/components/AreaSelector.jsx` | 단지별 관측 전용면적 선택·직접 입력·재시도·단지 변경 시 요청 취소 |
 | `frontend/src/utils/prediction.js` | 입력 검증과 만원→한국어 금액 표시 |
 | `frontend/src/App.css`, `frontend/src/index.css` | 현재 기본 디자인·작은 화면 스타일 |
 
@@ -34,7 +35,8 @@ npm run mock:api
 
 1. **GET `/api/v1/model`** — 최초 로딩·재연결 때 호출. 실제 지원 범위와 조회일·모델 버전을 받습니다. `available=true`일 때 계산 버튼을 사용할 수 있습니다.
 2. **GET `/api/v1/apartments?q=가경자이&limit=20&offset=0`** — 검색·페이지. `apartment_id`를 값으로 사용하고 `dong_name`, `display_name`, `built_year`를 보여줍니다. `total=0`은 정상 검색 결과이며 서버 오류와 구분합니다.
-3. **POST `/api/v1/predictions`** — 다음 다섯 필드만 JSON으로 보냅니다.
+3. **GET `/api/v1/apartments/{apartment_id}/areas`** — 선택 단지의 검토된 2024년1월~2026년9월 거래에서 관측한 전용면적을 중복 없이 오름차순으로 받습니다. `areas`의 소수를 반올림하거나 비슷한 면적을 임의로 합치지 않습니다. `complete_type_inventory=false`이며 해당 단지의 모든 공식 면적 유형을 확인한 명부는 아닙니다. 빈 목록은 정상이며 직접 입력을 제공합니다. 실패는 재시도 안내로 구분합니다.
+4. **POST `/api/v1/predictions`** — 다음 다섯 필드만 JSON으로 보냅니다. 직접 입력도 같은 요청 형식을 사용하며 가격 API의 기존 지원 범위를 따릅니다.
 
 ```json
 {"region_code":"43113","apartment_id":"43113-540","area":84.5,"floor":10,"built_year":2020}
@@ -49,9 +51,10 @@ npm run mock:api
 | 최초 로딩 | 모델 상태와 단지 목록을 각각 로딩. 준비 전 계산 버튼 비활성화 |
 | 모델 연결 실패 | 재연결 버튼과 짧은 안내. 예전 모델/예제 가격으로 대체하지 않음 |
 | 단지 선택 | 신고 건축연도 자동 채움. 동일한 이름도 ID로 구분 |
+| 전용면적 선택 | 단지 선택 후 면적 목록 조회·드롭다운. 필요하면 ‘직접 입력’ 선택. 목록은 관측값이며 완전 명부로 표시하지 않음 |
 | 입력 오류 | 해당 항목 아래 안내·첫 오류 항목에 포커스 |
 | 계산 중 | 중복 제출 방지·진행 표시 |
-| 입력·단지·검색·페이지 변경 | 이전 요청 취소·결과와 오류 초기화. 늦게 도착한 응답 무시 |
+| 입력·단지·검색·페이지 변경 | 이전 요청 취소·결과와 오류 초기화. 단지 변경은 면적도 초기화. 이전 단지 면적 응답 무시 |
 | 계산 성공 | 단지·면적·층·연도·예상 금액과 정상 조회일 표시 |
 | 입력 초기화 | 단지·입력·결과·오류를 초기화 |
 | 작은 화면 | 가로 스크롤·잘림 없이 입력/결과 사용. 실제 기기 검증은 별도 수행 |
@@ -69,6 +72,7 @@ npm run mock:api
 | 409 | `identity_review_required` | 단지 식별 확인 필요 |
 | 409 | `outside_supported_range` | 모델 상태의 지원 범위 확인 |
 | 409 | `date_changed` | 조회일이 바뀌었으므로 모델 상태 재조회 |
+| 404 | `apartment_not_found` | 존재하지 않는 단지. 검색부터 다시 선택 |
 | 422 | `invalid_input` | JSON 타입·추가 필드·정수 조건 확인 |
 | 503 | `trial_unavailable`, `catalog_unavailable` | 연결/자료 로딩 오류, 재시도 제공 |
 | 503 | `data_not_available` | 현재 날짜의 자료 가용 조건 확인 필요 |
