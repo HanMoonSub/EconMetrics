@@ -1,0 +1,51 @@
+{
+  "frontend_node_tests_passed": 20,
+  "frontend_new_tests": 9,
+  "frontend_previous_tests": 11,
+  "tests_failed": 0,
+  "production_build_passed": true,
+  "vite_transformed_modules": 21,
+  "browser_real_api_checks": {
+    "initial_183_item_inventory": true,
+    "next_page_21_to_40": true,
+    "name_search_single_result": true,
+    "empty_search_is_not_lookup_failure": true,
+    "normal_zero_history_is_not_error": true,
+    "supported_history_49_and_55_rows": true,
+    "selection_change_clears_history_and_old_price": true,
+    "committed_date_change_clears_history": true,
+    "stopped_api_shows_network_error_without_zero_fallback": true,
+    "api_restart_and_same_context_retry_succeeds": true,
+    "baseline_price_form_returns_existing_model_result": true
+  },
+  "browser_baseline_example": {
+    "area": 84.5,
+    "floor": 10,
+    "built_year": 2015,
+    "displayed_price": "4억 9,872만 원"
+  },
+  "ui_reference_date_range": [
+    "2026-05-01",
+    "2026-06-30"
+  ],
+  "screenshot_visually_inspected": true,
+  "screenshot_committed_to_git": false,
+  "protected_artifacts_sha256": {
+    "backend/main.py": "4d478a0063fce2fbd4eb9fe977841c50984885bf100955b9710af37c0f4648c3",
+    "backend/apartment_catalog.py": "041616787bc0be8b8b2bb98336b95389a65538ff9ddacd19d1f5a65e1cde5575",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "data/processed/apartment_catalog_20261102.json": "efeaa66c54be48711ecf8ee65efc65396753d1a14ebdbd28668724fe924d2d6f",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264"
+  },
+  "restricted_inputs_read": false,
+  "new_model_training_performed": false,
+  "candidate_price_connected": false,
+  "production_deployment_performed": false,
+  "limits": [
+    "Real browser inspection used the default desktop viewport; no separate mobile-device test.",
+    "Cancellation is tested at the API helper and guarded at component boundaries; no browser network-delay injection.",
+    "Historical reference lookup remains separate from the existing three-input price form."
+  ]
+}

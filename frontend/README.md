@@ -1,75 +1,82 @@
 # EconMetrics 프론트엔드
 
-React + Vite + JavaScript(JSX) 기본 프로젝트입니다. 실행하면 흰색 빈 화면이 표시됩니다. 화면 디자인이나 예시 가격은 넣지 않았습니다. 모델과 예측 API가 없어도 화면을 개발할 수 있습니다.
+## 현재 기본 웹과 리디자인 인계
+
+기본 화면은 선택 단지·면적·층·건축연도를 새 `/api/v1/predictions`에 보내 현재 개발 후보로 계산한다. 기존 기본 디자인과 오류/초기화 기능을 유지한다. 화면에 별도의 시험·검증 대기 배지는 넣지 않는다.
+
+[리디자인 담당자 시작 안내](../docs/redesign_handoff/README.md) · [API 명세](../docs/redesign_handoff/openapi.json) · [실제 예제](../docs/redesign_handoff/examples.json)
+
+실제 모델: 루트 `./scripts/run_demo.sh`, http://127.0.0.1:8012/. 모델 없는 디자인 개발: `cd frontend`에서 `npm run mock:api`, 다른 터미널에서 `npm run dev`. 새 Vite는 `/api`를 8000으로 프록시한다. 예제 API는 개발자가 명시적으로 켤 때만 사용한다. 새 예시는 가경자이 84.5㎡·10층·2020년으로 약 6억6,800만원이다. 아래 9월 시연 내용은 이전 버전 기록이다.
+
+현재 화면은 **2026년9월30일 기준 새 모델 시연**입니다. 선택 단지와 면적·층수·건축연도를 `POST /demo/predict`에 보내 저장된 reviewed 후보로 계산합니다. 현재 시세 제공·최종 운영 채택과 구분합니다. 리디자인은 별도 담당자에게 맡기며, 이번에는 문구 정리와 실제 시연 연결을 반영했습니다.
 
 ## 실행
 
-Node.js 20.19 이상(20.x) 또는 22.12 이상이 필요합니다. 팀에서는 같은 Node.js 버전을 사용하는 것을 권장합니다.
+이 프로젝트에 설치된 Node·Python 환경을 사용합니다. 저장소 루트에서:
 
-저장소 루트에서:
+```bash
+./scripts/run_demo.sh
+```
+
+빌드된 화면과 API를 **http://127.0.0.1:8012/** 한 주소에서 제공합니다. API나 프론트를 별도로 켤 필요가 없습니다. 현재 로컬 가중치·입력 묶음이 필요한 시연이므로 새 clone에서는 로컬 산출물을 별도로 복원해야 합니다.
+
+Vite 개발 모드가 필요하면 `ECONMETRICS_PORT=8000 ./scripts/run_demo.sh`로 API를 시작한 뒤 별도 터미널에서:
 
 ```bash
 cd frontend
-npm ci
 npm run dev
 ```
 
-터미널에 표시되는 주소를 브라우저에서 엽니다. 기본 주소는 `http://localhost:5173`입니다. 파일을 저장하면 화면에 반영됩니다.
+개발 모드 5173은 `/demo`, `/apartments`, `/predict`, `/model-inputs`, `/health`를 8000 서버로 프록시합니다. 일반 시연에서는 위 8012 주소를 사용하세요.
 
-## 어디에 코드를 추가하나요?
+## 화면 사용
 
-```text
-frontend/
-├── public/                 # 그대로 제공할 이미지 등 정적 파일
-├── src/
-│   ├── api/
-│   │   └── predict.js      # 예측 API 요청 함수
-│   ├── assets/             # 코드에서 import할 이미지 등
-│   ├── components/         # 입력 폼, 결과 카드, 그래프 등
-│   ├── App.jsx             # 메인 화면: 여기부터 수정
-│   ├── App.css             # 화면 스타일
-│   ├── index.css           # 공통 스타일
-│   └── main.jsx            # React 시작 지점
-├── .env.example            # API 주소 설정 예시
-├── index.html              # 페이지 제목과 React 진입 HTML
-├── package.json            # 실행 명령과 사용 패키지
-├── package-lock.json       # 팀원 간 설치 버전 고정
-└── vite.config.js          # 개발 서버 설정
-```
+1. 단지를 검색하고 선택합니다. 건축연도는 신고 연도로 채워집니다.
+2. 면적과 층수를 입력하고 **예상 가격 확인**을 누릅니다. 지원 범위는 면적 14.98~239.3692㎡, 지상 1~49층, 건축연도 1981~2025년이며 선택 단지의 신고 연도와 일치해야 합니다.
+3. `/demo/status`에서 확인한 모델 버전·기준일과 일치하는 새 후보 결과만 표시합니다. 모델이 없거나 계산이 실패하면 예전 모델 가격으로 대체하지 않습니다.
+4. 단지나 입력을 바꾸면 진행 중인 요청을 취소하고 이전 결과를 지웁니다. 이력 3행 미만·식별 충돌은 금액 없이 사유를 안내합니다.
 
-`src/App.jsx`의 `<main>` 안에 JSX를 추가하면 됩니다. 화면이 커지면 `src/components/`에 컴포넌트를 만들고 `App.jsx`에서 가져와 배치하세요. 새 패키지가 필요하면 설치한 뒤 `package.json`과 `package-lock.json`을 함께 커밋합니다.
+성공 확인 예시: **가경동 가경자이 · 84.5㎡ · 10층 · 2020년 → 약 6억 6,740만 원**. 고정 가중치·자료·조건의 시연 결과이며 실제 현재 매매가가 아닙니다.
 
-팀원이 별도의 React 프로젝트를 각각 만들 필요는 없습니다. 이 프로젝트 안에서 컴포넌트별로 나누고, `App.jsx`와 공통 스타일을 함께 바꿀 때는 담당자를 조율하세요.
+예전 5~6월 이력 조회와 현재 입력 검토 API/컴포넌트는 유지하지만 이번 기본 시연 화면에는 표시하지 않습니다. [직접 확인 순서·유지한 제한](../docs/SEPTEMBER_WEB_DEMO.md)
 
-## 나중에 모델 연결하기
+## 파일 역할
 
-`src/api/predict.js`에 `predictPrice` 함수를 준비했습니다. 현재 화면에서는 호출하지 않으며, 실제 API 서버는 아직 구현되지 않았습니다.
+| 파일 | 역할 |
+| --- | --- |
+| `src/App.jsx` | 입력 폼, 요청 상태, 결과·오류 표시 |
+| `src/App.css` | 기존 카드 디자인과 작은 화면 대응 |
+| `src/api/predict.js` | API 요청, 응답 검사, 취소·시간 초과·오류 처리 |
+| `src/api/demo.js`, `src/api/base.js` | 실제 새 후보 시연 요청·버전/기준일 검사·같은 출처 API |
+| `src/components/ApartmentLookup.jsx` | 단지 검색·페이지·선택, 조회일, 이력·오류·재시도 표시 |
+| `src/api/apartments.js` | 목록·이력 요청, ID·날짜·자료 기준·응답 일치 검사, 취소·시간 초과 |
+| `src/components/ModelInputReview.jsx` | 별도 검토일·선택 단지·검토 결과·자료 기준·입력 변경 초기화 |
+| `src/api/modelInputs.js` | 입력 검토 요청·엄격한 응답 검사·취소·시간 초과 |
+| `src/utils/modelInputLabels.js` | 검토 사유·주의 사항의 한국어 문구 |
+| `src/utils/prediction.js` | 입력 검증과 한국어 금액 변환 |
+| `src/main.jsx`, `src/index.css` | React 시작과 공통 스타일 |
+| `tests/` | 입력·금액·요청·오류 처리 테스트 |
+| `vite.config.js` | 5173 개발 포트 고정 |
 
-API 준비 후 입력값을 **숫자형으로 변환**해서 전달하세요. HTML 입력창에서 읽은 값은 보통 문자열입니다.
+## API 주소와 CORS
 
-```jsx
-import { predictPrice } from './api/predict.js'
+기본 API 주소는 빈 값이며 화면과 같은 출처를 사용합니다. 다른 API 서버를 의도적으로 쓸 때만 `VITE_API_BASE_URL`을 설정합니다. `run_demo.sh`는 같은 출처로 빌드하도록 이 값을 실행 중에 비웁니다. `VITE_` 값은 브라우저에 공개되므로 비밀키를 넣지 않습니다.
 
-// 제출 이벤트 등에서 실행
-const result = await predictPrice({
-  area: Number(area),
-  floor: Number(floor),
-  built_year: Number(builtYear),
-})
-// result.predicted_price의 단위는 만원입니다.
-```
+백엔드는 기본적으로 `http://localhost:5173`과 `http://127.0.0.1:5173`을 허용합니다. 프론트를 다른 주소에서 실행하면 백엔드의 `CORS_ALLOWED_ORIGINS`도 설정해야 합니다. 미리보기 포트 4173도 별도 허용이 필요합니다. [API 규칙](../docs/API_SPEC.md)을 참고하세요.
 
-입력 검증, 로딩 표시, `try/catch` 오류 처리와 결과 표시는 화면 개발 시 추가해야 합니다. 이 함수에는 예시 가격을 반환하는 대체 동작이 없습니다.
-
-기본 서버 주소는 `http://localhost:8000`입니다. 다른 주소를 쓰려면 `frontend/.env.example`을 `frontend/.env.local`로 복사하고 `VITE_API_BASE_URL`을 수정한 뒤 개발 서버를 다시 시작하세요. `VITE_` 설정은 브라우저에 공개되므로 비밀키를 넣지 않습니다. 백엔드에서는 프론트엔드 주소에 대한 CORS 허용 설정이 필요합니다.
-
-## 빌드 확인
+## 검증과 빌드
 
 ```bash
+npm test
 npm run build
-npm run preview
 ```
 
-배포용 결과는 `dist/`에 생성됩니다. `node_modules/`, `dist/`, 개인 환경설정 파일은 Git에 올리지 않습니다.
+테스트는 Node 내장 도구로 실행하며 별도 테스트 패키지가 필요하지 않습니다. API 오류 테스트는 모의 응답을 사용하고, 실제 브라우저·모델 연결 결과와 구분합니다. [검증 기록](../reports/prediction_ui_20261031/README.md)
 
-참고: [Vite 시작 안내](https://vite.dev/guide/), [React 프로젝트 구성 안내](https://react.dev/learn/build-a-react-app-from-scratch).
+단지 선택 단계에서는 Node 테스트 **20개**와 빌드가 통과했고 실제 브라우저에서 목록·검색·페이지·이력 0건·결과 초기화·API 중단/복구 후 재시도·기존 가격 예측을 확인했습니다. [단지 이력 화면 검증](../reports/apartment_selection_ui_20261102/README.md)
+
+새 입력 검토 단계에서는 테스트가 **30개**로 늘었고 빌드가 통과했습니다. 실제 데스크톱 Chrome·API에서 검토 사유·입력 변경 초기화·연도 불일치·기존 가격을 확인했습니다. 모바일 뷰포트 전환 중 브라우저 연결이 끊겨 기기별 검증은 후속 통합 작업에 남깁니다. [입력 검토 화면 검증](../reports/input_review_ui_20261103/README.md)
+
+배포용 파일은 `dist/`에 생성됩니다. `node_modules/`, `dist/`, 개인 환경설정은 Git에 올리지 않습니다. 현재 확인 범위는 로컬 통합이며 운영 배포는 포함하지 않습니다.
+
+보류 6개 검토를 반영해 현재 선택 목록은 189개입니다. 원래 이름과 검토 별칭으로 검색하되 `display_name`의 동·단지 구분을 보고 선택합니다. 명성 A·B동을 선택하면 대장 승인일 누락으로 건축연도가 미확인이라는 안내를 표시합니다. 원래 실거래 건축연도·가격·ID는 바꾸지 않았습니다. [공식 근거와 한계](../reports/apartment_identity_review_20261102/README.md)

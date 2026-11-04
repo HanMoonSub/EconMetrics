@@ -1,0 +1,76 @@
+{
+  "policy_id": "final-evaluation-scope-20261102",
+  "policy_sha256": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+  "interpretation": "378 hypothetical requests using pre-September feature examples and October dates. Not actual October trades, model predictions, or accuracy evaluation.",
+  "hypothetical_request_checks": 378,
+  "independent_history_count_mismatches": 0,
+  "reference_rows_after_conflict_exclusion": 11642,
+  "rows_outside_reference_pool_excluded": 0,
+  "periods": [
+    {
+      "hypothetical_date": "2026-10-01",
+      "requests": 189,
+      "research_scope_eligible": 156,
+      "research_scope_ineligible": 33,
+      "blocking_reason_counts": {
+        "insufficient_own_history": 33,
+        "known_identity_source_conflict": 1
+      },
+      "warning_counts": {
+        "physical_identity_not_individually_verified": 183,
+        "approval_year_unverified_keep_reported_year": 2
+      },
+      "candidate_prices_available": 0
+    },
+    {
+      "hypothetical_date": "2026-10-31",
+      "requests": 189,
+      "research_scope_eligible": 155,
+      "research_scope_ineligible": 34,
+      "blocking_reason_counts": {
+        "insufficient_own_history": 34,
+        "known_identity_source_conflict": 1
+      },
+      "warning_counts": {
+        "physical_identity_not_individually_verified": 183,
+        "approval_year_unverified_keep_reported_year": 2
+      },
+      "candidate_prices_available": 0
+    }
+  ],
+  "monthly_collection_plans": [
+    {
+      "month": "2026-10",
+      "month_end": "2026-10-31",
+      "collection_eligible_on": "2026-11-30",
+      "automatic_collection_scheduled": false,
+      "automatic_retraining": false,
+      "automatic_activation": false,
+      "reporting_completeness_guaranteed": false
+    },
+    {
+      "month": "2026-11",
+      "month_end": "2026-11-30",
+      "collection_eligible_on": "2026-12-30",
+      "automatic_collection_scheduled": false,
+      "automatic_retraining": false,
+      "automatic_activation": false,
+      "reporting_completeness_guaranteed": false
+    },
+    {
+      "month": "2026-12",
+      "month_end": "2026-12-31",
+      "collection_eligible_on": "2027-01-30",
+      "automatic_collection_scheduled": false,
+      "automatic_retraining": false,
+      "automatic_activation": false,
+      "reporting_completeness_guaranteed": false
+    }
+  ],
+  "october_targets_read": false,
+  "predictions_computed": false,
+  "models_trained": false,
+  "production_activated": false,
+  "restricted_inputs_read": false,
+  "per_apartment_or_transaction_outputs_written": false
+}

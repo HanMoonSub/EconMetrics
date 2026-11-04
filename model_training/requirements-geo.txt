@@ -1,0 +1,2 @@
+# Optional coordinate conversion; baseline model dependencies stay separate.
+pyproj==3.7.2

@@ -1,0 +1,490 @@
+{
+  "protocol": {
+    "name": "frozen_candidate_holdout_and_group_stress_evaluation",
+    "region_code": "43113",
+    "selected_candidate": "dong_rate",
+    "controls": [
+      "baseline",
+      "dong"
+    ],
+    "selection_source": "reports/history_expansion_20261031/model_comparison.json",
+    "inputs_sha256": {
+      "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+      "data/external/macro_expanded_20261031/bok_rate_events.csv": "b4aff8be978d5b35a98fdab1da5c782d1f3c462ff72b817f9e32b0b1b18da478",
+      "reports/history_expansion_20261031/model_comparison.json": "405249104ec2e79e207ab5d82ffe8e229135a48b4be791a479ab2cb897d450fa",
+      "model_training/history_experiment_protocol.json": "b9923ef6541848d763d3172d1ff060fb96357c4376617bc71a743f36979aa8d1"
+    },
+    "temporal": {
+      "train_start": "2024-01-01",
+      "evaluation_start": "2026-07-01",
+      "evaluation_end_exclusive": "2026-10-01",
+      "training_gap_days": 30,
+      "fresh_month": "2026-09",
+      "previously_evaluated_months": [
+        "2026-07",
+        "2026-08"
+      ],
+      "interpretation": "Frozen predictor estimates each contract using the rate available before that contract; not a July-origin forecast with advance knowledge of later rates."
+    },
+    "group_stress": {
+      "train_start": "2024-01-01",
+      "evaluation_start": "2026-01-01",
+      "evaluation_end_exclusive": "2026-07-01",
+      "training_gap_days": 30,
+      "groups": 5,
+      "assignment": "sha256(seed + separator + public aptSeq) modulo groups",
+      "seed": "heungdeok-complex-stress-20261031",
+      "group_key": "aptSeq",
+      "interpretation": "Development-only diagnostic on identifier-disjoint groups, not a new blind final test or proof of physical-complex identity."
+    },
+    "forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 5,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "comparison_rule": {
+      "minimum_relative_mae_reduction": 0.05,
+      "require_no_lower_within_10_percent_rate": true,
+      "require_lower_mae_in_each_temporal_month": true
+    },
+    "interpretation": "Report preselected candidate versus fixed controls; do not choose or tune another model using holdout outcomes. Relative screening is not a statistical significance test or a deployment guarantee.",
+    "serialize_models": false,
+    "write_per_trade_predictions": false,
+    "change_serving_model": false
+  },
+  "protocol_sha256": "67b0771eb88f194a0c5560a3cd0d562dcf8cbcacf72398771f32ee4cc160f4bb",
+  "sklearn_version": "1.6.1",
+  "temporal": {
+    "partition": {
+      "train_rows": 10368,
+      "train_start": "2024-01-01",
+      "train_end": "2026-05-31",
+      "train_complex_ids": 188,
+      "evaluation_rows": 891,
+      "evaluation_complex_ids": 149,
+      "evaluation_start": "2026-07-01",
+      "evaluation_end": "2026-09-30",
+      "unknown_dong_rows": 0
+    },
+    "unseen_complex_rows": 0,
+    "fresh_month": "2026-09",
+    "results": {
+      "baseline": {
+        "overall": {
+          "rows": 891,
+          "mae_manwon": 3618.0013511083102,
+          "rmse_manwon": 7201.00559911636,
+          "r2": 0.9093707756688685,
+          "within_10_percent_count": 607,
+          "within_10_percent_rate": 0.6812570145903479
+        },
+        "months": {
+          "2026-07": {
+            "rows": 351,
+            "mae_manwon": 3460.7261417130753,
+            "rmse_manwon": 6904.215879599953,
+            "r2": 0.9203407489700886,
+            "within_10_percent_count": 247,
+            "within_10_percent_rate": 0.7037037037037037
+          },
+          "2026-08": {
+            "rows": 268,
+            "mae_manwon": 3353.0002314190933,
+            "rmse_manwon": 6786.018097824422,
+            "r2": 0.9042458104382868,
+            "within_10_percent_count": 185,
+            "within_10_percent_rate": 0.6902985074626866
+          },
+          "2026-09": {
+            "rows": 272,
+            "mae_manwon": 4082.059801749626,
+            "rmse_manwon": 7935.724064531784,
+            "r2": 0.8995362249935898,
+            "within_10_percent_count": 175,
+            "within_10_percent_rate": 0.6433823529411765
+          }
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 891,
+            "mae_manwon": 3618.0013511083102,
+            "rmse_manwon": 7201.00559911636,
+            "r2": 0.9093707756688685,
+            "within_10_percent_count": 607,
+            "within_10_percent_rate": 0.6812570145903479
+          },
+          "unseen_complex": null
+        }
+      },
+      "dong": {
+        "overall": {
+          "rows": 891,
+          "mae_manwon": 3538.670405434148,
+          "rmse_manwon": 7131.970697915045,
+          "r2": 0.9111001422254978,
+          "within_10_percent_count": 617,
+          "within_10_percent_rate": 0.6924803591470258
+        },
+        "months": {
+          "2026-07": {
+            "rows": 351,
+            "mae_manwon": 3349.4118071536936,
+            "rmse_manwon": 6783.667290523307,
+            "r2": 0.9230981879809999,
+            "within_10_percent_count": 251,
+            "within_10_percent_rate": 0.7150997150997151
+          },
+          "2026-08": {
+            "rows": 268,
+            "mae_manwon": 3357.015462521239,
+            "rmse_manwon": 6776.001078972814,
+            "r2": 0.9045282923235558,
+            "within_10_percent_count": 185,
+            "within_10_percent_rate": 0.6902985074626866
+          },
+          "2026-09": {
+            "rows": 272,
+            "mae_manwon": 3961.8810403499538,
+            "rmse_manwon": 7873.8560049908965,
+            "r2": 0.9010965792339503,
+            "within_10_percent_count": 181,
+            "within_10_percent_rate": 0.6654411764705882
+          }
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 891,
+            "mae_manwon": 3538.670405434148,
+            "rmse_manwon": 7131.970697915045,
+            "r2": 0.9111001422254978,
+            "within_10_percent_count": 617,
+            "within_10_percent_rate": 0.6924803591470258
+          },
+          "unseen_complex": null
+        }
+      },
+      "dong_rate": {
+        "overall": {
+          "rows": 891,
+          "mae_manwon": 3783.6326004666216,
+          "rmse_manwon": 7485.639715424764,
+          "r2": 0.9020645761806532,
+          "within_10_percent_count": 592,
+          "within_10_percent_rate": 0.6644219977553311
+        },
+        "months": {
+          "2026-07": {
+            "rows": 351,
+            "mae_manwon": 3241.2212734805403,
+            "rmse_manwon": 6397.252979958988,
+            "r2": 0.9316096943595769,
+            "within_10_percent_count": 253,
+            "within_10_percent_rate": 0.7207977207977208
+          },
+          "2026-08": {
+            "rows": 268,
+            "mae_manwon": 3782.877024881428,
+            "rmse_manwon": 7500.823954015779,
+            "r2": 0.8830108183706536,
+            "within_10_percent_count": 178,
+            "within_10_percent_rate": 0.664179104477612
+          },
+          "2026-09": {
+            "rows": 272,
+            "mae_manwon": 4484.326975573038,
+            "rmse_manwon": 8678.081590012283,
+            "r2": 0.8798610493734041,
+            "within_10_percent_count": 161,
+            "within_10_percent_rate": 0.5919117647058824
+          }
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 891,
+            "mae_manwon": 3783.6326004666216,
+            "rmse_manwon": 7485.639715424764,
+            "r2": 0.9020645761806532,
+            "within_10_percent_count": 592,
+            "within_10_percent_rate": 0.6644219977553311
+          },
+          "unseen_complex": null
+        }
+      }
+    }
+  },
+  "group_stress": {
+    "evaluation_rows": 2511,
+    "evaluation_complex_ids": 170,
+    "all_evaluation_ids_absent_from_their_training_fold": true,
+    "each_evaluation_row_scored_once": true,
+    "folds": [
+      {
+        "group": 0,
+        "train_rows": 6179,
+        "train_start": "2024-01-02",
+        "train_end": "2025-12-01",
+        "train_complex_ids": 154,
+        "evaluation_rows": 541,
+        "evaluation_complex_ids": 31,
+        "evaluation_start": "2026-01-02",
+        "evaluation_end": "2026-06-30",
+        "unknown_dong_rows": 73,
+        "complex_id_overlap": 0,
+        "results": {
+          "baseline": {
+            "rows": 541,
+            "mae_manwon": 21321.57423334126,
+            "rmse_manwon": 31670.235315581842,
+            "r2": 0.23289883149465695,
+            "within_10_percent_count": 94,
+            "within_10_percent_rate": 0.17375231053604437
+          },
+          "dong": {
+            "rows": 541,
+            "mae_manwon": 20453.945671938105,
+            "rmse_manwon": 32725.84695045852,
+            "r2": 0.18090956637617006,
+            "within_10_percent_count": 132,
+            "within_10_percent_rate": 0.24399260628465805
+          },
+          "dong_rate": {
+            "rows": 541,
+            "mae_manwon": 19908.383701426257,
+            "rmse_manwon": 32199.70441416652,
+            "r2": 0.20703533788158957,
+            "within_10_percent_count": 155,
+            "within_10_percent_rate": 0.28650646950092423
+          }
+        }
+      },
+      {
+        "group": 1,
+        "train_rows": 6719,
+        "train_start": "2024-01-01",
+        "train_end": "2025-12-01",
+        "train_complex_ids": 147,
+        "evaluation_rows": 364,
+        "evaluation_complex_ids": 35,
+        "evaluation_start": "2026-01-02",
+        "evaluation_end": "2026-06-30",
+        "unknown_dong_rows": 24,
+        "complex_id_overlap": 0,
+        "results": {
+          "baseline": {
+            "rows": 364,
+            "mae_manwon": 5198.063119881803,
+            "rmse_manwon": 6825.591172848269,
+            "r2": 0.8916405066326306,
+            "within_10_percent_count": 97,
+            "within_10_percent_rate": 0.2664835164835165
+          },
+          "dong": {
+            "rows": 364,
+            "mae_manwon": 4658.616201210727,
+            "rmse_manwon": 6339.723322905734,
+            "r2": 0.9065182074920143,
+            "within_10_percent_count": 108,
+            "within_10_percent_rate": 0.2967032967032967
+          },
+          "dong_rate": {
+            "rows": 364,
+            "mae_manwon": 4444.137014945251,
+            "rmse_manwon": 6115.101290302946,
+            "r2": 0.9130251413271795,
+            "within_10_percent_count": 128,
+            "within_10_percent_rate": 0.3516483516483517
+          }
+        }
+      },
+      {
+        "group": 2,
+        "train_rows": 5795,
+        "train_start": "2024-01-01",
+        "train_end": "2025-12-01",
+        "train_complex_ids": 146,
+        "evaluation_rows": 647,
+        "evaluation_complex_ids": 40,
+        "evaluation_start": "2026-01-01",
+        "evaluation_end": "2026-06-30",
+        "unknown_dong_rows": 28,
+        "complex_id_overlap": 0,
+        "results": {
+          "baseline": {
+            "rows": 647,
+            "mae_manwon": 4957.505936388601,
+            "rmse_manwon": 7127.131344305744,
+            "r2": 0.796407318458102,
+            "within_10_percent_count": 174,
+            "within_10_percent_rate": 0.2689335394126739
+          },
+          "dong": {
+            "rows": 647,
+            "mae_manwon": 4324.943165255716,
+            "rmse_manwon": 7355.412466480853,
+            "r2": 0.7831563540493369,
+            "within_10_percent_count": 252,
+            "within_10_percent_rate": 0.3894899536321484
+          },
+          "dong_rate": {
+            "rows": 647,
+            "mae_manwon": 4355.334988956038,
+            "rmse_manwon": 7417.329089451823,
+            "r2": 0.7794902819733449,
+            "within_10_percent_count": 250,
+            "within_10_percent_rate": 0.38639876352395675
+          }
+        }
+      },
+      {
+        "group": 3,
+        "train_rows": 5947,
+        "train_start": "2024-01-01",
+        "train_end": "2025-12-01",
+        "train_complex_ids": 148,
+        "evaluation_rows": 662,
+        "evaluation_complex_ids": 35,
+        "evaluation_start": "2026-01-02",
+        "evaluation_end": "2026-06-30",
+        "unknown_dong_rows": 106,
+        "complex_id_overlap": 0,
+        "results": {
+          "baseline": {
+            "rows": 662,
+            "mae_manwon": 11269.66340039862,
+            "rmse_manwon": 16645.35757522073,
+            "r2": 0.5188568436901662,
+            "within_10_percent_count": 198,
+            "within_10_percent_rate": 0.2990936555891239
+          },
+          "dong": {
+            "rows": 662,
+            "mae_manwon": 11580.132778622896,
+            "rmse_manwon": 16855.182270255176,
+            "r2": 0.5066501945755952,
+            "within_10_percent_count": 161,
+            "within_10_percent_rate": 0.243202416918429
+          },
+          "dong_rate": {
+            "rows": 662,
+            "mae_manwon": 11374.655666556147,
+            "rmse_manwon": 16698.820681460867,
+            "r2": 0.5157611194941967,
+            "within_10_percent_count": 175,
+            "within_10_percent_rate": 0.26435045317220546
+          }
+        }
+      },
+      {
+        "group": 4,
+        "train_rows": 6924,
+        "train_start": "2024-01-01",
+        "train_end": "2025-12-01",
+        "train_complex_ids": 157,
+        "evaluation_rows": 297,
+        "evaluation_complex_ids": 29,
+        "evaluation_start": "2026-01-03",
+        "evaluation_end": "2026-06-30",
+        "unknown_dong_rows": 13,
+        "complex_id_overlap": 0,
+        "results": {
+          "baseline": {
+            "rows": 297,
+            "mae_manwon": 3163.26647747967,
+            "rmse_manwon": 4719.412419454428,
+            "r2": 0.9053511276381874,
+            "within_10_percent_count": 116,
+            "within_10_percent_rate": 0.39057239057239057
+          },
+          "dong": {
+            "rows": 297,
+            "mae_manwon": 3707.994759248318,
+            "rmse_manwon": 4900.269411380224,
+            "r2": 0.8979578742099547,
+            "within_10_percent_count": 102,
+            "within_10_percent_rate": 0.3434343434343434
+          },
+          "dong_rate": {
+            "rows": 297,
+            "mae_manwon": 3825.468382779081,
+            "rmse_manwon": 5159.998066130593,
+            "r2": 0.8868541420885768,
+            "within_10_percent_count": 96,
+            "within_10_percent_rate": 0.32323232323232326
+          }
+        }
+      }
+    ],
+    "results": {
+      "baseline": {
+        "rows": 2511,
+        "mae_manwon": 9969.964273832486,
+        "rmse_manwon": 17652.813063808833,
+        "r2": 0.5991617182217044,
+        "within_10_percent_count": 679,
+        "within_10_percent_rate": 0.27041019514137793
+      },
+      "dong": {
+        "rows": 2511,
+        "mae_manwon": 9688.124841347977,
+        "rmse_manwon": 18117.70454453655,
+        "r2": 0.5777713549817822,
+        "within_10_percent_count": 755,
+        "within_10_percent_rate": 0.30067702110712863
+      },
+      "dong_rate": {
+        "rows": 2511,
+        "mae_manwon": 9507.044745006686,
+        "rmse_manwon": 17878.684056687256,
+        "r2": 0.5888384950742951,
+        "within_10_percent_count": 804,
+        "within_10_percent_rate": 0.3201911589008363
+      }
+    }
+  },
+  "relative_checks": {
+    "temporal_against_baseline": {
+      "relative_mae_reduction": -0.045779764373933496,
+      "no_lower_within_10_percent_rate": false,
+      "passes_pooled_relative_check": false,
+      "lower_mae_in_each_month": false,
+      "passes_relative_check": false
+    },
+    "stress_against_baseline": {
+      "relative_mae_reduction": 0.04643141300323361,
+      "no_lower_within_10_percent_rate": true,
+      "passes_pooled_relative_check": false
+    },
+    "temporal_against_dong": {
+      "relative_mae_reduction": -0.06922436027280132,
+      "no_lower_within_10_percent_rate": false,
+      "passes_pooled_relative_check": false,
+      "lower_mae_in_each_month": false,
+      "passes_relative_check": false
+    },
+    "stress_against_dong": {
+      "relative_mae_reduction": 0.018690933416594557,
+      "no_lower_within_10_percent_rate": true,
+      "passes_pooled_relative_check": false
+    }
+  },
+  "selected_candidate_unchanged": true,
+  "selection_or_tuning_after_holdout": false,
+  "model_files_written": false,
+  "per_trade_predictions_written": false,
+  "restricted_inputs_read": false,
+  "existing_artifacts_unchanged": true,
+  "existing_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "model_training/data/apt_trade_heungdeok_raw.csv": "1d1047c6a6ed7e831c04d14d689e4860d28edd1569517007071d30f4063d8d3e",
+    "model_training/data/apt_trade_heungdeok_clean.csv": "a65657f3faad7196ecbaaafe23a3183c5bcb804007a8be93f0eed20cd6a0364f"
+  },
+  "limits": [
+    "July/August was previously evaluated; September is newly scored but provisional.",
+    "Group stress uses previously inspected development dates and public apartment IDs, not verified physical-complex identities.",
+    "Training gaps do not establish historical label or revision availability.",
+    "Rates are known at each contract date, not known in advance at the start of the forecast period.",
+    "Relative checks alone do not establish acceptable absolute error, causal effects or deployment readiness."
+  ]
+}

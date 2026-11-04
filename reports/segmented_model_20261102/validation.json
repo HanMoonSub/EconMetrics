@@ -1,0 +1,1967 @@
+{
+  "protocol": {
+    "region_code": "43113",
+    "development_start": "2024-01-01",
+    "development_end_exclusive": "2026-07-01",
+    "reserved_end_exclusive": "2026-10-01",
+    "validation_windows": [
+      [
+        "2025-01-01",
+        "2025-03-01"
+      ],
+      [
+        "2025-03-01",
+        "2025-05-01"
+      ],
+      [
+        "2025-05-01",
+        "2025-07-01"
+      ],
+      [
+        "2025-07-01",
+        "2025-09-01"
+      ],
+      [
+        "2025-09-01",
+        "2025-11-01"
+      ],
+      [
+        "2025-11-01",
+        "2026-01-01"
+      ],
+      [
+        "2026-01-01",
+        "2026-03-01"
+      ],
+      [
+        "2026-03-01",
+        "2026-05-01"
+      ],
+      [
+        "2026-05-01",
+        "2026-07-01"
+      ]
+    ],
+    "training_gap_days": 30,
+    "history_features": {
+      "lookback_days": 365,
+      "minimum_age_days": 30,
+      "minimum_complex_trades": 3,
+      "minimum_dong_trades": 5,
+      "minimum_region_trades": 20,
+      "lower_bound_inclusive": true,
+      "upper_bound_strict": true
+    },
+    "stress": {
+      "train_start": "2024-01-01",
+      "evaluation_start": "2026-01-01",
+      "evaluation_end_exclusive": "2026-07-01",
+      "training_gap_days": 30,
+      "groups": 5,
+      "assignment": "sha256(seed + separator + public aptSeq) modulo groups",
+      "seed": "heungdeok-complex-stress-20261031",
+      "group_key": "aptSeq",
+      "interpretation": "Development-only diagnostic on identifier-disjoint groups, not a new blind final test or proof of physical-complex identity."
+    },
+    "forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 5,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "advance_rule": {
+      "minimum_relative_mae_reduction": 0.05,
+      "require_lower_mae_in_every_window": true,
+      "require_no_lower_pooled_within_10_percent_rate": true
+    },
+    "name": "segmented_history_residual_and_other_complex_peers",
+    "peer_features": {
+      "area_tolerance_fraction": 0.2,
+      "built_year_tolerance": 10,
+      "minimum_road_rows": 5,
+      "minimum_similar_dong_rows": 10,
+      "minimum_broad_dong_rows": 5,
+      "minimum_region_rows": 20,
+      "minimum_other_complex_ids": 2
+    },
+    "minimum_warm_training_rows": 30,
+    "candidates": [
+      "history_forest",
+      "peer_ratio",
+      "residual_all",
+      "split_residual"
+    ],
+    "primary_comparator": "history_forest",
+    "reference_policy": "Only fold training rows, query date -365 days <= reference date < query date -30 days. All peer summaries exclude the query apartment identifier.",
+    "warm_policy": "Supported own-complex history: learn price / (query area * past own-complex median unit price).",
+    "cold_policy": "Fit all training rows using only other-complex peer features, physical inputs and dong. Learn price / peer anchor price; no own-complex history fields or raw road/complex ID in this model.",
+    "peer_anchor_policy": "Similar road peers, similar dong peers, broad dong peers, broad region peers; train-only global unit-price fallback if no supported anchor.",
+    "stress_reference_policy": "Remove held group from both model training and all own/peer reference histories.",
+    "interpretation": "Development-only comparison after earlier diagnostics; no reserved July-September scoring or feature references; no causal or deployment claim.",
+    "inputs_sha256": {
+      "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+      "data/processed/trade_road_attributes_20261102.csv": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+      "reports/segmented_model_20261102/road_source_validation.json": "637db509513240f114c21c0174fdafc0a8cef77f794f320ca32d1a630b31629c",
+      "model_training/past_trade_protocol_20261101.json": "ffb520fc48bf1d2a80c0518e407099a657fc36c013206b95fa343224f40078b7"
+    },
+    "score_reserved_rows": false,
+    "use_reserved_rows_as_reference": false,
+    "write_per_trade_features_or_predictions": false,
+    "serialize_models": false,
+    "change_serving_model": false
+  },
+  "protocol_sha256": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+  "sklearn_version": "1.6.1",
+  "development_rows": 10770,
+  "reserved_rows_not_scored_or_referenced": 891,
+  "temporal": {
+    "results": {
+      "history_forest": {
+        "pooled": {
+          "rows": 7200,
+          "mae_manwon": 2073.5844964016796,
+          "rmse_manwon": 3996.812662528213,
+          "r2": 0.9736638103418135,
+          "within_10_percent_count": 5932,
+          "within_10_percent_rate": 0.8238888888888889
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 7171,
+            "mae_manwon": 2021.9090422245606,
+            "rmse_manwon": 3838.247578440989,
+            "r2": 0.975768770158537,
+            "within_10_percent_count": 5930,
+            "within_10_percent_rate": 0.8269418491144889
+          },
+          "unseen_complex": {
+            "rows": 29,
+            "mae_manwon": 14851.676975854114,
+            "rmse_manwon": 17977.260050216926,
+            "r2": -0.28306813675770304,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.06896551724137931
+          }
+        },
+        "folds": [
+          {
+            "validation_start": "2025-01-01",
+            "train_rows": 3248,
+            "train_end": "2024-12-01",
+            "validation_end": "2025-02-28",
+            "rows": 565,
+            "mae_manwon": 2179.540331860356,
+            "rmse_manwon": 4573.405059327967,
+            "r2": 0.9479710470258333,
+            "within_10_percent_count": 443,
+            "within_10_percent_rate": 0.784070796460177
+          },
+          {
+            "validation_start": "2025-03-01",
+            "train_rows": 3821,
+            "train_end": "2025-01-27",
+            "validation_end": "2025-04-30",
+            "rows": 846,
+            "mae_manwon": 1726.936628004633,
+            "rmse_manwon": 3729.1411858706615,
+            "r2": 0.9700627897860435,
+            "within_10_percent_count": 669,
+            "within_10_percent_rate": 0.7907801418439716
+          },
+          {
+            "validation_start": "2025-05-01",
+            "train_rows": 4569,
+            "train_end": "2025-03-31",
+            "validation_end": "2025-06-30",
+            "rows": 996,
+            "mae_manwon": 1699.1121573314817,
+            "rmse_manwon": 2831.1644356541838,
+            "r2": 0.9834325959727854,
+            "within_10_percent_count": 841,
+            "within_10_percent_rate": 0.8443775100401606
+          },
+          {
+            "validation_start": "2025-07-01",
+            "train_rows": 5530,
+            "train_end": "2025-05-31",
+            "validation_end": "2025-08-31",
+            "rows": 750,
+            "mae_manwon": 1471.9817276623066,
+            "rmse_manwon": 2174.996763620004,
+            "r2": 0.9875005822311443,
+            "within_10_percent_count": 630,
+            "within_10_percent_rate": 0.84
+          },
+          {
+            "validation_start": "2025-09-01",
+            "train_rows": 6383,
+            "train_end": "2025-08-01",
+            "validation_end": "2025-10-31",
+            "rows": 731,
+            "mae_manwon": 1699.1042562787488,
+            "rmse_manwon": 2740.1323456112705,
+            "r2": 0.9870191333066703,
+            "within_10_percent_count": 626,
+            "within_10_percent_rate": 0.8563611491108071
+          },
+          {
+            "validation_start": "2025-11-01",
+            "train_rows": 7106,
+            "train_end": "2025-10-01",
+            "validation_end": "2025-12-31",
+            "rows": 801,
+            "mae_manwon": 2137.4959429091286,
+            "rmse_manwon": 3709.6648248519846,
+            "r2": 0.9793222119826086,
+            "within_10_percent_count": 675,
+            "within_10_percent_rate": 0.8426966292134831
+          },
+          {
+            "validation_start": "2026-01-01",
+            "train_rows": 7891,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-02-28",
+            "rows": 824,
+            "mae_manwon": 2007.8472918433731,
+            "rmse_manwon": 3675.0351017520647,
+            "r2": 0.9786653214218294,
+            "within_10_percent_count": 709,
+            "within_10_percent_rate": 0.8604368932038835
+          },
+          {
+            "validation_start": "2026-03-01",
+            "train_rows": 8630,
+            "train_end": "2026-01-29",
+            "validation_end": "2026-04-30",
+            "rows": 850,
+            "mae_manwon": 2061.4027649544055,
+            "rmse_manwon": 3743.0481765553895,
+            "r2": 0.9790055382290945,
+            "within_10_percent_count": 714,
+            "within_10_percent_rate": 0.84
+          },
+          {
+            "validation_start": "2026-05-01",
+            "train_rows": 9518,
+            "train_end": "2026-03-31",
+            "validation_end": "2026-06-30",
+            "rows": 837,
+            "mae_manwon": 3680.0952384110205,
+            "rmse_manwon": 6943.4744144262,
+            "r2": 0.9515439827672799,
+            "within_10_percent_count": 625,
+            "within_10_percent_rate": 0.7467144563918757
+          }
+        ],
+        "history_groups": {
+          "supported_history": {
+            "rows": 7017,
+            "mae_manwon": 2017.3574199409209,
+            "rmse_manwon": 3858.0837294918524,
+            "r2": 0.9754462720933712,
+            "within_10_percent_count": 5882,
+            "within_10_percent_rate": 0.8382499643722389
+          },
+          "unsupported_history": {
+            "rows": 183,
+            "mae_manwon": 4229.57026429863,
+            "rmse_manwon": 7599.888656726025,
+            "r2": 0.7370460716368452,
+            "within_10_percent_count": 50,
+            "within_10_percent_rate": 0.273224043715847
+          }
+        }
+      },
+      "peer_ratio": {
+        "pooled": {
+          "rows": 7200,
+          "mae_manwon": 2561.7270302755865,
+          "rmse_manwon": 4766.628293368825,
+          "r2": 0.962541711614755,
+          "within_10_percent_count": 5431,
+          "within_10_percent_rate": 0.7543055555555556
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 7171,
+            "mae_manwon": 2537.9790552493732,
+            "rmse_manwon": 4734.395769823792,
+            "r2": 0.9631329313696362,
+            "within_10_percent_count": 5429,
+            "within_10_percent_rate": 0.7570771161623204
+          },
+          "unseen_complex": {
+            "rows": 29,
+            "mae_manwon": 8434.028027274862,
+            "rmse_manwon": 9922.045925266211,
+            "r2": 0.6091544386428622,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.06896551724137931
+          }
+        },
+        "folds": [
+          {
+            "validation_start": "2025-01-01",
+            "train_rows": 3248,
+            "train_end": "2024-12-01",
+            "validation_end": "2025-02-28",
+            "rows": 565,
+            "mae_manwon": 1829.1073805452297,
+            "rmse_manwon": 2893.228857709549,
+            "r2": 0.9791775740189658,
+            "within_10_percent_count": 422,
+            "within_10_percent_rate": 0.7469026548672566
+          },
+          {
+            "validation_start": "2025-03-01",
+            "train_rows": 3821,
+            "train_end": "2025-01-27",
+            "validation_end": "2025-04-30",
+            "rows": 846,
+            "mae_manwon": 2292.7858089628467,
+            "rmse_manwon": 4383.446901323953,
+            "r2": 0.9586357480389214,
+            "within_10_percent_count": 630,
+            "within_10_percent_rate": 0.7446808510638298
+          },
+          {
+            "validation_start": "2025-05-01",
+            "train_rows": 4569,
+            "train_end": "2025-03-31",
+            "validation_end": "2025-06-30",
+            "rows": 996,
+            "mae_manwon": 1945.734881629641,
+            "rmse_manwon": 3092.697655860593,
+            "r2": 0.9802303397677664,
+            "within_10_percent_count": 807,
+            "within_10_percent_rate": 0.8102409638554217
+          },
+          {
+            "validation_start": "2025-07-01",
+            "train_rows": 5530,
+            "train_end": "2025-05-31",
+            "validation_end": "2025-08-31",
+            "rows": 750,
+            "mae_manwon": 1784.0380490803507,
+            "rmse_manwon": 2660.704634109953,
+            "r2": 0.9812946479808478,
+            "within_10_percent_count": 589,
+            "within_10_percent_rate": 0.7853333333333333
+          },
+          {
+            "validation_start": "2025-09-01",
+            "train_rows": 6383,
+            "train_end": "2025-08-01",
+            "validation_end": "2025-10-31",
+            "rows": 731,
+            "mae_manwon": 2299.23293793416,
+            "rmse_manwon": 3919.8369946140733,
+            "r2": 0.9734358070498081,
+            "within_10_percent_count": 578,
+            "within_10_percent_rate": 0.7906976744186046
+          },
+          {
+            "validation_start": "2025-11-01",
+            "train_rows": 7106,
+            "train_end": "2025-10-01",
+            "validation_end": "2025-12-31",
+            "rows": 801,
+            "mae_manwon": 2689.2324137587384,
+            "rmse_manwon": 4776.552435585358,
+            "r2": 0.9657181828683333,
+            "within_10_percent_count": 620,
+            "within_10_percent_rate": 0.7740324594257179
+          },
+          {
+            "validation_start": "2026-01-01",
+            "train_rows": 7891,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-02-28",
+            "rows": 824,
+            "mae_manwon": 2505.2230339721605,
+            "rmse_manwon": 4274.407609684515,
+            "r2": 0.9711387597615316,
+            "within_10_percent_count": 621,
+            "within_10_percent_rate": 0.7536407766990292
+          },
+          {
+            "validation_start": "2026-03-01",
+            "train_rows": 8630,
+            "train_end": "2026-01-29",
+            "validation_end": "2026-04-30",
+            "rows": 850,
+            "mae_manwon": 3219.1591025489574,
+            "rmse_manwon": 6290.798001113243,
+            "r2": 0.9406985392081786,
+            "within_10_percent_count": 605,
+            "within_10_percent_rate": 0.711764705882353
+          },
+          {
+            "validation_start": "2026-05-01",
+            "train_rows": 9518,
+            "train_end": "2026-03-31",
+            "validation_end": "2026-06-30",
+            "rows": 837,
+            "mae_manwon": 4253.175885866098,
+            "rmse_manwon": 7695.539196709777,
+            "r2": 0.940478736025604,
+            "within_10_percent_count": 559,
+            "within_10_percent_rate": 0.6678614097968937
+          }
+        ],
+        "history_groups": {
+          "supported_history": {
+            "rows": 7017,
+            "mae_manwon": 2530.531235385332,
+            "rmse_manwon": 4750.637188101508,
+            "r2": 0.9627713001207716,
+            "within_10_percent_count": 5389,
+            "within_10_percent_rate": 0.7679920193815021
+          },
+          "unsupported_history": {
+            "rows": 183,
+            "mae_manwon": 3757.9067720510993,
+            "rmse_manwon": 5343.820701815411,
+            "r2": 0.8699923344187674,
+            "within_10_percent_count": 42,
+            "within_10_percent_rate": 0.22950819672131148
+          }
+        }
+      },
+      "residual_all": {
+        "pooled": {
+          "rows": 7200,
+          "mae_manwon": 1888.918764602401,
+          "rmse_manwon": 3513.5650457991146,
+          "r2": 0.9796473318381604,
+          "within_10_percent_count": 6057,
+          "within_10_percent_rate": 0.84125
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 7171,
+            "mae_manwon": 1873.3266121972474,
+            "rmse_manwon": 3470.7443667710254,
+            "r2": 0.9801867945571744,
+            "within_10_percent_count": 6044,
+            "within_10_percent_rate": 0.8428392134988146
+          },
+          "unseen_complex": {
+            "rows": 29,
+            "mae_manwon": 5744.481692097505,
+            "rmse_manwon": 9289.706210346805,
+            "r2": 0.6573847596472322,
+            "within_10_percent_count": 13,
+            "within_10_percent_rate": 0.4482758620689655
+          }
+        },
+        "folds": [
+          {
+            "validation_start": "2025-01-01",
+            "train_rows": 3248,
+            "train_end": "2024-12-01",
+            "validation_end": "2025-02-28",
+            "rows": 565,
+            "mae_manwon": 2109.6665819927275,
+            "rmse_manwon": 5098.1057019205955,
+            "r2": 0.9353477829979877,
+            "within_10_percent_count": 451,
+            "within_10_percent_rate": 0.7982300884955752
+          },
+          {
+            "validation_start": "2025-03-01",
+            "train_rows": 3821,
+            "train_end": "2025-01-27",
+            "validation_end": "2025-04-30",
+            "rows": 846,
+            "mae_manwon": 1601.1157989694723,
+            "rmse_manwon": 3038.3988119709106,
+            "r2": 0.980126094071061,
+            "within_10_percent_count": 691,
+            "within_10_percent_rate": 0.8167848699763594
+          },
+          {
+            "validation_start": "2025-05-01",
+            "train_rows": 4569,
+            "train_end": "2025-03-31",
+            "validation_end": "2025-06-30",
+            "rows": 996,
+            "mae_manwon": 1647.8412939370376,
+            "rmse_manwon": 2755.7553772350693,
+            "r2": 0.9843033996039419,
+            "within_10_percent_count": 854,
+            "within_10_percent_rate": 0.857429718875502
+          },
+          {
+            "validation_start": "2025-07-01",
+            "train_rows": 5530,
+            "train_end": "2025-05-31",
+            "validation_end": "2025-08-31",
+            "rows": 750,
+            "mae_manwon": 1397.557364918464,
+            "rmse_manwon": 2108.0099525182986,
+            "r2": 0.9882586545049639,
+            "within_10_percent_count": 646,
+            "within_10_percent_rate": 0.8613333333333333
+          },
+          {
+            "validation_start": "2025-09-01",
+            "train_rows": 6383,
+            "train_end": "2025-08-01",
+            "validation_end": "2025-10-31",
+            "rows": 731,
+            "mae_manwon": 1635.4526010531727,
+            "rmse_manwon": 2657.7158440207527,
+            "r2": 0.9877882556947,
+            "within_10_percent_count": 637,
+            "within_10_percent_rate": 0.8714090287277702
+          },
+          {
+            "validation_start": "2025-11-01",
+            "train_rows": 7106,
+            "train_end": "2025-10-01",
+            "validation_end": "2025-12-31",
+            "rows": 801,
+            "mae_manwon": 1947.2215321542387,
+            "rmse_manwon": 3266.7899641516087,
+            "r2": 0.9839646973918542,
+            "within_10_percent_count": 688,
+            "within_10_percent_rate": 0.8589263420724095
+          },
+          {
+            "validation_start": "2026-01-01",
+            "train_rows": 7891,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-02-28",
+            "rows": 824,
+            "mae_manwon": 1869.2243700585248,
+            "rmse_manwon": 3076.5668904250488,
+            "r2": 0.9850481185487229,
+            "within_10_percent_count": 710,
+            "within_10_percent_rate": 0.8616504854368932
+          },
+          {
+            "validation_start": "2026-03-01",
+            "train_rows": 8630,
+            "train_end": "2026-01-29",
+            "validation_end": "2026-04-30",
+            "rows": 850,
+            "mae_manwon": 1900.939165065238,
+            "rmse_manwon": 3320.580030917659,
+            "r2": 0.983477269657506,
+            "within_10_percent_count": 710,
+            "within_10_percent_rate": 0.8352941176470589
+          },
+          {
+            "validation_start": "2026-05-01",
+            "train_rows": 9518,
+            "train_end": "2026-03-31",
+            "validation_end": "2026-06-30",
+            "rows": 837,
+            "mae_manwon": 2930.7193525376288,
+            "rmse_manwon": 5422.4451299275615,
+            "r2": 0.9704481707918716,
+            "within_10_percent_count": 670,
+            "within_10_percent_rate": 0.8004778972520908
+          }
+        ],
+        "history_groups": {
+          "supported_history": {
+            "rows": 7017,
+            "mae_manwon": 1847.4990614591597,
+            "rmse_manwon": 3447.172446168396,
+            "r2": 0.9803980101019788,
+            "within_10_percent_count": 6007,
+            "within_10_percent_rate": 0.8560638449479835
+          },
+          "unsupported_history": {
+            "rows": 183,
+            "mae_manwon": 3477.1267261112866,
+            "rmse_manwon": 5483.211886524493,
+            "r2": 0.8631214924901397,
+            "within_10_percent_count": 50,
+            "within_10_percent_rate": 0.273224043715847
+          }
+        }
+      },
+      "split_residual": {
+        "pooled": {
+          "rows": 7200,
+          "mae_manwon": 1853.6234557709734,
+          "rmse_manwon": 3347.7718736072434,
+          "r2": 0.9815227613357456,
+          "within_10_percent_count": 6060,
+          "within_10_percent_rate": 0.8416666666666667
+        },
+        "complex_groups": {
+          "seen_complex": {
+            "rows": 7171,
+            "mae_manwon": 1827.0118628866321,
+            "rmse_manwon": 3294.6584826301632,
+            "r2": 0.9821462152589195,
+            "within_10_percent_count": 6058,
+            "within_10_percent_rate": 0.8447915214056617
+          },
+          "unseen_complex": {
+            "rows": 29,
+            "mae_manwon": 8434.028027274862,
+            "rmse_manwon": 9922.045925266211,
+            "r2": 0.6091544386428622,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.06896551724137931
+          }
+        },
+        "folds": [
+          {
+            "validation_start": "2025-01-01",
+            "train_rows": 3248,
+            "train_end": "2024-12-01",
+            "validation_end": "2025-02-28",
+            "rows": 565,
+            "mae_manwon": 1763.8815491992923,
+            "rmse_manwon": 2882.0252653374787,
+            "r2": 0.9793385251928742,
+            "within_10_percent_count": 440,
+            "within_10_percent_rate": 0.7787610619469026
+          },
+          {
+            "validation_start": "2025-03-01",
+            "train_rows": 3821,
+            "train_end": "2025-01-27",
+            "validation_end": "2025-04-30",
+            "rows": 846,
+            "mae_manwon": 1574.5206767956558,
+            "rmse_manwon": 3420.95720539066,
+            "r2": 0.9748064738086432,
+            "within_10_percent_count": 700,
+            "within_10_percent_rate": 0.8274231678486997
+          },
+          {
+            "validation_start": "2025-05-01",
+            "train_rows": 4569,
+            "train_end": "2025-03-31",
+            "validation_end": "2025-06-30",
+            "rows": 996,
+            "mae_manwon": 1658.8785760017674,
+            "rmse_manwon": 2789.0837624727715,
+            "r2": 0.983921431147976,
+            "within_10_percent_count": 863,
+            "within_10_percent_rate": 0.8664658634538153
+          },
+          {
+            "validation_start": "2025-07-01",
+            "train_rows": 5530,
+            "train_end": "2025-05-31",
+            "validation_end": "2025-08-31",
+            "rows": 750,
+            "mae_manwon": 1373.901122596525,
+            "rmse_manwon": 2062.4910171132647,
+            "r2": 0.9887602491326791,
+            "within_10_percent_count": 646,
+            "within_10_percent_rate": 0.8613333333333333
+          },
+          {
+            "validation_start": "2025-09-01",
+            "train_rows": 6383,
+            "train_end": "2025-08-01",
+            "validation_end": "2025-10-31",
+            "rows": 731,
+            "mae_manwon": 1593.6979166672797,
+            "rmse_manwon": 2491.0243233001324,
+            "r2": 0.989272054768269,
+            "within_10_percent_count": 633,
+            "within_10_percent_rate": 0.86593707250342
+          },
+          {
+            "validation_start": "2025-11-01",
+            "train_rows": 7106,
+            "train_end": "2025-10-01",
+            "validation_end": "2025-12-31",
+            "rows": 801,
+            "mae_manwon": 1945.382282555805,
+            "rmse_manwon": 3235.927428964484,
+            "r2": 0.9842662486971956,
+            "within_10_percent_count": 689,
+            "within_10_percent_rate": 0.8601747815230961
+          },
+          {
+            "validation_start": "2026-01-01",
+            "train_rows": 7891,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-02-28",
+            "rows": 824,
+            "mae_manwon": 1847.8222647345924,
+            "rmse_manwon": 3007.1144301684176,
+            "r2": 0.9857155662048194,
+            "within_10_percent_count": 705,
+            "within_10_percent_rate": 0.8555825242718447
+          },
+          {
+            "validation_start": "2026-03-01",
+            "train_rows": 8630,
+            "train_end": "2026-01-29",
+            "validation_end": "2026-04-30",
+            "rows": 850,
+            "mae_manwon": 1910.7218116679906,
+            "rmse_manwon": 3372.953709465951,
+            "r2": 0.9829519514585742,
+            "within_10_percent_count": 712,
+            "within_10_percent_rate": 0.8376470588235294
+          },
+          {
+            "validation_start": "2026-05-01",
+            "train_rows": 9518,
+            "train_end": "2026-03-31",
+            "validation_end": "2026-06-30",
+            "rows": 837,
+            "mae_manwon": 2944.825494108786,
+            "rmse_manwon": 5478.064052497809,
+            "r2": 0.9698388255942173,
+            "within_10_percent_count": 672,
+            "within_10_percent_rate": 0.8028673835125448
+          }
+        ],
+        "history_groups": {
+          "supported_history": {
+            "rows": 7017,
+            "mae_manwon": 1803.9606587239075,
+            "rmse_manwon": 3279.501028353296,
+            "r2": 0.9822585265982992,
+            "within_10_percent_count": 6018,
+            "within_10_percent_rate": 0.857631466438649
+          },
+          "unsupported_history": {
+            "rows": 183,
+            "mae_manwon": 3757.9067720510993,
+            "rmse_manwon": 5343.820701815411,
+            "r2": 0.8699923344187674,
+            "within_10_percent_count": 42,
+            "within_10_percent_rate": 0.22950819672131148
+          }
+        }
+      }
+    },
+    "partitions": [
+      {
+        "partition": {
+          "validation_start": "2025-01-01",
+          "train_rows": 3248,
+          "train_end": "2024-12-01",
+          "validation_end": "2025-02-28"
+        },
+        "routing": {
+          "warm_training_rows": 2427,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 527,
+          "cold_evaluation_rows": 38,
+          "warm_route_used_rows": 527
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 65,
+          "2": 127,
+          "3": 228,
+          "4": 145
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 565,
+            "mae_manwon": 2179.540331860356,
+            "rmse_manwon": 4573.405059327967,
+            "r2": 0.9479710470258333,
+            "within_10_percent_count": 443,
+            "within_10_percent_rate": 0.784070796460177
+          },
+          "peer_ratio": {
+            "rows": 565,
+            "mae_manwon": 1829.1073805452297,
+            "rmse_manwon": 2893.228857709549,
+            "r2": 0.9791775740189658,
+            "within_10_percent_count": 422,
+            "within_10_percent_rate": 0.7469026548672566
+          },
+          "residual_all": {
+            "rows": 565,
+            "mae_manwon": 2109.6665819927275,
+            "rmse_manwon": 5098.1057019205955,
+            "r2": 0.9353477829979877,
+            "within_10_percent_count": 451,
+            "within_10_percent_rate": 0.7982300884955752
+          },
+          "split_residual": {
+            "rows": 565,
+            "mae_manwon": 1763.8815491992923,
+            "rmse_manwon": 2882.0252653374787,
+            "r2": 0.9793385251928742,
+            "within_10_percent_count": 440,
+            "within_10_percent_rate": 0.7787610619469026
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2025-03-01",
+          "train_rows": 3821,
+          "train_end": "2025-01-27",
+          "validation_end": "2025-04-30"
+        },
+        "routing": {
+          "warm_training_rows": 2968,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 824,
+          "cold_evaluation_rows": 22,
+          "warm_route_used_rows": 824
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 44,
+          "2": 215,
+          "3": 361,
+          "4": 226
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 846,
+            "mae_manwon": 1726.936628004633,
+            "rmse_manwon": 3729.1411858706615,
+            "r2": 0.9700627897860435,
+            "within_10_percent_count": 669,
+            "within_10_percent_rate": 0.7907801418439716
+          },
+          "peer_ratio": {
+            "rows": 846,
+            "mae_manwon": 2292.7858089628467,
+            "rmse_manwon": 4383.446901323953,
+            "r2": 0.9586357480389214,
+            "within_10_percent_count": 630,
+            "within_10_percent_rate": 0.7446808510638298
+          },
+          "residual_all": {
+            "rows": 846,
+            "mae_manwon": 1601.1157989694723,
+            "rmse_manwon": 3038.3988119709106,
+            "r2": 0.980126094071061,
+            "within_10_percent_count": 691,
+            "within_10_percent_rate": 0.8167848699763594
+          },
+          "split_residual": {
+            "rows": 846,
+            "mae_manwon": 1574.5206767956558,
+            "rmse_manwon": 3420.95720539066,
+            "r2": 0.9748064738086432,
+            "within_10_percent_count": 700,
+            "within_10_percent_rate": 0.8274231678486997
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2025-05-01",
+          "train_rows": 4569,
+          "train_end": "2025-03-31",
+          "validation_end": "2025-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 3698,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 945,
+          "cold_evaluation_rows": 51,
+          "warm_route_used_rows": 945
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 52,
+          "2": 292,
+          "3": 427,
+          "4": 225
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 996,
+            "mae_manwon": 1699.1121573314817,
+            "rmse_manwon": 2831.1644356541838,
+            "r2": 0.9834325959727854,
+            "within_10_percent_count": 841,
+            "within_10_percent_rate": 0.8443775100401606
+          },
+          "peer_ratio": {
+            "rows": 996,
+            "mae_manwon": 1945.734881629641,
+            "rmse_manwon": 3092.697655860593,
+            "r2": 0.9802303397677664,
+            "within_10_percent_count": 807,
+            "within_10_percent_rate": 0.8102409638554217
+          },
+          "residual_all": {
+            "rows": 996,
+            "mae_manwon": 1647.8412939370376,
+            "rmse_manwon": 2755.7553772350693,
+            "r2": 0.9843033996039419,
+            "within_10_percent_count": 854,
+            "within_10_percent_rate": 0.857429718875502
+          },
+          "split_residual": {
+            "rows": 996,
+            "mae_manwon": 1658.8785760017674,
+            "rmse_manwon": 2789.0837624727715,
+            "r2": 0.983921431147976,
+            "within_10_percent_count": 863,
+            "within_10_percent_rate": 0.8664658634538153
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2025-07-01",
+          "train_rows": 5530,
+          "train_end": "2025-05-31",
+          "validation_end": "2025-08-31"
+        },
+        "routing": {
+          "warm_training_rows": 4634,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 731,
+          "cold_evaluation_rows": 19,
+          "warm_route_used_rows": 731
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 40,
+          "2": 211,
+          "3": 324,
+          "4": 175
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 750,
+            "mae_manwon": 1471.9817276623066,
+            "rmse_manwon": 2174.996763620004,
+            "r2": 0.9875005822311443,
+            "within_10_percent_count": 630,
+            "within_10_percent_rate": 0.84
+          },
+          "peer_ratio": {
+            "rows": 750,
+            "mae_manwon": 1784.0380490803507,
+            "rmse_manwon": 2660.704634109953,
+            "r2": 0.9812946479808478,
+            "within_10_percent_count": 589,
+            "within_10_percent_rate": 0.7853333333333333
+          },
+          "residual_all": {
+            "rows": 750,
+            "mae_manwon": 1397.557364918464,
+            "rmse_manwon": 2108.0099525182986,
+            "r2": 0.9882586545049639,
+            "within_10_percent_count": 646,
+            "within_10_percent_rate": 0.8613333333333333
+          },
+          "split_residual": {
+            "rows": 750,
+            "mae_manwon": 1373.901122596525,
+            "rmse_manwon": 2062.4910171132647,
+            "r2": 0.9887602491326791,
+            "within_10_percent_count": 646,
+            "within_10_percent_rate": 0.8613333333333333
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2025-09-01",
+          "train_rows": 6383,
+          "train_end": "2025-08-01",
+          "validation_end": "2025-10-31"
+        },
+        "routing": {
+          "warm_training_rows": 5451,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 718,
+          "cold_evaluation_rows": 13,
+          "warm_route_used_rows": 718
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 30,
+          "2": 168,
+          "3": 351,
+          "4": 182
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 731,
+            "mae_manwon": 1699.1042562787488,
+            "rmse_manwon": 2740.1323456112705,
+            "r2": 0.9870191333066703,
+            "within_10_percent_count": 626,
+            "within_10_percent_rate": 0.8563611491108071
+          },
+          "peer_ratio": {
+            "rows": 731,
+            "mae_manwon": 2299.23293793416,
+            "rmse_manwon": 3919.8369946140733,
+            "r2": 0.9734358070498081,
+            "within_10_percent_count": 578,
+            "within_10_percent_rate": 0.7906976744186046
+          },
+          "residual_all": {
+            "rows": 731,
+            "mae_manwon": 1635.4526010531727,
+            "rmse_manwon": 2657.7158440207527,
+            "r2": 0.9877882556947,
+            "within_10_percent_count": 637,
+            "within_10_percent_rate": 0.8714090287277702
+          },
+          "split_residual": {
+            "rows": 731,
+            "mae_manwon": 1593.6979166672797,
+            "rmse_manwon": 2491.0243233001324,
+            "r2": 0.989272054768269,
+            "within_10_percent_count": 633,
+            "within_10_percent_rate": 0.86593707250342
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2025-11-01",
+          "train_rows": 7106,
+          "train_end": "2025-10-01",
+          "validation_end": "2025-12-31"
+        },
+        "routing": {
+          "warm_training_rows": 6164,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 792,
+          "cold_evaluation_rows": 9,
+          "warm_route_used_rows": 792
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 29,
+          "2": 201,
+          "3": 371,
+          "4": 200
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 801,
+            "mae_manwon": 2137.4959429091286,
+            "rmse_manwon": 3709.6648248519846,
+            "r2": 0.9793222119826086,
+            "within_10_percent_count": 675,
+            "within_10_percent_rate": 0.8426966292134831
+          },
+          "peer_ratio": {
+            "rows": 801,
+            "mae_manwon": 2689.2324137587384,
+            "rmse_manwon": 4776.552435585358,
+            "r2": 0.9657181828683333,
+            "within_10_percent_count": 620,
+            "within_10_percent_rate": 0.7740324594257179
+          },
+          "residual_all": {
+            "rows": 801,
+            "mae_manwon": 1947.2215321542387,
+            "rmse_manwon": 3266.7899641516087,
+            "r2": 0.9839646973918542,
+            "within_10_percent_count": 688,
+            "within_10_percent_rate": 0.8589263420724095
+          },
+          "split_residual": {
+            "rows": 801,
+            "mae_manwon": 1945.382282555805,
+            "rmse_manwon": 3235.927428964484,
+            "r2": 0.9842662486971956,
+            "within_10_percent_count": 689,
+            "within_10_percent_rate": 0.8601747815230961
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2026-01-01",
+          "train_rows": 7891,
+          "train_end": "2025-12-01",
+          "validation_end": "2026-02-28"
+        },
+        "routing": {
+          "warm_training_rows": 6941,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 815,
+          "cold_evaluation_rows": 9,
+          "warm_route_used_rows": 815
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 52,
+          "2": 198,
+          "3": 380,
+          "4": 194
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 824,
+            "mae_manwon": 2007.8472918433731,
+            "rmse_manwon": 3675.0351017520647,
+            "r2": 0.9786653214218294,
+            "within_10_percent_count": 709,
+            "within_10_percent_rate": 0.8604368932038835
+          },
+          "peer_ratio": {
+            "rows": 824,
+            "mae_manwon": 2505.2230339721605,
+            "rmse_manwon": 4274.407609684515,
+            "r2": 0.9711387597615316,
+            "within_10_percent_count": 621,
+            "within_10_percent_rate": 0.7536407766990292
+          },
+          "residual_all": {
+            "rows": 824,
+            "mae_manwon": 1869.2243700585248,
+            "rmse_manwon": 3076.5668904250488,
+            "r2": 0.9850481185487229,
+            "within_10_percent_count": 710,
+            "within_10_percent_rate": 0.8616504854368932
+          },
+          "split_residual": {
+            "rows": 824,
+            "mae_manwon": 1847.8222647345924,
+            "rmse_manwon": 3007.1144301684176,
+            "r2": 0.9857155662048194,
+            "within_10_percent_count": 705,
+            "within_10_percent_rate": 0.8555825242718447
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2026-03-01",
+          "train_rows": 8630,
+          "train_end": "2026-01-29",
+          "validation_end": "2026-04-30"
+        },
+        "routing": {
+          "warm_training_rows": 7670,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 844,
+          "cold_evaluation_rows": 6,
+          "warm_route_used_rows": 844
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 44,
+          "2": 212,
+          "3": 389,
+          "4": 205
+        },
+        "missing_public_road_rows": 1,
+        "results": {
+          "history_forest": {
+            "rows": 850,
+            "mae_manwon": 2061.4027649544055,
+            "rmse_manwon": 3743.0481765553895,
+            "r2": 0.9790055382290945,
+            "within_10_percent_count": 714,
+            "within_10_percent_rate": 0.84
+          },
+          "peer_ratio": {
+            "rows": 850,
+            "mae_manwon": 3219.1591025489574,
+            "rmse_manwon": 6290.798001113243,
+            "r2": 0.9406985392081786,
+            "within_10_percent_count": 605,
+            "within_10_percent_rate": 0.711764705882353
+          },
+          "residual_all": {
+            "rows": 850,
+            "mae_manwon": 1900.939165065238,
+            "rmse_manwon": 3320.580030917659,
+            "r2": 0.983477269657506,
+            "within_10_percent_count": 710,
+            "within_10_percent_rate": 0.8352941176470589
+          },
+          "split_residual": {
+            "rows": 850,
+            "mae_manwon": 1910.7218116679906,
+            "rmse_manwon": 3372.953709465951,
+            "r2": 0.9829519514585742,
+            "within_10_percent_count": 712,
+            "within_10_percent_rate": 0.8376470588235294
+          }
+        }
+      },
+      {
+        "partition": {
+          "validation_start": "2026-05-01",
+          "train_rows": 9518,
+          "train_end": "2026-03-31",
+          "validation_end": "2026-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 8555,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 821,
+          "cold_evaluation_rows": 16,
+          "warm_route_used_rows": 821
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 42,
+          "2": 197,
+          "3": 393,
+          "4": 205
+        },
+        "missing_public_road_rows": 2,
+        "results": {
+          "history_forest": {
+            "rows": 837,
+            "mae_manwon": 3680.0952384110205,
+            "rmse_manwon": 6943.4744144262,
+            "r2": 0.9515439827672799,
+            "within_10_percent_count": 625,
+            "within_10_percent_rate": 0.7467144563918757
+          },
+          "peer_ratio": {
+            "rows": 837,
+            "mae_manwon": 4253.175885866098,
+            "rmse_manwon": 7695.539196709777,
+            "r2": 0.940478736025604,
+            "within_10_percent_count": 559,
+            "within_10_percent_rate": 0.6678614097968937
+          },
+          "residual_all": {
+            "rows": 837,
+            "mae_manwon": 2930.7193525376288,
+            "rmse_manwon": 5422.4451299275615,
+            "r2": 0.9704481707918716,
+            "within_10_percent_count": 670,
+            "within_10_percent_rate": 0.8004778972520908
+          },
+          "split_residual": {
+            "rows": 837,
+            "mae_manwon": 2944.825494108786,
+            "rmse_manwon": 5478.064052497809,
+            "r2": 0.9698388255942173,
+            "within_10_percent_count": 672,
+            "within_10_percent_rate": 0.8028673835125448
+          }
+        }
+      }
+    ],
+    "evaluation_complex_ids": 187
+  },
+  "group_stress": {
+    "results": {
+      "history_forest": {
+        "pooled": {
+          "rows": 2511,
+          "mae_manwon": 10008.899085243183,
+          "rmse_manwon": 18454.261114102763,
+          "r2": 0.5619389196416495,
+          "within_10_percent_count": 771,
+          "within_10_percent_rate": 0.3070489844683393
+        },
+        "complex_groups": {
+          "seen_complex": null,
+          "unseen_complex": {
+            "rows": 2511,
+            "mae_manwon": 10008.899085243183,
+            "rmse_manwon": 18454.261114102763,
+            "r2": 0.5619389196416495,
+            "within_10_percent_count": 771,
+            "within_10_percent_rate": 0.3070489844683393
+          }
+        },
+        "folds": [
+          {
+            "group": 0,
+            "train_rows": 6179,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 541,
+            "mae_manwon": 21415.93229596936,
+            "rmse_manwon": 32829.51391339479,
+            "r2": 0.17571201666658076,
+            "within_10_percent_count": 107,
+            "within_10_percent_rate": 0.1977818853974122
+          },
+          {
+            "group": 1,
+            "train_rows": 6719,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 364,
+            "mae_manwon": 5765.52384874773,
+            "rmse_manwon": 8828.338722602286,
+            "r2": 0.8187222939165311,
+            "within_10_percent_count": 115,
+            "within_10_percent_rate": 0.3159340659340659
+          },
+          {
+            "group": 2,
+            "train_rows": 5795,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 647,
+            "mae_manwon": 3706.9421068068286,
+            "rmse_manwon": 6085.951107438587,
+            "r2": 0.851546802608539,
+            "within_10_percent_count": 274,
+            "within_10_percent_rate": 0.4234930448222566
+          },
+          {
+            "group": 3,
+            "train_rows": 5947,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 662,
+            "mae_manwon": 12166.769629791,
+            "rmse_manwon": 17960.742181540343,
+            "r2": 0.4398083743053699,
+            "within_10_percent_count": 179,
+            "within_10_percent_rate": 0.270392749244713
+          },
+          {
+            "group": 4,
+            "train_rows": 6924,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 297,
+            "mae_manwon": 3349.772767529889,
+            "rmse_manwon": 4561.830591893503,
+            "r2": 0.9115662811345446,
+            "within_10_percent_count": 96,
+            "within_10_percent_rate": 0.32323232323232326
+          }
+        ],
+        "history_groups": {
+          "supported_history": null,
+          "unsupported_history": {
+            "rows": 2511,
+            "mae_manwon": 10008.899085243183,
+            "rmse_manwon": 18454.261114102763,
+            "r2": 0.5619389196416495,
+            "within_10_percent_count": 771,
+            "within_10_percent_rate": 0.3070489844683393
+          }
+        }
+      },
+      "peer_ratio": {
+        "pooled": {
+          "rows": 2511,
+          "mae_manwon": 8478.931957372713,
+          "rmse_manwon": 16264.542314929877,
+          "r2": 0.659728918986676,
+          "within_10_percent_count": 906,
+          "within_10_percent_rate": 0.36081242532855434
+        },
+        "complex_groups": {
+          "seen_complex": null,
+          "unseen_complex": {
+            "rows": 2511,
+            "mae_manwon": 8478.931957372713,
+            "rmse_manwon": 16264.542314929877,
+            "r2": 0.659728918986676,
+            "within_10_percent_count": 906,
+            "within_10_percent_rate": 0.36081242532855434
+          }
+        },
+        "folds": [
+          {
+            "group": 0,
+            "train_rows": 6179,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 541,
+            "mae_manwon": 17507.94116005704,
+            "rmse_manwon": 29865.156763556173,
+            "r2": 0.3178503491245277,
+            "within_10_percent_count": 222,
+            "within_10_percent_rate": 0.41035120147874304
+          },
+          {
+            "group": 1,
+            "train_rows": 6719,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 364,
+            "mae_manwon": 4240.6384425134665,
+            "rmse_manwon": 5779.400101906329,
+            "r2": 0.9223123572278509,
+            "within_10_percent_count": 159,
+            "within_10_percent_rate": 0.4368131868131868
+          },
+          {
+            "group": 2,
+            "train_rows": 5795,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 647,
+            "mae_manwon": 3781.4905308918537,
+            "rmse_manwon": 5133.011666511944,
+            "r2": 0.8943967849176105,
+            "within_10_percent_count": 229,
+            "within_10_percent_rate": 0.35394126738794435
+          },
+          {
+            "group": 3,
+            "train_rows": 5947,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 662,
+            "mae_manwon": 10393.608998857813,
+            "rmse_manwon": 14863.74648908947,
+            "r2": 0.6163416685198777,
+            "within_10_percent_count": 160,
+            "within_10_percent_rate": 0.24169184290030213
+          },
+          {
+            "group": 4,
+            "train_rows": 6924,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 297,
+            "mae_manwon": 3191.9732443307066,
+            "rmse_manwon": 4588.796215186344,
+            "r2": 0.9105177027788499,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.45791245791245794
+          }
+        ],
+        "history_groups": {
+          "supported_history": null,
+          "unsupported_history": {
+            "rows": 2511,
+            "mae_manwon": 8478.931957372713,
+            "rmse_manwon": 16264.542314929877,
+            "r2": 0.659728918986676,
+            "within_10_percent_count": 906,
+            "within_10_percent_rate": 0.36081242532855434
+          }
+        }
+      },
+      "residual_all": {
+        "pooled": {
+          "rows": 2511,
+          "mae_manwon": 10098.162986157693,
+          "rmse_manwon": 17511.286040507115,
+          "r2": 0.6055631956000538,
+          "within_10_percent_count": 581,
+          "within_10_percent_rate": 0.23138191955396256
+        },
+        "complex_groups": {
+          "seen_complex": null,
+          "unseen_complex": {
+            "rows": 2511,
+            "mae_manwon": 10098.162986157693,
+            "rmse_manwon": 17511.286040507115,
+            "r2": 0.6055631956000538,
+            "within_10_percent_count": 581,
+            "within_10_percent_rate": 0.23138191955396256
+          }
+        },
+        "folds": [
+          {
+            "group": 0,
+            "train_rows": 6179,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 541,
+            "mae_manwon": 19648.5828548121,
+            "rmse_manwon": 30643.505524956505,
+            "r2": 0.28183050291992706,
+            "within_10_percent_count": 128,
+            "within_10_percent_rate": 0.2365988909426987
+          },
+          {
+            "group": 1,
+            "train_rows": 6719,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 364,
+            "mae_manwon": 5626.601577708903,
+            "rmse_manwon": 8058.338075619037,
+            "r2": 0.8489650734121669,
+            "within_10_percent_count": 106,
+            "within_10_percent_rate": 0.29120879120879123
+          },
+          {
+            "group": 2,
+            "train_rows": 5795,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 647,
+            "mae_manwon": 5328.938817493491,
+            "rmse_manwon": 6720.508443225742,
+            "r2": 0.8189756903767005,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.21020092735703247
+          },
+          {
+            "group": 3,
+            "train_rows": 5947,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 662,
+            "mae_manwon": 12031.614116564684,
+            "rmse_manwon": 17395.83112461792,
+            "r2": 0.47449310263572864,
+            "within_10_percent_count": 120,
+            "within_10_percent_rate": 0.18126888217522658
+          },
+          {
+            "group": 4,
+            "train_rows": 6924,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 297,
+            "mae_manwon": 4261.848482890465,
+            "rmse_manwon": 5438.276180187688,
+            "r2": 0.8743211782447409,
+            "within_10_percent_count": 91,
+            "within_10_percent_rate": 0.3063973063973064
+          }
+        ],
+        "history_groups": {
+          "supported_history": null,
+          "unsupported_history": {
+            "rows": 2511,
+            "mae_manwon": 10098.162986157693,
+            "rmse_manwon": 17511.286040507115,
+            "r2": 0.6055631956000538,
+            "within_10_percent_count": 581,
+            "within_10_percent_rate": 0.23138191955396256
+          }
+        }
+      },
+      "split_residual": {
+        "pooled": {
+          "rows": 2511,
+          "mae_manwon": 8478.931957372713,
+          "rmse_manwon": 16264.542314929877,
+          "r2": 0.659728918986676,
+          "within_10_percent_count": 906,
+          "within_10_percent_rate": 0.36081242532855434
+        },
+        "complex_groups": {
+          "seen_complex": null,
+          "unseen_complex": {
+            "rows": 2511,
+            "mae_manwon": 8478.931957372713,
+            "rmse_manwon": 16264.542314929877,
+            "r2": 0.659728918986676,
+            "within_10_percent_count": 906,
+            "within_10_percent_rate": 0.36081242532855434
+          }
+        },
+        "folds": [
+          {
+            "group": 0,
+            "train_rows": 6179,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 541,
+            "mae_manwon": 17507.94116005704,
+            "rmse_manwon": 29865.156763556173,
+            "r2": 0.3178503491245277,
+            "within_10_percent_count": 222,
+            "within_10_percent_rate": 0.41035120147874304
+          },
+          {
+            "group": 1,
+            "train_rows": 6719,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 364,
+            "mae_manwon": 4240.6384425134665,
+            "rmse_manwon": 5779.400101906329,
+            "r2": 0.9223123572278509,
+            "within_10_percent_count": 159,
+            "within_10_percent_rate": 0.4368131868131868
+          },
+          {
+            "group": 2,
+            "train_rows": 5795,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 647,
+            "mae_manwon": 3781.4905308918537,
+            "rmse_manwon": 5133.011666511944,
+            "r2": 0.8943967849176105,
+            "within_10_percent_count": 229,
+            "within_10_percent_rate": 0.35394126738794435
+          },
+          {
+            "group": 3,
+            "train_rows": 5947,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 662,
+            "mae_manwon": 10393.608998857813,
+            "rmse_manwon": 14863.74648908947,
+            "r2": 0.6163416685198777,
+            "within_10_percent_count": 160,
+            "within_10_percent_rate": 0.24169184290030213
+          },
+          {
+            "group": 4,
+            "train_rows": 6924,
+            "train_end": "2025-12-01",
+            "validation_end": "2026-06-30",
+            "rows": 297,
+            "mae_manwon": 3191.9732443307066,
+            "rmse_manwon": 4588.796215186344,
+            "r2": 0.9105177027788499,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.45791245791245794
+          }
+        ],
+        "history_groups": {
+          "supported_history": null,
+          "unsupported_history": {
+            "rows": 2511,
+            "mae_manwon": 8478.931957372713,
+            "rmse_manwon": 16264.542314929877,
+            "r2": 0.659728918986676,
+            "within_10_percent_count": 906,
+            "within_10_percent_rate": 0.36081242532855434
+          }
+        }
+      }
+    },
+    "partitions": [
+      {
+        "partition": {
+          "group": 0,
+          "train_rows": 6179,
+          "train_end": "2025-12-01",
+          "validation_end": "2026-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 5410,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 0,
+          "cold_evaluation_rows": 541,
+          "warm_route_used_rows": 0
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 73,
+          "2": 127,
+          "3": 200,
+          "4": 141
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 541,
+            "mae_manwon": 21415.93229596936,
+            "rmse_manwon": 32829.51391339479,
+            "r2": 0.17571201666658076,
+            "within_10_percent_count": 107,
+            "within_10_percent_rate": 0.1977818853974122
+          },
+          "peer_ratio": {
+            "rows": 541,
+            "mae_manwon": 17507.94116005704,
+            "rmse_manwon": 29865.156763556173,
+            "r2": 0.3178503491245277,
+            "within_10_percent_count": 222,
+            "within_10_percent_rate": 0.41035120147874304
+          },
+          "residual_all": {
+            "rows": 541,
+            "mae_manwon": 19648.5828548121,
+            "rmse_manwon": 30643.505524956505,
+            "r2": 0.28183050291992706,
+            "within_10_percent_count": 128,
+            "within_10_percent_rate": 0.2365988909426987
+          },
+          "split_residual": {
+            "rows": 541,
+            "mae_manwon": 17507.94116005704,
+            "rmse_manwon": 29865.156763556173,
+            "r2": 0.3178503491245277,
+            "within_10_percent_count": 222,
+            "within_10_percent_rate": 0.41035120147874304
+          }
+        }
+      },
+      {
+        "partition": {
+          "group": 1,
+          "train_rows": 6719,
+          "train_end": "2025-12-01",
+          "validation_end": "2026-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 5969,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 0,
+          "cold_evaluation_rows": 364,
+          "warm_route_used_rows": 0
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 40,
+          "2": 93,
+          "3": 157,
+          "4": 74
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 364,
+            "mae_manwon": 5765.52384874773,
+            "rmse_manwon": 8828.338722602286,
+            "r2": 0.8187222939165311,
+            "within_10_percent_count": 115,
+            "within_10_percent_rate": 0.3159340659340659
+          },
+          "peer_ratio": {
+            "rows": 364,
+            "mae_manwon": 4240.6384425134665,
+            "rmse_manwon": 5779.400101906329,
+            "r2": 0.9223123572278509,
+            "within_10_percent_count": 159,
+            "within_10_percent_rate": 0.4368131868131868
+          },
+          "residual_all": {
+            "rows": 364,
+            "mae_manwon": 5626.601577708903,
+            "rmse_manwon": 8058.338075619037,
+            "r2": 0.8489650734121669,
+            "within_10_percent_count": 106,
+            "within_10_percent_rate": 0.29120879120879123
+          },
+          "split_residual": {
+            "rows": 364,
+            "mae_manwon": 4240.6384425134665,
+            "rmse_manwon": 5779.400101906329,
+            "r2": 0.9223123572278509,
+            "within_10_percent_count": 159,
+            "within_10_percent_rate": 0.4368131868131868
+          }
+        }
+      },
+      {
+        "partition": {
+          "group": 2,
+          "train_rows": 5795,
+          "train_end": "2025-12-01",
+          "validation_end": "2026-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 5041,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 0,
+          "cold_evaluation_rows": 647,
+          "warm_route_used_rows": 0
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 28,
+          "2": 258,
+          "3": 222,
+          "4": 139
+        },
+        "missing_public_road_rows": 3,
+        "results": {
+          "history_forest": {
+            "rows": 647,
+            "mae_manwon": 3706.9421068068286,
+            "rmse_manwon": 6085.951107438587,
+            "r2": 0.851546802608539,
+            "within_10_percent_count": 274,
+            "within_10_percent_rate": 0.4234930448222566
+          },
+          "peer_ratio": {
+            "rows": 647,
+            "mae_manwon": 3781.4905308918537,
+            "rmse_manwon": 5133.011666511944,
+            "r2": 0.8943967849176105,
+            "within_10_percent_count": 229,
+            "within_10_percent_rate": 0.35394126738794435
+          },
+          "residual_all": {
+            "rows": 647,
+            "mae_manwon": 5328.938817493491,
+            "rmse_manwon": 6720.508443225742,
+            "r2": 0.8189756903767005,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.21020092735703247
+          },
+          "split_residual": {
+            "rows": 647,
+            "mae_manwon": 3781.4905308918537,
+            "rmse_manwon": 5133.011666511944,
+            "r2": 0.8943967849176105,
+            "within_10_percent_count": 229,
+            "within_10_percent_rate": 0.35394126738794435
+          }
+        }
+      },
+      {
+        "partition": {
+          "group": 3,
+          "train_rows": 5947,
+          "train_end": "2025-12-01",
+          "validation_end": "2026-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 5238,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 0,
+          "cold_evaluation_rows": 662,
+          "warm_route_used_rows": 0
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 106,
+          "2": 185,
+          "3": 343,
+          "4": 28
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 662,
+            "mae_manwon": 12166.769629791,
+            "rmse_manwon": 17960.742181540343,
+            "r2": 0.4398083743053699,
+            "within_10_percent_count": 179,
+            "within_10_percent_rate": 0.270392749244713
+          },
+          "peer_ratio": {
+            "rows": 662,
+            "mae_manwon": 10393.608998857813,
+            "rmse_manwon": 14863.74648908947,
+            "r2": 0.6163416685198777,
+            "within_10_percent_count": 160,
+            "within_10_percent_rate": 0.24169184290030213
+          },
+          "residual_all": {
+            "rows": 662,
+            "mae_manwon": 12031.614116564684,
+            "rmse_manwon": 17395.83112461792,
+            "r2": 0.47449310263572864,
+            "within_10_percent_count": 120,
+            "within_10_percent_rate": 0.18126888217522658
+          },
+          "split_residual": {
+            "rows": 662,
+            "mae_manwon": 10393.608998857813,
+            "rmse_manwon": 14863.74648908947,
+            "r2": 0.6163416685198777,
+            "within_10_percent_count": 160,
+            "within_10_percent_rate": 0.24169184290030213
+          }
+        }
+      },
+      {
+        "partition": {
+          "group": 4,
+          "train_rows": 6924,
+          "train_end": "2025-12-01",
+          "validation_end": "2026-06-30"
+        },
+        "routing": {
+          "warm_training_rows": 6106,
+          "warm_model_fitted": true,
+          "warm_evaluation_rows": 0,
+          "cold_evaluation_rows": 297,
+          "warm_route_used_rows": 0
+        },
+        "peer_anchor_coverage": {
+          "0": 0,
+          "1": 13,
+          "2": 33,
+          "3": 170,
+          "4": 81
+        },
+        "missing_public_road_rows": 0,
+        "results": {
+          "history_forest": {
+            "rows": 297,
+            "mae_manwon": 3349.772767529889,
+            "rmse_manwon": 4561.830591893503,
+            "r2": 0.9115662811345446,
+            "within_10_percent_count": 96,
+            "within_10_percent_rate": 0.32323232323232326
+          },
+          "peer_ratio": {
+            "rows": 297,
+            "mae_manwon": 3191.9732443307066,
+            "rmse_manwon": 4588.796215186344,
+            "r2": 0.9105177027788499,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.45791245791245794
+          },
+          "residual_all": {
+            "rows": 297,
+            "mae_manwon": 4261.848482890465,
+            "rmse_manwon": 5438.276180187688,
+            "r2": 0.8743211782447409,
+            "within_10_percent_count": 91,
+            "within_10_percent_rate": 0.3063973063973064
+          },
+          "split_residual": {
+            "rows": 297,
+            "mae_manwon": 3191.9732443307066,
+            "rmse_manwon": 4588.796215186344,
+            "r2": 0.9105177027788499,
+            "within_10_percent_count": 136,
+            "within_10_percent_rate": 0.45791245791245794
+          }
+        }
+      }
+    ],
+    "evaluation_complex_ids": 170
+  },
+  "screening": {
+    "peer_ratio": {
+      "relative_mae_reduction": -0.23541000365357068,
+      "lower_mae_in_every_window": false,
+      "no_lower_pooled_within_10_percent_rate": false,
+      "advance_for_further_research": false
+    },
+    "residual_all": {
+      "relative_mae_reduction": 0.0890562849595623,
+      "lower_mae_in_every_window": true,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": true
+    },
+    "split_residual": {
+      "relative_mae_reduction": 0.10607768384283722,
+      "lower_mae_in_every_window": true,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": true
+    }
+  },
+  "existing_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "model_training/data/apt_trade_heungdeok_raw.csv": "1d1047c6a6ed7e831c04d14d689e4860d28edd1569517007071d30f4063d8d3e",
+    "model_training/data/apt_trade_heungdeok_clean.csv": "a65657f3faad7196ecbaaafe23a3183c5bcb804007a8be93f0eed20cd6a0364f"
+  },
+  "serving_model_unchanged": true,
+  "restricted_inputs_read": false,
+  "model_files_written": false,
+  "per_trade_features_or_predictions_written": false,
+  "limits": [
+    "Previously inspected development periods; no new blind future result.",
+    "Contract-date buffers do not establish historical reporting/revision availability.",
+    "Public road codes are not coordinates or verified historical road locations.",
+    "Similarity thresholds and support counts are fixed heuristics, not confidence levels.",
+    "Apartment IDs may not uniquely identify physical complexes.",
+    "Learned global fallbacks are model parameters, not observed historical prices."
+  ]
+}

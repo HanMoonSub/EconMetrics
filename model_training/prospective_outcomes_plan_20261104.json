@@ -1,0 +1,31 @@
+{
+  "automatic_collection": false,
+  "clock_override_allowed": false,
+  "collection_month_end_buffer_days": 30,
+  "forecast_or_model_mutation": false,
+  "future_targets_accessed_at_recording": false,
+  "inputs_sha256": {
+    ".work/prospective_study_20261104/forecasts.json": "fbf52f681863c1a09f8c928024ef31852ade5c1e3310b2931f9625ee677c4529",
+    ".work/prospective_study_20261104/seal.json": "8c970534cf094e3b957577efa8af91e8031a29afebe8a8a769f7231cfde3524e",
+    "model_training/preprocess_data.py": "5aa8e48bd5aabd72470bbaf4d648db1a757e01dc8f363d5fb538cf66c12d6a2e",
+    "model_training/prospective_outcomes.py": "c884d1f34aba615613a44884cc4fa79f61d15ac9526e2fce9a9b2ee2b3a83166",
+    "model_training/prospective_study.py": "4fd8440b8e7586ffd65496bcc7f3a237aa180834ecf7bc7122e2b083e4afb53c",
+    "model_training/prospective_study_plan_20261104.json": "8a27d89c86c9ac0b387d6c518c8f223dcb6bed2a4a53eb3c9f5464d0d5f6a2cb",
+    "model_training/test_prospective_outcomes.py": "49ec047e300ac13928462a8fabb0972e3e4acde76b7c2f20a70d05af60db3c72",
+    "model_training/trade_snapshot_pipeline.py": "eccb0607994b30544c13274ee4c88e789108a7b14388bead941657e45a858dd0",
+    "model_training/trade_snapshot_store.py": "c1cdf8870519fee02ccace2aaf86a798f8a682897d305a49639ed15866a1f606",
+    "reports/prospective_study_20261104/forecast_validation.json": "8c970534cf094e3b957577efa8af91e8031a29afebe8a8a769f7231cfde3524e",
+    "reports/prospective_study_20261104/plan_lock.json": "21fdf96db1ad3e408f13d7d3f345385c60be080bdf0c59b712ce3eb856b3ba62"
+  },
+  "maturity_policy": "observed-complete-snapshot-next-local-day-v1",
+  "recorded_at": "2026-11-04T10:37:16.704120+09:00",
+  "region_code": "43113",
+  "selection_available_next_day": true,
+  "source": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev",
+  "study_id": "forward-frozen-september-20261104-v1",
+  "target_months": [
+    "202611",
+    "202612"
+  ],
+  "workflow_id": "sealed-forward-outcome-workflow-20261104-v1"
+}

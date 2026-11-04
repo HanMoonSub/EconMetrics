@@ -1,0 +1,49 @@
+{
+  "ambiguous_latest_months": [],
+  "as_of_date": "2026-11-03",
+  "checked_at": "2026-11-03T21:03:31.646537+09:00",
+  "contract_id": "selected-public-reference-only-v1",
+  "existing_candidate_compatible": false,
+  "incomplete_snapshot_attempts_ignored": 0,
+  "missing_months": [],
+  "models_called": false,
+  "new_reference_bundle_created": false,
+  "not_yet_available_months": [
+    "202511",
+    "202512",
+    "202601",
+    "202602",
+    "202603",
+    "202604",
+    "202605",
+    "202606",
+    "202607",
+    "202608",
+    "202609"
+  ],
+  "ready_to_select_and_build": false,
+  "reference_end_exclusive": "2026-10-04",
+  "reference_start_inclusive": "2025-11-03",
+  "required_months": [
+    "202511",
+    "202512",
+    "202601",
+    "202602",
+    "202603",
+    "202604",
+    "202605",
+    "202606",
+    "202607",
+    "202608",
+    "202609",
+    "202610"
+  ],
+  "reserved_months_blocking": [
+    "202610"
+  ],
+  "selectable_months": [],
+  "selection_receipt_created": false,
+  "serving_enabled": false,
+  "target_prices_accessed": false,
+  "training_performed": false
+}

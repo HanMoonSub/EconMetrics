@@ -1,0 +1,7 @@
+{
+  "actual_peer_queries_checked_with_independent_filter": 72,
+  "maximum_feature_difference": 0.0,
+  "same_complex_removed_from_all_peer_reference_scopes": true,
+  "query_prices_used": false,
+  "per_trade_features_written": false
+}

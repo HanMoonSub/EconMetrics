@@ -1,0 +1,36 @@
+{
+  "name": "expanded_history_rate_comparison",
+  "collection_start_month": "202401",
+  "collection_end_month": "202609",
+  "region_code": "43113",
+  "development_start": "2024-01-01",
+  "development_end_exclusive": "2026-07-01",
+  "reserved_start": "2026-07-01",
+  "reserved_end_exclusive": "2026-10-01",
+  "reserved_interpretation": "July/August was evaluated previously. Newly collected September remains excluded from fitting, scoring and selection in this experiment.",
+  "training_gap_days": 30,
+  "gap_interpretation": "Contract-date buffer assumption; historical reporting and correction vintages remain unverified.",
+  "validation_windows": [
+    ["2025-01-01", "2025-03-01"],
+    ["2025-03-01", "2025-05-01"],
+    ["2025-05-01", "2025-07-01"],
+    ["2025-07-01", "2025-09-01"],
+    ["2025-09-01", "2025-11-01"],
+    ["2025-11-01", "2026-01-01"],
+    ["2026-01-01", "2026-03-01"],
+    ["2026-03-01", "2026-05-01"],
+    ["2026-05-01", "2026-07-01"]
+  ],
+  "candidates": ["baseline", "dong", "rate", "dong_rate"],
+  "forest": {"n_estimators": 300, "min_samples_leaf": 5, "random_state": 42, "n_jobs": 1},
+  "advance_rule": {
+    "minimum_relative_mae_reduction": 0.05,
+    "require_lower_mae_in_every_window": true,
+    "require_no_lower_pooled_within_10_percent_rate": true
+  },
+  "rate_increment_rule": "Apply the same screening rule to dong_rate against dong; added rate must provide incremental benefit.",
+  "rule_interpretation": "Exploratory screening, not a significance test, causal estimate or deployment approval.",
+  "serialize_models": false,
+  "score_reserved_rows": false,
+  "change_serving_model": false
+}

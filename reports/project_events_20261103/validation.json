@@ -1,0 +1,97 @@
+{
+  "reviewed_on": "2026-11-03",
+  "region_code": "43113",
+  "purpose": "research_context_availability_only",
+  "source_status_counts": {
+    "verified": 3,
+    "held_fetch_unavailable": 3,
+    "held_date_conflict": 1,
+    "held_no_publication_date": 1
+  },
+  "event_availability": {
+    "ctx_plan": {
+      "status": "research_candidate",
+      "known_from": "2024-02-17",
+      "unverified_required_sources": []
+    },
+    "ctx_feasibility": {
+      "status": "research_candidate",
+      "known_from": "2025-11-05",
+      "unverified_required_sources": []
+    },
+    "osong_committee": {
+      "status": "held_source_dependency",
+      "known_from": null,
+      "unverified_required_sources": [
+        "osong_review_20250512"
+      ]
+    },
+    "osong_approval_report": {
+      "status": "held_source_dependency",
+      "known_from": null,
+      "unverified_required_sources": [
+        "osong_review_20250512"
+      ]
+    },
+    "osong_approval_notice": {
+      "status": "held_source_dependency",
+      "known_from": null,
+      "unverified_required_sources": [
+        "osong_notice_20250828",
+        "osong_review_20250512"
+      ]
+    },
+    "gagyeong_approval": {
+      "status": "held_source_dependency",
+      "known_from": null,
+      "unverified_required_sources": [
+        "gagyeong_notice_20260313"
+      ]
+    }
+  },
+  "development_start_inclusive": "2024-01-01",
+  "development_end_exclusive": "2026-07-01",
+  "development_rows": 10770,
+  "excluded_for_identity_in_this_timing_audit": 0,
+  "identity_note": "Known identity-conflict rows remain in timing-only counts; candidate fit exclusions stay in the separate frozen scope policy.",
+  "unmatched_catalog_rows": 0,
+  "independent_event_or_date_mismatches": 0,
+  "same_day_or_future_source_joins": 0,
+  "project_state_counts": {
+    "ctx": {
+      "unknown": 376,
+      "proposal_preparation": 7151,
+      "feasibility_passed": 3243
+    },
+    "osong3": {
+      "not_scoped": 9748,
+      "unknown": 393,
+      "unverified_source": 629
+    },
+    "gagyeong_2026_132": {
+      "not_scoped": 8743,
+      "unknown": 1754,
+      "unverified_source": 273
+    }
+  },
+  "input_sha256": {
+    "data/external/project_events_20261103/registry.json": "87013772d53230df312cb36608cc4b3852492f000349fb089e521a676db801f1",
+    "data/external/project_events_20261103/source_manifest.json": "757e6298a25900ef540e8baa8868ab28e9a67a39667a41bf49e086bf572fbc64",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/processed/apartment_catalog_reviewed_20261102.json": "1e3b37883fae3c7009c119b25edaaa5150ad8e6574014a9e9afb6cdaf8ca7996"
+  },
+  "protected_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e"
+  },
+  "protected_artifacts_unchanged": true,
+  "price_fields_used": false,
+  "model_fitted_or_scored": false,
+  "october_target_rows_read": false,
+  "restricted_inputs_read": false,
+  "historical_first_publication_or_revision_history_verified": false,
+  "causal_effect_estimated": false,
+  "model_integration_status": "research_context_only"
+}

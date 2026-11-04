@@ -17,6 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'
 
 
+class ApiAccessDenied(RuntimeError):
+    """Stop the entire batch when the service rejects authentication/access."""
+
+
 def parse_page(content):
     try:
         root = ET.fromstring(content)
@@ -55,6 +59,7 @@ def collect(start, end, output_dir, region='43113', xml_dir=None, key=None,
     if collected_at is None:
         collected_at = '' if xml_dir else datetime.now(ZoneInfo('Asia/Seoul')).isoformat()
     all_rows, summary = [], []
+    access_denied = False
     session = requests.Session()
     try:
         for month in months:
@@ -69,10 +74,14 @@ def collect(start, end, output_dir, region='43113', xml_dir=None, key=None,
                         for attempt in range(3):
                             try:
                                 response = session.get(URL, params=params, timeout=30)
+                                if response.status_code in (401, 403):
+                                    raise ApiAccessDenied(f'API access denied (HTTP {response.status_code})')
                                 if response.status_code != 200:
                                     raise RuntimeError(f'HTTP {response.status_code}')
                                 content = response.content
                                 break
+                            except ApiAccessDenied:
+                                raise
                             except (requests.RequestException, RuntimeError):
                                 if attempt == 2:
                                     raise RuntimeError('Request failed after 3 attempts') from None
@@ -106,6 +115,9 @@ def collect(start, end, output_dir, region='43113', xml_dir=None, key=None,
                 summary.append({'month': month, 'api_total': expected,
                                 'collected_count': len(month_rows), 'status': '실패',
                                 'error': str(error).replace(key, '[REDACTED]') if key else str(error)})
+                if isinstance(error, ApiAccessDenied):
+                    access_denied = True
+                    break
     finally:
         session.close()
     success = all(row['status'] == '성공' for row in summary)
@@ -120,9 +132,13 @@ def collect(start, end, output_dir, region='43113', xml_dir=None, key=None,
     manifest = {'mode': 'stored_xml' if xml_dir else 'api', 'region_code': region,
                 'start_month': start, 'end_month': end, 'complete': success,
                 'rows': len(data), 'raw_csv': filename,
+                'access_denied': access_denied,
+                'attempted_months': len(summary), 'requested_months': len(months),
                 'generated_at': datetime.now(ZoneInfo('Asia/Seoul')).isoformat()}
     (output_dir / 'collection_manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     if not success:
+        if access_denied:
+            raise RuntimeError('API access denied; stopped without requesting further months. Check service approval and credentials.')
         raise RuntimeError(f'Incomplete collection; inspect {output_dir / "monthly_summary.csv"}')
     return output_dir / filename
 
@@ -139,6 +155,8 @@ def main():
     key = None if args.xml_dir else (os.environ.get('MOLIT_SERVICE_KEY') or getpass.getpass('API key (hidden): ').strip())
     try:
         path = collect(args.start, args.end, args.output_dir, args.region, args.xml_dir, key, args.collected_at)
+    except KeyboardInterrupt:
+        parser.exit(130, 'Collection cancelled; no complete dataset was reported.\n')
     except (ValueError, RuntimeError) as error:
         parser.exit(1, str(error) + '\n')
     print(f'Saved: {path}')

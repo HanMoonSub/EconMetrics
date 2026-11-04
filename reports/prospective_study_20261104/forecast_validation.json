@@ -1,0 +1,32 @@
+{
+  "accuracy_metrics": null,
+  "attempt_sha256": "cd4d3a57d9deb8cac8d3a61bae118202b8f54bcc3d7c452e789a3b36c50b168e",
+  "blocked_requests": 0,
+  "blocking_reason_counts": {},
+  "external_timestamp_attestation": false,
+  "final_evaluation_complete": false,
+  "forecast_date": "2026-11-04",
+  "forecast_models": [
+    "candidate",
+    "serving_baseline",
+    "past_unit_median"
+  ],
+  "forecasts_sha256": "fbf52f681863c1a09f8c928024ef31852ade5c1e3310b2931f9625ee677c4529",
+  "future_targets_accessed": false,
+  "latest_30_day_reference_complete": false,
+  "latest_reference_month": "202609",
+  "live_serving_enabled": false,
+  "models_retrained": false,
+  "october_targets_accessed": false,
+  "plan_sha256": "8a27d89c86c9ac0b387d6c518c8f223dcb6bed2a4a53eb3c9f5464d0d5f6a2cb",
+  "protected_files_checked": 16,
+  "reference_rows": 4145,
+  "registered_ids": 133,
+  "registered_requests": 895,
+  "saved_forecasts": 895,
+  "sealed_at": "2026-11-04T10:11:58.240836+09:00",
+  "started_at": "2026-11-04T10:11:45.282155+09:00",
+  "study_id": "forward-frozen-september-20261104-v1",
+  "target_end_inclusive": "2026-12-04",
+  "target_start_inclusive": "2026-11-05"
+}

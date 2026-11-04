@@ -1,0 +1,23 @@
+{
+  "actual_HTTP_calls": 0,
+  "actual_current_day_actions_rejected": [
+    "collect",
+    "prepare",
+    "evaluate"
+  ],
+  "checked_at": "2026-11-04T10:37:42.023069+09:00",
+  "credential_prompts": 0,
+  "existing_study_tests_passed": 12,
+  "future_accuracy_metrics_computed": false,
+  "models_retrained": false,
+  "new_integration_tests_passed": 10,
+  "new_target_access_or_attempt_directory_created": false,
+  "production_forecasts_unchanged": true,
+  "protected_files_checked": 16,
+  "saved_forecasts_verified": 895,
+  "synthetic_XML_to_existing_evaluator_completed": true,
+  "synthetic_scores_are_not_model_performance": true,
+  "synthetic_test_cancelled_rows": 1,
+  "synthetic_test_raw_rows": 10,
+  "total_tests_passed": 22
+}

@@ -1,0 +1,14 @@
+{
+  "workspace_launch_script_verified": true,
+  "url": "http://127.0.0.1:8012",
+  "basis_date": "2026-09-30",
+  "model_version": "reviewed-split-residual-20261103-input-v1",
+  "example_apartment": "가경자이",
+  "example_area": 84.5,
+  "example_floor": 10,
+  "example_built_year": 2020,
+  "example_predicted_manwon": 66740.18195034543,
+  "example_reference_rows": 77,
+  "served_javascript_matches_workspace_build": true,
+  "manual_screen_check": "user_will_do_later"
+}

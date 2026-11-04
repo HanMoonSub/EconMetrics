@@ -1,0 +1,81 @@
+{
+  "checked_on": "2026-11-03",
+  "method": "equal weight per explicit completion milestone",
+  "completed_milestones": 6,
+  "total_milestones": 10,
+  "completion_percent": 60,
+  "meaning": "Milestone completion only. Remaining effort varies; no accuracy or remaining-time estimate.",
+  "submission_weekly_schedule_gates_development": false,
+  "milestones": [
+    {
+      "id": "data",
+      "label": "데이터 수집·정제·버전 관리",
+      "completed": true,
+      "weight": 1,
+      "evidence_or_plan": "reports/trade_snapshot_pipeline_20261103/validation.json"
+    },
+    {
+      "id": "identity",
+      "label": "단지 목록·식별 검토·충돌 분류",
+      "completed": true,
+      "weight": 1,
+      "evidence_or_plan": "reports/apartment_identity_review_20261102/actual_validation.json"
+    },
+    {
+      "id": "candidate",
+      "label": "기초 후보 개발·비교·저장",
+      "completed": true,
+      "weight": 1,
+      "evidence_or_plan": "reports/frozen_candidate_20261103/training_validation.json"
+    },
+    {
+      "id": "baseline_api",
+      "label": "기본 가격·목록 백엔드 API",
+      "completed": true,
+      "weight": 1,
+      "evidence_or_plan": "reports/prediction_api_20261031/validation.json"
+    },
+    {
+      "id": "baseline_ui",
+      "label": "기본 입력·검색·선택·상태 화면",
+      "completed": true,
+      "weight": 1,
+      "evidence_or_plan": "reports/apartment_selection_ui_20261102/validation.json"
+    },
+    {
+      "id": "input_review",
+      "label": "새 자료 모델 입력 검증·API 준비",
+      "completed": true,
+      "weight": 1,
+      "evidence_or_plan": "reports/model_input_review_20261103/validation.json"
+    },
+    {
+      "id": "final_evaluation",
+      "label": "미확인 기간 최종 평가·모델 채택",
+      "completed": false,
+      "weight": 1,
+      "evidence_or_plan": "docs/FINAL_EVALUATION.md"
+    },
+    {
+      "id": "final_integration",
+      "label": "최종 모델 가격 API·화면 연결",
+      "completed": false,
+      "weight": 1,
+      "evidence_or_plan": "docs/HISTORY_MODEL_API_PLAN.md"
+    },
+    {
+      "id": "operations",
+      "label": "운영 배포·전체 통합 검증",
+      "completed": false,
+      "weight": 1,
+      "evidence_or_plan": "docs/REMAINING_WORK.md"
+    },
+    {
+      "id": "submission",
+      "label": "최종 보고서·시연·발표자료 완성",
+      "completed": false,
+      "weight": 1,
+      "evidence_or_plan": "docs/REMAINING_WORK.md"
+    }
+  ]
+}

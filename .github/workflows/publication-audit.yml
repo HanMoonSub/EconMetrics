@@ -1,0 +1,15 @@
+name: Publication audit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Inspect committed files without exposing matched values
+        run: python3 model_training/publication_audit.py
+      - name: Check the publication guard
+        run: python3 -m unittest discover -s model_training -p test_publication_audit.py -v

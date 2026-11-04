@@ -1,0 +1,74 @@
+[
+  {
+    "reference_period": "2026-07",
+    "archive_date": "2026-08-18",
+    "workbook_modified": "2026-08-14 09:46:51",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2026-06",
+    "archive_date": "2026-07-15",
+    "workbook_modified": "2026-07-10 07:48:08",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2026-05",
+    "archive_date": "2026-06-15",
+    "workbook_modified": "2026-06-10 07:41:45",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2026-04",
+    "archive_date": "2026-05-15",
+    "workbook_modified": "2026-05-13 06:37:45",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2026-03",
+    "archive_date": "2026-04-16",
+    "workbook_modified": "2026-04-14 04:41:53",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2026-02",
+    "archive_date": "2026-03-16",
+    "workbook_modified": "2026-03-12 07:25:09",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2026-01",
+    "archive_date": "2026-02-19",
+    "workbook_modified": "2026-02-13 05:57:25",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2025-11",
+    "archive_date": "2025-12-16",
+    "workbook_modified": "2025-12-11 14:51:49",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2025-10",
+    "archive_date": "2025-11-20",
+    "workbook_modified": "2025-11-12 08:51:36",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2025-09",
+    "archive_date": "2025-10-28",
+    "workbook_modified": "2025-10-13 05:02:32",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2025-08",
+    "archive_date": "2025-09-16",
+    "workbook_modified": "2025-09-11 01:11:33",
+    "modified_after_archive_date": false
+  },
+  {
+    "reference_period": "2025-06",
+    "archive_date": "2025-07-16",
+    "workbook_modified": "2025-07-11 04:11:42",
+    "modified_after_archive_date": false
+  }
+]

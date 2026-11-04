@@ -1,0 +1,25 @@
+{
+  "apartment_requests_checked": 189,
+  "available_from_date": "2026-11-04",
+  "blocking_reason_counts": {
+    "dataset_selection_pending": 189,
+    "known_identity_source_conflict": 1,
+    "reference_months_missing": 189,
+    "snapshot_unavailable_on_requested_date": 189
+  },
+  "candidate_bundle_sha256": "291b94f2f539d6f94b81901bab031dffb640c17fe2785185ce6295dbf29179a5",
+  "checked_at": "2026-11-03T20:46:21.515191+09:00",
+  "current_version_can_be_unblocked_by_waiting": false,
+  "final_evaluation_complete": false,
+  "input_checks_passed": 0,
+  "models_loadable": true,
+  "new_accuracy_metrics_computed": false,
+  "operation": "readiness_only_without_target_access_or_predictions",
+  "protocol_id": "reviewed-evaluation-preparation-20261103-v1",
+  "real_outcome_adapter_review_complete": false,
+  "real_target_access_enabled": false,
+  "real_target_prices_accessed": false,
+  "selection_at_plan_time": null,
+  "serving_enabled": false,
+  "unknown_history_count": 189
+}

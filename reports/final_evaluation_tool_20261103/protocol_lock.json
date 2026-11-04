@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-11-03T12:33:42.389397+09:00",
+  "protocol_sha256": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+  "implementation_revision": 2,
+  "october_targets_read": false,
+  "synthetic_checks_only": true,
+  "serving_activation_allowed": false
+}

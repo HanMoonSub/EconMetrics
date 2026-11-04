@@ -1,0 +1,131 @@
+{
+  "artifact_version": "reviewed-split-residual-20261103-input-v1",
+  "consumer_binding": {
+    "contract_id": "quarantined-public-trade-model-data-v1",
+    "input_version": "reviewed-public-trades-20261103-827efab9",
+    "manifest_sha256": "1b356c4aeee90aee977ad2e06239f216b74129d59b05e40bf32289534f1eedf4"
+  },
+  "data_files_sha256": {
+    "reference.csv": "d4e5adfe86905009745b3e88325e21b22e6786c29d8b03d911bff56b6cbdbc3a",
+    "training.csv": "3b959c543fceeb9f58a42db18cf4f73abc9ebcb5e6ece948d665ae82b138d299"
+  },
+  "dataset_id": "827efab95f1a472294cc4cfb40ae664e",
+  "evaluation": {
+    "accuracy_scoring_enabled": false,
+    "historical_publication_times_proven": false,
+    "new_versioned_evaluation_protocol_required_before_target_access": true,
+    "old_october_protocol_applies": false,
+    "prior_scored_periods_are_not_new_holdouts": true
+  },
+  "final_evaluation_complete": false,
+  "fit_feature_references": "training_partition_only",
+  "input_summary": {
+    "admitted_reference_rows": 11578,
+    "clean_rows": 11662,
+    "missing_public_road_rows": 4,
+    "provided_public_road_rows": 11574,
+    "quarantined_rows": 84,
+    "reason_counts": {
+      "identical_rows_require_review": 65,
+      "known_identity_source_conflict": 19
+    },
+    "reference_apartment_ids": 188,
+    "reference_only_rows": 270,
+    "reference_rows": 11578,
+    "training_rows": 11308
+  },
+  "inputs_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "data/processed/apartment_catalog_reviewed_20261102.json": "1e3b37883fae3c7009c119b25edaaa5150ad8e6574014a9e9afb6cdaf8ca7996",
+    "data/processed/trade_road_attributes_20261102.csv": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "model_training/candidate_scope_policy.py": "b0ad440a8c2cd293f268c7411343afff141e5e17e8f7b9d5f8ca494b44703a1b",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/compare_context_features.py": "6d9cebfa4571037026401257985934f77d5a667d3066dd2f43aa796ab56a9292",
+    "model_training/compare_past_trade_features.py": "c4307278f6662fb9853b27ff1dc256c5f3104c298e831804074889dc79c66931",
+    "model_training/compare_public_features.py": "1a229fd12000b6514517cbb85b60e764f908dcca7e349f3995c9a9f23fe23ed5",
+    "model_training/compare_segmented_models.py": "5ec2214fbe0ea17e9c49030757a17159f6e40623efe6a350ac3e039c50776403",
+    "model_training/context_feature_protocol_20261103.json": "2e96502bc189235b9da4ba92e7a09daec19d0b491b66d2e18475f6ca06a64d32",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "model_training/frozen_candidate.py": "aa161e13256fd4886c94f09b0975a58624cf94f38d4a466d1527d0fb590d8f4d",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "model_training/past_trade_features.py": "a8160d34e965609ed4648051540d83e45680b4d7769b6457e358073e8a2f7f1e",
+    "model_training/peer_trade_features.py": "0bafeac8d718b23c9763b09e03b30635386f7025dc89545e257c76cc5b95c5c2",
+    "model_training/review_overfitting.py": "c32f5b8d85138854814053fc98f2e6cd0d4305b79dcd8f08a8e030a345ad939f",
+    "model_training/reviewed_candidate.py": "2129257cb78ffbf89ae5157cc086c4b8292500b6dbbd6afb7c2afa5c947be922",
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+    "model_training/segmented_trade_models.py": "634d2e92c6b5ae0e71960f9c97d3a889cd9bd5e1602c2fc73088020e75b63b77",
+    "model_training/test_reviewed_candidate.py": "aafd79e801b6b80070bb00c0dd895ba0330b5253e2cc01a35fe27077641d1396",
+    "model_training/train_frozen_candidate.py": "6870296aea1c2be4bfc594b898d2fca6857a843cc252ebcd77166bd961c7979b",
+    "model_training/versioned_model_data.py": "5b345ba826a7783af2b31c80521521f4d5b21bf239f00c96e6fa08eab70861f5",
+    "model_training/versioned_model_data_plan_20261103.json": "915b20c322b52028defd90cd74671bfaf33fdc814ae89c87fbc55fecca7212fa",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "reports/building_review_20261027/trade_register_review.csv": "344aec453d16b95d943a2620aac096e8f814fb06a60a0d2ad91c6fb94f397610",
+    "reports/context_comparison_20261103/validation.json": "1827460319ce62505f7048232dcf8b09a59ec591e9915b0735cc40924a899bd5",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2",
+    "reports/frozen_candidate_20261103/plan_lock.json": "3708a14e09a0eb6665d673123257d9d5a7218f0429cd2fb0a53a5fbea7106396",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "reports/segmented_model_20261102/road_source_validation.json": "637db509513240f114c21c0174fdafc0a8cef77f794f320ca32d1a630b31629c",
+    "reports/segmented_model_20261102/validation.json": "e4be626b73bb1fe68bb8f35516c1e9cf42eaf3c227001a6a141a7c192a446d10",
+    "reports/versioned_model_data_20261103/independent_checks.json": "a79ebb504df059948d1d78a96ec08d85e8d22d2525f851b8209ec1cd14e16d0b",
+    "reports/versioned_model_data_20261103/validation.json": "23b89e251b248f91b4cf266dee26af769aa6960de2875978f8e1e39469e9bf51"
+  },
+  "model": {
+    "forest": {
+      "min_samples_leaf": 5,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "history_features": {
+      "lookback_days": 365,
+      "lower_bound_inclusive": true,
+      "minimum_age_days": 30,
+      "minimum_complex_trades": 3,
+      "minimum_dong_trades": 5,
+      "minimum_region_trades": 20,
+      "upper_bound_strict": true
+    },
+    "minimum_warm_training_rows": 30,
+    "peer_features": {
+      "area_tolerance_fraction": 0.2,
+      "built_year_tolerance": 10,
+      "minimum_broad_dong_rows": 5,
+      "minimum_other_complex_ids": 2,
+      "minimum_region_rows": 20,
+      "minimum_road_rows": 5,
+      "minimum_similar_dong_rows": 10
+    }
+  },
+  "model_payload": "estimators_protocol_input_binding_and_internal_serialization_fixture_only",
+  "october_targets_allowed": false,
+  "overfitting_resolved": false,
+  "previously_scored_july_august_rows_used_for_final_fit": true,
+  "protected_files_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e"
+  },
+  "recorded_at": "2026-11-03T20:15:27.420496+09:00",
+  "reference": {
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_own_rows": 3,
+    "pool_end_exclusive": "2026-10-01",
+    "start_inclusive": "2024-01-01",
+    "training_end_exclusive": "2026-09-01"
+  },
+  "reference_rows_in_model_payload": false,
+  "restricted_inputs_allowed": false,
+  "serialization_fixture": "first_32_supported_and_first_32_unsupported_training_feature_rows_without_query_targets",
+  "serving_enabled": false,
+  "settings_selection": "unchanged_original_split_residual_settings"
+}

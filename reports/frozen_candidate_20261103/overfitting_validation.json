@@ -1,0 +1,113 @@
+{
+  "purpose": "development_generalization_diagnostic_not_new_final_evaluation",
+  "partition": {
+    "training_end_exclusive": "2026-04-01",
+    "validation_start": "2026-05-01",
+    "validation_end_exclusive": "2026-07-01",
+    "training_gap_days": 30
+  },
+  "train_in_sample": {
+    "rows": 9502,
+    "mae_manwon": 968.2003324271624,
+    "rmse_manwon": 1823.6741333536925,
+    "r2": 0.9935069549397212,
+    "within_10_percent_count": 8768,
+    "within_10_percent_rate": 0.9227531046095558
+  },
+  "temporal_validation": {
+    "rows": 835,
+    "mae_manwon": 2966.384698456725,
+    "rmse_manwon": 5520.51651021788,
+    "r2": 0.9693661439619042,
+    "within_10_percent_count": 662,
+    "within_10_percent_rate": 0.792814371257485
+  },
+  "train_groups": {
+    "supported_history": {
+      "rows": 8544,
+      "mae_manwon": 909.8222025094541,
+      "rmse_manwon": 1684.3374799261758,
+      "r2": 0.9945595102849082,
+      "within_10_percent_count": 8088,
+      "within_10_percent_rate": 0.9466292134831461
+    },
+    "unsupported_history": {
+      "rows": 958,
+      "mae_manwon": 1488.8503762861385,
+      "rmse_manwon": 2772.208732681843,
+      "r2": 0.9748884989476617,
+      "within_10_percent_count": 680,
+      "within_10_percent_rate": 0.7098121085594989
+    },
+    "supported_and_within_training_bounds": {
+      "rows": 8544,
+      "mae_manwon": 909.8222025094541,
+      "rmse_manwon": 1684.3374799261758,
+      "r2": 0.9945595102849082,
+      "within_10_percent_count": 8088,
+      "within_10_percent_rate": 0.9466292134831461
+    }
+  },
+  "validation_groups": {
+    "supported_history": {
+      "rows": 819,
+      "mae_manwon": 2952.047295614852,
+      "rmse_manwon": 5457.960379748742,
+      "r2": 0.9699337272800324,
+      "within_10_percent_count": 658,
+      "within_10_percent_rate": 0.8034188034188035
+    },
+    "unsupported_history": {
+      "rows": 16,
+      "mae_manwon": 3700.280506425134,
+      "rmse_manwon": 8101.246495136167,
+      "r2": 0.8179662429690829,
+      "within_10_percent_count": 4,
+      "within_10_percent_rate": 0.25
+    },
+    "supported_and_within_training_bounds": {
+      "rows": 819,
+      "mae_manwon": 2952.047295614852,
+      "rmse_manwon": 5457.960379748742,
+      "r2": 0.9699337272800324,
+      "within_10_percent_count": 658,
+      "within_10_percent_rate": 0.8034188034188035
+    }
+  },
+  "validation_to_train_mae_ratio": 3.0638129311734,
+  "within_10_train_minus_validation_percentage_points": 12.993873335207084,
+  "recorded_validation_fold_reproduced": true,
+  "prior_development_window_within_10_min": 0.7761989342806395,
+  "prior_development_window_within_10_max": 0.8693467336683417,
+  "prior_identifier_disjoint_stress": {
+    "rows": 2511,
+    "mae_manwon": 8478.931957372713,
+    "rmse_manwon": 16264.542314929877,
+    "r2": 0.659728918986676,
+    "within_10_percent_count": 906,
+    "within_10_percent_rate": 0.36081242532855434,
+    "newly_executed": false,
+    "source": "reports/segmented_model_20261102/validation.json",
+    "cohort_note": "Earlier all-ID diagnostic, before the current excluded-ID scope; not a paired current-cohort result."
+  },
+  "july_september_rows_not_fitted_referenced_or_scored": 891,
+  "identity_conflict_rows_excluded": 18,
+  "diagnostic_models_saved": false,
+  "hyperparameters_changed": false,
+  "october_targets_read": false,
+  "restricted_inputs_read": false,
+  "overfitting_ruled_out": false,
+  "generalization_risk_requires_unseen_future_test": true,
+  "inputs_sha256": {
+    "reports/context_comparison_20261103/validation.json": "1827460319ce62505f7048232dcf8b09a59ec591e9915b0735cc40924a899bd5",
+    "reports/segmented_model_20261102/validation.json": "e4be626b73bb1fe68bb8f35516c1e9cf42eaf3c227001a6a141a7c192a446d10",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57"
+  },
+  "limits": [
+    "In-sample and future cohorts differ; the error gap alone cannot separate overfitting, market change and composition shift.",
+    "One selected, previously inspected fold is diagnostic, not a full learning curve or independent final test.",
+    "Repeated development comparisons can overfit model selection; do not tune this diagnostic or reuse October after inspection.",
+    "Prior ID-disjoint results are evidence of cold-ID limitations, not proof of the cause.",
+    "Minimum leaf size and temporal/history controls reduce some risks but do not prove absence of overfitting."
+  ]
+}

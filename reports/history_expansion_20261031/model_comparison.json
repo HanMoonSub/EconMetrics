@@ -1,0 +1,1014 @@
+{
+  "development_rows": 10770,
+  "reserved_rows_not_scored": 891,
+  "development_rate_levels": [
+    2.5,
+    2.75,
+    3.0,
+    3.25,
+    3.5
+  ],
+  "results": {
+    "baseline": {
+      "features": [
+        "area",
+        "floor",
+        "built_year"
+      ],
+      "folds": [
+        {
+          "validation_start": "2025-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2024-12-01",
+          "train_rows": 3248,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-02-28",
+          "unseen_complex_rows": 17,
+          "rows": 565,
+          "mae_manwon": 2201.7986909331275,
+          "rmse_manwon": 3780.9609619701205,
+          "r2": 0.9644393134358548,
+          "within_10_percent_count": 418,
+          "within_10_percent_rate": 0.7398230088495575
+        },
+        {
+          "validation_start": "2025-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-01-27",
+          "train_rows": 3821,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-04-30",
+          "unseen_complex_rows": 4,
+          "rows": 846,
+          "mae_manwon": 1938.3958478558372,
+          "rmse_manwon": 4177.53456352786,
+          "r2": 0.9624306416122325,
+          "within_10_percent_count": 660,
+          "within_10_percent_rate": 0.7801418439716312
+        },
+        {
+          "validation_start": "2025-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-03-31",
+          "train_rows": 4569,
+          "train_rate_levels": [
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-06-30",
+          "unseen_complex_rows": 6,
+          "rows": 996,
+          "mae_manwon": 1866.3487074550392,
+          "rmse_manwon": 3110.8380616779655,
+          "r2": 0.9799977393124194,
+          "within_10_percent_count": 804,
+          "within_10_percent_rate": 0.8072289156626506
+        },
+        {
+          "validation_start": "2025-07-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-05-31",
+          "train_rows": 5530,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-08-31",
+          "unseen_complex_rows": 1,
+          "rows": 750,
+          "mae_manwon": 1602.0191954274053,
+          "rmse_manwon": 2499.545695007477,
+          "r2": 0.9834919903185257,
+          "within_10_percent_count": 633,
+          "within_10_percent_rate": 0.844
+        },
+        {
+          "validation_start": "2025-09-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-08-01",
+          "train_rows": 6383,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-10-31",
+          "unseen_complex_rows": 0,
+          "rows": 731,
+          "mae_manwon": 2248.0785870213767,
+          "rmse_manwon": 3934.967736424091,
+          "r2": 0.9732303333576033,
+          "within_10_percent_count": 606,
+          "within_10_percent_rate": 0.8290013679890561
+        },
+        {
+          "validation_start": "2025-11-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-10-01",
+          "train_rows": 7106,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-12-31",
+          "unseen_complex_rows": 0,
+          "rows": 801,
+          "mae_manwon": 2775.3798250768664,
+          "rmse_manwon": 4675.462782996098,
+          "r2": 0.9671538899774189,
+          "within_10_percent_count": 599,
+          "within_10_percent_rate": 0.7478152309612984
+        },
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-12-01",
+          "train_rows": 7891,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 0,
+          "rows": 824,
+          "mae_manwon": 3159.672645043894,
+          "rmse_manwon": 5470.37404787268,
+          "r2": 0.952728741202062,
+          "within_10_percent_count": 571,
+          "within_10_percent_rate": 0.6929611650485437
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-01-29",
+          "train_rows": 8630,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 0,
+          "rows": 850,
+          "mae_manwon": 3350.2503862392323,
+          "rmse_manwon": 6030.561890621901,
+          "r2": 0.9455033922998843,
+          "within_10_percent_count": 587,
+          "within_10_percent_rate": 0.6905882352941176
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-03-31",
+          "train_rows": 9518,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 1,
+          "rows": 837,
+          "mae_manwon": 5586.990382775166,
+          "rmse_manwon": 10100.757463297808,
+          "r2": 0.897457967318309,
+          "within_10_percent_count": 508,
+          "within_10_percent_rate": 0.6069295101553166
+        }
+      ],
+      "pooled": {
+        "rows": 7200,
+        "mae_manwon": 2769.2104975084103,
+        "rmse_manwon": 5361.386780259094,
+        "r2": 0.9526107719623241,
+        "within_10_percent_count": 5386,
+        "within_10_percent_rate": 0.7480555555555556
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 7171,
+          "mae_manwon": 2732.8603253994793,
+          "rmse_manwon": 5293.46700893075,
+          "r2": 0.953911782759524,
+          "within_10_percent_count": 5382,
+          "within_10_percent_rate": 0.7505229396179055
+        },
+        "unseen_complex": {
+          "rows": 29,
+          "mae_manwon": 11757.73064209973,
+          "rmse_manwon": 14411.519187112977,
+          "r2": 0.1754400303545124,
+          "within_10_percent_count": 4,
+          "within_10_percent_rate": 0.13793103448275862
+        }
+      }
+    },
+    "dong": {
+      "features": [
+        "area",
+        "floor",
+        "built_year",
+        "dong_code"
+      ],
+      "folds": [
+        {
+          "validation_start": "2025-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2024-12-01",
+          "train_rows": 3248,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-02-28",
+          "unseen_complex_rows": 17,
+          "rows": 565,
+          "mae_manwon": 2005.8746885301734,
+          "rmse_manwon": 3695.791733367574,
+          "r2": 0.9660233364249355,
+          "within_10_percent_count": 433,
+          "within_10_percent_rate": 0.7663716814159292
+        },
+        {
+          "validation_start": "2025-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-01-27",
+          "train_rows": 3821,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-04-30",
+          "unseen_complex_rows": 4,
+          "rows": 846,
+          "mae_manwon": 1652.4670118670435,
+          "rmse_manwon": 3749.6264339135205,
+          "r2": 0.9697329789346887,
+          "within_10_percent_count": 693,
+          "within_10_percent_rate": 0.8191489361702128
+        },
+        {
+          "validation_start": "2025-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-03-31",
+          "train_rows": 4569,
+          "train_rate_levels": [
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-06-30",
+          "unseen_complex_rows": 6,
+          "rows": 996,
+          "mae_manwon": 1753.1524560843995,
+          "rmse_manwon": 3009.4962595499196,
+          "r2": 0.9812797393680969,
+          "within_10_percent_count": 821,
+          "within_10_percent_rate": 0.8242971887550201
+        },
+        {
+          "validation_start": "2025-07-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-05-31",
+          "train_rows": 5530,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-08-31",
+          "unseen_complex_rows": 1,
+          "rows": 750,
+          "mae_manwon": 1506.784966216093,
+          "rmse_manwon": 2369.8773432770777,
+          "r2": 0.985160328350249,
+          "within_10_percent_count": 643,
+          "within_10_percent_rate": 0.8573333333333333
+        },
+        {
+          "validation_start": "2025-09-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-08-01",
+          "train_rows": 6383,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-10-31",
+          "unseen_complex_rows": 0,
+          "rows": 731,
+          "mae_manwon": 2097.3503854606033,
+          "rmse_manwon": 3811.312320338966,
+          "r2": 0.9748863585863689,
+          "within_10_percent_count": 623,
+          "within_10_percent_rate": 0.8522571819425444
+        },
+        {
+          "validation_start": "2025-11-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-10-01",
+          "train_rows": 7106,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-12-31",
+          "unseen_complex_rows": 0,
+          "rows": 801,
+          "mae_manwon": 2612.808350184279,
+          "rmse_manwon": 4516.27887741127,
+          "r2": 0.9693524164547166,
+          "within_10_percent_count": 628,
+          "within_10_percent_rate": 0.784019975031211
+        },
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-12-01",
+          "train_rows": 7891,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 0,
+          "rows": 824,
+          "mae_manwon": 3052.3260595025313,
+          "rmse_manwon": 5360.7016886663,
+          "r2": 0.9546051691797242,
+          "within_10_percent_count": 598,
+          "within_10_percent_rate": 0.7257281553398058
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-01-29",
+          "train_rows": 8630,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 0,
+          "rows": 850,
+          "mae_manwon": 3184.2014090188813,
+          "rmse_manwon": 5919.545794043213,
+          "r2": 0.9474913708003045,
+          "within_10_percent_count": 614,
+          "within_10_percent_rate": 0.7223529411764706
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-03-31",
+          "train_rows": 9518,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 1,
+          "rows": 837,
+          "mae_manwon": 5506.740191763098,
+          "rmse_manwon": 10034.974364587997,
+          "r2": 0.898789266857345,
+          "within_10_percent_count": 521,
+          "within_10_percent_rate": 0.6224611708482676
+        }
+      ],
+      "pooled": {
+        "rows": 7200,
+        "mae_manwon": 2620.053735201716,
+        "rmse_manwon": 5238.108201672249,
+        "r2": 0.9547650321118056,
+        "within_10_percent_count": 5574,
+        "within_10_percent_rate": 0.7741666666666667
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 7171,
+          "mae_manwon": 2581.791750515187,
+          "rmse_manwon": 5167.438871379488,
+          "r2": 0.9560802172218763,
+          "within_10_percent_count": 5569,
+          "within_10_percent_rate": 0.7766001952307907
+        },
+        "unseen_complex": {
+          "rows": 29,
+          "mae_manwon": 12081.318983032854,
+          "rmse_manwon": 14466.265418584268,
+          "r2": 0.1691634828445593,
+          "within_10_percent_count": 5,
+          "within_10_percent_rate": 0.1724137931034483
+        }
+      }
+    },
+    "rate": {
+      "features": [
+        "area",
+        "floor",
+        "built_year",
+        "base_rate_pct"
+      ],
+      "folds": [
+        {
+          "validation_start": "2025-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2024-12-01",
+          "train_rows": 3248,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-02-28",
+          "unseen_complex_rows": 17,
+          "rows": 565,
+          "mae_manwon": 2208.578321792629,
+          "rmse_manwon": 3786.375875732833,
+          "r2": 0.964337383826266,
+          "within_10_percent_count": 416,
+          "within_10_percent_rate": 0.736283185840708
+        },
+        {
+          "validation_start": "2025-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-01-27",
+          "train_rows": 3821,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-04-30",
+          "unseen_complex_rows": 4,
+          "rows": 846,
+          "mae_manwon": 1934.58286294046,
+          "rmse_manwon": 4123.817319163933,
+          "r2": 0.9633906084350657,
+          "within_10_percent_count": 652,
+          "within_10_percent_rate": 0.7706855791962175
+        },
+        {
+          "validation_start": "2025-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-03-31",
+          "train_rows": 4569,
+          "train_rate_levels": [
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-06-30",
+          "unseen_complex_rows": 6,
+          "rows": 996,
+          "mae_manwon": 1834.9501658547467,
+          "rmse_manwon": 2994.827493376595,
+          "r2": 0.9814617857124064,
+          "within_10_percent_count": 809,
+          "within_10_percent_rate": 0.8122489959839357
+        },
+        {
+          "validation_start": "2025-07-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-05-31",
+          "train_rows": 5530,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-08-31",
+          "unseen_complex_rows": 1,
+          "rows": 750,
+          "mae_manwon": 1547.4915515707314,
+          "rmse_manwon": 2371.6168108333563,
+          "r2": 0.9851385359982107,
+          "within_10_percent_count": 644,
+          "within_10_percent_rate": 0.8586666666666667
+        },
+        {
+          "validation_start": "2025-09-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-08-01",
+          "train_rows": 6383,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-10-31",
+          "unseen_complex_rows": 0,
+          "rows": 731,
+          "mae_manwon": 2028.2514174825617,
+          "rmse_manwon": 3729.96364895856,
+          "r2": 0.9759469690550466,
+          "within_10_percent_count": 621,
+          "within_10_percent_rate": 0.8495212038303693
+        },
+        {
+          "validation_start": "2025-11-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-10-01",
+          "train_rows": 7106,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-12-31",
+          "unseen_complex_rows": 0,
+          "rows": 801,
+          "mae_manwon": 2348.3448875733347,
+          "rmse_manwon": 4037.976696438986,
+          "r2": 0.9755002106032273,
+          "within_10_percent_count": 647,
+          "within_10_percent_rate": 0.8077403245942572
+        },
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-12-01",
+          "train_rows": 7891,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 0,
+          "rows": 824,
+          "mae_manwon": 2639.5100085748713,
+          "rmse_manwon": 4573.190587386894,
+          "r2": 0.96696291482166,
+          "within_10_percent_count": 623,
+          "within_10_percent_rate": 0.7560679611650486
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-01-29",
+          "train_rows": 8630,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 0,
+          "rows": 850,
+          "mae_manwon": 2757.302549839985,
+          "rmse_manwon": 4973.222422354328,
+          "r2": 0.9629379295317887,
+          "within_10_percent_count": 649,
+          "within_10_percent_rate": 0.7635294117647059
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-03-31",
+          "train_rows": 9518,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 1,
+          "rows": 837,
+          "mae_manwon": 4610.496873830959,
+          "rmse_manwon": 8426.575280670973,
+          "r2": 0.9286331963717667,
+          "within_10_percent_count": 566,
+          "within_10_percent_rate": 0.6762246117084827
+        }
+      ],
+      "pooled": {
+        "rows": 7200,
+        "mae_manwon": 2446.3969752336147,
+        "rmse_manwon": 4663.072245951955,
+        "r2": 0.9641516109555378,
+        "within_10_percent_count": 5627,
+        "within_10_percent_rate": 0.7815277777777778
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 7171,
+          "mae_manwon": 2408.644683387241,
+          "rmse_manwon": 4581.912902662243,
+          "r2": 0.9654694777528391,
+          "within_10_percent_count": 5623,
+          "within_10_percent_rate": 0.7841305257286292
+        },
+        "unseen_complex": {
+          "rows": 29,
+          "mae_manwon": 11781.627486624968,
+          "rmse_manwon": 14397.204826835077,
+          "r2": 0.17707721885427463,
+          "within_10_percent_count": 4,
+          "within_10_percent_rate": 0.13793103448275862
+        }
+      }
+    },
+    "dong_rate": {
+      "features": [
+        "area",
+        "floor",
+        "built_year",
+        "base_rate_pct",
+        "dong_code"
+      ],
+      "folds": [
+        {
+          "validation_start": "2025-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2024-12-01",
+          "train_rows": 3248,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-02-28",
+          "unseen_complex_rows": 17,
+          "rows": 565,
+          "mae_manwon": 2001.038189856607,
+          "rmse_manwon": 3701.066851185241,
+          "r2": 0.9659262753201685,
+          "within_10_percent_count": 431,
+          "within_10_percent_rate": 0.7628318584070797
+        },
+        {
+          "validation_start": "2025-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-01-27",
+          "train_rows": 3821,
+          "train_rate_levels": [
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-04-30",
+          "unseen_complex_rows": 4,
+          "rows": 846,
+          "mae_manwon": 1649.5880560557325,
+          "rmse_manwon": 3678.6363212586652,
+          "r2": 0.9708681957027074,
+          "within_10_percent_count": 693,
+          "within_10_percent_rate": 0.8191489361702128
+        },
+        {
+          "validation_start": "2025-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-03-31",
+          "train_rows": 4569,
+          "train_rate_levels": [
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-06-30",
+          "unseen_complex_rows": 6,
+          "rows": 996,
+          "mae_manwon": 1708.3788598806852,
+          "rmse_manwon": 2866.5927800810828,
+          "r2": 0.9830153625668728,
+          "within_10_percent_count": 829,
+          "within_10_percent_rate": 0.8323293172690763
+        },
+        {
+          "validation_start": "2025-07-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-05-31",
+          "train_rows": 5530,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-08-31",
+          "unseen_complex_rows": 1,
+          "rows": 750,
+          "mae_manwon": 1432.0768903265143,
+          "rmse_manwon": 2206.124607715829,
+          "r2": 0.987140246871896,
+          "within_10_percent_count": 652,
+          "within_10_percent_rate": 0.8693333333333333
+        },
+        {
+          "validation_start": "2025-09-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-08-01",
+          "train_rows": 6383,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-10-31",
+          "unseen_complex_rows": 0,
+          "rows": 731,
+          "mae_manwon": 1863.4441120247911,
+          "rmse_manwon": 3602.824044936763,
+          "r2": 0.9775587669226988,
+          "within_10_percent_count": 638,
+          "within_10_percent_rate": 0.8727770177838577
+        },
+        {
+          "validation_start": "2025-11-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-10-01",
+          "train_rows": 7106,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2025-12-31",
+          "unseen_complex_rows": 0,
+          "rows": 801,
+          "mae_manwon": 2170.2706948178884,
+          "rmse_manwon": 3855.7963194498298,
+          "r2": 0.9776610424165466,
+          "within_10_percent_count": 671,
+          "within_10_percent_rate": 0.8377028714107366
+        },
+        {
+          "validation_start": "2026-01-01",
+          "train_start": "2024-01-01",
+          "train_end": "2025-12-01",
+          "train_rows": 7891,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-02-28",
+          "unseen_complex_rows": 0,
+          "rows": 824,
+          "mae_manwon": 2466.838015859984,
+          "rmse_manwon": 4396.317753618044,
+          "r2": 0.9694689830648087,
+          "within_10_percent_count": 652,
+          "within_10_percent_rate": 0.7912621359223301
+        },
+        {
+          "validation_start": "2026-03-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-01-29",
+          "train_rows": 8630,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-04-30",
+          "unseen_complex_rows": 0,
+          "rows": 850,
+          "mae_manwon": 2564.957282972189,
+          "rmse_manwon": 4823.227122353006,
+          "r2": 0.9651398431039453,
+          "within_10_percent_count": 684,
+          "within_10_percent_rate": 0.8047058823529412
+        },
+        {
+          "validation_start": "2026-05-01",
+          "train_start": "2024-01-01",
+          "train_end": "2026-03-31",
+          "train_rows": 9518,
+          "train_rate_levels": [
+            2.5,
+            2.75,
+            3.0,
+            3.25,
+            3.5
+          ],
+          "validation_end": "2026-06-30",
+          "unseen_complex_rows": 1,
+          "rows": 837,
+          "mae_manwon": 4485.103268550158,
+          "rmse_manwon": 8312.803343430596,
+          "r2": 0.9305473135540495,
+          "within_10_percent_count": 581,
+          "within_10_percent_rate": 0.6941457586618877
+        }
+      ],
+      "pooled": {
+        "rows": 7200,
+        "mae_manwon": 2273.503501206792,
+        "rmse_manwon": 4502.44604318358,
+        "r2": 0.9665787730269864,
+        "within_10_percent_count": 5831,
+        "within_10_percent_rate": 0.8098611111111111
+      },
+      "complex_groups": {
+        "seen_complex": {
+          "rows": 7171,
+          "mae_manwon": 2233.876033861507,
+          "rmse_manwon": 4417.477038753847,
+          "r2": 0.9679034695053251,
+          "within_10_percent_count": 5826,
+          "within_10_percent_rate": 0.812438990377911
+        },
+        "unseen_complex": {
+          "rows": 29,
+          "mae_manwon": 12072.419650621852,
+          "rmse_manwon": 14411.335674841806,
+          "r2": 0.17546102965477595,
+          "within_10_percent_count": 5,
+          "within_10_percent_rate": 0.1724137931034483
+        }
+      }
+    }
+  },
+  "screening": {
+    "dong": {
+      "relative_mae_reduction": 0.05386255845877297,
+      "lower_mae_in_every_window": true,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": true
+    },
+    "rate": {
+      "relative_mae_reduction": 0.11657240306045569,
+      "lower_mae_in_every_window": false,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": false
+    },
+    "dong_rate": {
+      "relative_mae_reduction": 0.17900661461005918,
+      "lower_mae_in_every_window": true,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": true
+    }
+  },
+  "incremental_rate_screening": {
+    "dong_rate": {
+      "relative_mae_reduction": 0.13226836890360316,
+      "lower_mae_in_every_window": true,
+      "no_lower_pooled_within_10_percent_rate": true,
+      "advance_for_further_research": true
+    }
+  },
+  "protocol": {
+    "name": "expanded_history_rate_comparison",
+    "collection_start_month": "202401",
+    "collection_end_month": "202609",
+    "region_code": "43113",
+    "development_start": "2024-01-01",
+    "development_end_exclusive": "2026-07-01",
+    "reserved_start": "2026-07-01",
+    "reserved_end_exclusive": "2026-10-01",
+    "reserved_interpretation": "July/August was evaluated previously. Newly collected September remains excluded from fitting, scoring and selection in this experiment.",
+    "training_gap_days": 30,
+    "gap_interpretation": "Contract-date buffer assumption; historical reporting and correction vintages remain unverified.",
+    "validation_windows": [
+      [
+        "2025-01-01",
+        "2025-03-01"
+      ],
+      [
+        "2025-03-01",
+        "2025-05-01"
+      ],
+      [
+        "2025-05-01",
+        "2025-07-01"
+      ],
+      [
+        "2025-07-01",
+        "2025-09-01"
+      ],
+      [
+        "2025-09-01",
+        "2025-11-01"
+      ],
+      [
+        "2025-11-01",
+        "2026-01-01"
+      ],
+      [
+        "2026-01-01",
+        "2026-03-01"
+      ],
+      [
+        "2026-03-01",
+        "2026-05-01"
+      ],
+      [
+        "2026-05-01",
+        "2026-07-01"
+      ]
+    ],
+    "candidates": [
+      "baseline",
+      "dong",
+      "rate",
+      "dong_rate"
+    ],
+    "forest": {
+      "n_estimators": 300,
+      "min_samples_leaf": 5,
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "advance_rule": {
+      "minimum_relative_mae_reduction": 0.05,
+      "require_lower_mae_in_every_window": true,
+      "require_no_lower_pooled_within_10_percent_rate": true
+    },
+    "rate_increment_rule": "Apply the same screening rule to dong_rate against dong; added rate must provide incremental benefit.",
+    "rule_interpretation": "Exploratory screening, not a significance test, causal estimate or deployment approval.",
+    "serialize_models": false,
+    "score_reserved_rows": false,
+    "change_serving_model": false
+  },
+  "sklearn_version": "1.6.1",
+  "inputs_sha256": {
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/external/macro_expanded_20261031/bok_rate_events.csv": "b4aff8be978d5b35a98fdab1da5c782d1f3c462ff72b817f9e32b0b1b18da478",
+    "model_training/history_experiment_protocol.json": "b9923ef6541848d763d3172d1ff060fb96357c4376617bc71a743f36979aa8d1"
+  },
+  "serving_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f"
+  },
+  "serving_artifacts_unchanged": true,
+  "restricted_inputs_read": false,
+  "model_files_written": false,
+  "per_trade_predictions_written": false,
+  "limits": [
+    "Development comparison, not causal identification or deployment approval.",
+    "Thirty-day reporting buffer does not establish historical label/correction availability.",
+    "July/August previously evaluated; September remains unscored and provisional.",
+    "Repeated trades and calendar/rate correlation limit independence and interpretation."
+  ]
+}

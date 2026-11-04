@@ -1,0 +1,33 @@
+{
+  "accuracy_metrics": null,
+  "actual_evaluation_exists": false,
+  "automatic_collection": false,
+  "available_source_versions_by_month": {
+    "202611": 0,
+    "202612": 0
+  },
+  "checked_at": "2026-11-04T10:37:41.777136+09:00",
+  "collection_allowed_now": false,
+  "collection_not_before_by_month": {
+    "202611": "2026-12-30",
+    "202612": "2027-01-30"
+  },
+  "forecast_date": "2026-11-04",
+  "not_yet_available_source_versions_by_month": {
+    "202611": 0,
+    "202612": 0
+  },
+  "outcome_attempt_exists": false,
+  "registered_ids": 133,
+  "registered_requests": 895,
+  "selected_outcome_binding_exists": false,
+  "source_versions_available_for_all_months": false,
+  "status_opened_future_xml_or_prices": false,
+  "target_end_inclusive": "2026-12-04",
+  "target_months": [
+    "202611",
+    "202612"
+  ],
+  "target_start_inclusive": "2026-11-05",
+  "workflow_id": "sealed-forward-outcome-workflow-20261104-v1"
+}

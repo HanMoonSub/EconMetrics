@@ -1,0 +1,10 @@
+{
+  "user_workspace_server_ready": true,
+  "port": 8012,
+  "new_model_version": "reviewed-split-residual-20261103-input-v1",
+  "served_build_matches_user_files": true,
+  "example_predicted_price_manwon": 66799.70282290937,
+  "redesign_mock_status_search_prediction_smoke_passed": true,
+  "manual_browser_interaction_completed": false,
+  "future_accuracy_metrics_computed": false
+}

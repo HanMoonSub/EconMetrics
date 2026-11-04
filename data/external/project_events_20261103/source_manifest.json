@@ -1,0 +1,100 @@
+{
+  "registry_sha256": "87013772d53230df312cb36608cc4b3852492f000349fb089e521a676db801f1",
+  "retrieved_on": "2026-11-03",
+  "sources": [
+    {
+      "source_id": "ctx_plan_20240216",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148925956",
+      "publisher": "대한민국 정책브리핑·과학기술정보통신부",
+      "published_on": "2024-02-16",
+      "reviewed_on": "2026-11-03",
+      "status": "verified",
+      "full_article_redistributed": false,
+      "full_page_checked": true,
+      "usable_for_timing": true,
+      "retrieved_content_sha256": "cb82f26968754d53459edf84f6c9dbfa7688857ec979df9218b7c74edef70c06"
+    },
+    {
+      "source_id": "ctx_feasibility_20251104",
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148953949",
+      "publisher": "대한민국 정책브리핑·국토교통부",
+      "published_on": "2025-11-04",
+      "reviewed_on": "2026-11-03",
+      "status": "verified",
+      "full_article_redistributed": false,
+      "full_page_checked": true,
+      "usable_for_timing": true,
+      "retrieved_content_sha256": "160012288ae54146f884616f4312ee4eebe4f75971385924dfcbf84450aa7f49"
+    },
+    {
+      "source_id": "osong_review_20250512",
+      "url": "https://www.chungbuk.go.kr/www/selectBbsNttView.do?bbsNo=65&key=429&nttNo=308283&pageIndex=247&searchCnd=all&searchCtgry=&searchKrwd=",
+      "publisher": "충청북도",
+      "published_on": "2025-05-12",
+      "reviewed_on": "2026-11-03",
+      "status": "held_fetch_unavailable",
+      "full_article_redistributed": false,
+      "full_page_checked": false,
+      "usable_for_timing": false
+    },
+    {
+      "source_id": "osong_report_20250827",
+      "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148948272",
+      "publisher": "대한민국 정책브리핑·국토교통부",
+      "published_on": "2025-08-27",
+      "reviewed_on": "2026-11-03",
+      "status": "verified",
+      "full_article_redistributed": false,
+      "full_page_checked": true,
+      "usable_for_timing": true,
+      "retrieved_content_sha256": "ff44db09f9367191326b0b003703b05bdce7a35b2373957b5133546cf9bfbafb"
+    },
+    {
+      "source_id": "osong_notice_20250828",
+      "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=618070",
+      "publisher": "토지이음·국토교통부",
+      "published_on": "2025-08-28",
+      "reviewed_on": "2026-11-03",
+      "status": "held_fetch_unavailable",
+      "full_article_redistributed": false,
+      "full_page_checked": false,
+      "usable_for_timing": false
+    },
+    {
+      "source_id": "gagyeong_notice_20260313",
+      "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=633123",
+      "publisher": "토지이음·청주시",
+      "published_on": "2026-03-13",
+      "reviewed_on": "2026-11-03",
+      "status": "held_fetch_unavailable",
+      "full_article_redistributed": false,
+      "full_page_checked": false,
+      "usable_for_timing": false
+    },
+    {
+      "source_id": "ctx_province_date_conflict",
+      "url": "https://www.chungbuk.go.kr/www/selectBbsNttView.do?bbsNo=65&key=429&nttNo=321802",
+      "publisher": "충청북도",
+      "published_on": "2025-11-04",
+      "reviewed_on": "2026-11-03",
+      "status": "held_date_conflict",
+      "full_article_redistributed": false,
+      "full_page_checked": false,
+      "usable_for_timing": false
+    },
+    {
+      "source_id": "rail_current_undated",
+      "url": "https://www.kr.or.kr/sub/info.do?m=05010302",
+      "publisher": "국가철도공단",
+      "published_on": null,
+      "reviewed_on": "2026-11-03",
+      "status": "held_no_publication_date",
+      "full_article_redistributed": false,
+      "full_page_checked": false,
+      "usable_for_timing": false
+    }
+  ],
+  "historical_first_publication_or_revision_history_verified": false,
+  "raw_html_published": false,
+  "restricted_inputs_read": false
+}

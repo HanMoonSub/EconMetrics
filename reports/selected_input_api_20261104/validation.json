@@ -1,0 +1,72 @@
+{
+  "accounting": {
+    "cancelled_rows": 598,
+    "clean_rows": 11662,
+    "duplicates_deleted": false,
+    "flagged_identical_clean_rows": 65,
+    "raw_rows": 12260,
+    "region_code": "43113"
+  },
+  "actual_selection_created": true,
+  "backend_tests": {
+    "existing": 31,
+    "new": 12,
+    "passed": 43,
+    "run": 43,
+    "saved_baseline_predictions_replayed": 621
+  },
+  "binding": {
+    "available_from_date": "2026-11-04",
+    "binding_id": "selected-input-review-20261104-v1",
+    "dataset_id": "c4c07c53ae5f427e97e6d8d9a7b4fe22",
+    "selection_as_of_date": "2026-11-04",
+    "source_end_month": "202609",
+    "source_month_count": 33,
+    "source_start_month": "202401"
+  },
+  "checked_at": "2026-11-04T09:02:02.089655+09:00",
+  "final_evaluation_complete": false,
+  "frontend_files_modified": 0,
+  "frontend_redesign_owner": "separate_designer_as_requested",
+  "identical_prepared_data_files": 4,
+  "model_input_task_M7_complete": false,
+  "new_accuracy_metrics_computed": false,
+  "non_price_api_bound_to_selected_data": true,
+  "october_targets_collected_or_read": false,
+  "original_prepared_dataset_id": "827efab95f1a472294cc4cfb40ae664e",
+  "prepared_dataset_created": true,
+  "protected_files_checked": 16,
+  "protected_files_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "model_training/reviewed_evaluation_protocol_20261103.json": "fc40ab41f835cfd0437194d52de631c5a12147b885d035e8ae309b82ebee8af9",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "outputs/reviewed_candidate_20261103/COMMITTED.json": "d6b9acc9b0e1b82a1a111e74a17e0c297141cb2af91ecaf13695a0a48bd606cd",
+    "outputs/reviewed_candidate_20261103/candidate.joblib": "291b94f2f539d6f94b81901bab031dffb640c17fe2785185ce6295dbf29179a5",
+    "outputs/reviewed_candidate_20261103/metadata.json": "b427f35aebf2caeda5e46a2282d11f130f70615943959bd426ab16c0218ec97c",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "reports/reviewed_evaluation_20261103/preflight.json": "33e17cf867ff750134539561328988ae00c43b77a18cee26523d81c566fb9f45",
+    "reports/reviewed_evaluation_20261103/protocol_lock.json": "16633a5a04014c209f2522c5204a40d3030ccb9c8a1e8e5e396149d8b004526f",
+    "reports/reviewed_evaluation_20261103/validation.json": "c871b4cadb641e6c2bac3784ed4b0f2ec5b3b1e7813c56c5854245ba2721988f"
+  },
+  "quarantine": {
+    "admitted_reference_rows": 11578,
+    "clean_rows": 11662,
+    "quarantined_rows": 84,
+    "reason_counts": {
+      "identical_rows_require_review": 65,
+      "known_identity_source_conflict": 19
+    }
+  },
+  "remaining_reference_months": [
+    "202610"
+  ],
+  "research_candidate_prices_enabled": false,
+  "research_candidate_retrained": false,
+  "verified_unchanged_monthly_source_versions": 33
+}

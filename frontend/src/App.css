@@ -1,47 +1,102 @@
-/* 화면 전체 */
+/* 기존 입력 카드의 색상과 구성을 유지합니다. */
 .app {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 32px 24px;
   background-color: #f3f6f4;
 }
 
-/* 입력창을 담는 카드 */
 .card {
   width: 100%;
-  max-width: 480px;
+  max-width: 520px;
   padding: 32px;
-  background-color: white;
+  background-color: #fff;
+  border: 1px solid #e1e9e4;
   border-radius: 16px;
 }
 
-.card h1 {
-  megin-top: 0;
-  front-size: 24px;
-  color: #174b3c
-}
-
-/* 입력창의 설명 */
-.area-form label {
-  display: block;
-  margin: 24px 0 8px;
-  font-weight: 600;
-}
-
-/* 입력창 */
+.eyebrow { margin: 0 0 12px; color: #52695d; font-size: .875rem; }
+.card h1 { margin: 0; font-size: clamp(1.45rem, 5vw, 1.65rem); line-height: 1.35; color: #174b3c; }
+.description, .model-note { color: #52635b; line-height: 1.65; }
+.description { margin: 12px 0 0; }
+.area-form label { display: block; margin: 22px 0 8px; font-weight: 600; }
 .area-form input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #b8c5bd;
-  border-radius: 8px;
+  width: 100%; min-height: 46px; padding: 11px 12px;
+  color: #1f2937; background: #fff; border: 1px solid #aebfb4; border-radius: 8px;
 }
-
-/* 확인 결과 */
-.result {
-  margin-top: 24px;
-  padding: 16px;
-  border-radius: 8px;
-  background-color: #eaf3ee;
+.area-form input[aria-invalid='true'] { border-color: #a83c35; }
+.area-form input::placeholder { color: #718078; }
+.area-form input:focus-visible, .area-form button:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-help { margin: 6px 0 0; color: #52635b; font-size: .8rem; line-height: 1.5; }
+.field-error { margin: 6px 0 0; color: #9b3028; font-size: .85rem; line-height: 1.5; }
+.field-error:empty { display: none; }
+.area-form button {
+  width: 100%; min-height: 48px; margin-top: 24px; padding: 12px 16px;
+  color: #fff; background: #174b3c; border: 0; border-radius: 8px; font-weight: 600; cursor: pointer;
 }
-/* 화면 스타일을 여기에 추가하세요. */
+.area-form button:hover:not(:disabled) { background: #103b2e; }
+.area-form button:disabled { background: #5f7a6e; cursor: wait; }
+.request-status { margin: 20px 0 0; color: #345d4a; line-height: 1.6; }
+.request-error { margin-top: 20px; padding: 14px; border-radius: 8px; background: #fff1ef; color: #8d3028; line-height: 1.65; }
+.result { margin-top: 24px; padding: 20px; border-radius: 8px; background: #eaf3ee; }
+.result p { margin: 0; }
+.result-label { color: #345d4a; font-size: .9rem; }
+.result .result-price { margin-top: 8px; color: #174b3c; font-size: clamp(1.55rem, 6vw, 2rem); font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.result .result-inputs { margin-top: 10px; color: #345d4a; line-height: 1.6; }
+.result .result-note { margin-top: 8px; color: #52635b; font-size: .8rem; line-height: 1.5; }
+.model-note { margin: 22px 0 0; font-size: .8rem; }
+.catalog-section { margin: 26px 0; padding: 24px 0; border-top: 1px solid #e1e9e4; border-bottom: 1px solid #e1e9e4; }
+.catalog-section h2, .prediction-heading { margin: 0; color: #174b3c; font-size: 1.15rem; line-height: 1.5; }
+.catalog-section label { display: block; margin: 18px 0 8px; font-weight: 600; }
+.catalog-section input, .catalog-section select {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px;
+  color: #1f2937; background: #fff; border: 1px solid #aebfb4; border-radius: 8px;
+}
+.search-row { display: flex; gap: 8px; align-items: stretch; }
+.search-row input { flex: 1; }
+.search-row button { flex: 0 0 auto; padding: 10px 14px; color: #fff; background: #174b3c; border: 0; border-radius: 8px; cursor: pointer; }
+.catalog-section button:disabled { opacity: .55; cursor: default; }
+.catalog-section input:focus-visible, .catalog-section select:focus-visible, .catalog-section button:focus-visible,
+.history-result summary:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; }
+.catalog-pagination { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; color: #52635b; font-size: .8rem; }
+.catalog-pagination div { display: flex; gap: 6px; }
+.secondary-button { min-height: 36px; padding: 6px 10px; border: 1px solid #aebfb4; border-radius: 6px; color: #174b3c; background: #fff; cursor: pointer; }
+.area-form .secondary-button { margin-top: 10px; color: #174b3c; background: #fff; border: 1px solid #aebfb4; }
+.area-form .secondary-button:hover { background: #f3f6f4; }
+.request-error p { margin: 0 0 10px; }
+.catalog-note { margin: 16px 0 0; color: #52635b; font-size: .8rem; line-height: 1.65; }
+.history-result { margin-top: 20px; padding: 16px; background: #f3f6f4; border: 1px solid #d9e5dd; border-radius: 8px; color: #345d4a; line-height: 1.65; }
+.history-result p { margin: 6px 0 0; }
+.history-result .history-name { margin-top: 0; font-weight: 600; }
+.history-count { font-size: 1.05rem; font-weight: 700; }
+.history-result details { margin-top: 12px; font-size: .8rem; }
+.history-result summary { cursor: pointer; }
+.input-review { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e1e9e4; }
+.input-review h2 { margin: 0; color: #174b3c; font-size: 1.15rem; }
+.input-review > summary { color: #52635b; cursor: pointer; font-size: .9rem; }
+.input-review label { display: block; margin: 18px 0 8px; font-weight: 600; }
+.input-review input { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px;
+  color: #1f2937; background: #fff; border: 1px solid #aebfb4; border-radius: 8px; }
+.input-review button:disabled { opacity: .55; cursor: default; }
+.input-review input:focus-visible, .input-review button:focus-visible, .input-review summary:focus-visible {
+  outline: 3px solid #90baaa; outline-offset: 2px;
+}
+.review-selection { color: #345d4a; line-height: 1.6; font-size: .9rem; }
+.input-review-result { margin-top: 18px; padding: 16px; background: #f7f5ed; border: 1px solid #e6dfc9;
+  border-radius: 8px; color: #514a35; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
+.input-review-result p { margin: 8px 0 0; }
+.input-review-result .review-title { margin-top: 0; font-weight: 700; }
+.input-review-result ul { padding-left: 20px; margin: 8px 0; }
+.input-review-result details { margin-top: 12px; font-size: .8rem; }
+.input-review-result summary { cursor: pointer; }
+@media (max-width: 420px) {
+  .app { padding: 20px 14px; }
+  .card { padding: 24px 20px; }
+  .field-grid { grid-template-columns: 1fr; gap: 0; }
+  .input-review .search-row { flex-wrap: wrap; }
+  .input-review .search-row input { flex-basis: 100%; }
+  .input-review .search-row button { width: 100%; min-height: 44px; }
+}

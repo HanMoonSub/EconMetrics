@@ -212,12 +212,15 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=ROOT / 'data/external/building_review_20261027')
     parser.add_argument('--interval', type=float, default=0.5)
     parser.add_argument('--retries', type=int, default=1)
+    parser.add_argument('--operations', nargs='+', choices=OPERATIONS, default=list(OPERATIONS),
+                        help='Choose register types; title and recap suffice for parcel/building comparison')
     args = parser.parse_args()
     if args.interval < 0 or args.retries < 0:
         parser.error('interval and retries must be nonnegative')
     key = os.environ.get('MOLIT_SERVICE_KEY') or getpass.getpass('Public data API key (hidden): ')
     try:
-        result = collect(args.targets, args.output, key, interval=args.interval, retries=args.retries)
+        result = collect(args.targets, args.output, key, operations=tuple(args.operations),
+                         interval=args.interval, retries=args.retries)
     except (ValueError, OSError) as error:
         parser.exit(1, type(error).__name__ + ': invalid collection configuration\n')
     key = None

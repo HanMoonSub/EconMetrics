@@ -1,0 +1,24 @@
+{
+  "raw_rows": 12258,
+  "clean_rows": 11661,
+  "cancelled_rows": 597,
+  "all_33_month_counts_agree": true,
+  "source_xml_csv_multisets_agree": true,
+  "unique_source_row_ids": true,
+  "independent_rate_join_checked_rows": 11661,
+  "independent_merge_asof_matches": true,
+  "rate_availability_after_contract_violations": 0,
+  "existing_artifacts_unchanged": true,
+  "existing_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "model_training/data/apt_trade_heungdeok_raw.csv": "1d1047c6a6ed7e831c04d14d689e4860d28edd1569517007071d30f4063d8d3e",
+    "model_training/data/apt_trade_heungdeok_clean.csv": "a65657f3faad7196ecbaaafe23a3183c5bcb804007a8be93f0eed20cd6a0364f"
+  },
+  "restricted_inputs_read": false,
+  "code_tests": {
+    "passed": 29,
+    "failed": 0,
+    "context": "Preparation commit tests; model/collection code unchanged during this completion."
+  }
+}

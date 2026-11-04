@@ -1,0 +1,800 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EconMetrics frontend integration API",
+    "version": "trial-web-20261104-v1",
+    "description": "Primary frontend contract. Model evaluation status remains API metadata, outside basic screen copy."
+  },
+  "paths": {
+    "/api/v1/model": {
+      "get": {
+        "tags": [
+          "시험 서비스"
+        ],
+        "summary": "Trial Model",
+        "operationId": "trial_model_api_v1_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrialStatus"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "모델·자료 로딩 실패 또는 날짜 가용 조건 미충족",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/predictions": {
+      "post": {
+        "tags": [
+          "시험 서비스"
+        ],
+        "summary": "Trial Prediction",
+        "operationId": "trial_prediction_api_v1_predictions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrialInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrialPrediction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "단지·신고 연도·지원 범위·과거 이력 조건 미충족",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "잘못된 JSON·형식·추가 필드",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "모델·자료 로딩 실패 또는 날짜 가용 조건 미충족",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apartments": {
+      "get": {
+        "tags": [
+          "시험 서비스"
+        ],
+        "summary": "Trial Apartments",
+        "operationId": "trial_apartments_api_v1_apartments_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApartmentPage"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "모델·자료 로딩 실패 또는 날짜 가용 조건 미충족",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "잘못된 JSON·형식·추가 필드",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApartmentItem": {
+        "properties": {
+          "apartment_id": {
+            "type": "string",
+            "title": "Apartment Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "dong_name": {
+            "type": "string",
+            "title": "Dong Name"
+          },
+          "built_year": {
+            "type": "integer",
+            "title": "Built Year"
+          },
+          "identity_review_status": {
+            "type": "string",
+            "title": "Identity Review Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "apartment_id",
+          "name",
+          "display_name",
+          "dong_name",
+          "built_year",
+          "identity_review_status"
+        ],
+        "title": "ApartmentItem"
+      },
+      "ApartmentPage": {
+        "properties": {
+          "region_code": {
+            "type": "string",
+            "const": "43113",
+            "title": "Region Code",
+            "default": "43113"
+          },
+          "catalog_version": {
+            "type": "string",
+            "const": "20261102-reviewed",
+            "title": "Catalog Version",
+            "default": "20261102-reviewed"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ApartmentItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "ApartmentPage"
+      },
+      "Bound": {
+        "properties": {
+          "min": {
+            "type": "number",
+            "title": "Min"
+          },
+          "max": {
+            "type": "number",
+            "title": "Max"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "Bound"
+      },
+      "Bounds": {
+        "properties": {
+          "area": {
+            "$ref": "#/components/schemas/Bound"
+          },
+          "floor": {
+            "$ref": "#/components/schemas/Bound"
+          },
+          "built_year": {
+            "$ref": "#/components/schemas/Bound"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area",
+          "floor",
+          "built_year"
+        ],
+        "title": "Bounds"
+      },
+      "DemoInput": {
+        "properties": {
+          "area": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Area",
+            "description": "전용면적(㎡)"
+          },
+          "floor": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Floor",
+            "description": "지상 층수"
+          },
+          "built_year": {
+            "type": "integer",
+            "minimum": 1900.0,
+            "title": "Built Year",
+            "description": "건축년도"
+          },
+          "region_code": {
+            "type": "string",
+            "pattern": "^43113$",
+            "title": "Region Code"
+          },
+          "apartment_id": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^43113-\\d+$",
+            "title": "Apartment Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "area",
+          "floor",
+          "built_year",
+          "region_code",
+          "apartment_id"
+        ],
+        "title": "DemoInput"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "fields": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorEnvelope"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ModelInputCheck": {
+        "properties": {
+          "area": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Area",
+            "description": "전용면적(㎡)"
+          },
+          "floor": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Floor",
+            "description": "지상 층수"
+          },
+          "built_year": {
+            "type": "integer",
+            "minimum": 1900.0,
+            "title": "Built Year",
+            "description": "건축년도"
+          },
+          "region_code": {
+            "type": "string",
+            "pattern": "^\\d{5}$",
+            "title": "Region Code"
+          },
+          "apartment_id": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^43113-\\d+$",
+            "title": "Apartment Id"
+          },
+          "as_of_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "As Of Date"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "area",
+          "floor",
+          "built_year",
+          "region_code",
+          "apartment_id",
+          "as_of_date"
+        ],
+        "title": "ModelInputCheck"
+      },
+      "PredictionInput": {
+        "properties": {
+          "area": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Area",
+            "description": "전용면적(㎡)"
+          },
+          "floor": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Floor",
+            "description": "지상 층수"
+          },
+          "built_year": {
+            "type": "integer",
+            "minimum": 1900.0,
+            "title": "Built Year",
+            "description": "건축년도"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "area",
+          "floor",
+          "built_year"
+        ],
+        "title": "PredictionInput"
+      },
+      "PredictionOutput": {
+        "properties": {
+          "predicted_price": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Predicted Price",
+            "description": "예상 매매금액(만원)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_price"
+        ],
+        "title": "PredictionOutput"
+      },
+      "TrialInput": {
+        "properties": {
+          "area": {
+            "type": "number",
+            "maximum": 1000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Area",
+            "description": "전용면적(㎡)"
+          },
+          "floor": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Floor",
+            "description": "지상 층수"
+          },
+          "built_year": {
+            "type": "integer",
+            "minimum": 1900.0,
+            "title": "Built Year",
+            "description": "건축년도"
+          },
+          "region_code": {
+            "type": "string",
+            "pattern": "^43113$",
+            "title": "Region Code"
+          },
+          "apartment_id": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^43113-\\d+$",
+            "title": "Apartment Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "area",
+          "floor",
+          "built_year",
+          "region_code",
+          "apartment_id"
+        ],
+        "title": "TrialInput",
+        "description": "선택한 단지와 세 물리 입력. 날짜·가격·모델 경로는 서버가 관리."
+      },
+      "TrialPrediction": {
+        "properties": {
+          "service_version": {
+            "type": "string",
+            "const": "trial-web-20261104-v1",
+            "title": "Service Version",
+            "default": "trial-web-20261104-v1"
+          },
+          "model_version": {
+            "type": "string",
+            "const": "reviewed-split-residual-20261103-input-v1",
+            "title": "Model Version",
+            "default": "reviewed-split-residual-20261103-input-v1"
+          },
+          "mode": {
+            "type": "string",
+            "const": "trial_estimate",
+            "title": "Mode",
+            "default": "trial_estimate"
+          },
+          "as_of_date": {
+            "type": "string",
+            "title": "As Of Date",
+            "description": "실제 한국 조회일. 요청으로 지정할 수 없음"
+          },
+          "forecast_start_inclusive": {
+            "type": "string",
+            "title": "Forecast Start Inclusive",
+            "description": "다음 날, YYYY-MM-DD"
+          },
+          "forecast_end_inclusive": {
+            "type": "string",
+            "title": "Forecast End Inclusive",
+            "description": "조회일+30일, YYYY-MM-DD"
+          },
+          "data_end_date": {
+            "type": "string",
+            "const": "2026-09-30",
+            "title": "Data End Date",
+            "default": "2026-09-30"
+          },
+          "reference_start_inclusive": {
+            "type": "string",
+            "title": "Reference Start Inclusive"
+          },
+          "reference_end_exclusive": {
+            "type": "string",
+            "const": "2026-10-01",
+            "title": "Reference End Exclusive",
+            "default": "2026-10-01"
+          },
+          "price_unit": {
+            "type": "string",
+            "const": "만원",
+            "title": "Price Unit",
+            "default": "만원"
+          },
+          "live_price": {
+            "type": "boolean",
+            "const": false,
+            "title": "Live Price",
+            "default": false
+          },
+          "final_evaluation_complete": {
+            "type": "boolean",
+            "const": false,
+            "title": "Final Evaluation Complete",
+            "default": false
+          },
+          "apartment_id": {
+            "type": "string",
+            "title": "Apartment Id"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/PredictionInput"
+          },
+          "predicted_price": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Predicted Price",
+            "description": "만원 단위의 반올림 전 금액"
+          },
+          "reference_rows": {
+            "type": "integer",
+            "minimum": 3.0,
+            "title": "Reference Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "forecast_start_inclusive",
+          "forecast_end_inclusive",
+          "reference_start_inclusive",
+          "apartment_id",
+          "inputs",
+          "predicted_price",
+          "reference_rows"
+        ],
+        "title": "TrialPrediction"
+      },
+      "TrialStatus": {
+        "properties": {
+          "service_version": {
+            "type": "string",
+            "const": "trial-web-20261104-v1",
+            "title": "Service Version",
+            "default": "trial-web-20261104-v1"
+          },
+          "model_version": {
+            "type": "string",
+            "const": "reviewed-split-residual-20261103-input-v1",
+            "title": "Model Version",
+            "default": "reviewed-split-residual-20261103-input-v1"
+          },
+          "mode": {
+            "type": "string",
+            "const": "trial_estimate",
+            "title": "Mode",
+            "default": "trial_estimate"
+          },
+          "as_of_date": {
+            "type": "string",
+            "title": "As Of Date",
+            "description": "실제 한국 조회일. 요청으로 지정할 수 없음"
+          },
+          "forecast_start_inclusive": {
+            "type": "string",
+            "title": "Forecast Start Inclusive",
+            "description": "다음 날, YYYY-MM-DD"
+          },
+          "forecast_end_inclusive": {
+            "type": "string",
+            "title": "Forecast End Inclusive",
+            "description": "조회일+30일, YYYY-MM-DD"
+          },
+          "data_end_date": {
+            "type": "string",
+            "const": "2026-09-30",
+            "title": "Data End Date",
+            "default": "2026-09-30"
+          },
+          "reference_start_inclusive": {
+            "type": "string",
+            "title": "Reference Start Inclusive"
+          },
+          "reference_end_exclusive": {
+            "type": "string",
+            "const": "2026-10-01",
+            "title": "Reference End Exclusive",
+            "default": "2026-10-01"
+          },
+          "price_unit": {
+            "type": "string",
+            "const": "만원",
+            "title": "Price Unit",
+            "default": "만원"
+          },
+          "live_price": {
+            "type": "boolean",
+            "const": false,
+            "title": "Live Price",
+            "default": false
+          },
+          "final_evaluation_complete": {
+            "type": "boolean",
+            "const": false,
+            "title": "Final Evaluation Complete",
+            "default": false
+          },
+          "available": {
+            "type": "boolean",
+            "const": true,
+            "title": "Available",
+            "default": true
+          },
+          "region_code": {
+            "type": "string",
+            "const": "43113",
+            "title": "Region Code",
+            "default": "43113"
+          },
+          "minimum_reference_rows": {
+            "type": "integer",
+            "const": 3,
+            "title": "Minimum Reference Rows",
+            "default": 3
+          },
+          "feature_bounds": {
+            "$ref": "#/components/schemas/Bounds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "forecast_start_inclusive",
+          "forecast_end_inclusive",
+          "reference_start_inclusive",
+          "feature_bounds"
+        ],
+        "title": "TrialStatus"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8012",
+      "description": "Local web/API"
+    },
+    {
+      "url": "/",
+      "description": "Same-origin deployment"
+    }
+  ]
+}

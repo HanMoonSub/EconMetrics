@@ -1,0 +1,12 @@
+{
+  "candidate_aggregate_checks": 3,
+  "folds_per_candidate": 9,
+  "evaluation_rows_per_candidate": 7189,
+  "evaluation_row_set_matches_prior": true,
+  "independent_decision_matches": true,
+  "actual_depth_caps_verified": true,
+  "protected_artifacts_unchanged": true,
+  "models_fitted_or_scored_in_this_audit": false,
+  "october_targets_read": false,
+  "validation_sha256": "f318ef774d8f1f867349d305d99bc281b24bef3d7df8e86ed830fd1e48bbdc27"
+}

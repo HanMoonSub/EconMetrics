@@ -1,0 +1,7 @@
+﻿series,change_date,available_from,value_pct,availability_rule,source_url
+bok_base_rate,2024-10-11,2024-10-12,3.25,change_date_plus_one_day_contract_time_unknown,https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643
+bok_base_rate,2024-11-28,2024-11-29,3.00,change_date_plus_one_day_contract_time_unknown,https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643
+bok_base_rate,2025-02-25,2025-02-26,2.75,change_date_plus_one_day_contract_time_unknown,https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643
+bok_base_rate,2025-05-29,2025-05-30,2.50,change_date_plus_one_day_contract_time_unknown,https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643
+bok_base_rate,2026-07-16,2026-07-17,2.75,change_date_plus_one_day_contract_time_unknown,https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643
+bok_base_rate,2026-08-27,2026-08-28,3.00,change_date_plus_one_day_contract_time_unknown,https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643

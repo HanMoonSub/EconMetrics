@@ -1,0 +1,2 @@
+# Read archived official monthly workbooks; baseline model packages stay unchanged.
+openpyxl==3.1.5

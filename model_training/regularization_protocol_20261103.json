@@ -1,0 +1,140 @@
+{
+  "region_code": "43113",
+  "development_start": "2024-01-01",
+  "development_end_exclusive": "2026-07-01",
+  "reserved_end_exclusive": "2026-10-01",
+  "validation_windows": [
+    [
+      "2025-01-01",
+      "2025-03-01"
+    ],
+    [
+      "2025-03-01",
+      "2025-05-01"
+    ],
+    [
+      "2025-05-01",
+      "2025-07-01"
+    ],
+    [
+      "2025-07-01",
+      "2025-09-01"
+    ],
+    [
+      "2025-09-01",
+      "2025-11-01"
+    ],
+    [
+      "2025-11-01",
+      "2026-01-01"
+    ],
+    [
+      "2026-01-01",
+      "2026-03-01"
+    ],
+    [
+      "2026-03-01",
+      "2026-05-01"
+    ],
+    [
+      "2026-05-01",
+      "2026-07-01"
+    ]
+  ],
+  "training_gap_days": 30,
+  "history_features": {
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_complex_trades": 3,
+    "minimum_dong_trades": 5,
+    "minimum_region_trades": 20,
+    "lower_bound_inclusive": true,
+    "upper_bound_strict": true
+  },
+  "peer_features": {
+    "area_tolerance_fraction": 0.2,
+    "built_year_tolerance": 10,
+    "minimum_road_rows": 5,
+    "minimum_similar_dong_rows": 10,
+    "minimum_broad_dong_rows": 5,
+    "minimum_region_rows": 20,
+    "minimum_other_complex_ids": 2
+  },
+  "minimum_warm_training_rows": 30,
+  "forest": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "excluded_identity_ids": [
+    "43113-51"
+  ],
+  "protocol_id": "bounded-regularization-20261103",
+  "recorded_at": "2026-11-03T13:17:11.796892+09:00",
+  "configurations": {
+    "baseline": {
+      "max_depth": null,
+      "min_samples_leaf": 5
+    },
+    "moderate": {
+      "max_depth": 16,
+      "min_samples_leaf": 10
+    },
+    "strong": {
+      "max_depth": 12,
+      "min_samples_leaf": 20
+    }
+  },
+  "selection_rule": {
+    "minimum_mean_supported_gap_reduction": 0.2,
+    "maximum_pooled_mae_ratio": 1.0,
+    "require_no_lower_within_10_rate": true,
+    "maximum_supported_mae_ratio": 1.0,
+    "minimum_noninferior_windows": 6,
+    "noninferior_window_mae_ratio": 1.01,
+    "maximum_worst_window_mae_ratio": 1.02
+  },
+  "execution_workers": 3,
+  "score_reserved_rows": false,
+  "serialize_models": false,
+  "change_serving_model": false,
+  "october_targets_allowed": false,
+  "interpretation": "Development-only bounded complexity control. Gap reduction alone cannot qualify. Final October release thresholds remain unchanged.",
+  "protected_files": [
+    "backend/model.pkl",
+    "backend/metadata.json",
+    "outputs/frozen_candidate_20261103/candidate.joblib",
+    "outputs/frozen_candidate_20261103/metadata.json",
+    "model_training/candidate_scope_policy_20261102.json",
+    "reports/model_scope_policy_20261102/freeze_manifest.json",
+    "model_training/frozen_candidate_plan_20261103.json",
+    "model_training/final_evaluation_protocol_20261103.json",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json"
+  ],
+  "inputs_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "data/processed/trade_road_attributes_20261102.csv": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/compare_context_features.py": "6d9cebfa4571037026401257985934f77d5a667d3066dd2f43aa796ab56a9292",
+    "model_training/compare_public_features.py": "1a229fd12000b6514517cbb85b60e764f908dcca7e349f3995c9a9f23fe23ed5",
+    "model_training/compare_regularization.py": "767a0b8876dbb46cf4ea2f3f901cdf8ea4b96a6251c1af400c78738a05f7ed4a",
+    "model_training/compare_segmented_models.py": "5ec2214fbe0ea17e9c49030757a17159f6e40623efe6a350ac3e039c50776403",
+    "model_training/context_feature_protocol_20261103.json": "2e96502bc189235b9da4ba92e7a09daec19d0b491b66d2e18475f6ca06a64d32",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "model_training/frozen_candidate.py": "aa161e13256fd4886c94f09b0975a58624cf94f38d4a466d1527d0fb590d8f4d",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "model_training/past_trade_features.py": "a8160d34e965609ed4648051540d83e45680b4d7769b6457e358073e8a2f7f1e",
+    "model_training/peer_trade_features.py": "0bafeac8d718b23c9763b09e03b30635386f7025dc89545e257c76cc5b95c5c2",
+    "model_training/segmented_trade_models.py": "634d2e92c6b5ae0e71960f9c97d3a889cd9bd5e1602c2fc73088020e75b63b77",
+    "model_training/train_frozen_candidate.py": "6870296aea1c2be4bfc594b898d2fca6857a843cc252ebcd77166bd961c7979b",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "reports/context_comparison_20261103/validation.json": "1827460319ce62505f7048232dcf8b09a59ec591e9915b0735cc40924a899bd5",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e",
+    "reports/segmented_model_20261102/road_source_validation.json": "637db509513240f114c21c0174fdafc0a8cef77f794f320ca32d1a630b31629c"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "artifact_version": "split-residual-20261103-policy-20261102",
+  "hypothetical_requests": 378,
+  "eligible_research_requests": 311,
+  "fresh_process_prediction_sha256": "142f52160ecdf402b0a6e2432744b026434eda6c1010615f4d96c81b59f465ac",
+  "exact_reload_match": true,
+  "serving_prices_enabled": false,
+  "final_evaluation_complete": false,
+  "actual_october_trade_rows_read": false,
+  "restricted_inputs_read": false
+}

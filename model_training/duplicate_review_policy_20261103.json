@@ -1,0 +1,18 @@
+{
+  "policy_id": "source-identical-trade-review-20261103",
+  "scope": "input_quality_review_only",
+  "comparison": "all_received_api_fields_union_blank_fill_strip_strings",
+  "ignore_only_provenance": ["source_month", "collected_at", "snapshot_id"],
+  "source_position_must_be_unique": true,
+  "one_snapshot_per_contract_month": true,
+  "noncancelled_identical_group_decision": "retain_originals_and_quarantine_all_occurrences",
+  "cancelled_group_decision": "retain_originals_and_account_outside_model_inputs",
+  "collapse_to_one_record": false,
+  "delete_source_rows": false,
+  "coarse_key_can_authorize_deduplication": false,
+  "previous_snapshot_repetition_proves_transaction_identity": false,
+  "automatic_release": false,
+  "required_release_evidence": "Provider-backed transaction identity and multiplicity evidence plus a separately versioned manual decision; repeated public values alone are insufficient.",
+  "change_frozen_model_or_evaluation_policy": false,
+  "train_score_or_activate_model": false
+}

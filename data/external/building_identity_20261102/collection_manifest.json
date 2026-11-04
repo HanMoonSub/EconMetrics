@@ -1,0 +1,138 @@
+{
+  "retrieved_at": "2026-11-02T22:34:59.179482+09:00",
+  "endpoint": "https://apis.data.go.kr/1613000/BldRgstHubService",
+  "targets_sha256": "5087442d5a70edfee812455e1957587a0831a776d04347508b9239c094c000f1",
+  "target_parcels": 3,
+  "requested_operations": [
+    "getBrTitleInfo",
+    "getBrRecapTitleInfo"
+  ],
+  "complete_requests": 6,
+  "failed_requests": 0,
+  "complete": true,
+  "empty_is_not_absence_proof": true,
+  "key_persisted": false,
+  "results": [
+    {
+      "target_id": "myeongseong_a",
+      "name": "명성 A동",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0168",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/myeongseong_a/getBrTitleInfo/page1.json",
+          "sha256": "0f9c76ea90941de7f9e047c293c7bc064ee4658fc8d20e8256c563bf538bc592"
+        }
+      ]
+    },
+    {
+      "target_id": "myeongseong_a",
+      "name": "명성 A동",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0168",
+        "ji": "0000"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/myeongseong_a/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "myeongseong_b",
+      "name": "명성 B동",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0167",
+        "ji": "0003"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/myeongseong_b/getBrTitleInfo/page1.json",
+          "sha256": "9913669926ec2b8301cde94c382767ca75c2771e349fdd358f461ac0f9d8e2c3"
+        }
+      ]
+    },
+    {
+      "target_id": "myeongseong_b",
+      "name": "명성 B동",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "0167",
+        "ji": "0003"
+      },
+      "status": "complete_empty",
+      "rows": 0,
+      "files": [
+        {
+          "path": "responses/myeongseong_b/getBrRecapTitleInfo/page1.json",
+          "sha256": "a1c51d4740e85a9d8503cfe37cae80f405304a932168e5a2b83d15e185eab4df"
+        }
+      ]
+    },
+    {
+      "target_id": "eoullim_2",
+      "name": "어울림 200번대 주거동",
+      "operation": "getBrTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3367",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 16,
+      "files": [
+        {
+          "path": "responses/eoullim_2/getBrTitleInfo/page1.json",
+          "sha256": "b95592337c060bbe7724ad8f501b2de5666599e3e9e517bfb65fe7ae6f607de1"
+        }
+      ]
+    },
+    {
+      "target_id": "eoullim_2",
+      "name": "어울림 200번대 주거동",
+      "operation": "getBrRecapTitleInfo",
+      "query": {
+        "sigunguCd": "43113",
+        "bjdongCd": "11400",
+        "platGbCd": "0",
+        "bun": "3367",
+        "ji": "0000"
+      },
+      "status": "complete_nonempty",
+      "rows": 1,
+      "files": [
+        {
+          "path": "responses/eoullim_2/getBrRecapTitleInfo/page1.json",
+          "sha256": "06e89b98a073b69628876484d1ea97502ef0c3c1c684880a0571b5ec59cf0104"
+        }
+      ]
+    }
+  ],
+  "csv_file": "registers.csv"
+}

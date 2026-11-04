@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-10-28T16:16:57.992549+09:00",
+  "scope_complex_ids": 136,
+  "scope_trade_rows": 4358,
+  "total_trade_rows": 4666,
+  "queried_parcels": 142,
+  "complete_queries": 284,
+  "failed_queries": 0,
+  "collection_complete": true,
+  "title_records": 1697,
+  "scope_status_counts": {
+    "matched_building_and_group": 3372,
+    "matched_building_only": 289,
+    "review_source_conflict": 159,
+    "no_eligible_residential_record": 42,
+    "matched_group_only": 455,
+    "review_group_scope": 41
+  },
+  "matched_trade_rows": 4116,
+  "building_feature_rows": 3661,
+  "group_feature_rows": 3827,
+  "outside_scope_trade_rows": 308,
+  "complexes_with_any_features": 132,
+  "complexes_with_all_trades_matched": 118,
+  "original_values_preserved": true,
+  "kapt_mapping_changed": false,
+  "model_retrained": false,
+  "matching_uses_prices": false,
+  "unit_area_verified": false,
+  "historical_availability_verified": false,
+  "targets_sha256": "6a44c715c3cc9f2e2dfebdfa1bb6e5de037fc1286e40f096b000078ea8e74fbc",
+  "snapshot_manifest_sha256": "9f743acbad66e4e28d04d520abfa20fe153b118ee84f4117dc8f7790c40ee7b4"
+}

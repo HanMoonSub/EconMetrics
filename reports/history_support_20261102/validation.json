@@ -1,0 +1,3644 @@
+{
+  "protocol": {
+    "name": "fixed_candidate_history_support_diagnosis",
+    "recorded_before_diagnostic_scores_at": "2026-11-02T12:06:42.141244+09:00",
+    "candidate": "split_residual",
+    "analysis_period_end_exclusive": "2026-07-01",
+    "history_groups": [
+      "zero",
+      "one",
+      "two",
+      "three_or_more"
+    ],
+    "history_threshold": 3,
+    "peer_scopes": [
+      "training_fallback",
+      "region",
+      "broad_dong",
+      "similar_dong",
+      "similar_road"
+    ],
+    "model_policy": "Reuse all parameters and all nine development folds from segmented_protocol_20261102.json without modification.",
+    "threshold_origin": "Inherited minimum own-history rows (3), not selected from diagnostic outcomes.",
+    "scoring_policy": "Post-hoc subgroup diagnosis only; no ranking, threshold optimization, or fresh future accuracy claim.",
+    "oracle": "Independent full-array date and apartment ID filters for every evaluation history count.",
+    "stress_policy": "No stress refit; the prior ID-disjoint diagnostic already routes all rows through zero own history.",
+    "inputs_sha256": {
+      "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+      "reports/segmented_model_20261102/validation.json": "e4be626b73bb1fe68bb8f35516c1e9cf42eaf3c227001a6a141a7c192a446d10",
+      "model_training/segmented_trade_models.py": "634d2e92c6b5ae0e71960f9c97d3a889cd9bd5e1602c2fc73088020e75b63b77",
+      "model_training/past_trade_features.py": "a8160d34e965609ed4648051540d83e45680b4d7769b6457e358073e8a2f7f1e",
+      "model_training/peer_trade_features.py": "0bafeac8d718b23c9763b09e03b30635386f7025dc89545e257c76cc5b95c5c2",
+      "model_training/prediction_support.py": "b685833b9dcfec9f6d88fcc05b290110bbf9eaa6bb17e4bd251d80047b4e974d",
+      "model_training/diagnose_history_support.py": "fe2def235dac2a8c9db96a2f4aa059fe131c86ed473596adf81c1ff91ad34de4"
+    },
+    "tune_models": false,
+    "select_new_candidate": false,
+    "score_reserved_rows": false,
+    "use_reserved_rows_as_reference": false,
+    "serialize_models": false,
+    "write_per_trade_rows": false,
+    "change_serving_model": false
+  },
+  "protocol_sha256": "d2a1f89f0dfe28972eb07846514948ae7d13f1f2315a2667ff37783366869691",
+  "sklearn_version": "1.6.1",
+  "development_rows": 10770,
+  "reserved_rows_not_scored_or_referenced": 891,
+  "temporal": {
+    "pooled": {
+      "rows": 7200,
+      "mae_manwon": 1853.6234557709734,
+      "rmse_manwon": 3347.7718736072434,
+      "r2": 0.9815227613357456,
+      "within_10_percent_count": 6060,
+      "within_10_percent_rate": 0.8416666666666667
+    },
+    "history_groups": {
+      "zero": {
+        "rows": 72,
+        "apartment_ids": 26,
+        "unseen_in_model_training_rows": 29,
+        "metrics": {
+          "rows": 72,
+          "mae_manwon": 6170.072805983725,
+          "rmse_manwon": 7531.497508654133,
+          "r2": 0.7956244864261423,
+          "within_10_percent_count": 4,
+          "within_10_percent_rate": 0.05555555555555555
+        },
+        "peer_scopes": {
+          "training_fallback": {
+            "rows": 0,
+            "apartment_ids": 0,
+            "unseen_in_model_training_rows": 0,
+            "metrics": null
+          },
+          "region": {
+            "rows": 2,
+            "apartment_ids": 2,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 2,
+              "mae_manwon": 4360.832629939341,
+              "rmse_manwon": 4379.311012771918,
+              "r2": 0.8772584643418534,
+              "within_10_percent_count": 0,
+              "within_10_percent_rate": 0.0
+            }
+          },
+          "broad_dong": {
+            "rows": 29,
+            "apartment_ids": 8,
+            "unseen_in_model_training_rows": 23,
+            "metrics": {
+              "rows": 29,
+              "mae_manwon": 6756.28544320072,
+              "rmse_manwon": 7516.526948664542,
+              "r2": 0.687252748089657,
+              "within_10_percent_count": 2,
+              "within_10_percent_rate": 0.06896551724137931
+            }
+          },
+          "similar_dong": {
+            "rows": 37,
+            "apartment_ids": 15,
+            "unseen_in_model_training_rows": 6,
+            "metrics": {
+              "rows": 37,
+              "mae_manwon": 6237.488749053913,
+              "rmse_manwon": 8027.476884563147,
+              "r2": 0.6801947796922216,
+              "within_10_percent_count": 2,
+              "within_10_percent_rate": 0.05405405405405406
+            }
+          },
+          "similar_road": {
+            "rows": 4,
+            "apartment_ids": 3,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 4,
+              "mae_manwon": 2201.0538007834643,
+              "rmse_manwon": 2397.426564659854,
+              "r2": -0.3652385113864014,
+              "within_10_percent_count": 0,
+              "within_10_percent_rate": 0.0
+            }
+          }
+        }
+      },
+      "one": {
+        "rows": 49,
+        "apartment_ids": 29,
+        "unseen_in_model_training_rows": 0,
+        "metrics": {
+          "rows": 49,
+          "mae_manwon": 2323.0124982759667,
+          "rmse_manwon": 3508.580132583328,
+          "r2": 0.9146848383419401,
+          "within_10_percent_count": 16,
+          "within_10_percent_rate": 0.32653061224489793
+        },
+        "peer_scopes": {
+          "training_fallback": {
+            "rows": 0,
+            "apartment_ids": 0,
+            "unseen_in_model_training_rows": 0,
+            "metrics": null
+          },
+          "region": {
+            "rows": 10,
+            "apartment_ids": 3,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 10,
+              "mae_manwon": 3262.781450865995,
+              "rmse_manwon": 3642.169031939328,
+              "r2": 0.8693990936752465,
+              "within_10_percent_count": 3,
+              "within_10_percent_rate": 0.3
+            }
+          },
+          "broad_dong": {
+            "rows": 15,
+            "apartment_ids": 12,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 15,
+              "mae_manwon": 2708.4202196620463,
+              "rmse_manwon": 4784.749469052925,
+              "r2": 0.8839821532465488,
+              "within_10_percent_count": 3,
+              "within_10_percent_rate": 0.2
+            }
+          },
+          "similar_dong": {
+            "rows": 15,
+            "apartment_ids": 12,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 15,
+              "mae_manwon": 1844.4584184079774,
+              "rmse_manwon": 2453.120906805974,
+              "r2": 0.8770790540010653,
+              "within_10_percent_count": 5,
+              "within_10_percent_rate": 0.3333333333333333
+            }
+          },
+          "similar_road": {
+            "rows": 9,
+            "apartment_ids": 6,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 9,
+              "mae_manwon": 1434.0687039791183,
+              "rmse_manwon": 2023.9728600459434,
+              "r2": 0.6536246219107196,
+              "within_10_percent_count": 5,
+              "within_10_percent_rate": 0.5555555555555556
+            }
+          }
+        }
+      },
+      "two": {
+        "rows": 62,
+        "apartment_ids": 31,
+        "unseen_in_model_training_rows": 0,
+        "metrics": {
+          "rows": 62,
+          "mae_manwon": 2090.7110457903336,
+          "rmse_manwon": 2947.2225060469964,
+          "r2": 0.9566347350975567,
+          "within_10_percent_count": 22,
+          "within_10_percent_rate": 0.3548387096774194
+        },
+        "peer_scopes": {
+          "training_fallback": {
+            "rows": 0,
+            "apartment_ids": 0,
+            "unseen_in_model_training_rows": 0,
+            "metrics": null
+          },
+          "region": {
+            "rows": 1,
+            "apartment_ids": 1,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 1,
+              "mae_manwon": 2768.0485428707725,
+              "rmse_manwon": 2768.0485428707725,
+              "r2": null,
+              "within_10_percent_count": 0,
+              "within_10_percent_rate": 0.0
+            }
+          },
+          "broad_dong": {
+            "rows": 17,
+            "apartment_ids": 11,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 17,
+              "mae_manwon": 2161.5236726579765,
+              "rmse_manwon": 3019.7883830812602,
+              "r2": 0.9756158414941065,
+              "within_10_percent_count": 5,
+              "within_10_percent_rate": 0.29411764705882354
+            }
+          },
+          "similar_dong": {
+            "rows": 35,
+            "apartment_ids": 17,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 35,
+              "mae_manwon": 2253.8139910156237,
+              "rmse_manwon": 3169.5893881216925,
+              "r2": 0.9376939376270026,
+              "within_10_percent_count": 12,
+              "within_10_percent_rate": 0.34285714285714286
+            }
+          },
+          "similar_road": {
+            "rows": 9,
+            "apartment_ids": 6,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 9,
+              "mae_manwon": 1247.4049083774962,
+              "rmse_manwon": 1640.8641088109787,
+              "r2": 0.8547012287157103,
+              "within_10_percent_count": 5,
+              "within_10_percent_rate": 0.5555555555555556
+            }
+          }
+        }
+      },
+      "three_or_more": {
+        "rows": 7017,
+        "apartment_ids": 166,
+        "unseen_in_model_training_rows": 0,
+        "metrics": {
+          "rows": 7017,
+          "mae_manwon": 1803.9606587239075,
+          "rmse_manwon": 3279.501028353296,
+          "r2": 0.9822585265982992,
+          "within_10_percent_count": 6018,
+          "within_10_percent_rate": 0.857631466438649
+        },
+        "peer_scopes": {
+          "training_fallback": {
+            "rows": 0,
+            "apartment_ids": 0,
+            "unseen_in_model_training_rows": 0,
+            "metrics": null
+          },
+          "region": {
+            "rows": 385,
+            "apartment_ids": 7,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 385,
+              "mae_manwon": 1515.4393308816138,
+              "rmse_manwon": 2157.822776297566,
+              "r2": 0.9906992941112309,
+              "within_10_percent_count": 316,
+              "within_10_percent_rate": 0.8207792207792208
+            }
+          },
+          "broad_dong": {
+            "rows": 1760,
+            "apartment_ids": 60,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 1760,
+              "mae_manwon": 1387.57976560654,
+              "rmse_manwon": 2669.427214407253,
+              "r2": 0.9771445105729774,
+              "within_10_percent_count": 1498,
+              "within_10_percent_rate": 0.8511363636363637
+            }
+          },
+          "similar_dong": {
+            "rows": 3137,
+            "apartment_ids": 103,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 3137,
+              "mae_manwon": 2195.827672149209,
+              "rmse_manwon": 3962.134266919116,
+              "r2": 0.9793334160536603,
+              "within_10_percent_count": 2682,
+              "within_10_percent_rate": 0.8549569652534268
+            }
+          },
+          "similar_road": {
+            "rows": 1735,
+            "apartment_ids": 45,
+            "unseen_in_model_training_rows": 0,
+            "metrics": {
+              "rows": 1735,
+              "mae_manwon": 1581.8420777387084,
+              "rmse_manwon": 2617.6510921196195,
+              "r2": 0.988190182345909,
+              "within_10_percent_count": 1522,
+              "within_10_percent_rate": 0.8772334293948126
+            }
+          }
+        }
+      }
+    },
+    "peer_scopes": {
+      "training_fallback": {
+        "rows": 0,
+        "apartment_ids": 0,
+        "unseen_in_model_training_rows": 0,
+        "metrics": null
+      },
+      "region": {
+        "rows": 398,
+        "apartment_ids": 10,
+        "unseen_in_model_training_rows": 0,
+        "metrics": {
+          "rows": 398,
+          "mae_manwon": 1576.7881173387707,
+          "rmse_manwon": 2225.54236050035,
+          "r2": 0.9898933229707414,
+          "within_10_percent_count": 319,
+          "within_10_percent_rate": 0.8015075376884422
+        }
+      },
+      "broad_dong": {
+        "rows": 1821,
+        "apartment_ids": 71,
+        "unseen_in_model_training_rows": 23,
+        "metrics": {
+          "rows": 1821,
+          "mae_manwon": 1491.1833448931616,
+          "rmse_manwon": 2839.1203881421775,
+          "r2": 0.9743334403417295,
+          "within_10_percent_count": 1508,
+          "within_10_percent_rate": 0.828116419549698
+        }
+      },
+      "similar_dong": {
+        "rows": 3224,
+        "apartment_ids": 117,
+        "unseen_in_model_training_rows": 6,
+        "metrics": {
+          "rows": 3224,
+          "mae_manwon": 2241.2062212185883,
+          "rmse_manwon": 4018.891535991459,
+          "r2": 0.9789199549028665,
+          "within_10_percent_count": 2701,
+          "within_10_percent_rate": 0.8377791563275434
+        }
+      },
+      "similar_road": {
+        "rows": 1757,
+        "apartment_ids": 46,
+        "unseen_in_model_training_rows": 0,
+        "metrics": {
+          "rows": 1757,
+          "mae_manwon": 1580.7817203136042,
+          "rmse_manwon": 2610.3946409087557,
+          "r2": 0.9882392468047471,
+          "within_10_percent_count": 1532,
+          "within_10_percent_rate": 0.8719408081957882
+        }
+      }
+    },
+    "zero_history_training_presence": {
+      "seen_in_training": {
+        "rows": 43,
+        "apartment_ids": 16,
+        "unseen_in_model_training_rows": 0,
+        "metrics": {
+          "rows": 43,
+          "mae_manwon": 4643.219284647842,
+          "rmse_manwon": 5346.430835301515,
+          "r2": -0.13411341387101405,
+          "within_10_percent_count": 2,
+          "within_10_percent_rate": 0.046511627906976744
+        }
+      },
+      "unseen_in_training": {
+        "rows": 29,
+        "apartment_ids": 10,
+        "unseen_in_model_training_rows": 29,
+        "metrics": {
+          "rows": 29,
+          "mae_manwon": 8434.028027274862,
+          "rmse_manwon": 9922.045925266211,
+          "r2": 0.6091544386428622,
+          "within_10_percent_count": 2,
+          "within_10_percent_rate": 0.06896551724137931
+        }
+      }
+    }
+  },
+  "folds": [
+    {
+      "validation_start": "2025-01-01",
+      "training_rows": 3248,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 565,
+        "mae_manwon": 1763.8815491992923,
+        "rmse_manwon": 2882.0252653374787,
+        "r2": 0.9793385251928742,
+        "within_10_percent_count": 440,
+        "within_10_percent_rate": 0.7787610619469026
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 19,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 17,
+          "metrics": {
+            "rows": 19,
+            "mae_manwon": 7978.959444455854,
+            "rmse_manwon": 8286.450406655835,
+            "r2": 0.08833166571294304,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 3958.957375361835,
+                "rmse_manwon": 3958.957375361835,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "broad_dong": {
+              "rows": 16,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 15,
+              "metrics": {
+                "rows": 16,
+                "mae_manwon": 8353.364489693678,
+                "rmse_manwon": 8622.242076040515,
+                "r2": -0.5348089234745048,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 2,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 6993.720117100269,
+                "rmse_manwon": 7052.576419718497,
+                "r2": -4.012732089288927,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 10,
+          "apartment_ids": 3,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 10,
+            "mae_manwon": 3060.7698719010486,
+            "rmse_manwon": 3364.5287046806843,
+            "r2": 0.9213362989828875,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.2
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 7,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 7,
+                "mae_manwon": 3422.5885069350925,
+                "rmse_manwon": 3655.9008150379946,
+                "r2": -3.1091412203562445,
+                "within_10_percent_count": 2,
+                "within_10_percent_rate": 0.2857142857142857
+              }
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 2216.5263901549465,
+                "rmse_manwon": 2558.7274610917116,
+                "r2": -1.1157397785762226,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "two": {
+          "rows": 9,
+          "apartment_ids": 7,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 9,
+            "mae_manwon": 1265.3614400354559,
+            "rmse_manwon": 1509.34156503666,
+            "r2": 0.9737187724755945,
+            "within_10_percent_count": 4,
+            "within_10_percent_rate": 0.4444444444444444
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 1392.3807625162372,
+                "rmse_manwon": 1472.460974875258,
+                "r2": 0.37816214458969555,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 5,
+              "apartment_ids": 4,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 5,
+                "mae_manwon": 1258.8046911352653,
+                "rmse_manwon": 1622.192017498342,
+                "r2": 0.9798927595662125,
+                "within_10_percent_count": 3,
+                "within_10_percent_rate": 0.6
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 917.0872170940656,
+                "rmse_manwon": 917.0872170940656,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 527,
+          "apartment_ids": 121,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 527,
+            "mae_manwon": 1523.7132716766785,
+            "rmse_manwon": 2485.092499315606,
+            "r2": 0.9852434943550064,
+            "within_10_percent_count": 434,
+            "within_10_percent_rate": 0.8235294117647058
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 57,
+              "apartment_ids": 6,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 57,
+                "mae_manwon": 1224.437868052859,
+                "rmse_manwon": 1647.6691020844087,
+                "r2": 0.9917140529966533,
+                "within_10_percent_count": 49,
+                "within_10_percent_rate": 0.8596491228070176
+              }
+            },
+            "broad_dong": {
+              "rows": 108,
+              "apartment_ids": 31,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 108,
+                "mae_manwon": 1336.3945404167985,
+                "rmse_manwon": 2108.6949788930933,
+                "r2": 0.9848809210736644,
+                "within_10_percent_count": 86,
+                "within_10_percent_rate": 0.7962962962962963
+              }
+            },
+            "similar_dong": {
+              "rows": 218,
+              "apartment_ids": 66,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 218,
+                "mae_manwon": 1884.9717160939858,
+                "rmse_manwon": 3105.615667971285,
+                "r2": 0.9804901913496328,
+                "within_10_percent_count": 182,
+                "within_10_percent_rate": 0.8348623853211009
+              }
+            },
+            "similar_road": {
+              "rows": 144,
+              "apartment_ids": 32,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 144,
+                "mae_manwon": 1235.7603557020368,
+                "rmse_manwon": 1894.8619597043842,
+                "r2": 0.9900358340013762,
+                "within_10_percent_count": 117,
+                "within_10_percent_rate": 0.8125
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 65,
+          "apartment_ids": 7,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 65,
+            "mae_manwon": 1503.2313138910838,
+            "rmse_manwon": 2015.2380530258713,
+            "r2": 0.9859662565917352,
+            "within_10_percent_count": 51,
+            "within_10_percent_rate": 0.7846153846153846
+          }
+        },
+        "broad_dong": {
+          "rows": 127,
+          "apartment_ids": 34,
+          "unseen_in_model_training_rows": 15,
+          "metrics": {
+            "rows": 127,
+            "mae_manwon": 2221.744759745369,
+            "rmse_manwon": 3632.991399005028,
+            "r2": 0.9509223197433898,
+            "within_10_percent_count": 86,
+            "within_10_percent_rate": 0.6771653543307087
+          }
+        },
+        "similar_dong": {
+          "rows": 228,
+          "apartment_ids": 74,
+          "unseen_in_model_training_rows": 2,
+          "metrics": {
+            "rows": 228,
+            "mae_manwon": 1920.4161270562747,
+            "rmse_manwon": 3130.8128206550373,
+            "r2": 0.9802761626488139,
+            "within_10_percent_count": 185,
+            "within_10_percent_rate": 0.8114035087719298
+          }
+        },
+        "similar_road": {
+          "rows": 145,
+          "apartment_ids": 33,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 145,
+            "mae_manwon": 1233.5626099185336,
+            "rmse_manwon": 1889.8518731151823,
+            "r2": 0.9900487315647477,
+            "within_10_percent_count": 118,
+            "within_10_percent_rate": 0.8137931034482758
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 2,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 3350.145060750573,
+            "rmse_manwon": 3405.0145906433036,
+            "r2": 0.9448555321641199,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        },
+        "unseen_in_training": {
+          "rows": 17,
+          "apartment_ids": 3,
+          "unseen_in_model_training_rows": 17,
+          "metrics": {
+            "rows": 17,
+            "mae_manwon": 8523.52584253883,
+            "rmse_manwon": 8682.137503729673,
+            "r2": -0.47206085766758465,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "validation_start": "2025-03-01",
+      "training_rows": 3821,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 846,
+        "mae_manwon": 1574.5206767956558,
+        "rmse_manwon": 3420.95720539066,
+        "r2": 0.9748064738086432,
+        "within_10_percent_count": 700,
+        "within_10_percent_rate": 0.8274231678486997
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 11,
+          "apartment_ids": 9,
+          "unseen_in_model_training_rows": 4,
+          "metrics": {
+            "rows": 11,
+            "mae_manwon": 2947.479616501727,
+            "rmse_manwon": 3659.0272916475574,
+            "r2": 0.9153933324327655,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 2,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 6678.6002508982765,
+                "rmse_manwon": 6895.407496496422,
+                "r2": 0.8020951319761122,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 6,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 2,
+              "metrics": {
+                "rows": 6,
+                "mae_manwon": 1975.9648502348064,
+                "rmse_manwon": 2299.752918185893,
+                "r2": -1.2326346792842764,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 2403.095392771203,
+                "rmse_manwon": 2610.6715571242667,
+                "r2": -0.40174711637565785,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            }
+          }
+        },
+        "one": {
+          "rows": 3,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 3,
+            "mae_manwon": 4032.9135913962236,
+            "rmse_manwon": 4183.282977837576,
+            "r2": 0.7986413507709343,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 5076.89088168423,
+                "rmse_manwon": 5076.89088168423,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 2,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 3510.9249462522203,
+                "rmse_manwon": 3655.4581377351587,
+                "r2": -12.362374196734194,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            }
+          }
+        },
+        "two": {
+          "rows": 8,
+          "apartment_ids": 4,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 8,
+            "mae_manwon": 1537.6458526968179,
+            "rmse_manwon": 1674.501218785998,
+            "r2": 0.8885855183960745,
+            "within_10_percent_count": 4,
+            "within_10_percent_rate": 0.5
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 1325.0811558091036,
+                "rmse_manwon": 1499.9169914639622,
+                "r2": 0.85109752293322,
+                "within_10_percent_count": 2,
+                "within_10_percent_rate": 0.6666666666666666
+              }
+            },
+            "similar_dong": {
+              "rows": 4,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 4,
+                "mae_manwon": 1799.5522296797592,
+                "rmse_manwon": 1898.067560836962,
+                "r2": 0.7916558808398988,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.25
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1127.7144354281954,
+                "rmse_manwon": 1127.7144354281954,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 824,
+          "apartment_ids": 127,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 824,
+            "mae_manwon": 1547.5998897959253,
+            "rmse_manwon": 3427.205845928098,
+            "r2": 0.9746719047876101,
+            "within_10_percent_count": 696,
+            "within_10_percent_rate": 0.8446601941747572
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 44,
+              "apartment_ids": 6,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 44,
+                "mae_manwon": 1260.6370739525576,
+                "rmse_manwon": 1704.0846844957186,
+                "r2": 0.9929831405737302,
+                "within_10_percent_count": 33,
+                "within_10_percent_rate": 0.75
+              }
+            },
+            "broad_dong": {
+              "rows": 210,
+              "apartment_ids": 36,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 210,
+                "mae_manwon": 1285.6414793370946,
+                "rmse_manwon": 4747.165008615642,
+                "r2": 0.9372053485423727,
+                "within_10_percent_count": 182,
+                "within_10_percent_rate": 0.8666666666666667
+              }
+            },
+            "similar_dong": {
+              "rows": 350,
+              "apartment_ids": 72,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 350,
+                "mae_manwon": 1983.6042617524156,
+                "rmse_manwon": 3466.1121390671783,
+                "r2": 0.9783897063963022,
+                "within_10_percent_count": 280,
+                "within_10_percent_rate": 0.8
+              }
+            },
+            "similar_road": {
+              "rows": 220,
+              "apartment_ids": 32,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 220,
+                "mae_manwon": 1161.4003439263392,
+                "rmse_manwon": 1669.744573571024,
+                "r2": 0.9928642426997366,
+                "within_10_percent_count": 201,
+                "within_10_percent_rate": 0.9136363636363637
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 44,
+          "apartment_ids": 6,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 44,
+            "mae_manwon": 1260.6370739525576,
+            "rmse_manwon": 1704.0846844957186,
+            "r2": 0.9929831405737302,
+            "within_10_percent_count": 33,
+            "within_10_percent_rate": 0.75
+          }
+        },
+        "broad_dong": {
+          "rows": 215,
+          "apartment_ids": 39,
+          "unseen_in_model_training_rows": 2,
+          "metrics": {
+            "rows": 215,
+            "mae_manwon": 1336.35885874425,
+            "rmse_manwon": 4741.85393143766,
+            "r2": 0.9369887027437839,
+            "within_10_percent_count": 184,
+            "within_10_percent_rate": 0.8558139534883721
+          }
+        },
+        "similar_dong": {
+          "rows": 361,
+          "apartment_ids": 79,
+          "unseen_in_model_training_rows": 2,
+          "metrics": {
+            "rows": 361,
+            "mae_manwon": 1990.006594224813,
+            "rmse_manwon": 3441.9585193252756,
+            "r2": 0.9789115609378463,
+            "within_10_percent_count": 281,
+            "within_10_percent_rate": 0.778393351800554
+          }
+        },
+        "similar_road": {
+          "rows": 226,
+          "apartment_ids": 36,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 226,
+            "mae_manwon": 1198.5262219913316,
+            "rmse_manwon": 1711.250685297248,
+            "r2": 0.9924685750485639,
+            "within_10_percent_count": 202,
+            "within_10_percent_rate": 0.8938053097345132
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 7,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 7,
+            "mae_manwon": 2055.930916576422,
+            "rmse_manwon": 2425.8109677785005,
+            "r2": -0.7418351076376035,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        },
+        "unseen_in_training": {
+          "rows": 4,
+          "apartment_ids": 4,
+          "unseen_in_model_training_rows": 4,
+          "metrics": {
+            "rows": 4,
+            "mae_manwon": 4507.6898413710105,
+            "rmse_manwon": 5149.790674665257,
+            "r2": 0.9133652988164431,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "validation_start": "2025-05-01",
+      "training_rows": 4569,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 996,
+        "mae_manwon": 1658.8785760017674,
+        "rmse_manwon": 2789.0837624727715,
+        "r2": 0.983921431147976,
+        "within_10_percent_count": 863,
+        "within_10_percent_rate": 0.8664658634538153
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 29,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 6,
+          "metrics": {
+            "rows": 29,
+            "mae_manwon": 6623.385942750039,
+            "rmse_manwon": 6993.760284490918,
+            "r2": 0.7722281383101194,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.06896551724137931
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 5,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 5,
+              "metrics": {
+                "rows": 5,
+                "mae_manwon": 4635.951782932677,
+                "rmse_manwon": 5107.574764576928,
+                "r2": 0.7675755526038572,
+                "within_10_percent_count": 2,
+                "within_10_percent_rate": 0.4
+              }
+            },
+            "similar_dong": {
+              "rows": 24,
+              "apartment_ids": 4,
+              "unseen_in_model_training_rows": 1,
+              "metrics": {
+                "rows": 24,
+                "mae_manwon": 7037.434726045324,
+                "rmse_manwon": 7325.8423995470675,
+                "r2": -0.16222091204756595,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 11,
+          "apartment_ids": 7,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 11,
+            "mae_manwon": 1323.2844138213886,
+            "rmse_manwon": 1929.4369663971054,
+            "r2": 0.64726060752835,
+            "within_10_percent_count": 6,
+            "within_10_percent_rate": 0.5454545454545454
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 5,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 5,
+                "mae_manwon": 2154.1111183894022,
+                "rmse_manwon": 2703.6728765977027,
+                "r2": 0.4424390542126786,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.2
+              }
+            },
+            "similar_dong": {
+              "rows": 3,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 242.40951403850372,
+                "rmse_manwon": 292.72088524299284,
+                "r2": -16.137103331488277,
+                "within_10_percent_count": 3,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "similar_road": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 1019.4481393242507,
+                "rmse_manwon": 1175.2596042397765,
+                "r2": 0.5908125004535707,
+                "within_10_percent_count": 2,
+                "within_10_percent_rate": 0.6666666666666666
+              }
+            }
+          }
+        },
+        "two": {
+          "rows": 11,
+          "apartment_ids": 9,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 11,
+            "mae_manwon": 1497.019887429066,
+            "rmse_manwon": 1958.2409342159958,
+            "r2": 0.9531076074855748,
+            "within_10_percent_count": 5,
+            "within_10_percent_rate": 0.45454545454545453
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 2004.4620008245565,
+                "rmse_manwon": 2004.4620008245565,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 7,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 7,
+                "mae_manwon": 1562.3790651992094,
+                "rmse_manwon": 2122.3255476785184,
+                "r2": 0.9591131186900954,
+                "within_10_percent_count": 4,
+                "within_10_percent_rate": 0.5714285714285714
+              }
+            },
+            "similar_road": {
+              "rows": 3,
+              "apartment_ids": 3,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 1175.3677681669021,
+                "rmse_manwon": 1487.0614306721884,
+                "r2": 0.9328803691133034,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.3333333333333333
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 945,
+          "apartment_ids": 130,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 945,
+            "mae_manwon": 1512.3190709463008,
+            "rmse_manwon": 2570.9555377527677,
+            "r2": 0.9859827927000363,
+            "within_10_percent_count": 850,
+            "within_10_percent_rate": 0.8994708994708994
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 52,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 52,
+                "mae_manwon": 1424.4024306031615,
+                "rmse_manwon": 2029.9811216647388,
+                "r2": 0.9878880147475093,
+                "within_10_percent_count": 45,
+                "within_10_percent_rate": 0.8653846153846154
+              }
+            },
+            "broad_dong": {
+              "rows": 281,
+              "apartment_ids": 35,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 281,
+                "mae_manwon": 1080.8486040849575,
+                "rmse_manwon": 2257.4859239801713,
+                "r2": 0.9758794561199235,
+                "within_10_percent_count": 261,
+                "within_10_percent_rate": 0.9288256227758007
+              }
+            },
+            "similar_dong": {
+              "rows": 393,
+              "apartment_ids": 75,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 393,
+                "mae_manwon": 1923.1337654591666,
+                "rmse_manwon": 3058.4776613808117,
+                "r2": 0.9850827345952461,
+                "within_10_percent_count": 345,
+                "within_10_percent_rate": 0.8778625954198473
+              }
+            },
+            "similar_road": {
+              "rows": 219,
+              "apartment_ids": 32,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 219,
+                "mae_manwon": 1349.6007674865943,
+                "rmse_manwon": 2053.7430370831044,
+                "r2": 0.9920518265164601,
+                "within_10_percent_count": 199,
+                "within_10_percent_rate": 0.908675799086758
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 52,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 52,
+            "mae_manwon": 1424.4024306031615,
+            "rmse_manwon": 2029.9811216647388,
+            "r2": 0.9878880147475093,
+            "within_10_percent_count": 45,
+            "within_10_percent_rate": 0.8653846153846154
+          }
+        },
+        "broad_dong": {
+          "rows": 292,
+          "apartment_ids": 43,
+          "unseen_in_model_training_rows": 5,
+          "metrics": {
+            "rows": 292,
+            "mae_manwon": 1163.2645008743427,
+            "rmse_manwon": 2343.051444396533,
+            "r2": 0.974868788722243,
+            "within_10_percent_count": 264,
+            "within_10_percent_rate": 0.9041095890410958
+          }
+        },
+        "similar_dong": {
+          "rows": 427,
+          "apartment_ids": 84,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 427,
+            "mae_manwon": 2192.8662418010545,
+            "rmse_manwon": 3420.5784342468296,
+            "r2": 0.9820136861386758,
+            "within_10_percent_count": 352,
+            "within_10_percent_rate": 0.8243559718969555
+          }
+        },
+        "similar_road": {
+          "rows": 225,
+          "apartment_ids": 36,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 225,
+            "mae_manwon": 1342.8756257868338,
+            "rmse_manwon": 2037.9610745015584,
+            "r2": 0.9922109404735278,
+            "within_10_percent_count": 202,
+            "within_10_percent_rate": 0.8977777777777778
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 23,
+          "apartment_ids": 3,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 23,
+            "mae_manwon": 6741.602664140221,
+            "rmse_manwon": 6904.447480120844,
+            "r2": -53.0078768094921,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        },
+        "unseen_in_training": {
+          "rows": 6,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 6,
+          "metrics": {
+            "rows": 6,
+            "mae_manwon": 6170.221844087678,
+            "rmse_manwon": 7326.046221741637,
+            "r2": 0.42687302432290186,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.3333333333333333
+          }
+        }
+      }
+    },
+    {
+      "validation_start": "2025-07-01",
+      "training_rows": 5530,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 750,
+        "mae_manwon": 1373.901122596525,
+        "rmse_manwon": 2062.4910171132647,
+        "r2": 0.9887602491326791,
+        "within_10_percent_count": 646,
+        "within_10_percent_rate": 0.8613333333333333
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 3,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 3,
+            "mae_manwon": 5476.803446846388,
+            "rmse_manwon": 7978.630081081982,
+            "r2": 0.8726138297997909,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.3333333333333333
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 1,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 13678.174444087941,
+                "rmse_manwon": 13678.174444087941,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1157.3068716309754,
+                "rmse_manwon": 1157.3068716309754,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1594.9290248202487,
+                "rmse_manwon": 1594.9290248202487,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            }
+          }
+        },
+        "one": {
+          "rows": 4,
+          "apartment_ids": 4,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 4,
+            "mae_manwon": 641.7236020520342,
+            "rmse_manwon": 858.3760140657143,
+            "r2": 0.9596986527267418,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.5
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 100.5003605865495,
+                "rmse_manwon": 100.5003605865495,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "broad_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 1135.1073485234695,
+                "rmse_manwon": 1203.8793265986953,
+                "r2": 0.954598623760303,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 196.1793505746482,
+                "rmse_manwon": 196.1793505746482,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "two": {
+          "rows": 12,
+          "apartment_ids": 7,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 12,
+            "mae_manwon": 3278.9985143503413,
+            "rmse_manwon": 4061.934175567459,
+            "r2": 0.9245196413923984,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.16666666666666666
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 3,
+              "apartment_ids": 3,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 1110.222512325734,
+                "rmse_manwon": 1314.8098366845045,
+                "r2": 0.7761363430247338,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.3333333333333333
+              }
+            },
+            "similar_dong": {
+              "rows": 8,
+              "apartment_ids": 3,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 8,
+                "mae_manwon": 4289.287143252166,
+                "rmse_manwon": 4872.182104448094,
+                "r2": 0.9153199081113902,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.125
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1703.017489209571,
+                "rmse_manwon": 1703.017489209571,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 731,
+          "apartment_ids": 131,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 731,
+            "mae_manwon": 1329.795560911686,
+            "rmse_manwon": 1956.6042131712536,
+            "r2": 0.9897862020916552,
+            "within_10_percent_count": 641,
+            "within_10_percent_rate": 0.8768809849521204
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 39,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 39,
+                "mae_manwon": 1411.6556204896203,
+                "rmse_manwon": 1917.934742710869,
+                "r2": 0.991083926123446,
+                "within_10_percent_count": 30,
+                "within_10_percent_rate": 0.7692307692307693
+              }
+            },
+            "broad_dong": {
+              "rows": 205,
+              "apartment_ids": 33,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 205,
+                "mae_manwon": 1101.1361774274367,
+                "rmse_manwon": 1663.7430933365517,
+                "r2": 0.9861278880135591,
+                "within_10_percent_count": 181,
+                "within_10_percent_rate": 0.8829268292682927
+              }
+            },
+            "similar_dong": {
+              "rows": 314,
+              "apartment_ids": 69,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 314,
+                "mae_manwon": 1560.7977972032602,
+                "rmse_manwon": 2291.0100281336427,
+                "r2": 0.9875624555084873,
+                "within_10_percent_count": 274,
+                "within_10_percent_rate": 0.8726114649681529
+              }
+            },
+            "similar_road": {
+              "rows": 173,
+              "apartment_ids": 35,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 173,
+                "mae_manwon": 1163.020584583231,
+                "rmse_manwon": 1593.843243764642,
+                "r2": 0.9945205335913962,
+                "within_10_percent_count": 156,
+                "within_10_percent_rate": 0.9017341040462428
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 40,
+          "apartment_ids": 6,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 40,
+            "mae_manwon": 1378.8767389920438,
+            "rmse_manwon": 1893.8754825560532,
+            "r2": 0.99128307022308,
+            "within_10_percent_count": 31,
+            "within_10_percent_rate": 0.775
+          }
+        },
+        "broad_dong": {
+          "rows": 211,
+          "apartment_ids": 38,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 211,
+            "mae_manwon": 1161.194185074581,
+            "rmse_manwon": 1901.1417163819574,
+            "r2": 0.9827472583613424,
+            "within_10_percent_count": 182,
+            "within_10_percent_rate": 0.8625592417061612
+          }
+        },
+        "similar_dong": {
+          "rows": 324,
+          "apartment_ids": 74,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 324,
+            "mae_manwon": 1622.7107768211313,
+            "rmse_manwon": 2382.668500378026,
+            "r2": 0.986657104608038,
+            "within_10_percent_count": 277,
+            "within_10_percent_rate": 0.8549382716049383
+          }
+        },
+        "similar_road": {
+          "rows": 175,
+          "apartment_ids": 36,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 175,
+            "mae_manwon": 1168.5743294110218,
+            "rmse_manwon": 1594.4945362767362,
+            "r2": 0.9945271425182928,
+            "within_10_percent_count": 156,
+            "within_10_percent_rate": 0.8914285714285715
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 2,
+          "apartment_ids": 1,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 1376.117948225612,
+            "rmse_manwon": 1393.405502597565,
+            "r2": 0.8899331692364415,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.5
+          }
+        },
+        "unseen_in_training": {
+          "rows": 1,
+          "apartment_ids": 1,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 1,
+            "mae_manwon": 13678.174444087941,
+            "rmse_manwon": 13678.174444087941,
+            "r2": null,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "validation_start": "2025-09-01",
+      "training_rows": 6383,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 731,
+        "mae_manwon": 1593.6979166672797,
+        "rmse_manwon": 2491.0243233001324,
+        "r2": 0.989272054768269,
+        "within_10_percent_count": 633,
+        "within_10_percent_rate": 0.86593707250342
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 2,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 1532.080186665446,
+            "rmse_manwon": 1650.3938245545867,
+            "r2": 0.8593078628033102,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.5
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 2145.7006538559463,
+                "rmse_manwon": 2145.7006538559463,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 918.4597194749458,
+                "rmse_manwon": 918.4597194749458,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 4,
+          "apartment_ids": 4,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 4,
+            "mae_manwon": 5515.867333541994,
+            "rmse_manwon": 8499.394418856251,
+            "r2": 0.8736210553930763,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 3,
+              "apartment_ids": 3,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 6726.79483520476,
+                "rmse_manwon": 9753.850752012595,
+                "r2": 0.8593859306136636,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1883.0848285536995,
+                "rmse_manwon": 1883.0848285536995,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "two": {
+          "rows": 7,
+          "apartment_ids": 4,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 7,
+            "mae_manwon": 2995.794646838311,
+            "rmse_manwon": 4138.352098917365,
+            "r2": 0.9161064633137381,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.14285714285714285
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 2,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 3426.7741751178146,
+                "rmse_manwon": 3449.5681479828922,
+                "r2": -96.13894210267854,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 4,
+              "apartment_ids": 3,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 4,
+                "mae_manwon": 2645.489637045552,
+                "rmse_manwon": 4571.270270500082,
+                "r2": 0.9358534147497835,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.25
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 3535.0556294503385,
+                "rmse_manwon": 3535.0556294503385,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 718,
+          "apartment_ids": 130,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 718,
+            "mae_manwon": 1558.349561070215,
+            "rmse_manwon": 2395.9444218390136,
+            "r2": 0.9900413205279671,
+            "within_10_percent_count": 631,
+            "within_10_percent_rate": 0.8788300835654597
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 30,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 30,
+                "mae_manwon": 1535.4728522026048,
+                "rmse_manwon": 2113.0543983091043,
+                "r2": 0.9903895784816845,
+                "within_10_percent_count": 29,
+                "within_10_percent_rate": 0.9666666666666667
+              }
+            },
+            "broad_dong": {
+              "rows": 162,
+              "apartment_ids": 33,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 162,
+                "mae_manwon": 1357.9349905948757,
+                "rmse_manwon": 1918.051992194906,
+                "r2": 0.9863425597271165,
+                "within_10_percent_count": 137,
+                "within_10_percent_rate": 0.845679012345679
+              }
+            },
+            "similar_dong": {
+              "rows": 345,
+              "apartment_ids": 73,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 345,
+                "mae_manwon": 1808.633291637675,
+                "rmse_manwon": 2842.531308367095,
+                "r2": 0.9886770050635874,
+                "within_10_percent_count": 303,
+                "within_10_percent_rate": 0.8782608695652174
+              }
+            },
+            "similar_road": {
+              "rows": 181,
+              "apartment_ids": 35,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 181,
+                "mae_manwon": 1264.4577082373942,
+                "rmse_manwon": 1827.0293154856174,
+                "r2": 0.9938180185564021,
+                "within_10_percent_count": 162,
+                "within_10_percent_rate": 0.8950276243093923
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 30,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 30,
+            "mae_manwon": 1535.4728522026048,
+            "rmse_manwon": 2113.0543983091043,
+            "r2": 0.9903895784816845,
+            "within_10_percent_count": 29,
+            "within_10_percent_rate": 0.9666666666666667
+          }
+        },
+        "broad_dong": {
+          "rows": 168,
+          "apartment_ids": 38,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 168,
+            "mae_manwon": 1483.1256070599745,
+            "rmse_manwon": 2327.1194687141624,
+            "r2": 0.980491355173491,
+            "within_10_percent_count": 137,
+            "within_10_percent_rate": 0.8154761904761905
+          }
+        },
+        "similar_dong": {
+          "rows": 351,
+          "apartment_ids": 76,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 351,
+            "mae_manwon": 1815.8461216843555,
+            "rmse_manwon": 2862.2556934240256,
+            "r2": 0.988575401842339,
+            "within_10_percent_count": 305,
+            "within_10_percent_rate": 0.8689458689458689
+          }
+        },
+        "similar_road": {
+          "rows": 182,
+          "apartment_ids": 36,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 182,
+            "mae_manwon": 1276.9335209913118,
+            "rmse_manwon": 1840.7493038906382,
+            "r2": 0.9937313432305954,
+            "within_10_percent_count": 162,
+            "within_10_percent_rate": 0.8901098901098901
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 2,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 1532.080186665446,
+            "rmse_manwon": 1650.3938245545867,
+            "r2": 0.8593078628033102,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.5
+          }
+        },
+        "unseen_in_training": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        }
+      }
+    },
+    {
+      "validation_start": "2025-11-01",
+      "training_rows": 7106,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 801,
+        "mae_manwon": 1945.382282555805,
+        "rmse_manwon": 3235.927428964484,
+        "r2": 0.9842662486971956,
+        "within_10_percent_count": 689,
+        "within_10_percent_rate": 0.8601747815230961
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 1,
+          "apartment_ids": 1,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 1,
+            "mae_manwon": 4762.707884516846,
+            "rmse_manwon": 4762.707884516846,
+            "r2": null,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 4762.707884516846,
+                "rmse_manwon": 4762.707884516846,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 3,
+          "apartment_ids": 3,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 3,
+            "mae_manwon": 1710.5794020374497,
+            "rmse_manwon": 2282.8288302692813,
+            "r2": -0.939692606070204,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.3333333333333333
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 3741.9842460461496,
+                "rmse_manwon": 3741.9842460461496,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 694.8769800330997,
+                "rmse_manwon": 903.1822372224427,
+                "r2": 0.7960654615914657,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.5
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "two": {
+          "rows": 5,
+          "apartment_ids": 4,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 5,
+            "mae_manwon": 3488.896547922882,
+            "rmse_manwon": 4747.649756875611,
+            "r2": 0.9739535244543776,
+            "within_10_percent_count": 1,
+            "within_10_percent_rate": 0.2
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 5054.628430083585,
+                "rmse_manwon": 5989.49637472288,
+                "r2": 0.9614767229960031,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 1140.2987246818266,
+                "rmse_manwon": 1593.5323343675316,
+                "r2": -1014.7381202699339,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.5
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 792,
+          "apartment_ids": 142,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 792,
+            "mae_manwon": 1932.9700498698942,
+            "rmse_manwon": 3224.8314666787555,
+            "r2": 0.984332423228899,
+            "within_10_percent_count": 687,
+            "within_10_percent_rate": 0.8674242424242424
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 28,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 28,
+                "mae_manwon": 1489.137882789457,
+                "rmse_manwon": 2254.2692034588563,
+                "r2": 0.9917130087080569,
+                "within_10_percent_count": 25,
+                "within_10_percent_rate": 0.8928571428571429
+              }
+            },
+            "broad_dong": {
+              "rows": 197,
+              "apartment_ids": 38,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 197,
+                "mae_manwon": 1518.7560002795074,
+                "rmse_manwon": 2202.749822856278,
+                "r2": 0.9836749412150556,
+                "within_10_percent_count": 168,
+                "within_10_percent_rate": 0.8527918781725888
+              }
+            },
+            "similar_dong": {
+              "rows": 367,
+              "apartment_ids": 80,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 367,
+                "mae_manwon": 2264.099733402261,
+                "rmse_manwon": 3907.6453558544313,
+                "r2": 0.981849188621983,
+                "within_10_percent_count": 320,
+                "within_10_percent_rate": 0.8719346049046321
+              }
+            },
+            "similar_road": {
+              "rows": 200,
+              "apartment_ids": 37,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 200,
+                "mae_manwon": 1795.4844228257932,
+                "rmse_manwon": 2769.7505063465405,
+                "r2": 0.9868420319511935,
+                "within_10_percent_count": 174,
+                "within_10_percent_rate": 0.87
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 29,
+          "apartment_ids": 6,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 29,
+            "mae_manwon": 1602.0196069869537,
+            "rmse_manwon": 2385.0960824989525,
+            "r2": 0.9906262277880856,
+            "within_10_percent_count": 25,
+            "within_10_percent_rate": 0.8620689655172413
+          }
+        },
+        "broad_dong": {
+          "rows": 201,
+          "apartment_ids": 41,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 201,
+            "mae_manwon": 1582.5910526933328,
+            "rmse_manwon": 2315.3067155900208,
+            "r2": 0.9827410898233014,
+            "within_10_percent_count": 168,
+            "within_10_percent_rate": 0.835820895522388
+          }
+        },
+        "similar_dong": {
+          "rows": 371,
+          "apartment_ids": 84,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 371,
+            "mae_manwon": 2249.5820850891096,
+            "rmse_manwon": 3888.8489466802284,
+            "r2": 0.9820783208964796,
+            "within_10_percent_count": 322,
+            "within_10_percent_rate": 0.8679245283018868
+          }
+        },
+        "similar_road": {
+          "rows": 200,
+          "apartment_ids": 37,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 200,
+            "mae_manwon": 1795.4844228257932,
+            "rmse_manwon": 2769.7505063465405,
+            "r2": 0.9868420319511935,
+            "within_10_percent_count": 174,
+            "within_10_percent_rate": 0.87
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 1,
+          "apartment_ids": 1,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 1,
+            "mae_manwon": 4762.707884516846,
+            "rmse_manwon": 4762.707884516846,
+            "r2": null,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        },
+        "unseen_in_training": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        }
+      }
+    },
+    {
+      "validation_start": "2026-01-01",
+      "training_rows": 7891,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 824,
+        "mae_manwon": 1847.8222647345924,
+        "rmse_manwon": 3007.1144301684176,
+        "r2": 0.9857155662048194,
+        "within_10_percent_count": 705,
+        "within_10_percent_rate": 0.8555825242718447
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 2,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 1506.5228847394328,
+            "rmse_manwon": 1509.578233030097,
+            "r2": 0.4577450466060037,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 1506.5228847394328,
+                "rmse_manwon": 1509.578233030097,
+                "r2": 0.4577450466060037,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 2,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 2258.0615260037407,
+            "rmse_manwon": 2541.268486727818,
+            "r2": -0.3970893502727735,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1092.2126222355237,
+                "rmse_manwon": 1092.2126222355237,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 3423.9104297719578,
+                "rmse_manwon": 3423.9104297719578,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "two": {
+          "rows": 5,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 5,
+            "mae_manwon": 1221.0594047043837,
+            "rmse_manwon": 1580.437785633975,
+            "r2": 0.8761658869303721,
+            "within_10_percent_count": 3,
+            "within_10_percent_rate": 0.6
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 2768.0485428707725,
+                "rmse_manwon": 2768.0485428707725,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "broad_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 620.4767509607179,
+                "rmse_manwon": 757.0043290318538,
+                "r2": 0.9717009602877547,
+                "within_10_percent_count": 2,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1909.3930432980724,
+                "rmse_manwon": 1909.3930432980724,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 186.90193543163787,
+                "rmse_manwon": 186.90193543163787,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 815,
+          "apartment_ids": 134,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 815,
+            "mae_manwon": 1851.4982580322646,
+            "rmse_manwon": 3017.587056136587,
+            "r2": 0.9855753524539674,
+            "within_10_percent_count": 702,
+            "within_10_percent_rate": 0.8613496932515338
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 51,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 51,
+                "mae_manwon": 1821.5426084344713,
+                "rmse_manwon": 2461.102464661121,
+                "r2": 0.9861890140185557,
+                "within_10_percent_count": 42,
+                "within_10_percent_rate": 0.8235294117647058
+              }
+            },
+            "broad_dong": {
+              "rows": 195,
+              "apartment_ids": 41,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 195,
+                "mae_manwon": 1638.6809357875798,
+                "rmse_manwon": 2417.6426400622945,
+                "r2": 0.9857457902944876,
+                "within_10_percent_count": 159,
+                "within_10_percent_rate": 0.8153846153846154
+              }
+            },
+            "similar_dong": {
+              "rows": 376,
+              "apartment_ids": 73,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 376,
+                "mae_manwon": 2039.047231297757,
+                "rmse_manwon": 3516.0513734886604,
+                "r2": 0.9831644029068319,
+                "within_10_percent_count": 329,
+                "within_10_percent_rate": 0.875
+              }
+            },
+            "similar_road": {
+              "rows": 193,
+              "apartment_ids": 31,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 193,
+                "mae_manwon": 1709.0562995834357,
+                "rmse_manwon": 2619.4036795339734,
+                "r2": 0.9896630157408425,
+                "within_10_percent_count": 172,
+                "within_10_percent_rate": 0.8911917098445595
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 52,
+          "apartment_ids": 6,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 52,
+            "mae_manwon": 1839.7446456351693,
+            "rmse_manwon": 2467.3654010335295,
+            "r2": 0.9861121547502066,
+            "within_10_percent_count": 42,
+            "within_10_percent_rate": 0.8076923076923077
+          }
+        },
+        "broad_dong": {
+          "rows": 198,
+          "apartment_ids": 44,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 198,
+            "mae_manwon": 1625.636104054217,
+            "rmse_manwon": 2401.7178688365266,
+            "r2": 0.9860222936113674,
+            "within_10_percent_count": 161,
+            "within_10_percent_rate": 0.8131313131313131
+          }
+        },
+        "similar_dong": {
+          "rows": 380,
+          "apartment_ids": 77,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 380,
+            "mae_manwon": 2039.5476531855406,
+            "rmse_manwon": 3504.985429599753,
+            "r2": 0.9833538454607162,
+            "within_10_percent_count": 329,
+            "within_10_percent_rate": 0.8657894736842106
+          }
+        },
+        "similar_road": {
+          "rows": 194,
+          "apartment_ids": 32,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 194,
+            "mae_manwon": 1701.210143067189,
+            "rmse_manwon": 2612.678376636377,
+            "r2": 0.9897175318045852,
+            "within_10_percent_count": 173,
+            "within_10_percent_rate": 0.8917525773195877
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 2,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 2,
+            "mae_manwon": 1506.5228847394328,
+            "rmse_manwon": 1509.578233030097,
+            "r2": 0.4577450466060037,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        },
+        "unseen_in_training": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        }
+      }
+    },
+    {
+      "validation_start": "2026-03-01",
+      "training_rows": 8630,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 850,
+        "mae_manwon": 1910.7218116679906,
+        "rmse_manwon": 3372.953709465951,
+        "r2": 0.9829519514585742,
+        "within_10_percent_count": 712,
+        "within_10_percent_rate": 0.8376470588235294
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null,
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 6,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 6,
+            "mae_manwon": 1729.9287619078393,
+            "rmse_manwon": 2325.5823237395425,
+            "r2": 0.710755322018127,
+            "within_10_percent_count": 3,
+            "within_10_percent_rate": 0.5
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 454.645514108669,
+                "rmse_manwon": 454.645514108669,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            },
+            "similar_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 3566.4008225659964,
+                "rmse_manwon": 3622.480592081975,
+                "r2": -32.59325603842708,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 3,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 3,
+                "mae_manwon": 930.7084707354583,
+                "rmse_manwon": 1414.044441005842,
+                "r2": 0.8936927272551056,
+                "within_10_percent_count": 2,
+                "within_10_percent_rate": 0.6666666666666666
+              }
+            }
+          }
+        },
+        "two": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null,
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 844,
+          "apartment_ids": 139,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 844,
+            "mae_manwon": 1912.0070703155745,
+            "rmse_manwon": 3379.2375921602716,
+            "r2": 0.9828779836305105,
+            "within_10_percent_count": 709,
+            "within_10_percent_rate": 0.840047393364929
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 44,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 44,
+                "mae_manwon": 1279.7706293938134,
+                "rmse_manwon": 1851.2269896905163,
+                "r2": 0.9950794525723818,
+                "within_10_percent_count": 31,
+                "within_10_percent_rate": 0.7045454545454546
+              }
+            },
+            "broad_dong": {
+              "rows": 211,
+              "apartment_ids": 36,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 211,
+                "mae_manwon": 1778.1024053863564,
+                "rmse_manwon": 2786.712627719117,
+                "r2": 0.9703837976848232,
+                "within_10_percent_count": 162,
+                "within_10_percent_rate": 0.7677725118483413
+              }
+            },
+            "similar_dong": {
+              "rows": 387,
+              "apartment_ids": 78,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 387,
+                "mae_manwon": 2214.7531929839192,
+                "rmse_manwon": 4116.027518208911,
+                "r2": 0.980080263182962,
+                "within_10_percent_count": 340,
+                "within_10_percent_rate": 0.8785529715762274
+              }
+            },
+            "similar_road": {
+              "rows": 202,
+              "apartment_ids": 34,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 202,
+                "mae_manwon": 1609.5790417411845,
+                "rmse_manwon": 2529.0846434500586,
+                "r2": 0.9890206971980232,
+                "within_10_percent_count": 176,
+                "within_10_percent_rate": 0.8712871287128713
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 44,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 44,
+            "mae_manwon": 1279.7706293938134,
+            "rmse_manwon": 1851.2269896905163,
+            "r2": 0.9950794525723818,
+            "within_10_percent_count": 31,
+            "within_10_percent_rate": 0.7045454545454546
+          }
+        },
+        "broad_dong": {
+          "rows": 212,
+          "apartment_ids": 37,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 212,
+            "mae_manwon": 1771.8596842010845,
+            "rmse_manwon": 2780.307771416782,
+            "r2": 0.9706486931601099,
+            "within_10_percent_count": 163,
+            "within_10_percent_rate": 0.7688679245283019
+          }
+        },
+        "similar_dong": {
+          "rows": 389,
+          "apartment_ids": 80,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 389,
+            "mae_manwon": 2221.702538123159,
+            "rmse_manwon": 4113.641445235063,
+            "r2": 0.9801624491951939,
+            "within_10_percent_count": 340,
+            "within_10_percent_rate": 0.8740359897172236
+          }
+        },
+        "similar_road": {
+          "rows": 205,
+          "apartment_ids": 36,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 205,
+            "mae_manwon": 1599.644350458174,
+            "rmse_manwon": 2516.3319510921397,
+            "r2": 0.9890699567914365,
+            "within_10_percent_count": 178,
+            "within_10_percent_rate": 0.8682926829268293
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "unseen_in_training": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        }
+      }
+    },
+    {
+      "validation_start": "2026-05-01",
+      "training_rows": 9518,
+      "warm_model_fitted": true,
+      "pooled": {
+        "rows": 837,
+        "mae_manwon": 2944.825494108786,
+        "rmse_manwon": 5478.064052497809,
+        "r2": 0.9698388255942173,
+        "within_10_percent_count": 672,
+        "within_10_percent_rate": 0.8028673835125448
+      },
+      "history_groups": {
+        "zero": {
+          "rows": 5,
+          "apartment_ids": 2,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 5,
+            "mae_manwon": 8174.844019406209,
+            "rmse_manwon": 14071.556049604455,
+            "r2": 0.7915650612085919,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 4,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 4,
+                "mae_manwon": 2479.4028758295444,
+                "rmse_manwon": 2816.5507567529007,
+                "r2": 0.2718716690807399,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 1,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 30956.608593712866,
+                "rmse_manwon": 30956.608593712866,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            }
+          }
+        },
+        "one": {
+          "rows": 6,
+          "apartment_ids": 5,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 6,
+            "mae_manwon": 1984.5411330574918,
+            "rmse_manwon": 2696.9248060305863,
+            "r2": -0.6290830755788726,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.3333333333333333
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 2,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 4284.597299763874,
+                "rmse_manwon": 4420.666062027999,
+                "r2": -13.776777642318438,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "broad_dong": {
+              "rows": 2,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 2,
+                "mae_manwon": 1058.153058966062,
+                "rmse_manwon": 1253.9209920928754,
+                "r2": -1.176218483614091,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.5
+              }
+            },
+            "similar_dong": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 1187.4474677565831,
+                "rmse_manwon": 1187.4474677565831,
+                "r2": null,
+                "within_10_percent_count": 0,
+                "within_10_percent_rate": 0.0
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 34.29861312849607,
+                "rmse_manwon": 34.29861312849607,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            }
+          }
+        },
+        "two": {
+          "rows": 5,
+          "apartment_ids": 3,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 5,
+            "mae_manwon": 1119.8243664357396,
+            "rmse_manwon": 1439.431758167017,
+            "r2": 0.8186052155046409,
+            "within_10_percent_count": 2,
+            "within_10_percent_rate": 0.4
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "broad_dong": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "similar_dong": {
+              "rows": 4,
+              "apartment_ids": 2,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 4,
+                "mae_manwon": 1342.0894169739363,
+                "rmse_manwon": 1605.1921094203753,
+                "r2": -2.1043876001752224,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 0.25
+              }
+            },
+            "similar_road": {
+              "rows": 1,
+              "apartment_ids": 1,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 1,
+                "mae_manwon": 230.76416428295306,
+                "rmse_manwon": 230.76416428295306,
+                "r2": null,
+                "within_10_percent_count": 1,
+                "within_10_percent_rate": 1.0
+              }
+            }
+          }
+        },
+        "three_or_more": {
+          "rows": 821,
+          "apartment_ids": 139,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 821,
+            "mae_manwon": 2931.106394447624,
+            "rmse_manwon": 5415.01102984355,
+            "r2": 0.9704113613181966,
+            "within_10_percent_count": 668,
+            "within_10_percent_rate": 0.8136419001218027
+          },
+          "peer_scopes": {
+            "training_fallback": {
+              "rows": 0,
+              "apartment_ids": 0,
+              "unseen_in_model_training_rows": 0,
+              "metrics": null
+            },
+            "region": {
+              "rows": 40,
+              "apartment_ids": 5,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 40,
+                "mae_manwon": 2302.275751459186,
+                "rmse_manwon": 3226.610833159388,
+                "r2": 0.9874251326838259,
+                "within_10_percent_count": 32,
+                "within_10_percent_rate": 0.8
+              }
+            },
+            "broad_dong": {
+              "rows": 191,
+              "apartment_ids": 36,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 191,
+                "mae_manwon": 1489.3764490820747,
+                "rmse_manwon": 2287.095447712455,
+                "r2": 0.9894035049085987,
+                "within_10_percent_count": 162,
+                "within_10_percent_rate": 0.8481675392670157
+              }
+            },
+            "similar_dong": {
+              "rows": 387,
+              "apartment_ids": 78,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 387,
+                "mae_manwon": 3768.862199577768,
+                "rmse_manwon": 6823.368496127233,
+                "r2": 0.9617064992057192,
+                "within_10_percent_count": 309,
+                "within_10_percent_rate": 0.7984496124031008
+              }
+            },
+            "similar_road": {
+              "rows": 203,
+              "apartment_ids": 35,
+              "unseen_in_model_training_rows": 0,
+              "metrics": {
+                "rows": 203,
+                "mae_manwon": 2814.4174717825586,
+                "rmse_manwon": 4780.932894307012,
+                "r2": 0.974180966635504,
+                "within_10_percent_count": 165,
+                "within_10_percent_rate": 0.812807881773399
+              }
+            }
+          }
+        }
+      },
+      "peer_scopes": {
+        "training_fallback": {
+          "rows": 0,
+          "apartment_ids": 0,
+          "unseen_in_model_training_rows": 0,
+          "metrics": null
+        },
+        "region": {
+          "rows": 42,
+          "apartment_ids": 6,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 42,
+            "mae_manwon": 2396.6720156641713,
+            "rmse_manwon": 3293.3022781830323,
+            "r2": 0.9868532683348117,
+            "within_10_percent_count": 32,
+            "within_10_percent_rate": 0.7619047619047619
+          }
+        },
+        "broad_dong": {
+          "rows": 197,
+          "apartment_ids": 39,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 197,
+            "mae_manwon": 1505.1006060706932,
+            "rmse_manwon": 2290.966962160631,
+            "r2": 0.989416878785799,
+            "within_10_percent_count": 163,
+            "within_10_percent_rate": 0.8274111675126904
+          }
+        },
+        "similar_dong": {
+          "rows": 393,
+          "apartment_ids": 82,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 393,
+            "mae_manwon": 3806.77375309405,
+            "rmse_manwon": 6950.9573577321125,
+            "r2": 0.9605078956469177,
+            "within_10_percent_count": 310,
+            "within_10_percent_rate": 0.7888040712468194
+          }
+        },
+        "similar_road": {
+          "rows": 205,
+          "apartment_ids": 37,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 205,
+            "mae_manwon": 2788.252729508638,
+            "rmse_manwon": 4757.58201266729,
+            "r2": 0.9744383520215624,
+            "within_10_percent_count": 167,
+            "within_10_percent_rate": 0.8146341463414634
+          }
+        }
+      },
+      "zero_history_training_presence": {
+        "seen_in_training": {
+          "rows": 4,
+          "apartment_ids": 1,
+          "unseen_in_model_training_rows": 0,
+          "metrics": {
+            "rows": 4,
+            "mae_manwon": 2479.4028758295444,
+            "rmse_manwon": 2816.5507567529007,
+            "r2": 0.2718716690807399,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        },
+        "unseen_in_training": {
+          "rows": 1,
+          "apartment_ids": 1,
+          "unseen_in_model_training_rows": 1,
+          "metrics": {
+            "rows": 1,
+            "mae_manwon": 30956.608593712866,
+            "rmse_manwon": 30956.608593712866,
+            "r2": null,
+            "within_10_percent_count": 0,
+            "within_10_percent_rate": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "checks": {
+    "independent_history_counts_checked": 7200,
+    "independent_history_count_mismatches": 0,
+    "archived_pooled_and_nine_fold_metrics_reproduced": true,
+    "archived_supported_and_unsupported_metrics_reproduced": true,
+    "protected_artifacts_unchanged": true
+  },
+  "serving_model_unchanged": true,
+  "restricted_inputs_read": false,
+  "model_files_written": false,
+  "per_trade_features_or_predictions_written": false,
+  "interpretation": "Post-hoc development diagnosis, not a new model comparison or future accuracy estimate."
+}

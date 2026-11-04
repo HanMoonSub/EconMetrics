@@ -1,0 +1,3070 @@
+{
+  "scope": "Current accepted K-APT trade identities only; no changes to management-code mapping or training.",
+  "prepared_at": "2026-10-28T15:51:37.495641+09:00",
+  "matched_complex_ids": 136,
+  "matched_trade_rows": 4358,
+  "mapping_sha256": "ee934404a34575aff9ad46cf42d331b6864dd4e56f7109fbce046b9b90448c7b",
+  "source_identity_sha256": "e163f20eac99dd893ad59e4be50a9a549520d487196c1ec028611ac151b482a2",
+  "targets": [
+    {
+      "id": "p_43113_10400_0_0556_0003",
+      "name": "운천동거성하모니",
+      "aptSeqs": [
+        "43113-486"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-486",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-486",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10400",
+      "platGbCd": "0",
+      "bun": "0556",
+      "ji": "0003"
+    },
+    {
+      "id": "p_43113_10400_0_0577_0000",
+      "name": "삼일무지개",
+      "aptSeqs": [
+        "43113-1"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-1",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-1",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10400",
+      "platGbCd": "0",
+      "bun": "0577",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_10400_0_0677_0001",
+      "name": "진양",
+      "aptSeqs": [
+        "43113-4"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-4",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-4",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10400",
+      "platGbCd": "0",
+      "bun": "0677",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_10500_0_0035_0001",
+      "name": "두진하트리움",
+      "aptSeqs": [
+        "43113-6"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-6",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-6",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10500",
+      "platGbCd": "0",
+      "bun": "0035",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_10500_0_0159_0000",
+      "name": "삼성레미안",
+      "aptSeqs": [
+        "43113-7"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-7",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-7",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10500",
+      "platGbCd": "0",
+      "bun": "0159",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_10500_0_0177_0000",
+      "name": "우림필유",
+      "aptSeqs": [
+        "43113-400"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-400",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-400",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10500",
+      "platGbCd": "0",
+      "bun": "0177",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_10500_0_0310_0000",
+      "name": "삼정백조",
+      "aptSeqs": [
+        "43113-8"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-8",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-8",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "10500",
+      "platGbCd": "0",
+      "bun": "0310",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_0635_0000",
+      "name": "가경자이",
+      "aptSeqs": [
+        "43113-540"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-540",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "0635",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_0762_0000",
+      "name": "벽산",
+      "aptSeqs": [
+        "43113-15"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-15",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-15",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "0762",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_0764_0000",
+      "name": "대림",
+      "aptSeqs": [
+        "43113-11"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-11",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-11",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "0764",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_0766_0000",
+      "name": "형석2",
+      "aptSeqs": [
+        "43113-23"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-23",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-23",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "0766",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_0768_0000",
+      "name": "신라",
+      "aptSeqs": [
+        "43113-19"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-19",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-19",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "0768",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1189_0000",
+      "name": "형석1",
+      "aptSeqs": [
+        "43113-22"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-22",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-22",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1189",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1190_0000",
+      "name": "세원2차",
+      "aptSeqs": [
+        "43113-17"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-17",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-17",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1190",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1416_0001",
+      "name": "힐스테이트청주센트럴2차",
+      "aptSeqs": [
+        "43113-812"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-812",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-812",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1416",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_11300_0_1506_0000",
+      "name": "진로",
+      "aptSeqs": [
+        "43113-20"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-20",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-20",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1506",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1507_0000",
+      "name": "효성",
+      "aptSeqs": [
+        "43113-24"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-24",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-24",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1507",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1510_0000",
+      "name": "세원가경골",
+      "aptSeqs": [
+        "43113-18"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-18",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-18",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1510",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1511_0000",
+      "name": "대원",
+      "aptSeqs": [
+        "43113-12"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-12",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-12",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1511",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1514_0000",
+      "name": "삼일원앙",
+      "aptSeqs": [
+        "43113-16"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-16",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-16",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1514",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1515_0000",
+      "name": "덕일한마음",
+      "aptSeqs": [
+        "43113-13"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-13",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-13",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1515",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1516_0000",
+      "name": "태암수정",
+      "aptSeqs": [
+        "43113-21"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-21",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-21",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1516",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1517_0000",
+      "name": "동부",
+      "aptSeqs": [
+        "43113-14"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-14",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-14",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1517",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1550_0000",
+      "name": "2단지주공",
+      "aptSeqs": [
+        "43113-105"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-105",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-105",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1550",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1579_0000",
+      "name": "가경주공8단지",
+      "aptSeqs": [
+        "43113-388"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-388",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-388",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1579",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1581_0000",
+      "name": "가경주공7단지",
+      "aptSeqs": [
+        "43113-389"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-389",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-389",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1581",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1695_0000",
+      "name": "가경푸르지오",
+      "aptSeqs": [
+        "43113-390"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-390",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-390",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1695",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1758_0000",
+      "name": "가로수마을선광로즈웰",
+      "aptSeqs": [
+        "43113-407"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-407",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-407",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1758",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1759_0000",
+      "name": "가로수마을호반베르디움",
+      "aptSeqs": [
+        "43113-408"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-408",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-408",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1759",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1761_0000",
+      "name": "가로수마을한라비발디",
+      "aptSeqs": [
+        "43113-409"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-409",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-409",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1761",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1762_0000",
+      "name": "가로수마을대원칸타빌",
+      "aptSeqs": [
+        "43113-411"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-411",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-411",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1762",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_1764_0000",
+      "name": "가경이-편한세상",
+      "aptSeqs": [
+        "43113-412"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-412",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-412",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "1764",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_2220_0000",
+      "name": "청주가경IPARK1차",
+      "aptSeqs": [
+        "43113-528"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-528",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-528",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "2220",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_2236_0000",
+      "name": "청주가경아이파크2단지",
+      "aptSeqs": [
+        "43113-534"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-534",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-534",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "2236",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_2251_0000",
+      "name": "청주가경아이파크4단지",
+      "aptSeqs": [
+        "43113-543"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-543",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-543",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "2251",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_2258_0000",
+      "name": "가경자이",
+      "aptSeqs": [
+        "43113-540"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-540",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "2258",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11300_0_2276_0000",
+      "name": "청주가경아이파크3단지",
+      "aptSeqs": [
+        "43113-542"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-542",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-542",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11300",
+      "platGbCd": "0",
+      "bun": "2276",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_0095_0001",
+      "name": "덕성",
+      "aptSeqs": [
+        "43113-26"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-26",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-26",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0095",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_11400_0_0221_0007",
+      "name": "대원",
+      "aptSeqs": [
+        "43113-25"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-25",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-25",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0221",
+      "ji": "0007"
+    },
+    {
+      "id": "p_43113_11400_0_0221_0012",
+      "name": "주은",
+      "aptSeqs": [
+        "43113-49"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-49",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-49",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0221",
+      "ji": "0012"
+    },
+    {
+      "id": "p_43113_11400_0_0824_0004",
+      "name": "성광아파트",
+      "aptSeqs": [
+        "43113-34"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-34",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-34",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0824",
+      "ji": "0004"
+    },
+    {
+      "id": "p_43113_11400_0_0853_0005",
+      "name": "포빌",
+      "aptSeqs": [
+        "43113-500"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-500",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-500",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0853",
+      "ji": "0005"
+    },
+    {
+      "id": "p_43113_11400_0_0992_0000",
+      "name": "형석(992)",
+      "aptSeqs": [
+        "43113-100"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-100",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-100",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0992",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_0993_0000",
+      "name": "덕일",
+      "aptSeqs": [
+        "43113-28"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-28",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-28",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "0993",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_2442_0000",
+      "name": "형석(2442)",
+      "aptSeqs": [
+        "43113-47"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-47",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "2442",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_2456_0000",
+      "name": "아름다운나날영조1",
+      "aptSeqs": [
+        "43113-102"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-102",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-102",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "2456",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_2459_0000",
+      "name": "두진하트리움",
+      "aptSeqs": [
+        "43113-29"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-29",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-29",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "2459",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_2461_0000",
+      "name": "세원느티마을",
+      "aptSeqs": [
+        "43113-36"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-36",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-36",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "2461",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_2606_0000",
+      "name": "벽산",
+      "aptSeqs": [
+        "43113-31"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-31",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-31",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "2606",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_2607_0000",
+      "name": "세원테마빌",
+      "aptSeqs": [
+        "43113-37"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-37",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-37",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "2607",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3029_0000",
+      "name": "현대2",
+      "aptSeqs": [
+        "43113-46"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-46",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-46",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3029",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3033_0000",
+      "name": "아름다운나날2차",
+      "aptSeqs": [
+        "43113-108"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-108",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-108",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3033",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3034_0000",
+      "name": "하복대삼일",
+      "aptSeqs": [
+        "43113-42"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-42",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-42",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3034",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3098_0000",
+      "name": "하복대현대1",
+      "aptSeqs": [
+        "43113-43"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-43",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-43",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3098",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3366_0000",
+      "name": "어울림",
+      "aptSeqs": [
+        "43113-416"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-416",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-416",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3366",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3377_0000",
+      "name": "신영지웰",
+      "aptSeqs": [
+        "43113-421"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-421",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-421",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3377",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3379_0000",
+      "name": "신영지웰시티1차",
+      "aptSeqs": [
+        "43113-426"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-426",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-426",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3379",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3381_0000",
+      "name": "두산위브지웰시티2차",
+      "aptSeqs": [
+        "43113-474"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-474",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-474",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3381",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3382_0000",
+      "name": "복대두진하트리움",
+      "aptSeqs": [
+        "43113-481"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-481",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-481",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3382",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3403_0000",
+      "name": "청주복대2차두진하트리움아파트",
+      "aptSeqs": [
+        "43113-523"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-523",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-523",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3403",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3404_0000",
+      "name": "청주지웰시티푸르지오",
+      "aptSeqs": [
+        "43113-532"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-532",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-532",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3404",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11400_0_3405_0000",
+      "name": "더샵청주센트럴",
+      "aptSeqs": [
+        "43113-810"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-810",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-810",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11400",
+      "platGbCd": "0",
+      "bun": "3405",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_0087_0000",
+      "name": "삼정백조",
+      "aptSeqs": [
+        "43113-52"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-52",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-52",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "0087",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_0193_0000",
+      "name": "청주SKVIEW자이",
+      "aptSeqs": [
+        "43113-564"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-564",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "0193",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_0197_0011",
+      "name": "봉명베리굿",
+      "aptSeqs": [
+        "43113-539"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-539",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-539",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "0197",
+      "ji": "0011"
+    },
+    {
+      "id": "p_43113_11500_0_0757_0000",
+      "name": "하이젠시티",
+      "aptSeqs": [
+        "43113-476"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-476",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-476",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "0757",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_0795_0000",
+      "name": "IJFOCUS",
+      "aptSeqs": [
+        "43113-503"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-503",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-503",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "0795",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_1602_0000",
+      "name": "주공2",
+      "aptSeqs": [
+        "43113-57"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-57",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-57",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "1602",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_1831_0000",
+      "name": "HS포레",
+      "aptSeqs": [
+        "43113-555"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-555",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-555",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "1831",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_1833_0000",
+      "name": "봉명베리굿2차",
+      "aptSeqs": [
+        "43113-552"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-552",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-552",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "1833",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_1855_0000",
+      "name": "푸른",
+      "aptSeqs": [
+        "43113-62"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-62",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-62",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "1855",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_1857_0001",
+      "name": "리치먼드시티",
+      "aptSeqs": [
+        "43113-551"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-551",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-551",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "1857",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_11500_0_2043_0000",
+      "name": "백봉",
+      "aptSeqs": [
+        "43113-50"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-50",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-50",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "2043",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_2044_0000",
+      "name": "초원",
+      "aptSeqs": [
+        "43113-61"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-61",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-61",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "2044",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_2193_0000",
+      "name": "세원",
+      "aptSeqs": [
+        "43113-54"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-54",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-54",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "2193",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_2752_0000",
+      "name": "봉명아이파크",
+      "aptSeqs": [
+        "43113-154"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-154",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-154",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "2752",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_2758_0000",
+      "name": "두진하트리움",
+      "aptSeqs": [
+        "43113-103"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-103",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-103",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "2758",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11500_0_2934_0000",
+      "name": "청주SKVIEW자이",
+      "aptSeqs": [
+        "43113-564"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-564",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11500",
+      "platGbCd": "0",
+      "bun": "2934",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0033_0007",
+      "name": "우정",
+      "aptSeqs": [
+        "43113-67"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-67",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-67",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0033",
+      "ji": "0007"
+    },
+    {
+      "id": "p_43113_11700_0_0037_0001",
+      "name": "대림",
+      "aptSeqs": [
+        "43113-64"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-64",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-64",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0037",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_11700_0_0045_0001",
+      "name": "우림",
+      "aptSeqs": [
+        "43113-66"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-66",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-66",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0045",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_11700_0_0045_0004",
+      "name": "청도",
+      "aptSeqs": [
+        "43113-68"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-68",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-68",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0045",
+      "ji": "0004"
+    },
+    {
+      "id": "p_43113_11700_0_0458_0000",
+      "name": "청주강서동광모닝스카이",
+      "aptSeqs": [
+        "43113-493"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-493",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-493",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0458",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0459_0000",
+      "name": "신해블루지움",
+      "aptSeqs": [
+        "43113-515"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-515",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-515",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0459",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0460_0000",
+      "name": "이랜드타운힐스싱글스위트청주",
+      "aptSeqs": [
+        "43113-530"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-530",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-530",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0460",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0466_0000",
+      "name": "미소랑",
+      "aptSeqs": [
+        "43113-467"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-467",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-467",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0466",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0470_0000",
+      "name": "나보나시티",
+      "aptSeqs": [
+        "43113-541"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-541",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-541",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0470",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0472_0000",
+      "name": "우양센트럴",
+      "aptSeqs": [
+        "43113-497"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-497",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-497",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0472",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0473_0000",
+      "name": "경성하늘샵",
+      "aptSeqs": [
+        "43113-455"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-455",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-455",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0473",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0482_0000",
+      "name": "강서베리굿2차",
+      "aptSeqs": [
+        "43113-496"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-496",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-496",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0482",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0500_0000",
+      "name": "미소랑2차아파트",
+      "aptSeqs": [
+        "43113-484"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-484",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0500",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0502_0000",
+      "name": "강서베리굿3차",
+      "aptSeqs": [
+        "43113-512"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-512",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0502",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0503_0000",
+      "name": "강서베리굿",
+      "aptSeqs": [
+        "43113-482"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-482",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-482",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0503",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_11700_0_0583_0000",
+      "name": "가경아이파크5단지",
+      "aptSeqs": [
+        "43113-548"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-548",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-548",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "11700",
+      "platGbCd": "0",
+      "bun": "0583",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13300_0_0213_0000",
+      "name": "청주테크노폴리스신영지웰푸르지오",
+      "aptSeqs": [
+        "43113-544"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-544",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-544",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13300",
+      "platGbCd": "0",
+      "bun": "0213",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13400_0_0690_0000",
+      "name": "청주테크노폴리스지웰아파트",
+      "aptSeqs": [
+        "43113-533"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-533",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-533",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13400",
+      "platGbCd": "0",
+      "bun": "0690",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13400_0_0842_0000",
+      "name": "청주테크노폴리스우방아이유쉘1단지",
+      "aptSeqs": [
+        "43113-524"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-524",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-524",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13400",
+      "platGbCd": "0",
+      "bun": "0842",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13400_0_0850_0000",
+      "name": "테크노폴리스우미린",
+      "aptSeqs": [
+        "43113-521"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-521",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-521",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13400",
+      "platGbCd": "0",
+      "bun": "0850",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13400_0_0851_0000",
+      "name": "청주테크노폴리스푸르지오",
+      "aptSeqs": [
+        "43113-526"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-526",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-526",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13400",
+      "platGbCd": "0",
+      "bun": "0851",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0075_0032",
+      "name": "평화",
+      "aptSeqs": [
+        "43113-73"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-73",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-73",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0075",
+      "ji": "0032"
+    },
+    {
+      "id": "p_43113_13800_0_0125_0000",
+      "name": "비하동계룡리슈빌",
+      "aptSeqs": [
+        "43113-396"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-396",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-396",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0125",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0238_0001",
+      "name": "삼일",
+      "aptSeqs": [
+        "43113-70"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-70",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-70",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0238",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_13800_0_0295_0040",
+      "name": "대주피오레1차",
+      "aptSeqs": [
+        "43113-405"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-405",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-405",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0295",
+      "ji": "0040"
+    },
+    {
+      "id": "p_43113_13800_0_0300_0000",
+      "name": "효성아파트",
+      "aptSeqs": [
+        "43113-118"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-118",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-118",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0300",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0311_0004",
+      "name": "송곡그린",
+      "aptSeqs": [
+        "43113-71"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-71",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-71",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0311",
+      "ji": "0004"
+    },
+    {
+      "id": "p_43113_13800_0_0362_0000",
+      "name": "효성2차",
+      "aptSeqs": [
+        "43113-75"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-75",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-75",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0362",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0367_0000",
+      "name": "대주피오레2차",
+      "aptSeqs": [
+        "43113-413"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-413",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-413",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0367",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0422_0000",
+      "name": "서청주파크자이",
+      "aptSeqs": [
+        "43113-531"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-531",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0422",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0809_0000",
+      "name": "청주비하계룡리슈빌2차",
+      "aptSeqs": [
+        "43113-422"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-422",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-422",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0809",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_13800_0_0824_0000",
+      "name": "서청주파크자이",
+      "aptSeqs": [
+        "43113-531"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-531",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "13800",
+      "platGbCd": "0",
+      "bun": "0824",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25025_0_0549_0000",
+      "name": "오송경남아너스빌",
+      "aptSeqs": [
+        "43113-420"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-420",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-420",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25025",
+      "platGbCd": "0",
+      "bun": "0549",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25026_0_0700_0000",
+      "name": "오송힐데스하임",
+      "aptSeqs": [
+        "43113-429"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-429",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-429",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25026",
+      "platGbCd": "0",
+      "bun": "0700",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25026_0_0726_0000",
+      "name": "모아미래도",
+      "aptSeqs": [
+        "43113-430"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-430",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-430",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25026",
+      "platGbCd": "0",
+      "bun": "0726",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25026_0_0731_0000",
+      "name": "오송상록롯데캐슬",
+      "aptSeqs": [
+        "43113-428"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-428",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-428",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25026",
+      "platGbCd": "0",
+      "bun": "0731",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25026_0_0736_0000",
+      "name": "오송호반베르디움",
+      "aptSeqs": [
+        "43113-427"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-427",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-427",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25026",
+      "platGbCd": "0",
+      "bun": "0736",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25026_0_0740_0000",
+      "name": "오송대원칸타빌",
+      "aptSeqs": [
+        "43113-432"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-432",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-432",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25026",
+      "platGbCd": "0",
+      "bun": "0740",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25030_0_0621_0004",
+      "name": "그린나래",
+      "aptSeqs": [
+        "43113-394"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-394",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-394",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25030",
+      "platGbCd": "0",
+      "bun": "0621",
+      "ji": "0004"
+    },
+    {
+      "id": "p_43113_25031_0_0612_0006",
+      "name": "삼부청솔",
+      "aptSeqs": [
+        "43113-90"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-90",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-90",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25031",
+      "platGbCd": "0",
+      "bun": "0612",
+      "ji": "0006"
+    },
+    {
+      "id": "p_43113_25031_0_0798_0000",
+      "name": "오송역파라곤센트럴시티",
+      "aptSeqs": [
+        "43113-553"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-553",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-553",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25031",
+      "platGbCd": "0",
+      "bun": "0798",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25031_0_1527_0000",
+      "name": "오송역동아라이크텐",
+      "aptSeqs": [
+        "43113-538"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-538",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-538",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25031",
+      "platGbCd": "0",
+      "bun": "1527",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25031_0_1530_0000",
+      "name": "오송역서한이다음노블리스",
+      "aptSeqs": [
+        "43113-814"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-814",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25031",
+      "platGbCd": "0",
+      "bun": "1530",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_25032_0_0562_0008",
+      "name": "개나리",
+      "aptSeqs": [
+        "43113-91"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-91",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-91",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "25032",
+      "platGbCd": "0",
+      "bun": "0562",
+      "ji": "0008"
+    },
+    {
+      "id": "p_43113_31029_0_0003_0001",
+      "name": "서호이타운",
+      "aptSeqs": [
+        "43113-78"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-78",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-78",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31029",
+      "platGbCd": "0",
+      "bun": "0003",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_31030_0_0090_0000",
+      "name": "태암수정",
+      "aptSeqs": [
+        "43113-79"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-79",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-79",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31030",
+      "platGbCd": "0",
+      "bun": "0090",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_31031_0_0301_0001",
+      "name": "주은반석",
+      "aptSeqs": [
+        "43113-77"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-77",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-77",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31031",
+      "platGbCd": "0",
+      "bun": "0301",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_31031_0_0322_0001",
+      "name": "선광한빛",
+      "aptSeqs": [
+        "43113-76"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-76",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-76",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31031",
+      "platGbCd": "0",
+      "bun": "0322",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_31031_0_0388_0000",
+      "name": "신성청원미소지움",
+      "aptSeqs": [
+        "43113-414"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-414",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-414",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31031",
+      "platGbCd": "0",
+      "bun": "0388",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_31034_0_0082_0001",
+      "name": "흥덕칸타빌더뉴",
+      "aptSeqs": [
+        "43113-565"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-565",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31034",
+      "platGbCd": "0",
+      "bun": "0082",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_31034_0_0126_0008",
+      "name": "강내두진하트리움",
+      "aptSeqs": [
+        "43113-522"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-522",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31034",
+      "platGbCd": "0",
+      "bun": "0126",
+      "ji": "0008"
+    },
+    {
+      "id": "p_43113_31034_0_0263_0002",
+      "name": "두진",
+      "aptSeqs": [
+        "43113-80"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-80",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-80",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31034",
+      "platGbCd": "0",
+      "bun": "0263",
+      "ji": "0002"
+    },
+    {
+      "id": "p_43113_31034_0_0428_0000",
+      "name": "청원쌍용예가1단지",
+      "aptSeqs": [
+        "43113-403"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-403",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-403",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31034",
+      "platGbCd": "0",
+      "bun": "0428",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_31034_0_0432_0000",
+      "name": "강내두진하트리움",
+      "aptSeqs": [
+        "43113-522"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-522",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31034",
+      "platGbCd": "0",
+      "bun": "0432",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_31034_0_0438_0000",
+      "name": "흥덕칸타빌더뉴",
+      "aptSeqs": [
+        "43113-565"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-565",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "31034",
+      "platGbCd": "0",
+      "bun": "0438",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_32021_0_0160_0001",
+      "name": "한울1",
+      "aptSeqs": [
+        "43113-97"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-97",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-97",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32021",
+      "platGbCd": "0",
+      "bun": "0160",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_32021_0_0247_0001",
+      "name": "한울2",
+      "aptSeqs": [
+        "43113-98"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-98",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-98",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32021",
+      "platGbCd": "0",
+      "bun": "0247",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_32021_0_0589_0001",
+      "name": "옥산금정",
+      "aptSeqs": [
+        "43113-120"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-120",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-120",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32021",
+      "platGbCd": "0",
+      "bun": "0589",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_32021_0_0589_0005",
+      "name": "금정2",
+      "aptSeqs": [
+        "43113-92"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-92",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-92",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32021",
+      "platGbCd": "0",
+      "bun": "0589",
+      "ji": "0005"
+    },
+    {
+      "id": "p_43113_32021_0_0590_0001",
+      "name": "아트빌",
+      "aptSeqs": [
+        "43113-121"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-121",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-121",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32021",
+      "platGbCd": "0",
+      "bun": "0590",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_32025_0_0265_0000",
+      "name": "청주리버파크자이",
+      "aptSeqs": [
+        "43113-529"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-529",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32025",
+      "platGbCd": "0",
+      "bun": "0265",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_32025_0_0455_0001",
+      "name": "화인테크노빌",
+      "aptSeqs": [
+        "43113-99"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-99",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-99",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32025",
+      "platGbCd": "0",
+      "bun": "0455",
+      "ji": "0001"
+    },
+    {
+      "id": "p_43113_32025_0_0953_0000",
+      "name": "흥덕코오롱하늘채아파트",
+      "aptSeqs": [
+        "43113-499"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-499",
+          "origin": "trade"
+        },
+        {
+          "aptSeq": "43113-499",
+          "origin": "kapt"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32025",
+      "platGbCd": "0",
+      "bun": "0953",
+      "ji": "0000"
+    },
+    {
+      "id": "p_43113_32025_0_0981_0000",
+      "name": "청주리버파크자이",
+      "aptSeqs": [
+        "43113-529"
+      ],
+      "origins": [
+        {
+          "aptSeq": "43113-529",
+          "origin": "trade"
+        }
+      ],
+      "sigunguCd": "43113",
+      "bjdongCd": "32025",
+      "platGbCd": "0",
+      "bun": "0981",
+      "ji": "0000"
+    }
+  ]
+}

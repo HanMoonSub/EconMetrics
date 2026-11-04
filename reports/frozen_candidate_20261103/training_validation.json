@@ -1,0 +1,56 @@
+{
+  "artifact_version": "split-residual-20261103-policy-20261102",
+  "policy_id": "final-evaluation-scope-20261102",
+  "created_at": "2026-11-03T11:46:24.166346+09:00",
+  "runtime": {
+    "python": "3.13.6",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "joblib": "1.4.2"
+  },
+  "plan_sha256": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+  "bundle_sha256": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+  "training_rows": 11370,
+  "warm_training_rows": 10386,
+  "reference_rows": 11642,
+  "training_end_exclusive": "2026-09-01",
+  "reference_end_exclusive": "2026-10-01",
+  "training_feature_reference_rows": 11370,
+  "pre_save_prediction_sha256": "142f52160ecdf402b0a6e2432744b026434eda6c1010615f4d96c81b59f465ac",
+  "serving_prices_enabled": false,
+  "final_evaluation_complete": false,
+  "october_targets_read": false,
+  "forest_complexity": {
+    "warm_model": {
+      "trees": 300,
+      "max_depth": 48,
+      "median_depth": 35.0,
+      "min_samples_leaf": 5
+    },
+    "cold_model": {
+      "trees": 300,
+      "max_depth": 31,
+      "median_depth": 26.0,
+      "min_samples_leaf": 5
+    }
+  },
+  "hypothetical_requests": 378,
+  "eligible_research_requests": 311,
+  "blocked_requests_have_no_prediction": true,
+  "serving_prices_available_in_any_response": false,
+  "existing_artifacts_sha256": {
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e"
+  },
+  "existing_artifacts_unchanged": true,
+  "restricted_inputs_read": false,
+  "new_accuracy_metrics_computed": false,
+  "model_location": "outputs/frozen_candidate_20261103/candidate.joblib",
+  "model_or_reference_rows_published": false,
+  "prior_scored_july_august_prices_used_for_fitting_after_settings_frozen": true,
+  "september_prices_used_only_as_past_query_references": true,
+  "interpretation": "Artifact preparation only. Synthetic requests are not October trades or accuracy evidence."
+}

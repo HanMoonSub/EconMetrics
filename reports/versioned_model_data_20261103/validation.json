@@ -1,0 +1,54 @@
+{
+  "actual_october_targets_read": false,
+  "actual_request_checks": 189,
+  "actual_requests_blocked_before_reference_return": 189,
+  "available_from_date": "2026-11-04",
+  "blocking_reason_counts": {
+    "dataset_selection_pending": 189,
+    "known_identity_source_conflict": 1,
+    "reference_months_missing": 189,
+    "snapshot_unavailable_on_requested_date": 189
+  },
+  "checked_on": "2026-11-03",
+  "consumer_binding": {
+    "contract_id": "quarantined-public-trade-model-data-v1",
+    "input_version": "reviewed-public-trades-20261103-827efab9",
+    "manifest_sha256": "1b356c4aeee90aee977ad2e06239f216b74129d59b05e40bf32289534f1eedf4"
+  },
+  "dataset_id": "827efab95f1a472294cc4cfb40ae664e",
+  "existing_frozen_plan_and_all_pinned_inputs_verified": true,
+  "feature_input_smoke_requests": 30,
+  "files_sha256": {
+    "reference.csv": "d4e5adfe86905009745b3e88325e21b22e6786c29d8b03d911bff56b6cbdbc3a",
+    "training.csv": "3b959c543fceeb9f58a42db18cf4f73abc9ebcb5e6ece948d665ae82b138d299"
+  },
+  "future_date_blocked": true,
+  "historical_publication_times_proven": false,
+  "implementation_sha256": {
+    "model_training/test_versioned_model_data.py": "dabeb8f7316090f8187001a7b478ef84939cbc0f86c973e8a7d97ab4a5ecb73f",
+    "model_training/versioned_model_data.py": "5b345ba826a7783af2b31c80521521f4d5b21bf239f00c96e6fa08eab70861f5",
+    "model_training/versioned_model_data_plan_20261103.json": "915b20c322b52028defd90cd74671bfaf33fdc814ae89c87fbc55fecca7212fa"
+  },
+  "new_or_existing_models_fitted_scored_or_activated": false,
+  "own_and_peer_values_independently_checked": 88,
+  "query_target_prices_removed": true,
+  "restricted_inputs_read": false,
+  "selection_recorded": false,
+  "summary": {
+    "admitted_reference_rows": 11578,
+    "clean_rows": 11662,
+    "missing_public_road_rows": 4,
+    "provided_public_road_rows": 11574,
+    "quarantined_rows": 84,
+    "reason_counts": {
+      "identical_rows_require_review": 65,
+      "known_identity_source_conflict": 19
+    },
+    "reference_apartment_ids": 188,
+    "reference_only_rows": 270,
+    "reference_rows": 11578,
+    "training_rows": 11308
+  },
+  "training_and_fit_history_end_exclusive": "2026-09-01",
+  "unit_tests_passed": 16
+}

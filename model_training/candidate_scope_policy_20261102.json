@@ -1,0 +1,87 @@
+{
+  "policy_id": "final-evaluation-scope-20261102",
+  "recorded_at": "2026-11-02T23:08:50.694757+09:00",
+  "state": "research_only",
+  "candidate": "split_residual",
+  "region_code": "43113",
+  "candidate_prices_enabled": false,
+  "reference": {
+    "start_inclusive": "2024-01-01",
+    "pool_end_exclusive": "2026-10-01",
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_own_rows": 3,
+    "training_end_exclusive": "2026-09-01"
+  },
+  "scope": {
+    "unit": "public_apartment_id",
+    "known_conflict_ids": [
+      "43113-51"
+    ],
+    "known_conflict_rule": "Any unresolved review_source_conflict for an ID blocks that ID until a new evidence-backed policy version.",
+    "approval_year_missing": "warn_preserve_reported_year",
+    "unreviewed_physical_identity": "warn_public_id_scope_only",
+    "feature_bounds": {
+      "area": {
+        "min": 14.98,
+        "max": 239.3692
+      },
+      "floor": {
+        "min": 1.0,
+        "max": 49.0
+      },
+      "built_year": {
+        "min": 1981.0,
+        "max": 2025.0
+      }
+    },
+    "excluded_from_training_and_reference_ids": [
+      "43113-51"
+    ]
+  },
+  "uninspected_evaluation": {
+    "start_inclusive": "2026-10-01",
+    "end_exclusive": "2026-11-01",
+    "collection_not_before": "2026-11-30",
+    "targets_read": false,
+    "minimum_eligible_trades": 100,
+    "minimum_distinct_ids": 20,
+    "minimum_within_10_percent_rate": 0.8,
+    "minimum_relative_mae_reduction": 0.05,
+    "comparator": "existing_serving_model_on_identical_eligible_rows",
+    "require_per_id_and_excluded_cohort_report": true,
+    "interpretation": "Engineering release-screen thresholds, not statistical significance or accuracy guarantees. Any change requires a new version before target inspection."
+  },
+  "update": {
+    "cadence": "monthly_manual",
+    "collection_delay_days_after_month_end": 30,
+    "immutable_snapshots": true,
+    "recheck_cancellations_and_revisions": true,
+    "require_complete_pages_and_months": true,
+    "automatic_retraining": false,
+    "automatic_activation": false,
+    "historical_rows_rewritten": false,
+    "serving_requires_reference_coverage_through_query_minus_30_days": true,
+    "new_snapshot_requires_new_version_and_validation": "new data version and conformance checks; no automatic model refit or activation"
+  },
+  "inputs_sha256": {
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/processed/apartment_catalog_reviewed_20261102.json": "1e3b37883fae3c7009c119b25edaaa5150ad8e6574014a9e9afb6cdaf8ca7996",
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+    "reports/building_review_20261027/trade_register_review.csv": "5cfc861244e22a9668919a277639d0aa804a350c8cf1278d3451b69478510e88",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f"
+  },
+  "digest_policy": "CSV hashes normalize CRLF to LF; all other files use exact bytes.",
+  "restricted_inputs_allowed": false,
+  "existing_predict_endpoint_changed": false,
+  "source_eligible_training_rows": 11370,
+  "previous_evaluation_period": {
+    "start_inclusive": "2026-07-01",
+    "end_exclusive": "2026-10-01",
+    "reuse_as_final_score": false,
+    "may_refit_or_reference_only_after_settings_frozen": true,
+    "interpretation": "Previously inspected periods become earlier development data for the new October test; never relabel them as unseen scores."
+  },
+  "source_eligible_reference_rows": 11642
+}

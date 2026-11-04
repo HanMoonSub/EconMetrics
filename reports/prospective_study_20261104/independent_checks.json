@@ -1,0 +1,16 @@
+{
+  "all_comparisons_match": true,
+  "all_saved_naive_prices_and_support_checked": 895,
+  "checked_at": "2026-11-04T10:13:09.175757+09:00",
+  "direct_candidate_pipeline_reconstructions": 24,
+  "direct_serving_baseline_reconstructions": 24,
+  "forecast_manifest_bound_to_public_summary": true,
+  "forecast_rows": 895,
+  "future_target_files_opened": false,
+  "new_performance_metrics_computed": false,
+  "new_tests_passed": 12,
+  "october_target_files_opened": false,
+  "protected_files_checked": 16,
+  "retraining_performed": false,
+  "study_id": "forward-frozen-september-20261104-v1"
+}

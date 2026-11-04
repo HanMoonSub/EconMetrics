@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-31",
+  "api_tests_passed": 11,
+  "existing_data_and_publication_tests_passed": 75,
+  "total_tests_passed": 86,
+  "saved_evaluation_rows_replayed": 621,
+  "prediction_absolute_tolerance_manwon": 1e-06,
+  "within_10_percent_count": 461,
+  "within_10_percent_denominator": 621,
+  "model_sha256": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+  "metadata_sha256": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+  "real_http_smoke": {
+    "health_status": 200,
+    "prediction_status": 200,
+    "invalid_input_status": 422,
+    "cors_preflight_status": 200,
+    "openapi_and_docs_status": 200,
+    "example_input": {
+      "area": 84.5,
+      "floor": 10,
+      "built_year": 2015
+    },
+    "example_response": {
+      "predicted_price": 49871.77757030839
+    },
+    "server_stopped_after_check": true
+  },
+  "model_retrained": false,
+  "restricted_location_data_used": false,
+  "react_ui_connected": false,
+  "deployed": false
+}

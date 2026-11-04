@@ -1,0 +1,11 @@
+# Python 3.11+; tested serving dependencies; keep model v1 package versions.
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.2
+starlette==1.10.0
+scikit-learn==1.6.1
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+joblib==1.4.2
+requests==2.32.5

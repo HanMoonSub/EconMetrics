@@ -1,0 +1,18 @@
+{
+  "rows": 11661,
+  "provided_road_code_rows": 11657,
+  "missing_road_code_rows": 4,
+  "original_source_sha256": "7aa4474b9f6b48d44c5cc94bd2fb3a5d2494367b1b3c288b31094d2c69aa40cb",
+  "clean_source_sha256": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+  "prepared_sha256": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+  "source_service": "MOLIT public apartment trade detail API",
+  "source_url": "https://www.data.go.kr/data/15126468/openapi.do",
+  "source_fields": [
+    "roadNmSggCd",
+    "roadNmCd"
+  ],
+  "raw_clean_identity_price_area_date_checked": true,
+  "navigation_or_coordinate_inputs_read": false,
+  "building_numbers_or_address_strings_published": false,
+  "historical_road_revision_availability_verified": false
+}

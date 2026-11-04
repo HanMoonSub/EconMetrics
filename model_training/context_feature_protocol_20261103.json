@@ -1,0 +1,137 @@
+{
+  "region_code": "43113",
+  "development_start": "2024-01-01",
+  "development_end_exclusive": "2026-07-01",
+  "reserved_end_exclusive": "2026-10-01",
+  "validation_windows": [
+    [
+      "2025-01-01",
+      "2025-03-01"
+    ],
+    [
+      "2025-03-01",
+      "2025-05-01"
+    ],
+    [
+      "2025-05-01",
+      "2025-07-01"
+    ],
+    [
+      "2025-07-01",
+      "2025-09-01"
+    ],
+    [
+      "2025-09-01",
+      "2025-11-01"
+    ],
+    [
+      "2025-11-01",
+      "2026-01-01"
+    ],
+    [
+      "2026-01-01",
+      "2026-03-01"
+    ],
+    [
+      "2026-03-01",
+      "2026-05-01"
+    ],
+    [
+      "2026-05-01",
+      "2026-07-01"
+    ]
+  ],
+  "training_gap_days": 30,
+  "history_features": {
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "minimum_complex_trades": 3,
+    "minimum_dong_trades": 5,
+    "minimum_region_trades": 20,
+    "lower_bound_inclusive": true,
+    "upper_bound_strict": true
+  },
+  "peer_features": {
+    "area_tolerance_fraction": 0.2,
+    "built_year_tolerance": 10,
+    "minimum_road_rows": 5,
+    "minimum_similar_dong_rows": 10,
+    "minimum_broad_dong_rows": 5,
+    "minimum_region_rows": 20,
+    "minimum_other_complex_ids": 2
+  },
+  "minimum_warm_training_rows": 30,
+  "forest": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "advance_rule": {
+    "minimum_relative_mae_reduction": 0.05,
+    "require_lower_mae_in_every_window": true,
+    "require_no_lower_pooled_within_10_percent_rate": true
+  },
+  "stress": {
+    "train_start": "2024-01-01",
+    "evaluation_start": "2026-01-01",
+    "evaluation_end_exclusive": "2026-07-01",
+    "training_gap_days": 30,
+    "groups": 5,
+    "assignment": "sha256(seed + separator + public aptSeq) modulo groups",
+    "seed": "heungdeok-complex-stress-20261031",
+    "group_key": "aptSeq",
+    "interpretation": "Development-only diagnostic on identifier-disjoint groups, not a new blind final test or proof of physical-complex identity."
+  },
+  "name": "matched_public_context_ablation_20261103",
+  "recorded_at": "2026-11-03T10:35:43.492905+09:00",
+  "candidates": [
+    "split_residual",
+    "split_rate",
+    "split_calendar",
+    "split_calendar_rate"
+  ],
+  "primary_comparator": "split_residual",
+  "excluded_identity_ids": [
+    "43113-51"
+  ],
+  "event_features_allowed": false,
+  "run_group_stress": "baseline_and_screen_passers_only",
+  "calendar_features": [
+    "calendar_elapsed_days",
+    "calendar_month_sin",
+    "calendar_month_cos",
+    "building_age_years"
+  ],
+  "calendar_epoch": "2024-01-01",
+  "rate_alignment": "change_date_plus_one_day",
+  "scope": "Development comparison only; fixed training/reference rows per fold; no July-September targets or October rows.",
+  "score_reserved_rows": false,
+  "use_reserved_rows_as_reference": false,
+  "write_per_trade_features_or_predictions": false,
+  "serialize_models": false,
+  "change_serving_model": false,
+  "inputs_sha256": {
+    "data/processed/trades_expanded_20261031.csv": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+    "data/processed/trade_road_attributes_20261102.csv": "37db7c0a5148a4467b167dee8697978e737401b1e0835c99b3d6143384053021",
+    "reports/segmented_model_20261102/road_source_validation.json": "637db509513240f114c21c0174fdafc0a8cef77f794f320ca32d1a630b31629c",
+    "data/external/macro_expanded_20261031/bok_rate_events.csv": "b4aff8be978d5b35a98fdab1da5c782d1f3c462ff72b817f9e32b0b1b18da478",
+    "data/external/macro_expanded_20261031/collection_manifest.json": "88797bb1f494ff117097ff480e8c2a7cfac4bea988e5c0bea17c720e494fa7f9",
+    "data/external/project_events_20261103/registry.json": "87013772d53230df312cb36608cc4b3852492f000349fb089e521a676db801f1",
+    "data/external/project_events_20261103/source_manifest.json": "757e6298a25900ef540e8baa8868ab28e9a67a39667a41bf49e086bf572fbc64",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/segmented_protocol_20261102.json": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264"
+  },
+  "source_code_sha256": {
+    "model_training/contextual_trade_models.py": "2d6dbc4be36b83d36d74ce26af97767d5605c87180b6efd77d7aeb108a40a526",
+    "model_training/compare_context_features.py": "6d9cebfa4571037026401257985934f77d5a667d3066dd2f43aa796ab56a9292",
+    "model_training/segmented_trade_models.py": "634d2e92c6b5ae0e71960f9c97d3a889cd9bd5e1602c2fc73088020e75b63b77",
+    "model_training/peer_trade_features.py": "0bafeac8d718b23c9763b09e03b30635386f7025dc89545e257c76cc5b95c5c2",
+    "model_training/past_trade_features.py": "a8160d34e965609ed4648051540d83e45680b4d7769b6457e358073e8a2f7f1e",
+    "model_training/compare_public_features.py": "1a229fd12000b6514517cbb85b60e764f908dcca7e349f3995c9a9f23fe23ed5",
+    "model_training/compare_past_trade_features.py": "c4307278f6662fb9853b27ff1dc256c5f3104c298e831804074889dc79c66931",
+    "model_training/compare_segmented_models.py": "5ec2214fbe0ea17e9c49030757a17159f6e40623efe6a350ac3e039c50776403",
+    "model_training/compare_history_features.py": "4ee2922b12233a45edc2cc2c4c9b124a808eedc1a1ce2501127139d002ff0272",
+    "model_training/evaluate_frozen_candidate.py": "61e9754830ab18dc8cfd9478d4d17b6f4eb3be4f0cbea5863c1054d6be1f9944"
+  }
+}

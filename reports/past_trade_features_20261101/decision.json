@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-11-01T00:30:12.403202+09:00",
+  "decision": "retain_serving_model_and_continue_development",
+  "experimental_candidate": "history_forest",
+  "development_mae_reduction_against_dong": 0.20857176761604246,
+  "development_within_10_percent_rate": 0.8238888888888889,
+  "all_window_mae_improvement_requirement_passed": false,
+  "regressing_windows_against_dong": [
+    "2025-01-01",
+    "2025-03-01"
+  ],
+  "identifier_disjoint_within_10_percent_rate": 0.3070489844683393,
+  "reserved_rows_scored_or_referenced": 0,
+  "reserved_rows_excluded": 891,
+  "model_files_written": false,
+  "serving_model_replaced": false,
+  "restricted_inputs_read": false,
+  "next_focus": [
+    "Separate history-supported and no-history estimation paths.",
+    "Evaluate residual-to-past-anchor targets and more comparable public trade groups on development dates.",
+    "Freeze the next experiment before scoring genuinely new future transactions."
+  ],
+  "synthetic_tests_passed": 12,
+  "independent_actual_feature_queries_checked": 216
+}

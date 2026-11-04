@@ -1,0 +1,43 @@
+{
+  "actual_forecasts_written": false,
+  "actual_preflight_feature_and_model_calls": 0,
+  "actual_preflight_network_calls": 0,
+  "actual_target_prices_collected_read_or_scored": false,
+  "audit_implementation_sha256": "d8e53f02c8f3eed549d21c7faf87ac28696dbbeac10102406a0a9da49ababe69",
+  "checked_at": "2026-11-03T20:46:26.425737+09:00",
+  "existing_model_and_October_protocol_unchanged": true,
+  "external_timestamp_attestation": false,
+  "final_evaluation_complete": false,
+  "new_accuracy_metrics_computed": false,
+  "protected_files_checked": 9,
+  "protected_files_sha256": {
+    "backend/metadata.json": "aef7f1ffd7703150ab8105f79468fbe9b2ae810ea8b0db34325f6f7f34893c6f",
+    "backend/model.pkl": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "model_training/candidate_scope_policy_20261102.json": "143dbc8fa9c9f99cc2f47406d097b2d542c062415494cde83ada420cc565ae2b",
+    "model_training/final_evaluation_protocol_20261103.json": "4d4a7b49849aaa741a85a6cdb3a5471a653a1976e0777257043a180ce71574f0",
+    "model_training/frozen_candidate_plan_20261103.json": "02046f7378e1ae57cd7cf0cd98624987a9d83bee248d7f9929220d453155b854",
+    "outputs/frozen_candidate_20261103/candidate.joblib": "ca099ad89b0351e807b86604f562305d82560722dbe627fafcb015df155f1ed4",
+    "outputs/frozen_candidate_20261103/metadata.json": "48867ee87ea6112748243678bb27aee55ed25da90c3ca28650d9a2a253e13bed",
+    "reports/final_evaluation_tool_20261103/protocol_lock.json": "f2626709c1b226155e28900a8ccf8d3e9363a0f5637b2dd80efc00d0ba98a6b2",
+    "reports/model_scope_policy_20261102/freeze_manifest.json": "0f3651706b56cee517d7b55ae446d716a3ec3778ebc0a71148232a1a8ae8287e"
+  },
+  "protocol_id": "reviewed-evaluation-preparation-20261103-v1",
+  "protocol_sha256": "fc40ab41f835cfd0437194d52de631c5a12147b885d035e8ae309b82ebee8af9",
+  "real_evaluate_command_blocked_before_target_access": true,
+  "serving_enabled": false,
+  "test_groups": {
+    "new_synthetic": {
+      "all_passed": true,
+      "errors": 0,
+      "failures": 0,
+      "tests_run": 32
+    },
+    "related_regression": {
+      "all_passed": true,
+      "errors": 0,
+      "failures": 0,
+      "tests_run": 132
+    }
+  },
+  "training_performed": false
+}

@@ -1,0 +1,32 @@
+{
+  "training_date_queries": {
+    "supported_queries": 8544,
+    "last_own_reference_age_median_days": 36.0,
+    "last_own_reference_age_p90_days": 61.0,
+    "last_own_reference_older_than_60_days": 876,
+    "reference_pool_coverage_gap_median_days": 0.0,
+    "reference_pool_coverage_gap_max_days": 0
+  },
+  "may_june_validation_queries": {
+    "supported_queries": 819,
+    "last_own_reference_age_median_days": 69.0,
+    "last_own_reference_age_p90_days": 97.0,
+    "last_own_reference_older_than_60_days": 512,
+    "reference_pool_coverage_gap_median_days": 29.0,
+    "reference_pool_coverage_gap_max_days": 60
+  },
+  "planned_october_hypothetical_requests": {
+    "supported_queries": 311,
+    "last_own_reference_age_median_days": 50.0,
+    "last_own_reference_age_p90_days": 129.0,
+    "last_own_reference_older_than_60_days": 120,
+    "reference_pool_coverage_gap_median_days": 0.0,
+    "reference_pool_coverage_gap_max_days": 0
+  },
+  "planned_queries_are_not_observed_october_trades": true,
+  "price_values_used": false,
+  "models_fitted_loaded_or_scored": false,
+  "actual_october_trade_rows_read": false,
+  "restricted_inputs_read": false,
+  "interpretation": "A reference-availability design difference, not an accuracy comparison or proof of why errors increased."
+}

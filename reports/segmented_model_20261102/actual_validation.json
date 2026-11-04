@@ -1,0 +1,16 @@
+{
+  "temporal_control_metrics_reproduced": true,
+  "stress_control_metrics_reproduced": true,
+  "temporal_rows": 7200,
+  "supported_history_route_rows": 7017,
+  "unsupported_history_route_rows": 183,
+  "stress_rows": 2511,
+  "stress_complex_ids": 170,
+  "all_stress_predictions_use_cold_route": true,
+  "stress_split_equals_peer_only_control": true,
+  "reserved_rows_excluded": 891,
+  "protected_sources_and_serving_files_unchanged": true,
+  "synthetic_tests_passed": 13,
+  "synthetic_tests_failed": 0,
+  "restricted_inputs_read": false
+}

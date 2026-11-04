@@ -5,5 +5,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    strictPort: true,
+    proxy: Object.fromEntries(['/api', '/demo', '/predict', '/apartments', '/model-inputs', '/health']
+      .map((path) => [path, { target: 'http://127.0.0.1:8000' }])),
   },
 })

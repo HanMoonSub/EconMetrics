@@ -1,0 +1,27 @@
+{
+  "name": "public_feature_development_comparison",
+  "region_code": "43113",
+  "development_start": "2025-09-01",
+  "development_end_exclusive": "2026-07-01",
+  "reserved_start": "2026-07-01",
+  "reserved_end_exclusive": "2026-09-01",
+  "training_gap_days": 30,
+  "gap_interpretation": "Contract-date buffer assumption; historical reporting and correction vintages remain unverified.",
+  "validation_windows": [
+    ["2026-01-01", "2026-03-01"],
+    ["2026-03-01", "2026-05-01"],
+    ["2026-05-01", "2026-07-01"]
+  ],
+  "candidates": ["baseline", "dong", "market", "dong_market"],
+  "forest": {"n_estimators": 300, "min_samples_leaf": 5, "random_state": 42, "n_jobs": 1},
+  "ranking_metric": "pooled_validation_mae_manwon",
+  "advance_rule": {
+    "minimum_relative_mae_reduction": 0.05,
+    "require_lower_mae_in_every_window": true,
+    "require_no_lower_pooled_within_10_percent_rate": true
+  },
+  "rule_interpretation": "Predeclared screening rule for further research, not a statistical significance test or deployment approval.",
+  "serialize_models": false,
+  "score_reserved_rows": false,
+  "change_serving_model": false
+}

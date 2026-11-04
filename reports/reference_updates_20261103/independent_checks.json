@@ -1,0 +1,13 @@
+{
+  "independent_available_query_checks": 74,
+  "mismatches": 0,
+  "monthly_training_partitions_checked": 9,
+  "paired_result_conditions_checked": 4,
+  "evaluation_rows_per_condition": 7189,
+  "same_prior_cohort_verified": true,
+  "protected_model_and_policy_hashes_match": true,
+  "models_fitted_in_this_audit": false,
+  "october_targets_read": false,
+  "historical_availability_vintages_proven": false,
+  "validation_sha256": "d12bb2e4747ab6035825141481293ba361749183b27c9ecaea373d0f9b7bda1c"
+}

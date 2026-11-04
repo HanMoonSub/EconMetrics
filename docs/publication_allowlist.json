@@ -1,0 +1,14 @@
+{
+  "backend/model.pkl": {
+    "sha256": "eddbdfb21c9031f4e84362aa2c285a377514d657c173226ee830a7dba5929803",
+    "reason": "Existing three-feature baseline (area, floor, built_year), before restricted location enrichment; inspected without loading. New models require separate review."
+  },
+  "docs/images/eda_overview.png": {
+    "sha256": "794dfa0e6b3cc67aed4b0f2920394fe876c1c2303e63407fd59662e42853f8f7",
+    "reason": "Reviewed chart of public trade price, area, floor and construction year; no contact or location rows."
+  },
+  "docs/images/prototype-preview.png": {
+    "sha256": "fd4030a97149a562cff8139d59935ff97be7136debf01e0f2848a9db644fb9e1",
+    "reason": "Reviewed static prototype screen with demonstration values; no account or restricted location content."
+  }
+}

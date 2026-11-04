@@ -1,0 +1,29 @@
+{
+  "development_rows_checked": 10770,
+  "reserved_rows_excluded": 891,
+  "apartment_ids": 189,
+  "selectable_ids": 183,
+  "review_required_ids": 6,
+  "review_reason_counts": {
+    "shared_public_parcel": 2,
+    "ambiguous_display_label": 4
+  },
+  "catalog_sha256": "efeaa66c54be48711ecf8ee65efc65396753d1a14ebdbd28668724fe924d2d6f",
+  "raw_source_sha256": "7aa4474b9f6b48d44c5cc94bd2fb3a5d2494367b1b3c288b31094d2c69aa40cb",
+  "clean_source_sha256": "889ca567b37e8a4ce88705283a80974596ba6cb6937126c9fd338e3ffb94eb57",
+  "model_protocol_sha256": "fb4a1d2239e8ea9d1114c918d1989f598eee708871273008e27655d1ac59e264",
+  "reference_policy": {
+    "evaluation_start": "2026-05-01",
+    "evaluation_end_exclusive": "2026-07-01",
+    "pool_end_exclusive": "2026-04-01",
+    "lookback_days": 365,
+    "minimum_age_days": 30,
+    "interpretation": "Historical reference lookup using the final development fold training pool; no price endpoint."
+  },
+  "source_service": "MOLIT public apartment trade detail API",
+  "raw_clean_identity_and_numeric_values_checked": true,
+  "parcel_keys_published": false,
+  "restricted_inputs_read": false,
+  "model_training_or_scoring_performed": false,
+  "physical_complex_identity_verified": false
+}
