@@ -6,7 +6,7 @@ const input = { area: 84.5, floor: 10, built_year: 2015 }
 
 test('request uses POST JSON with exactly the three model inputs', async () => {
   mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url, 'http://localhost:8000/predict')
+    assert.equal(url, '/predict')
     assert.equal(options.method, 'POST')
     assert.equal(options.headers['Content-Type'], 'application/json')
     assert.deepEqual(JSON.parse(options.body), input)

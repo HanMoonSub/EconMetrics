@@ -51,40 +51,38 @@ export default function ModelInputReview({ selected, form, contextVersion, onFie
   }
 
   const result = visible.result
-  return <section className="input-review" aria-labelledby="input-review-title">
-    <h2 id="input-review-title">선택 단지 입력 검토</h2>
-    <p className="field-help">선택한 단지와 위에 입력한 주택 조건으로 새 자료의 사용 가능 조건을 확인합니다.</p>
-    <p className="field-help">이 검토는 가격을 계산하지 않습니다.</p>
-    {selected ? <p className="review-selection">{selected.dong_name} · {selected.display_name} · 기재 건축연도 {selected.built_year}년</p>
+  return <details className="input-review">
+    <summary id="input-review-title">자료 상태</summary>
+    <p className="field-help">선택한 단지와 입력값의 자료 상태를 확인합니다.</p>
+    {selected ? <p className="review-selection">{selected.dong_name} · {selected.display_name} · 신고 건축연도 {selected.built_year}년</p>
       : <p className="request-status">위 목록에서 단지를 먼저 선택해주세요.</p>}
-    <label htmlFor="input-review-date">입력 검토 조회일</label>
+    <label htmlFor="input-review-date">자료 조회일</label>
     <div className="search-row">
       <input id="input-review-date" type="date" max={today} value={day}
         onChange={(event) => { setDay(event.target.value); onDateChange() }} aria-describedby="input-review-date-help" />
       <button type="button" onClick={check} disabled={!selected || visible.status === 'loading'}>
-        {visible.status === 'loading' ? '확인 중…' : visible.status === 'error' ? '다시 입력 검토' : '입력 조건 확인'}
+        {visible.status === 'loading' ? '확인 중…' : visible.status === 'error' ? '다시 확인' : '자료 확인'}
       </button>
     </div>
-    <p id="input-review-date-help" className="field-help">과거 이력 조회일과 별도로 새 자료의 사용 조건을 확인합니다.</p>
-    {visible.status === 'loading' && <p className="request-status" role="status">자료 버전과 참조 조건을 확인하고 있어요.</p>}
+    <p id="input-review-date-help" className="field-help">가격 조회와 별도로 자료 상태를 확인합니다.</p>
+    {visible.status === 'loading' && <p className="request-status" role="status">자료를 확인 중입니다.</p>}
     {visible.error && <div className="request-error" role="alert">{visible.error}</div>}
     {result && <section className="input-review-result" role="status" aria-label="입력 검토 결과">
-      <p className="review-title">{result.input_checks_passed ? '기술적 입력 조건 확인 완료' : '입력 조건 확인 보류'}</p>
+      <p className="review-title">{result.input_checks_passed ? '자료 조건 확인 완료' : '자료 확인 필요'}</p>
       {result.blocking_reasons.length > 0 && <ul>{result.blocking_reasons.map((code) => <li key={code}>{blockingLabel(code)}</li>)}</ul>}
-      <p>{result.own_trade_rows === null ? '참조 이력 수를 아직 확인할 수 없습니다.'
-        : `검토 대상 같은 단지 참조 이력 ${result.own_trade_rows.toLocaleString('ko-KR')}행`}</p>
-      <p className="field-help">최종 성능 평가와 가격 모델 연결이 남아 있습니다.</p>
+      <p>{result.own_trade_rows === null ? '거래 기록 수를 확인할 수 없습니다.'
+        : `참고할 거래 기록 ${result.own_trade_rows.toLocaleString('ko-KR')}개`}</p>
       {result.warnings.length > 0 && <details><summary>자료 검토 사항</summary>
         <ul>{result.warnings.map((code) => <li key={code}>{warningLabel(code)}</li>)}</ul>
       </details>}
-      <details><summary>자료 기준 보기</summary>
-        <p>검토 조회일: {day}</p>
+      <details><summary>조회 기준</summary>
+        <p>조회일: {day}</p>
         <p>자료 사용 가능일: {result.available_from_date}</p>
         <p>참조 계약일: {result.reference_start_inclusive} 이상 ~ {result.reference_end_exclusive} 미만</p>
         {result.missing_reference_months.length > 0 && <p>필요한 월 자료 누락: {result.missing_reference_months
           .map((month) => `${month.slice(0, 4)}.${month.slice(4)}`).join(', ')}</p>}
-        <p>과거 최초 공개·정정 시점 전체를 확인한 자료는 아닙니다.</p>
+        <p>신고·정정에 따라 기록이 달라질 수 있습니다.</p>
       </details>
     </section>}
-  </section>
+  </details>
 }

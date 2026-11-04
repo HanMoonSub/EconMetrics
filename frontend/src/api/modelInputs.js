@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/+$/, '')
+import { API_BASE_URL } from './base.js'
 const FIELDS = ['region_code', 'apartment_id', 'as_of_date', 'area', 'floor', 'built_year']
 const OUTPUT = ['contract_id', 'mode', 'dataset_id', 'available_from_date', 'input_checks_passed',
   'blocking_reasons', 'warnings', 'missing_reference_months', 'reference_start_inclusive',

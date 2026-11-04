@@ -1,0 +1,17 @@
+{
+  "demo_version": "september-web-demo-20261104-v1",
+  "mode": "retrospective_demo",
+  "basis_date": "2026-09-30",
+  "reference_start_inclusive": "2025-09-30",
+  "reference_end_exclusive": "2026-08-31",
+  "artifact_version": "reviewed-split-residual-20261103-input-v1",
+  "candidate_bundle_sha256": "291b94f2f539d6f94b81901bab031dffb640c17fe2785185ce6295dbf29179a5",
+  "input_version": "reviewed-public-trades-20261103-827efab9",
+  "training_manifest_sha256": "1b356c4aeee90aee977ad2e06239f216b74129d59b05e40bf32289534f1eedf4",
+  "minimum_own_rows": 3,
+  "price_unit": "만원",
+  "live_price": false,
+  "final_evaluation_complete": false,
+  "historical_publication_times_proven": false,
+  "old_live_scope_and_October_protocol_changed": false
+}

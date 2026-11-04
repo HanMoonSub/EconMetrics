@@ -1,5 +1,16 @@
 # 아파트 가격 예측 API 명세
 
+## 현재 웹 시연: 9월 기준 새 후보
+
+사용자 결정으로 기본 웹은 **2026-09-30 기준 새 모델 시연**을 사용한다. `backend.web:create_web_app --factory`가 화면과 `/demo/*`를 함께 제공한다. 기존 `backend.main:app`의 `/predict`·입력 검토 API는 별도로 유지한다.
+
+- `GET /demo/status`: 새 모델·입력 해시/환경 검증 후 로딩됐으면 200. `available`, `demo_version`, `model_version`, `mode=retrospective_demo`, `basis_date=2026-09-30`, `price_unit=만원`, `feature_bounds`, `live_price=false`, `final_evaluation_complete=false`를 반환한다. 로딩 불가 시 503이다.
+- `POST /demo/predict`: `region_code`, `apartment_id`, `area`, `floor`, `built_year` 다섯 필드만 받는다. 예: `{"region_code":"43113","apartment_id":"43113-540","area":84.5,"floor":10,"built_year":2020}`. 기준일·가격·도로 코드·이력 수 입력은 받지 않는다.
+- 성공 200: `predicted_price`(만원), `price_unit`, `apartment_id`, `basis_date`, `mode`, `model_version`, `demo_version`, `reference_rows`, `live_price=false`, `final_evaluation_complete=false`를 반환한다. 모델/기준일/대상이 다르면 프론트는 결과를 거절한다.
+- 이력 부족·단지 충돌·신고 연도 불일치·범위 밖은 409, 잘못된 JSON/형식/추가 필드는 422, 모델 로딩/계산 실패는 503이다. 실패 응답에는 가격이 없으며 기존 세 입력 모델로 대체하지 않는다.
+
+선택 단지의 신고 건축연도와 입력 연도를 맞추며, 면적 14.98~239.3692㎡·층수 1~49·건축연도 1981~2025 범위를 사용한다. 같은 ID 이력 3행 이상이 필요하다. 이 API의 금액을 현재 시세나 최종 평가 승인 가격으로 표시하지 않는다. [직접 확인·유지한 제한](SEPTEMBER_WEB_DEMO.md)
+
 **프론트 리디자인은 별도 담당자가 진행한다.** 2026-11-04 변경은 백엔드의 실제 선택 자료 연결과 상태 API 추가다. 기존 가격·검색·이력·입력 검토 응답 형식은 유지했다. 리디자인 시 아래 계약을 사용하며 검토 자료 로딩과 가격 제공 가능 여부를 구분한다.
 
 ## GET /model-inputs/status

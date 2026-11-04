@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-04T09:31:02.589242+09:00",
+  "web_origin": "http://127.0.0.1:8012",
+  "basis_date": "2026-09-30",
+  "model_version": "reviewed-split-residual-20261103-input-v1",
+  "built_page_and_assets_served": true,
+  "same_origin_frontend_calls_new_demo_endpoint": true,
+  "catalog_ids_checked": 189,
+  "successful_demo_requests": 156,
+  "blocked_demo_requests": 33,
+  "blocking_reason_counts": {
+    "insufficient_own_history": 32,
+    "identity_review_required": 1
+  },
+  "client_supplied_date_rejected": true,
+  "prior_September_30_diagnostic_rows_exactly_matched": 8,
+  "protected_files_checked": 16,
+  "new_weights_created": false,
+  "October_targets_read": false,
+  "live_price": false,
+  "final_evaluation_complete": false,
+  "synthetic_physical_requests_not_accuracy_evaluation": true,
+  "frontend_tests_passed": 35,
+  "backend_tests_passed": 54,
+  "browser_initial_page_render_seen": true,
+  "manual_form_verification": "user_will_perform_later_as_requested",
+  "computer_use_permission_required_for_manual_verification": false
+}

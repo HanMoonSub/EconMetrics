@@ -16,7 +16,7 @@ const pending = { contract_id: 'prepared-model-input-review-v1', mode: 'input_re
 
 test('request sends only six input fields and pending data stays unknown rather than zero', async () => {
   mock.method(globalThis, 'fetch', async (url, options) => {
-    assert.equal(url, 'http://localhost:8000/model-inputs/check')
+    assert.equal(url, '/model-inputs/check')
     assert.equal(options.method, 'POST')
     assert.equal(options.headers['Content-Type'], 'application/json')
     assert.deepEqual(JSON.parse(options.body), input)

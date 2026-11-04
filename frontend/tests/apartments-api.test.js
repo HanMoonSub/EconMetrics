@@ -16,7 +16,7 @@ const support = { apartment_id: '43113-1', region_code: '43113', as_of_date: '20
 
 test('search safely encodes Korean input and pagination without sending a price payload', async () => {
   mock.method(globalThis, 'fetch', async (url, options) => {
-    const parsed = new URL(url)
+    const parsed = new URL(url, 'http://localhost')
     assert.equal(parsed.pathname, '/apartments')
     assert.equal(parsed.searchParams.get('q'), '합성동 & 단지')
     assert.equal(parsed.searchParams.get('limit'), '20')
@@ -49,7 +49,7 @@ test('zero one two and supported counts are successful responses without prices'
   for (const count of [0, 1, 2, 3, 100]) {
     mock.restoreAll()
     mock.method(globalThis, 'fetch', async (url) => {
-      assert.equal(new URL(url).searchParams.get('as_of_date'), '2026-06-30')
+      assert.equal(new URL(url, 'http://localhost').searchParams.get('as_of_date'), '2026-06-30')
       return Response.json({ ...support, own_trade_rows: count, same_complex_minimum_met: count >= 3,
         history_status: count >= 3 ? 'history_available' : count === 0 ? 'no_recent_history' : 'limited_history' })
     })

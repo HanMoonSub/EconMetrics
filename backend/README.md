@@ -1,5 +1,13 @@
 # EconMetrics 예측 API
 
+## 9월 기준 새 모델 웹 시연
+
+사용자 선택에 따라 2026년9월30일로 고정한 오프라인 시연을 추가했습니다. 저장된 reviewed 후보의 해시·입력 버전을 확인하고, 선택 단지와 물리 입력으로 계산합니다. 현재 시세 API의 가용일 검사를 변경하거나 최종 평가를 완료한 것으로 표시하지 않습니다.
+
+프로젝트 루트에서 `./scripts/run_demo.sh`를 실행하면 화면과 API를 http://127.0.0.1:8012/ 한 주소에서 제공합니다. 직접 실행은 `.work/python-env/bin/python -m uvicorn backend.web:create_web_app --factory --host 127.0.0.1 --port 8012`입니다. `backend.main:app`에는 예전 API만 있고 새 시연은 `backend.web`에서 등록합니다.
+
+`GET /demo/status`, `POST /demo/predict`는 9월 기준 시연 전용입니다. 이력 부족·식별 충돌은 409, 잘못된 입력은 422, 모델 로딩/계산 실패는 503으로 금액 없이 안내합니다. 상세 화면 확인은 사용자가 직접 진행하기로 했습니다. [시연/추후 지시 인계](../docs/SEPTEMBER_WEB_DEMO.md)
+
 2026-11-04부터 기본 입력 검토는 `input_review_binding_20261104.json`에 고정한 실제 선택 자료를 사용한다. manifest·검토 inventory·선택 영수증의 해시와 날짜를 검사한 뒤 로딩하며, 로컬 `.work/` 자료가 없거나 다르면 `/model-inputs/status`와 `/model-inputs/check`는 503이다. 기존 세 입력 가격 모델은 별도로 작동한다. 선택 없는 옛 묶음으로 자동 대체하지 않는다.
 
 `GET /model-inputs/status`에서 자료 선택일·원천 월 범위·버전을 확인할 수 있다. 상태 200은 검토 자료가 로딩됐다는 의미이며 새 후보의 가격 제공 승인이 아니다. 11월4일 자료는 9월까지여서 필요한 10월 참조 조건을 충족하지 못한다. 기존 `/model-inputs/check` 응답 형식은 유지했다. 프론트 리디자인은 별도 담당자가 진행하며 [API 명세](../docs/API_SPEC.md)를 인계 기준으로 사용한다.
