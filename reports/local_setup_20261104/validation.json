@@ -1,0 +1,17 @@
+{
+  "workspace": "Desktop/EconMetrics",
+  "independent_python_environment": true,
+  "python": "3.13.6",
+  "local_files_restored_and_hash_checked": 172,
+  "source_months": 33,
+  "server_port": 8012,
+  "server_cwd_is_target_project": true,
+  "model_ready": true,
+  "actual_example_matches_previous_output": true,
+  "example_predicted_price_manwon": 66799.70282290937,
+  "frontend_tests_passed": 42,
+  "frontend_build_passed": true,
+  "old_project_symlinks_created": false,
+  "new_model_training": false,
+  "new_future_target_access": false
+}
