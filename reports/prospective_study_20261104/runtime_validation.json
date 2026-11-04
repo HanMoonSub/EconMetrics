@@ -1,0 +1,8 @@
+{
+  "backend_regression_tests_passed": 54,
+  "new_forward_study_tests_passed": 12,
+  "early_actual_evaluate_rejected_before_outcome_path_open": true,
+  "outcome_attempt_directory_created": false,
+  "forecast_retraining": false,
+  "future_accuracy_available": false
+}
