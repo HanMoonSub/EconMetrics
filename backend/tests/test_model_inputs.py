@@ -140,7 +140,7 @@ class ModelInputHttpTests(unittest.TestCase):
                          'summary': {'quarantined_rows': 0}}
         review.dates = defaultdict(list)
         with patch('backend.main.PreparedInputReview', return_value=review):
-            cls.application = create_app()
+            cls.application = create_app(input_review_dir=DEFAULT_REVIEW_DIR)
             cls.context = TestClient(cls.application)
             cls.client = cls.context.__enter__()
         assert cls.application.state.input_review is not None

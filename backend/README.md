@@ -1,5 +1,11 @@
 # EconMetrics 예측 API
 
+2026-11-04부터 기본 입력 검토는 `input_review_binding_20261104.json`에 고정한 실제 선택 자료를 사용한다. manifest·검토 inventory·선택 영수증의 해시와 날짜를 검사한 뒤 로딩하며, 로컬 `.work/` 자료가 없거나 다르면 `/model-inputs/status`와 `/model-inputs/check`는 503이다. 기존 세 입력 가격 모델은 별도로 작동한다. 선택 없는 옛 묶음으로 자동 대체하지 않는다.
+
+`GET /model-inputs/status`에서 자료 선택일·원천 월 범위·버전을 확인할 수 있다. 상태 200은 검토 자료가 로딩됐다는 의미이며 새 후보의 가격 제공 승인이 아니다. 11월4일 자료는 9월까지여서 필요한 10월 참조 조건을 충족하지 못한다. 기존 `/model-inputs/check` 응답 형식은 유지했다. 프론트 리디자인은 별도 담당자가 진행하며 [API 명세](../docs/API_SPEC.md)를 인계 기준으로 사용한다.
+
+실제 서버 연결 확인은 `.work/python-env/bin/python -m backend.smoke_check --base-url http://127.0.0.1:8011`로 실행한다. 테스트 43개·기존 예측 621건 재현·189개 ID의 실제 HTTP 검증을 완료했다. [실행 근거와 한계](../reports/selected_input_api_20261104/README.md)
+
 기존 `model.pkl`을 불러와 청주시 흥덕구 아파트의 예상 매매금액을 반환한다. 모델을 새로 학습하거나 공공 API·제한된 좌표 자료를 조회하지 않는다. 현재 모델 입력은 전용면적·층·건축년도 세 개다.
 
 공개 단지 목록 `/apartments`와 과거 이력 수 `/apartments/{apartment_id}/history-support`도 제공한다. 고정한 2026년 5~6월 날짜의 참조 자료 확인용이며, 현재 시점 조회나 연구 후보 가격은 반환하지 않는다. 목록·참조 자료는 시작 시 해시와 스키마를 검사한다. [지원 날짜·오류·응답 규칙](../docs/API_SPEC.md)

@@ -1,0 +1,23 @@
+{
+  "checked_on": "2026-11-04",
+  "real_http_server_checked": true,
+  "synthetic_requests_against_real_api": true,
+  "catalog_ids_checked": 189,
+  "selected_review_requests": 189,
+  "input_checks_passed": 0,
+  "unknown_history_count": 189,
+  "blocking_reason_counts": {"reference_months_missing": 189, "known_identity_source_conflict": 1},
+  "binding": {
+    "binding_id": "selected-input-review-20261104-v1",
+    "dataset_id": "c4c07c53ae5f427e97e6d8d9a7b4fe22",
+    "selection_as_of_date": "2026-11-04",
+    "available_from_date": "2026-11-04",
+    "source_start_month": "202401",
+    "source_end_month": "202609",
+    "source_month_count": 33
+  },
+  "existing_predict_succeeded": true,
+  "invalid_predict_returned_422": true,
+  "candidate_price_available": false,
+  "new_accuracy_metrics_computed": false
+}

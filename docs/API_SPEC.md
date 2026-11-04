@@ -1,5 +1,33 @@
 # 아파트 가격 예측 API 명세
 
+**프론트 리디자인은 별도 담당자가 진행한다.** 2026-11-04 변경은 백엔드의 실제 선택 자료 연결과 상태 API 추가다. 기존 가격·검색·이력·입력 검토 응답 형식은 유지했다. 리디자인 시 아래 계약을 사용하며 검토 자료 로딩과 가격 제공 가능 여부를 구분한다.
+
+## GET /model-inputs/status
+
+선택 자료 검토가 로딩됐으면 200, 로컬 자료 누락·binding/해시/선택 영수증 불일치로 로딩하지 못하면 503이다. `/health`는 기존 가격 모델 상태이고 이 엔드포인트는 새 자료의 비가격 검토 상태다.
+
+```json
+{
+  "review_available": true,
+  "binding": {
+    "binding_id": "selected-input-review-20261104-v1",
+    "dataset_id": "c4c07c53ae5f427e97e6d8d9a7b4fe22",
+    "selection_as_of_date": "2026-11-04",
+    "available_from_date": "2026-11-04",
+    "source_start_month": "202401",
+    "source_end_month": "202609",
+    "source_month_count": 33
+  },
+  "input_checks_required": true,
+  "candidate_price_available": false,
+  "serving_approved": false
+}
+```
+
+503에서는 `review_available=false`, `binding=null`이고 나머지 불리언 세 개는 위와 같다. 경로·해시·원본 행은 반환하지 않는다. `review_available=true`는 선택 자료 검토가 로딩됐다는 뜻이다. 요청별 실제 이용 조건은 `/model-inputs/check`로 확인하며 `input_checks_passed=false`와 차단 사유를 그대로 표시해야 한다. `own_trade_rows=null`을 0으로 표시하지 않는다. 새 모델 가격은 아직 비활성이다.
+
+11월4일 선택본은 9월까지의 자료다. 당일 선택 조건은 충족했지만 필요한 10월 참조 월이 없어 실제 가격 입력 조건은 통과하지 못한다. 조회일이 선택일과 다르면 `selection_date_mismatch`가 추가될 수 있다. 상태 API가 200이라는 이유로 가격 버튼을 활성화하지 않는다. [실제 연결·검증 범위](../reports/selected_input_api_20261104/README.md)
+
 대상은 청주시 흥덕구 아파트 매매다. 기존 기준 모델을 그대로 사용하며, 이 단계에는 단지·좌표·금리·시장 변수를 추가하지 않는다. 입력 세 개로 개별 단지의 실제 소재지를 확인하는 기능도 없다.
 
 단지 목록과 과거 이력 수 조회는 아래 읽기 전용 API로 추가했다. 연구 후보의 단지별 가격 예측은 [별도 설계 문서](HISTORY_MODEL_API_PLAN.md)의 후속 작업이며, 현재 `/predict`에 연결하지 않았다.

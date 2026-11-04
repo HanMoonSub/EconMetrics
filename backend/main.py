@@ -20,7 +20,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sklearn.ensemble import RandomForestRegressor
 
 from backend.apartment_catalog import ApartmentCatalog, CATALOG_FILE, MANIFEST_FILE, TRADES_FILE
-from backend.model_input_contract import PreparedInputReview, DEFAULT_REVIEW_DIR, today_seoul
+from backend.model_input_contract import PreparedInputReview, today_seoul
+from backend.input_review_binding import DEFAULT_BINDING, load_selected_review
 
 DIRECTORY = Path(__file__).resolve().parent
 FEATURES = ['area', 'floor', 'built_year']
@@ -120,7 +121,7 @@ def unavailable():
 
 def create_app(model_path=None, metadata_path=None, allowed_origins=None,
                catalog_path=None, catalog_manifest_path=None, catalog_trades_path=None,
-               input_review_dir=None):
+               input_review_dir=None, input_review_binding_path=None):
     # Factory arguments are developer/test configuration, never HTTP parameters.
     model_path = Path(model_path) if model_path is not None else DIRECTORY / 'model.pkl'
     metadata_path = Path(metadata_path) if metadata_path is not None else DIRECTORY / 'metadata.json'
@@ -130,6 +131,7 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
         application.state.predictor = None
         application.state.apartment_catalog = None
         application.state.input_review = None
+        application.state.input_review_binding = None
         try:
             application.state.predictor = Predictor(model_path, metadata_path)
         except Exception as error:
@@ -143,19 +145,28 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
         except Exception as error:
             LOGGER.error('Apartment inventory initialization failed (%s)', type(error).__name__)
         try:
-            application.state.input_review = PreparedInputReview(
-                input_review_dir if input_review_dir is not None else DEFAULT_REVIEW_DIR)
+            if input_review_dir is not None:
+                if input_review_binding_path is not None:
+                    raise ValueError('Choose explicit review or pinned binding')
+                application.state.input_review = PreparedInputReview(input_review_dir)
+            else:
+                review, binding = load_selected_review(
+                    input_review_binding_path if input_review_binding_path is not None else DEFAULT_BINDING)
+                application.state.input_review = review
+                application.state.input_review_binding = binding
         except Exception as error:
             LOGGER.error('Prepared input review initialization failed (%s)', type(error).__name__)
         yield
         application.state.predictor = None
         application.state.apartment_catalog = None
         application.state.input_review = None
+        application.state.input_review_binding = None
 
     application = FastAPI(title='EconMetrics prediction API', version='1.0.0', lifespan=lifespan)
     application.state.predictor = None
     application.state.apartment_catalog = None
     application.state.input_review = None
+    application.state.input_review_binding = None
     application.add_middleware(CORSMiddleware, allow_origins=cors_origins(allowed_origins),
                                allow_credentials=False, allow_methods=['GET', 'POST'],
                                allow_headers=['Content-Type'])
@@ -201,6 +212,15 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
         except (ValueError, TypeError, ArithmeticError):
             raise HTTPException(status_code=422, detail={
                 'code': 'invalid_input_review', 'message': '단지·조회일·입력 조건을 확인해주세요.'}) from None
+
+    @application.get('/model-inputs/status')
+    def model_input_status():
+        available = application.state.input_review is not None
+        binding = application.state.input_review_binding
+        return JSONResponse(status_code=200 if available else 503, content={
+            'review_available': available, 'binding': binding,
+            'input_checks_required': True, 'candidate_price_available': False,
+            'serving_approved': False})
 
     def inventory():
         result = application.state.apartment_catalog
