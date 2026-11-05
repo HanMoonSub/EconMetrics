@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
+import AreaSelector from './components/AreaSelector.jsx'
 import { PredictionError } from './api/predict.js'
 import { getTrialStatus, predictTrial, searchTrialApartments } from './api/trial.js'
 import { formatPriceManwon, validatePredictionInput } from './utils/prediction.js'
@@ -41,9 +42,15 @@ export default function App() {
 
   const selectApartment = useCallback((item) => {
     setSelectedApartment(item)
-    if (item) setForm((previous) => ({ ...previous, built_year: String(item.built_year) }))
+    setForm((previous) => ({ ...previous, area: '', built_year: item ? String(item.built_year) : '' }))
     setFieldErrors({})
   }, [])
+
+  const changeArea = useCallback((area) => {
+    clearPrediction()
+    setForm((previous) => ({ ...previous, area }))
+    setFieldErrors((previous) => ({ ...previous, area: '' }))
+  }, [clearPrediction])
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -105,7 +112,7 @@ export default function App() {
       <section className="card" aria-labelledby="prediction-title">
         <p className="eyebrow">청주시 흥덕구 · 아파트 매매</p>
         <h1 id="prediction-title">아파트 매매가격 예측</h1>
-        <p className="description">전용면적·층수·건축연도를 입력하세요.</p>
+        <p className="description">단지와 전용면적을 선택하고 층수를 입력하세요.</p>
         {demoError && <div className="request-error" role="alert"><p>{demoError}</p>
           <button type="button" className="secondary-button" onClick={() => setConnectionAttempt((n) => n + 1)}>다시 연결</button>
         </div>}
@@ -116,12 +123,8 @@ export default function App() {
         <p className="field-help">선택한 단지와 입력 조건으로 계산합니다.</p>
 
         <form className="area-form" onSubmit={handleSubmit} noValidate aria-busy={isLoading}>
-          <label htmlFor="area">전용면적 (㎡)</label>
-          <input id="area" name="area" type="number" inputMode="decimal" min={demo?.feature_bounds.area.min ?? 0} max={demo?.feature_bounds.area.max ?? 1000}
-            step="any" placeholder="예: 84.5" value={form.area} onChange={handleChange} required
-            aria-invalid={Boolean(fieldErrors.area)} aria-describedby="area-help area-error" />
-          <p className="field-help" id="area-help">{demo ? `${demo.feature_bounds.area.min}~${demo.feature_bounds.area.max}㎡` : '전용면적을 입력하세요.'}</p>
-          <p className="field-error" id="area-error">{fieldErrors.area}</p>
+          <AreaSelector key={selectedApartment?.apartment_id || 'none'} apartmentId={selectedApartment?.apartment_id}
+            value={form.area} onChange={changeArea} error={fieldErrors.area} bounds={demo?.feature_bounds.area} />
 
           <div className="field-grid">
             <div>
@@ -142,8 +145,9 @@ export default function App() {
               <p className="field-error" id="year-error">{fieldErrors.built_year}</p>
             </div>
           </div>
-          <button type="submit" disabled={isLoading || !demo || !selectedApartment}>
-            {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !selectedApartment ? '단지를 선택하세요' : '예상 가격 확인'}
+          <button type="submit" disabled={isLoading || !demo || !selectedApartment || !form.area}>
+            {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !selectedApartment
+              ? '단지를 선택하세요' : !form.area ? '전용면적을 선택하세요' : '예상 가격 확인'}
           </button>
           <button type="button" className="secondary-button" onClick={() => {
             clearPrediction(); setForm({ area: '', floor: '', built_year: '' }); setFieldErrors({});

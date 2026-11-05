@@ -40,6 +40,7 @@ async function request(path, body, { signal, timeoutMs = 15000 } = {}) {
         reported_year_mismatch: '건축연도를 선택한 단지의 연도와 맞춰주세요.',
         outside_supported_range: '입력값이 지원 범위를 벗어났습니다.',
         identity_review_required: '단지 정보를 확인할 수 없습니다. 다른 단지를 선택하세요.',
+        apartment_not_found: '등록된 단지를 찾을 수 없습니다. 다시 선택해주세요.',
         date_changed: '조회일이 변경됐습니다. 다시 조회해주세요.',
         data_not_available: '현재 날짜에 사용할 수 있는 예측 자료가 없습니다.',
       }
@@ -94,5 +95,17 @@ export async function searchTrialApartments(query = '', { offset = 0, ...options
         || !['not_individually_reviewed', 'selection_group_reviewed', 'selection_group_reviewed_year_unavailable'].includes(item.identity_review_status)) throw invalid()
     ids.add(item.apartment_id)
   }
+  return data
+}
+
+export async function getApartmentAreas(apartmentId, options = {}) {
+  if (typeof apartmentId !== 'string' || !/^43113-\d+$/.test(apartmentId) || apartmentId.length > 40)
+    throw new PredictionError('단지를 먼저 선택해주세요.', 'invalid_input')
+  const data = await request(`/api/v1/apartments/${encodeURIComponent(apartmentId)}/areas`, null, options)
+  if (data?.apartment_id !== apartmentId || data.region_code !== '43113'
+      || data.source !== 'reviewed_trade_observations' || data.complete_type_inventory !== false
+      || data.source_start_inclusive !== '2024-01-01' || data.source_end_exclusive !== '2026-10-01'
+      || !Array.isArray(data.areas) || data.areas.some((v, i) => typeof v !== 'number'
+        || !Number.isFinite(v) || v < 14.98 || v > 239.3692 || i > 0 && v <= data.areas[i - 1])) throw invalid()
   return data
 }

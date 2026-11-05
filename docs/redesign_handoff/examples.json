@@ -75,5 +75,17 @@
     "total": 1,
     "limit": 20,
     "offset": 0
+  },
+  "area_options": {
+    "apartment_id": "43113-540",
+    "region_code": "43113",
+    "areas": [
+      75.7676,
+      84.839
+    ],
+    "source": "reviewed_trade_observations",
+    "source_start_inclusive": "2024-01-01",
+    "source_end_exclusive": "2026-10-01",
+    "complete_type_inventory": false
   }
 }

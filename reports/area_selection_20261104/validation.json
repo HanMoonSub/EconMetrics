@@ -1,0 +1,24 @@
+{
+  "HTTP_area_inventories_matched_reviewed_rows": 188,
+  "observed_reference_rows": 11578,
+  "source_end_exclusive": "2026-10-01",
+  "complete_type_inventory": false,
+  "frontend_tests_passed": 46,
+  "backend_tests_passed": 64,
+  "example_areas": [
+    75.7676,
+    84.839
+  ],
+  "example_predictions": [
+    {
+      "area": 75.7676,
+      "predicted_price_manwon": 59951.98216119243
+    },
+    {
+      "area": 84.839,
+      "predicted_price_manwon": 66901.18962597007
+    }
+  ],
+  "manual_browser_interaction_completed": false,
+  "new_weights_or_future_targets": false
+}

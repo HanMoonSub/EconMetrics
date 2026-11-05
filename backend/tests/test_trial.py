@@ -79,6 +79,30 @@ class TrialTests(unittest.TestCase):
             service.predict(TrialInput(**self.input))
         self.assertEqual(error.exception.code, 'date_changed')
 
+    def test_areas_are_exact_sorted_unique_and_specific_to_selected_id(self):
+        older = self.reference.iloc[:1].copy()
+        older['contract_date'] = pd.Timestamp('2024-01-01')
+        older['area'] = 79.995
+        near = older.copy(); near['area'] = 80.001
+        other = older.copy(); other['aptSeq'] = '43113-2'; other['area'] = 120.
+        inventory = pd.concat([self.reference, older, near, other], ignore_index=True)
+        service = TrialEstimator(self.candidate, self.reference, self.policy, area_reference=inventory)
+        result = service.areas('43113-1')
+        self.assertEqual(result['areas'], [79.995, 80., 80.001])
+        self.assertFalse(result['complete_type_inventory'])
+        self.assertEqual(result['source'], 'reviewed_trade_observations')
+        self.assertEqual(len(service.reference), len(self.reference))
+
+    def test_area_inventory_rejects_future_rows_without_model_calls(self):
+        invalid = self.reference.copy(); invalid.loc[0, 'contract_date'] = pd.Timestamp('2026-10-01')
+        with patch('backend.trial.predict_prepared') as predict, self.assertRaises(ValueError):
+            TrialEstimator(self.candidate, self.reference, self.policy, area_reference=invalid)
+        predict.assert_not_called()
+
+    def test_no_observed_area_is_an_empty_inventory_not_a_fabricated_type(self):
+        self.candidate.data.review.items['43113-2'] = dict(self.candidate.data.review.items['43113-1'])
+        self.assertEqual(self.estimator().areas('43113-2')['areas'], [])
+
     def test_v1_http_catalog_schema_and_sanitized_error_contract(self):
         app = create_app(); register_trial(app, loader=self.estimator)
         with TestClient(app) as client, patch('backend.trial.predict_prepared', return_value=np.array([12345.])):
@@ -90,6 +114,9 @@ class TrialTests(unittest.TestCase):
             self.assertEqual(page['total'], 1)
             self.assertEqual(page['items'][0]['apartment_id'], '43113-540')
             self.assertNotIn('experimental_price_available', page)
+            self.assertEqual(client.get('/api/v1/apartments/43113-1/areas').json()['areas'], [80.])
+            self.assertEqual(client.get('/api/v1/apartments/43113-999999/areas').status_code, 404)
+            self.assertEqual(client.get('/api/v1/model').status_code, 200)
             for extra in [{'as_of_date': '1900-01-01'}, {'actual_price': 'private-marker'}, {'model_path': 'private-marker'}]:
                 bad = client.post('/api/v1/predictions', json={**self.input, **extra})
                 self.assertEqual(bad.status_code, 422); self.assertNotIn('private-marker', bad.text)
@@ -107,6 +134,7 @@ class TrialTests(unittest.TestCase):
             result = client.post('/api/v1/predictions', json=self.input)
             self.assertEqual(result.status_code, 503); self.assertNotIn('private-marker', result.text)
             self.assertNotIn('predicted_price', result.json())
+            self.assertEqual(client.get('/api/v1/apartments/43113-1/areas').status_code, 503)
             self.assertEqual(client.get('/health').status_code, 200)
 
 
