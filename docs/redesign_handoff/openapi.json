@@ -3,7 +3,7 @@
   "info": {
     "title": "EconMetrics frontend integration API",
     "version": "trial-web-20261104-v1",
-    "description": "Primary frontend contract including observed apartment areas."
+    "description": "Primary frontend contract. Model evaluation status remains API metadata, outside basic screen copy."
   },
   "paths": {
     "/api/v1/model": {
@@ -61,6 +61,70 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/TrialPrediction"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "단지·신고 연도·지원 범위·과거 이력 조건 미충족",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "잘못된 JSON·형식·추가 필드",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "모델·자료 로딩 실패 또는 날짜 가용 조건 미충족",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apartments/{apartment_id}/configurations": {
+      "get": {
+        "tags": [
+          "시험 서비스"
+        ],
+        "summary": "Trial Configurations",
+        "operationId": "trial_configurations_api_v1_apartments__apartment_id__configurations_get",
+        "parameters": [
+          {
+            "name": "apartment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 40,
+              "pattern": "^43113-\\d+$",
+              "title": "Apartment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApartmentConfigurations"
                 }
               }
             }
@@ -302,6 +366,72 @@
         ],
         "title": "ApartmentAreas"
       },
+      "ApartmentConfigurations": {
+        "properties": {
+          "configuration_version": {
+            "type": "string",
+            "const": "observed-configurations-v1",
+            "title": "Configuration Version",
+            "default": "observed-configurations-v1"
+          },
+          "region_code": {
+            "type": "string",
+            "const": "43113",
+            "title": "Region Code",
+            "default": "43113"
+          },
+          "apartment_id": {
+            "type": "string",
+            "title": "Apartment Id"
+          },
+          "built_year": {
+            "type": "integer",
+            "title": "Built Year"
+          },
+          "as_of_date": {
+            "type": "string",
+            "title": "As Of Date"
+          },
+          "source": {
+            "type": "string",
+            "const": "selected_reference_trades",
+            "title": "Source",
+            "default": "selected_reference_trades"
+          },
+          "complete_inventory": {
+            "type": "boolean",
+            "const": false,
+            "title": "Complete Inventory",
+            "default": false
+          },
+          "reference_start_inclusive": {
+            "type": "string",
+            "title": "Reference Start Inclusive"
+          },
+          "reference_end_exclusive": {
+            "type": "string",
+            "const": "2026-10-01",
+            "title": "Reference End Exclusive",
+            "default": "2026-10-01"
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/AreaConfiguration"
+            },
+            "type": "array",
+            "title": "Areas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "apartment_id",
+          "built_year",
+          "as_of_date",
+          "reference_start_inclusive",
+          "areas"
+        ],
+        "title": "ApartmentConfigurations"
+      },
       "ApartmentItem": {
         "properties": {
           "apartment_id": {
@@ -383,6 +513,30 @@
         ],
         "title": "ApartmentPage"
       },
+      "AreaConfiguration": {
+        "properties": {
+          "area": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Area",
+            "description": "반올림하지 않은 거래 신고 전용면적(㎡)"
+          },
+          "floors": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Floors",
+            "description": "이 면적과 함께 관측된 지상 층수만 오름차순으로 표시"
+          }
+        },
+        "type": "object",
+        "required": [
+          "area",
+          "floors"
+        ],
+        "title": "AreaConfiguration"
+      },
       "Bound": {
         "properties": {
           "min": {
@@ -420,51 +574,6 @@
           "built_year"
         ],
         "title": "Bounds"
-      },
-      "DemoInput": {
-        "properties": {
-          "area": {
-            "type": "number",
-            "maximum": 1000.0,
-            "exclusiveMinimum": 0.0,
-            "title": "Area",
-            "description": "전용면적(㎡)"
-          },
-          "floor": {
-            "type": "integer",
-            "maximum": 100.0,
-            "minimum": 1.0,
-            "title": "Floor",
-            "description": "지상 층수"
-          },
-          "built_year": {
-            "type": "integer",
-            "minimum": 1900.0,
-            "title": "Built Year",
-            "description": "건축년도"
-          },
-          "region_code": {
-            "type": "string",
-            "pattern": "^43113$",
-            "title": "Region Code"
-          },
-          "apartment_id": {
-            "type": "string",
-            "maxLength": 40,
-            "pattern": "^43113-\\d+$",
-            "title": "Apartment Id"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "area",
-          "floor",
-          "built_year",
-          "region_code",
-          "apartment_id"
-        ],
-        "title": "DemoInput"
       },
       "ErrorDetail": {
         "properties": {
@@ -510,70 +619,6 @@
         ],
         "title": "ErrorEnvelope"
       },
-      "HTTPValidationError": {
-        "properties": {
-          "detail": {
-            "items": {
-              "$ref": "#/components/schemas/ValidationError"
-            },
-            "type": "array",
-            "title": "Detail"
-          }
-        },
-        "type": "object",
-        "title": "HTTPValidationError"
-      },
-      "ModelInputCheck": {
-        "properties": {
-          "area": {
-            "type": "number",
-            "maximum": 1000.0,
-            "exclusiveMinimum": 0.0,
-            "title": "Area",
-            "description": "전용면적(㎡)"
-          },
-          "floor": {
-            "type": "integer",
-            "maximum": 100.0,
-            "minimum": 1.0,
-            "title": "Floor",
-            "description": "지상 층수"
-          },
-          "built_year": {
-            "type": "integer",
-            "minimum": 1900.0,
-            "title": "Built Year",
-            "description": "건축년도"
-          },
-          "region_code": {
-            "type": "string",
-            "pattern": "^\\d{5}$",
-            "title": "Region Code"
-          },
-          "apartment_id": {
-            "type": "string",
-            "maxLength": 40,
-            "pattern": "^43113-\\d+$",
-            "title": "Apartment Id"
-          },
-          "as_of_date": {
-            "type": "string",
-            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-            "title": "As Of Date"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "area",
-          "floor",
-          "built_year",
-          "region_code",
-          "apartment_id",
-          "as_of_date"
-        ],
-        "title": "ModelInputCheck"
-      },
       "PredictionInput": {
         "properties": {
           "area": {
@@ -605,21 +650,6 @@
           "built_year"
         ],
         "title": "PredictionInput"
-      },
-      "PredictionOutput": {
-        "properties": {
-          "predicted_price": {
-            "type": "number",
-            "exclusiveMinimum": 0.0,
-            "title": "Predicted Price",
-            "description": "예상 매매금액(만원)"
-          }
-        },
-        "type": "object",
-        "required": [
-          "predicted_price"
-        ],
-        "title": "PredictionOutput"
       },
       "TrialInput": {
         "properties": {
@@ -868,57 +898,7 @@
           "feature_bounds"
         ],
         "title": "TrialStatus"
-      },
-      "ValidationError": {
-        "properties": {
-          "loc": {
-            "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "integer"
-                }
-              ]
-            },
-            "type": "array",
-            "title": "Location"
-          },
-          "msg": {
-            "type": "string",
-            "title": "Message"
-          },
-          "type": {
-            "type": "string",
-            "title": "Error Type"
-          },
-          "input": {
-            "title": "Input"
-          },
-          "ctx": {
-            "type": "object",
-            "title": "Context"
-          }
-        },
-        "type": "object",
-        "required": [
-          "loc",
-          "msg",
-          "type"
-        ],
-        "title": "ValidationError"
       }
     }
-  },
-  "servers": [
-    {
-      "url": "http://127.0.0.1:8012",
-      "description": "Local web/API"
-    },
-    {
-      "url": "/",
-      "description": "Same-origin deployment"
-    }
-  ]
+  }
 }

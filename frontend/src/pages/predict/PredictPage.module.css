@@ -1,7 +1,6 @@
 /* 기존 입력 카드의 색상과 구성을 유지합니다. */
 .app {
-  min-height: 100vh;
-  min-height: 100dvh;
+  flex: 1;
   display: grid;
   place-items: center;
   padding: 32px 24px;
@@ -100,3 +99,5 @@
   .input-review .search-row input { flex-basis: 100%; }
   .input-review .search-row button { width: 100%; min-height: 44px; }
 }
+
+.area-form select:disabled, .area-form input[readonly] { background: #f3f6f4; color: #52635b; }

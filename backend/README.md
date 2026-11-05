@@ -4,6 +4,10 @@
 
 `./scripts/run_demo.sh`의 기본 웹은 새 `/api/v1/*`를 사용한다. [리디자인 API 인계](../docs/redesign_handoff/README.md)를 우선 읽는다. 9월 재현 `/demo/*`와 기존 세 입력 `/predict`는 호환용으로 보존한다. 모델·자료가 없으면 503이며 이전 모델로 대체하지 않는다.
 
+## 단지별 면적·층수 선택
+
+`GET /api/v1/apartments/{apartment_id}/configurations`는 검토된 예측 참조 자료의 실제 관측 조합을 전용면적별 층 목록으로 반환합니다. 조회일 이전 365일·2026-10-01 미만의 기존 참조 범위와 신고 건축연도를 적용합니다. `complete_inventory=false`이며 전체 세대·동호 대장을 뜻하지 않습니다. 소수 면적을 반올림하거나 1~최고층 사이를 보간하지 않습니다. `POST /api/v1/predictions`도 목록에 없는 조합은 모델 호출 전에 `409 unobserved_configuration`으로 거절합니다. 상세 스키마와 고정 예제 API도 [리디자인 인계](../docs/redesign_handoff/README.md)에 반영했습니다.
+
 ## 9월 기준 새 모델 웹 시연
 
 사용자 선택에 따라 2026년9월30일로 고정한 오프라인 시연을 추가했습니다. 저장된 reviewed 후보의 해시·입력 버전을 확인하고, 선택 단지와 물리 입력으로 계산합니다. 현재 시세 API의 가용일 검사를 변경하거나 최종 평가를 완료한 것으로 표시하지 않습니다.

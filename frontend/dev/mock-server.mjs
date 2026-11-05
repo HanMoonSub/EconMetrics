@@ -13,12 +13,6 @@ const error = (res, status, code, message) => send(res, status, { detail: { code
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1:8000')
   if (req.method === 'GET' && url.pathname === '/api/v1/model') return send(res, 200, fixtures.model)
-  const areaMatch = url.pathname.match(/^\/api\/v1\/apartments\/(43113-\d+)\/areas$/)
-  if (req.method === 'GET' && areaMatch) {
-    if (areaMatch[1] !== fixtures.request.apartment_id)
-      return error(res, 404, 'apartment_not_found', '예제에 포함된 단지를 선택하세요.')
-    return send(res, 200, fixtures.area_options)
-  }
   if (req.method === 'GET' && url.pathname === '/api/v1/apartments') {
     const q = (url.searchParams.get('q') || '').trim()
     const limit = Number(url.searchParams.get('limit') || 20), offset = Number(url.searchParams.get('offset') || 0)
@@ -26,6 +20,18 @@ const server = createServer(async (req, res) => {
       return error(res, 422, 'invalid_input', '검색 조건을 확인해주세요.')
     const items = fixtures.apartments.items.filter((v) => `${v.name} ${v.display_name} ${v.dong_name}`.includes(q))
     return send(res, 200, { ...fixtures.apartments, items: items.slice(offset, offset + limit), total: items.length, limit, offset })
+  }
+  const areaPath = url.pathname.match(/^\/api\/v1\/apartments\/(43113-\d+)\/areas$/)
+  if (req.method === 'GET' && areaPath) {
+    if (areaPath[1] !== fixtures.area_options.apartment_id)
+      return error(res, 404, 'apartment_not_found', '등록된 단지를 찾을 수 없습니다.')
+    return send(res, 200, fixtures.area_options)
+  }
+  const configurationPath = url.pathname.match(/^\/api\/v1\/apartments\/(43113-\d+)\/configurations$/)
+  if (req.method === 'GET' && configurationPath) {
+    if (configurationPath[1] !== fixtures.configurations.apartment_id)
+      return error(res, 409, 'identity_review_required', '예제에 포함된 단지를 선택하세요.')
+    return send(res, 200, fixtures.configurations)
   }
   if (req.method === 'POST' && url.pathname === '/api/v1/predictions') {
     let raw = ''
@@ -45,6 +51,8 @@ const server = createServer(async (req, res) => {
       return error(res, 409, 'reported_year_mismatch', '건축연도를 확인해주세요.')
     if (['area', 'floor', 'built_year'].some((k) => body[k] < fixtures.model.feature_bounds[k].min || body[k] > fixtures.model.feature_bounds[k].max))
       return error(res, 409, 'outside_supported_range', '입력 범위를 확인해주세요.')
+    if (!fixtures.configurations.areas.some((item) => item.area === body.area && item.floors.includes(body.floor)))
+      return error(res, 409, 'unobserved_configuration', '확인된 전용면적과 층수를 선택하세요.')
     // Fixed response for layout work. This is NOT a locally loaded model.
     return send(res, 200, { ...fixtures.response, inputs: { area: body.area, floor: body.floor, built_year: body.built_year } })
   }

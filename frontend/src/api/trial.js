@@ -40,9 +40,10 @@ async function request(path, body, { signal, timeoutMs = 15000 } = {}) {
         reported_year_mismatch: '건축연도를 선택한 단지의 연도와 맞춰주세요.',
         outside_supported_range: '입력값이 지원 범위를 벗어났습니다.',
         identity_review_required: '단지 정보를 확인할 수 없습니다. 다른 단지를 선택하세요.',
-        apartment_not_found: '등록된 단지를 찾을 수 없습니다. 다시 선택해주세요.',
         date_changed: '조회일이 변경됐습니다. 다시 조회해주세요.',
         data_not_available: '현재 날짜에 사용할 수 있는 예측 자료가 없습니다.',
+        apartment_not_found: '등록된 단지를 찾을 수 없습니다. 다시 선택해주세요.',
+        unobserved_configuration: '거래 자료에서 확인된 전용면적과 층수를 다시 선택해주세요.',
       }
       throw new PredictionError(messages[code] || (response.status === 422 ? '입력값과 허용 범위를 확인해주세요.'
         : '서버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.'),
@@ -94,6 +95,34 @@ export async function searchTrialApartments(query = '', { offset = 0, ...options
         || !Number.isInteger(item.built_year) || item.built_year < 1900 || item.built_year > 2026
         || !['not_individually_reviewed', 'selection_group_reviewed', 'selection_group_reviewed_year_unavailable'].includes(item.identity_review_status)) throw invalid()
     ids.add(item.apartment_id)
+  }
+  return data
+}
+
+export async function getTrialConfigurations(apartment, { context, ...options } = {}) {
+  if (!/^43113-\d+$/.test(apartment?.apartment_id) || !Number.isInteger(apartment.built_year)) throw invalid()
+  const data = await request(`/api/v1/apartments/${encodeURIComponent(apartment.apartment_id)}/configurations`, null, options)
+  if (data?.configuration_version !== 'observed-configurations-v1' || data.region_code !== '43113'
+      || data.apartment_id !== apartment.apartment_id || data.built_year !== apartment.built_year
+      || data.source !== 'selected_reference_trades' || data.complete_inventory !== false
+      || !validDate(data.as_of_date) || data.reference_start_inclusive !== shift(data.as_of_date, -365)
+      || data.reference_end_exclusive !== '2026-10-01' || !Array.isArray(data.areas)) throw invalid()
+  if (context && (data.as_of_date !== context.as_of_date
+      || data.reference_start_inclusive !== context.reference_start_inclusive
+      || data.reference_end_exclusive !== context.reference_end_exclusive))
+    throw new PredictionError('조회일이 변경됐습니다. 다시 연결해주세요.', 'stale_context')
+  let previousArea = 0
+  for (const item of data.areas) {
+    if (!Number.isFinite(item?.area) || item.area <= previousArea || item.area > 1000
+        || !Array.isArray(item.floors) || item.floors.length === 0
+        || (context && (item.area < context.feature_bounds.area.min || item.area > context.feature_bounds.area.max))) throw invalid()
+    let previousFloor = 0
+    for (const floor of item.floors) {
+      if (!Number.isInteger(floor) || floor <= previousFloor || floor > 100
+          || (context && (floor < context.feature_bounds.floor.min || floor > context.feature_bounds.floor.max))) throw invalid()
+      previousFloor = floor
+    }
+    previousArea = item.area
   }
   return data
 }

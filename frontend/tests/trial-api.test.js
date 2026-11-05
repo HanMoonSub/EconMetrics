@@ -1,6 +1,6 @@
 import test, { afterEach, mock } from 'node:test'
 import assert from 'node:assert/strict'
-import { getTrialStatus, predictTrial, searchTrialApartments, getApartmentAreas } from '../src/api/trial.js'
+import { getApartmentAreas, getTrialConfigurations, getTrialStatus, predictTrial, searchTrialApartments } from '../src/api/trial.js'
 
 afterEach(() => mock.restoreAll())
 const input = { region_code: '43113', apartment_id: '43113-540', area: 84.5, floor: 10, built_year: 2020 }
@@ -57,6 +57,53 @@ test('pre-cancelled calls do not fetch stale data', async () => {
   assert.equal(fetch.mock.callCount(), 0)
 })
 
+const apartment = { apartment_id: '43113-540', built_year: 2020 }
+const selectionContext = { ...context, feature_bounds: { area: { min: 14.98, max: 239.3692 },
+  floor: { min: 1, max: 49 } } }
+const configurations = { configuration_version: 'observed-configurations-v1', region_code: '43113',
+  ...apartment, as_of_date: context.as_of_date, source: 'selected_reference_trades', complete_inventory: false,
+  reference_start_inclusive: context.reference_start_inclusive, reference_end_exclusive: context.reference_end_exclusive,
+  areas: [{ area: 75.7676, floors: [1, 5] }, { area: 84.839, floors: [2, 10] }] }
+
+test('configuration lookup preserves decimal areas and per-area floor gaps, including empty inventories', async () => {
+  mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, '/api/v1/apartments/43113-540/configurations')
+    assert.equal(options.body, undefined)
+    return Response.json(configurations)
+  })
+  assert.deepEqual((await getTrialConfigurations(apartment, { context: selectionContext })).areas, configurations.areas)
+  mock.restoreAll(); mock.method(globalThis, 'fetch', async () => Response.json({ ...configurations, areas: [] }))
+  assert.deepEqual((await getTrialConfigurations(apartment, { context: selectionContext })).areas, [])
+})
+
+test('wrong apartment, year, provenance, dates, malformed or duplicated options cannot be selected', async () => {
+  for (const changes of [{ apartment_id: '43113-1' }, { built_year: 2019 }, { complete_inventory: true },
+    { source: 'invented' }, { as_of_date: '2026-02-30' }, { areas: [{ area: 0, floors: [1] }] },
+    { areas: [{ area: 84.839, floors: [10, 10] }] }, { areas: [{ area: 84.839, floors: [10.5] }] },
+    { areas: [{ area: 84.839, floors: [] }] }, { areas: [{ area: 84.839, floors: [50] }] },
+    { areas: [{ area: 84.839, floors: [10] }, { area: 75.7676, floors: [5] }] }]) {
+    mock.restoreAll(); mock.method(globalThis, 'fetch', async () => Response.json({ ...configurations, ...changes }))
+    await assert.rejects(getTrialConfigurations(apartment, { context: selectionContext }), (error) => error.code === 'invalid_response')
+  }
+})
+
+test('changed configuration day requires refreshing model context; cancelled lookup never fetches', async () => {
+  mock.method(globalThis, 'fetch', async () => Response.json({ ...configurations,
+    as_of_date: '2026-11-05', reference_start_inclusive: '2025-11-05' }))
+  await assert.rejects(getTrialConfigurations(apartment, { context: selectionContext }), (error) => error.code === 'stale_context')
+  mock.restoreAll()
+  const controller = new AbortController(); controller.abort()
+  const fetch = mock.method(globalThis, 'fetch')
+  await assert.rejects(getTrialConfigurations(apartment, { signal: controller.signal }), (error) => error.name === 'AbortError')
+  assert.equal(fetch.mock.callCount(), 0)
+})
+
+test('unobserved configuration error asks for a new selection without reflecting server content', async () => {
+  mock.method(globalThis, 'fetch', async () => Response.json({ detail: {
+    code: 'unobserved_configuration', message: 'private-marker' } }, { status: 409 }))
+  await assert.rejects(predictTrial(input), (error) => error.message.includes('전용면적과 층수') && !error.message.includes('private-marker'))
+})
+
 const areaInventory = { apartment_id: '43113-540', region_code: '43113', areas: [75.7676, 84.839],
   source: 'reviewed_trade_observations', source_start_inclusive: '2024-01-01', source_end_exclusive: '2026-10-01',
   complete_type_inventory: false }
@@ -67,7 +114,7 @@ test('areas load only for the chosen apartment and preserve exact observed value
   })
   assert.deepEqual((await getApartmentAreas('43113-540')).areas, [75.7676, 84.839])
 })
-test('empty area inventories permit explicit manual input without invented types', async () => {
+test('empty legacy area inventories remain empty without invented types', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ ...areaInventory, areas: [] }))
   assert.deepEqual((await getApartmentAreas('43113-540')).areas, [])
 })

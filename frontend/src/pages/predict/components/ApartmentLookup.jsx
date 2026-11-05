@@ -1,5 +1,6 @@
+import styles from '../PredictPage.module.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ApartmentError, getHistorySupport, HISTORY_END, HISTORY_START, searchApartments } from '../api/apartments.js'
+import { ApartmentError, getHistorySupport, HISTORY_END, HISTORY_START, searchApartments } from '../../../api/apartments.js'
 
 const initialList = { status: 'idle', items: [], total: 0, offset: 0, query: '', error: '' }
 const initialSupport = { status: 'idle', data: null, error: '' }
@@ -78,12 +79,12 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
   }
 
   return (
-    <section className="catalog-section" aria-labelledby="catalog-title">
+    <section className={styles['catalog-section']} aria-labelledby="catalog-title">
       <h2 id="catalog-title">{predictionMode ? '단지 선택' : '단지 거래 이력'}</h2>
-      {!predictionMode && <p className="field-help">조회 기간: 2026.05.01~06.30</p>}
-      <form className="catalog-search" onSubmit={(event) => { event.preventDefault(); loadPage(query.trim(), 0) }}>
+      {!predictionMode && <p className={styles['field-help']}>조회 기간: 2026.05.01~06.30</p>}
+      <form onSubmit={(event) => { event.preventDefault(); loadPage(query.trim(), 0) }}>
         <label htmlFor="apartment-query">단지명 또는 법정동</label>
-        <div className="search-row">
+        <div className={styles['search-row']}>
           <input id="apartment-query" type="search" maxLength="80" value={query} placeholder="단지명이나 동 이름"
             onChange={(event) => {
               listRequest.current?.abort(); listRequest.current = null
@@ -92,13 +93,13 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
           <button type="submit" disabled={list.status === 'loading'}>검색</button>
         </div>
       </form>
-      {list.status === 'loading' && <p className="request-status" role="status">단지 목록을 불러오는 중입니다.</p>}
-      {list.status === 'error' && <div className="request-error" role="alert">
+      {list.status === 'loading' && <p className={styles['request-status']} role="status">단지 목록을 불러오는 중입니다.</p>}
+      {list.status === 'error' && <div className={styles['request-error']} role="alert">
         <p>{list.error}</p>
-        <button className="secondary-button" type="button" onClick={() => loadPage(list.query, list.offset)}>목록 다시 불러오기</button>
+        <button className={styles['secondary-button']} type="button" onClick={() => loadPage(list.query, list.offset)}>목록 다시 불러오기</button>
       </div>}
       {list.status === 'success' && (list.total === 0
-        ? <p className="request-status" role="status">조건에 맞는 단지가 없습니다. 다른 이름이나 동으로 검색해주세요.</p>
+        ? <p className={styles['request-status']} role="status">조건에 맞는 단지가 없습니다. 다른 이름이나 동으로 검색해주세요.</p>
         : <>
           <label htmlFor="apartment-choice">단지 선택</label>
           <select id="apartment-choice" value={selectedId} onChange={(event) => {
@@ -110,21 +111,21 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
               {item.dong_name} · {item.display_name} · {item.built_year}년
             </option>)}
           </select>
-          <div className="catalog-pagination">
+          <div className={styles['catalog-pagination']}>
             <span>{list.total}개 중 {list.offset + 1}~{Math.min(list.offset + list.items.length, list.total)}개</span>
             <div>
-              <button className="secondary-button" type="button" disabled={list.offset === 0}
+              <button className={styles['secondary-button']} type="button" disabled={list.offset === 0}
                 onClick={() => loadPage(list.query, Math.max(0, list.offset - 20))}>이전</button>
-              <button className="secondary-button" type="button" disabled={list.offset + list.items.length >= list.total}
+              <button className={styles['secondary-button']} type="button" disabled={list.offset + list.items.length >= list.total}
                 onClick={() => loadPage(list.query, list.offset + 20)}>다음</button>
             </div>
           </div>
         </>)}
       {selected?.identity_review_status === 'selection_group_reviewed_year_unavailable'
-        && <p className="field-help">건축연도는 신고된 값이며 추가 확인이 필요합니다.</p>}
-      {!predictionMode && <><form className="catalog-date-form" onSubmit={handleSupport}>
+        && <p className={styles['field-help']}>건축연도는 신고된 값이며 추가 확인이 필요합니다.</p>}
+      {!predictionMode && <><form onSubmit={handleSupport}>
         <label htmlFor="reference-date">과거 조회일</label>
-        <div className="search-row">
+        <div className={styles['search-row']}>
           <input id="reference-date" type="date" min={HISTORY_START} max={HISTORY_END} required value={day}
             onChange={(event) => { clearSupport(); setDay(event.target.value) }} />
           <button type="submit" disabled={!selected || support.status === 'loading'}>
@@ -132,11 +133,11 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
           </button>
         </div>
       </form>
-      {support.status === 'loading' && <p className="request-status" role="status">거래 이력을 조회 중입니다.</p>}
-      {support.status === 'error' && <div className="request-error" role="alert">{support.error}</div>}
-      {support.data && <section className="history-result" role="status" aria-label="단지 이력 조회 결과">
-        <p className="history-name">{selected?.dong_name} · {selected?.display_name}</p>
-        <p className="history-count">같은 단지 거래 기록 {support.data.own_trade_rows.toLocaleString('ko-KR')}개</p>
+      {support.status === 'loading' && <p className={styles['request-status']} role="status">거래 이력을 조회 중입니다.</p>}
+      {support.status === 'error' && <div className={styles['request-error']} role="alert">{support.error}</div>}
+      {support.data && <section className={styles['history-result']} role="status" aria-label="단지 이력 조회 결과">
+        <p className={styles['history-name']}>{selected?.dong_name} · {selected?.display_name}</p>
+        <p className={styles['history-count']}>같은 단지 거래 기록 {support.data.own_trade_rows.toLocaleString('ko-KR')}개</p>
         <p>{supportLabels[support.data.history_status]}</p>
         <details>
           <summary>자료 기준 보기</summary>
@@ -146,7 +147,7 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
           <p>2026.04.01 이전 거래를 집계했습니다. 이후 신고·정정 내역이 포함될 수 있습니다.</p>
         </details>
       </section>}
-      <p className="catalog-note">단지 선택은 거래 이력 조회용입니다. 위 선택은 기본 가격 계산에 반영되지 않습니다.</p></>}
+      <p className={styles['catalog-note']}>단지 선택은 거래 이력 조회용입니다. 위 선택은 기본 가격 계산에 반영되지 않습니다.</p></>}
     </section>
   )
 }

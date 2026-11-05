@@ -2,6 +2,8 @@
 
 이 폴더와 기존 `frontend/`를 기준으로 작업하면 됩니다. 기본 검색·선택·입력·결과·초기화·오류 처리는 구현돼 있습니다. 현재 저장 후보 모델을 웹에 연결했으며 디자인은 기존 카드 스타일을 유지합니다. 모델·Python·개별 거래 자료를 받지 않아도 아래 고정 예제 API로 화면 작업을 시작할 수 있습니다.
 
+홈·예측·랭킹은 페이지별 폴더로 분리했습니다. 홈과 랭킹은 제목·이동 버튼만 있는 작업 시작 틀이며, 기존 기능은 `/#/predict`에서 확인합니다. [페이지별 담당 범위](../../frontend/README.md#페이지별-공동-작업)를 먼저 확인하세요.
+
 ## 전달 파일
 
 | 파일 | 용도 |
@@ -9,11 +11,10 @@
 | [openapi.json](openapi.json) | 실제 FastAPI 코드에서 생성한 기본 API의 타입·필드·응답 상태 |
 | [examples.json](examples.json) | 실제 로컬 HTTP로 확인한 모델 상태·검색·요청·응답 예제 |
 | `frontend/src/api/trial.js` | 이미 검증한 실제 API 클라이언트·취소·시간 초과·응답 검사 |
-| `frontend/src/App.jsx` | 입력·결과·재연결·초기화 흐름 |
-| `frontend/src/components/ApartmentLookup.jsx` | 검색·목록·페이지·선택·변경 시 초기화 |
-| `frontend/src/components/AreaSelector.jsx` | 단지별 관측 전용면적 선택·직접 입력·재시도·단지 변경 시 요청 취소 |
+| `frontend/src/pages/predict/PredictPage.jsx` | 입력·결과·재연결·초기화 흐름 |
+| `frontend/src/pages/predict/components/ApartmentLookup.jsx` | 검색·목록·페이지·선택·변경 시 초기화 |
 | `frontend/src/utils/prediction.js` | 입력 검증과 만원→한국어 금액 표시 |
-| `frontend/src/App.css`, `frontend/src/index.css` | 현재 기본 디자인·작은 화면 스타일 |
+| `frontend/src/pages/predict/PredictPage.module.css`, `frontend/src/index.css` | 현재 기본 디자인·작은 화면 스타일 |
 
 ## 모델 없이 화면 개발
 
@@ -25,21 +26,22 @@ npm ci
 npm run mock:api
 ```
 
-다른 터미널에서 `cd frontend` 후 `npm run dev`를 실행하고 **http://127.0.0.1:5173/**를 엽니다. mock 서버는 8000, Vite는 5173입니다. 예제에는 가경자이 한 단지만 있으며 가격은 레이아웃 확인용 고정 응답입니다. 실제 계산·성능 검증·운영 배포에 사용하지 않습니다. `npm run mock:api`를 명시적으로 실행할 때만 켜지며 실제 웹 실행 스크립트는 사용하지 않습니다.
+다른 터미널에서 `cd frontend` 후 `ECONMETRICS_API_TARGET=http://127.0.0.1:8000 npm run dev`를 실행하고 **http://127.0.0.1:5173/**를 엽니다. mock 서버는 8000, Vite는 5173입니다. 예제에는 가경자이 한 단지만 있으며 가격은 레이아웃 확인용 고정 응답입니다. 실제 계산·성능 검증·운영 배포에 사용하지 않습니다. `npm run mock:api`를 명시적으로 실행할 때만 켜지며 실제 웹 실행 스크립트는 사용하지 않습니다.
 
 실제 모델로 확인할 때는 예제 API를 종료하고 저장소 루트에서 `./scripts/run_demo.sh`를 실행해 **http://127.0.0.1:8012/**로 접속합니다. 이 Mac의 로컬 가중치·입력이 필요하며 Git에는 포함하지 않습니다. 다른 PC에서 이 Mac의 `127.0.0.1`로 접속할 수는 없습니다. 공동 작업용 실제 API 주소는 서버 공개 배포 때 별도로 정합니다.
 
 ## 기본 API
 
-기본 주소는 프론트와 같은 출처입니다. 개발 모드에서는 `/api`가 8000으로 프록시됩니다. API 서버를 분리할 때만 `VITE_API_BASE_URL`과 백엔드 `CORS_ALLOWED_ORIGINS`를 맞춥니다. `VITE_` 변수에 인증키를 넣지 않습니다. 실거래 API 키는 프론트에서 사용하지 않습니다.
+기본 주소는 프론트와 같은 출처입니다. 개발 모드에서는 `/api`가 기본 8012의 실제 모델 서버로 프록시됩니다. 고정 예제 API를 사용할 때만 `ECONMETRICS_API_TARGET=http://127.0.0.1:8000`을 지정합니다. API 서버를 분리할 때만 `VITE_API_BASE_URL`과 백엔드 `CORS_ALLOWED_ORIGINS`를 맞춥니다. `VITE_` 변수에 인증키를 넣지 않습니다. 실거래 API 키는 프론트에서 사용하지 않습니다.
 
 1. **GET `/api/v1/model`** — 최초 로딩·재연결 때 호출. 실제 지원 범위와 조회일·모델 버전을 받습니다. `available=true`일 때 계산 버튼을 사용할 수 있습니다.
 2. **GET `/api/v1/apartments?q=가경자이&limit=20&offset=0`** — 검색·페이지. `apartment_id`를 값으로 사용하고 `dong_name`, `display_name`, `built_year`를 보여줍니다. `total=0`은 정상 검색 결과이며 서버 오류와 구분합니다.
-3. **GET `/api/v1/apartments/{apartment_id}/areas`** — 선택 단지의 검토된 2024년1월~2026년9월 거래에서 관측한 전용면적을 중복 없이 오름차순으로 받습니다. `areas`의 소수를 반올림하거나 비슷한 면적을 임의로 합치지 않습니다. `complete_type_inventory=false`이며 해당 단지의 모든 공식 면적 유형을 확인한 명부는 아닙니다. 빈 목록은 정상이며 직접 입력을 제공합니다. 실패는 재시도 안내로 구분합니다.
-4. **POST `/api/v1/predictions`** — 다음 다섯 필드만 JSON으로 보냅니다. 직접 입력도 같은 요청 형식을 사용하며 가격 API의 기존 지원 범위를 따릅니다.
+3. **GET `/api/v1/apartments/{apartment_id}/configurations`** — 단지 선택 후 전용면적별 층수 목록을 조회합니다. `areas: [{area, floors}]`의 관측된 조합만 선택합니다. 면적을 반올림하거나 층 사이 빈 구간을 채우지 않습니다. `source=selected_reference_trades`, `complete_inventory=false`이며 전체 단지 구성의 완전한 목록은 아닙니다. 조회일·단지 ID·건축연도·참조 기간을 현재 모델 상태와 대조하고, 단지·면적 변경 시 하위 선택과 결과를 지웁니다. 자료가 없으면 선택을 막고, 오류면 재시도합니다. 건축연도는 단지 값으로 고정합니다.
+4. **GET `/api/v1/apartments/{apartment_id}/areas`** — 기존 클라이언트용 면적 목록 API는 유지합니다. 2024년1월~2026년9월의 검토된 관측 면적이며 전체 구성 명부가 아닙니다. 현재 예측 페이지는 면적·층 조합을 함께 검증하는 `/configurations`를 사용합니다.
+5. **POST `/api/v1/predictions`** — 다음 다섯 필드만 JSON으로 보냅니다.
 
 ```json
-{"region_code":"43113","apartment_id":"43113-540","area":84.5,"floor":10,"built_year":2020}
+{"region_code":"43113","apartment_id":"43113-540","area":84.839,"floor":10,"built_year":2020}
 ```
 
 성공 응답의 `predicted_price`는 **만원 단위의 반올림 전 금액**입니다. 65,000은 6억5천만원입니다. 검증된 `formatPriceManwon()`을 재사용하세요. 응답의 단지·물리 입력·조회일·모델 버전을 현재 요청과 대조한 뒤 표시합니다. 추가 필드는 허용하지 않으며 조회일·정답 가격·모델 파일·도로 코드를 요청으로 보내지 않습니다. 기존 `/predict`는 예전 세 입력 모델이므로 새 화면에서 호출하지 않습니다.
@@ -50,11 +52,11 @@ npm run mock:api
 |---|---|
 | 최초 로딩 | 모델 상태와 단지 목록을 각각 로딩. 준비 전 계산 버튼 비활성화 |
 | 모델 연결 실패 | 재연결 버튼과 짧은 안내. 예전 모델/예제 가격으로 대체하지 않음 |
-| 단지 선택 | 신고 건축연도 자동 채움. 동일한 이름도 ID로 구분 |
-| 전용면적 선택 | 단지 선택 후 면적 목록 조회·드롭다운. 필요하면 ‘직접 입력’ 선택. 목록은 관측값이며 완전 명부로 표시하지 않음 |
+| 단지 선택 | 신고 건축연도 고정·면적/층 목록 새로 조회. 동일한 이름도 ID로 구분 |
+| 면적 선택 | 해당 면적에서 관측된 층만 표시·이전 층수/결과 초기화 |
 | 입력 오류 | 해당 항목 아래 안내·첫 오류 항목에 포커스 |
 | 계산 중 | 중복 제출 방지·진행 표시 |
-| 입력·단지·검색·페이지 변경 | 이전 요청 취소·결과와 오류 초기화. 단지 변경은 면적도 초기화. 이전 단지 면적 응답 무시 |
+| 입력·단지·검색·페이지 변경 | 이전 요청 취소·결과와 오류 초기화. 늦게 도착한 응답 무시 |
 | 계산 성공 | 단지·면적·층·연도·예상 금액과 정상 조회일 표시 |
 | 입력 초기화 | 단지·입력·결과·오류를 초기화 |
 | 작은 화면 | 가로 스크롤·잘림 없이 입력/결과 사용. 실제 기기 검증은 별도 수행 |
@@ -70,14 +72,15 @@ npm run mock:api
 | 409 | `insufficient_own_history` | 과거 이력 부족. 다른 단지 선택 |
 | 409 | `reported_year_mismatch` | 선택 단지의 신고 연도로 수정 |
 | 409 | `identity_review_required` | 단지 식별 확인 필요 |
+| 409 | `unobserved_configuration` | 관측되지 않은 면적·층 조합. 목록에서 다시 선택 |
 | 409 | `outside_supported_range` | 모델 상태의 지원 범위 확인 |
 | 409 | `date_changed` | 조회일이 바뀌었으므로 모델 상태 재조회 |
-| 404 | `apartment_not_found` | 존재하지 않는 단지. 검색부터 다시 선택 |
+| 404 | `apartment_not_found` | 기존 면적 API에서 존재하지 않는 단지. 검색부터 다시 선택 |
 | 422 | `invalid_input` | JSON 타입·추가 필드·정수 조건 확인 |
 | 503 | `trial_unavailable`, `catalog_unavailable` | 연결/자료 로딩 오류, 재시도 제공 |
 | 503 | `data_not_available` | 현재 날짜의 자료 가용 조건 확인 필요 |
 
-숫자는 JSON 숫자 타입으로 보냅니다. 면적 14.98~239.3692㎡, 층 1~49의 정수, 건축연도 1981~2025의 정수이며 선택 단지의 신고 연도와 일치해야 합니다. 검색 API는 `q` 최대 80자, `limit` 1~100, `offset` 0 이상의 정수입니다. 검색에 나오는 모든 단지가 가격 계산 조건을 충족하는 것은 아닙니다.
+숫자는 JSON 숫자 타입으로 보냅니다. 면적 14.98~239.3692㎡, 층 1~49의 정수, 건축연도 1981~2025의 정수이며 선택 단지의 신고 연도와 일치해야 합니다. 이 범위 안에서도 선택 목록에 있는 면적·층 조합만 허용합니다. 검색 API는 `q` 최대 80자, `limit` 1~100, `offset` 0 이상의 정수입니다. 검색에 나오는 모든 단지가 가격 계산 조건을 충족하는 것은 아닙니다.
 
 ## 담당자에게만 필요한 현재 모델 정보
 

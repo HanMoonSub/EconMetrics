@@ -3,11 +3,11 @@
     "service_version": "trial-web-20261104-v1",
     "model_version": "reviewed-split-residual-20261103-input-v1",
     "mode": "trial_estimate",
-    "as_of_date": "2026-11-04",
-    "forecast_start_inclusive": "2026-11-05",
-    "forecast_end_inclusive": "2026-12-04",
+    "as_of_date": "2026-11-06",
+    "forecast_start_inclusive": "2026-11-07",
+    "forecast_end_inclusive": "2026-12-06",
     "data_end_date": "2026-09-30",
-    "reference_start_inclusive": "2025-11-04",
+    "reference_start_inclusive": "2025-11-06",
     "reference_end_exclusive": "2026-10-01",
     "price_unit": "만원",
     "live_price": false,
@@ -33,7 +33,7 @@
   "request": {
     "region_code": "43113",
     "apartment_id": "43113-540",
-    "area": 84.5,
+    "area": 84.839,
     "floor": 10,
     "built_year": 2020
   },
@@ -41,22 +41,22 @@
     "service_version": "trial-web-20261104-v1",
     "model_version": "reviewed-split-residual-20261103-input-v1",
     "mode": "trial_estimate",
-    "as_of_date": "2026-11-04",
-    "forecast_start_inclusive": "2026-11-05",
-    "forecast_end_inclusive": "2026-12-04",
+    "as_of_date": "2026-11-06",
+    "forecast_start_inclusive": "2026-11-07",
+    "forecast_end_inclusive": "2026-12-06",
     "data_end_date": "2026-09-30",
-    "reference_start_inclusive": "2025-11-04",
+    "reference_start_inclusive": "2025-11-06",
     "reference_end_exclusive": "2026-10-01",
     "price_unit": "만원",
     "live_price": false,
     "final_evaluation_complete": false,
     "apartment_id": "43113-540",
     "inputs": {
-      "area": 84.5,
+      "area": 84.839,
       "floor": 10,
       "built_year": 2020
     },
-    "predicted_price": 66799.70282290937,
+    "predicted_price": 66871.0658455784,
     "reference_rows": 73
   },
   "apartments": {
@@ -75,6 +75,69 @@
     "total": 1,
     "limit": 20,
     "offset": 0
+  },
+  "configurations": {
+    "configuration_version": "observed-configurations-v1",
+    "region_code": "43113",
+    "apartment_id": "43113-540",
+    "built_year": 2020,
+    "as_of_date": "2026-11-06",
+    "source": "selected_reference_trades",
+    "complete_inventory": false,
+    "reference_start_inclusive": "2025-11-06",
+    "reference_end_exclusive": "2026-10-01",
+    "areas": [
+      {
+        "area": 75.7676,
+        "floors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12,
+          14,
+          15,
+          17,
+          18,
+          19,
+          20,
+          23,
+          25,
+          27,
+          28,
+          29
+        ]
+      },
+      {
+        "area": 84.839,
+        "floors": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          19,
+          20,
+          24,
+          25,
+          27,
+          28
+        ]
+      }
+    ]
   },
   "area_options": {
     "apartment_id": "43113-540",
