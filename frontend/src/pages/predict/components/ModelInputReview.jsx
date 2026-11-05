@@ -1,7 +1,8 @@
+import styles from '../PredictPage.module.css'
 import { useEffect, useRef, useState } from 'react'
-import { checkModelInputs, ModelInputError, todaySeoul, validDay } from '../api/modelInputs.js'
-import { validatePredictionInput } from '../utils/prediction.js'
-import { blockingLabel, warningLabel } from '../utils/modelInputLabels.js'
+import { checkModelInputs, ModelInputError, todaySeoul, validDay } from '../../../api/modelInputs.js'
+import { validatePredictionInput } from '../../../utils/prediction.js'
+import { blockingLabel, warningLabel } from '../../../utils/modelInputLabels.js'
 
 const initial = { status: 'idle', result: null, error: '', context: '' }
 
@@ -51,24 +52,24 @@ export default function ModelInputReview({ selected, form, contextVersion, onFie
   }
 
   const result = visible.result
-  return <details className="input-review">
+  return <details className={styles['input-review']}>
     <summary id="input-review-title">자료 상태</summary>
-    <p className="field-help">선택한 단지와 입력값의 자료 상태를 확인합니다.</p>
-    {selected ? <p className="review-selection">{selected.dong_name} · {selected.display_name} · 신고 건축연도 {selected.built_year}년</p>
-      : <p className="request-status">위 목록에서 단지를 먼저 선택해주세요.</p>}
+    <p className={styles['field-help']}>선택한 단지와 입력값의 자료 상태를 확인합니다.</p>
+    {selected ? <p className={styles['review-selection']}>{selected.dong_name} · {selected.display_name} · 신고 건축연도 {selected.built_year}년</p>
+      : <p className={styles['request-status']}>위 목록에서 단지를 먼저 선택해주세요.</p>}
     <label htmlFor="input-review-date">자료 조회일</label>
-    <div className="search-row">
+    <div className={styles['search-row']}>
       <input id="input-review-date" type="date" max={today} value={day}
         onChange={(event) => { setDay(event.target.value); onDateChange() }} aria-describedby="input-review-date-help" />
       <button type="button" onClick={check} disabled={!selected || visible.status === 'loading'}>
         {visible.status === 'loading' ? '확인 중…' : visible.status === 'error' ? '다시 확인' : '자료 확인'}
       </button>
     </div>
-    <p id="input-review-date-help" className="field-help">가격 조회와 별도로 자료 상태를 확인합니다.</p>
-    {visible.status === 'loading' && <p className="request-status" role="status">자료를 확인 중입니다.</p>}
-    {visible.error && <div className="request-error" role="alert">{visible.error}</div>}
-    {result && <section className="input-review-result" role="status" aria-label="입력 검토 결과">
-      <p className="review-title">{result.input_checks_passed ? '자료 조건 확인 완료' : '자료 확인 필요'}</p>
+    <p id="input-review-date-help" className={styles['field-help']}>가격 조회와 별도로 자료 상태를 확인합니다.</p>
+    {visible.status === 'loading' && <p className={styles['request-status']} role="status">자료를 확인 중입니다.</p>}
+    {visible.error && <div className={styles['request-error']} role="alert">{visible.error}</div>}
+    {result && <section className={styles['input-review-result']} role="status" aria-label="입력 검토 결과">
+      <p className={styles['review-title']}>{result.input_checks_passed ? '자료 조건 확인 완료' : '자료 확인 필요'}</p>
       {result.blocking_reasons.length > 0 && <ul>{result.blocking_reasons.map((code) => <li key={code}>{blockingLabel(code)}</li>)}</ul>}
       <p>{result.own_trade_rows === null ? '거래 기록 수를 확인할 수 없습니다.'
         : `참고할 거래 기록 ${result.own_trade_rows.toLocaleString('ko-KR')}개`}</p>

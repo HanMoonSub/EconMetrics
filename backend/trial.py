@@ -14,7 +14,7 @@ from threading import RLock
 from typing import Literal
 
 import pandas as pd
-from fastapi import HTTPException, Query
+from fastapi import HTTPException, Path as PathParameter, Query
 from pydantic import BaseModel, Field
 
 from backend.main import PredictionInput
@@ -108,6 +108,24 @@ class ApartmentAreas(BaseModel):
     complete_type_inventory: Literal[False] = False
 
 
+class AreaConfiguration(BaseModel):
+    area: float = Field(gt=0, allow_inf_nan=False, description='반올림하지 않은 거래 신고 전용면적(㎡)')
+    floors: list[int] = Field(description='이 면적과 함께 관측된 지상 층수만 오름차순으로 표시')
+
+
+class ApartmentConfigurations(BaseModel):
+    configuration_version: Literal['observed-configurations-v1'] = 'observed-configurations-v1'
+    region_code: Literal['43113'] = '43113'
+    apartment_id: str
+    built_year: int
+    as_of_date: str
+    source: Literal['selected_reference_trades'] = 'selected_reference_trades'
+    complete_inventory: Literal[False] = False
+    reference_start_inclusive: str
+    reference_end_exclusive: Literal['2026-10-01'] = '2026-10-01'
+    areas: list[AreaConfiguration]
+
+
 class ErrorDetail(BaseModel):
     code: str
     message: str
@@ -139,6 +157,7 @@ class TrialEstimator:
         self.own = PastTradeIndex(self.reference, config)
         self.peer = PeerTradeIndex(self.reference, config, candidate.plan['model']['peer_features'])
         self.lock = RLock()
+
         # Inventory can use older reviewed observations; pricing references keep
         # their existing one-year window. Never infer types from other IDs.
         observed = reference if area_reference is None else area_reference
@@ -172,19 +191,47 @@ class TrialEstimator:
     def status(self):
         return TrialStatus(**self.context(), feature_bounds=self.bounds).model_dump()
 
+    def selection(self, identifier):
+        scope = self.candidate.data.review.policy['scope']
+        item = self.candidate.data.review.items.get(identifier)
+        if (item is None or item['selection_status'] != 'selectable'
+                or identifier in scope['known_conflict_ids']):
+            raise DemoUnavailable('identity_review_required', '단지 정보를 확인할 수 없습니다. 다른 단지를 선택하세요.')
+        return item
+
+    def own_reference(self, identifier, context):
+        return self.reference.loc[self.reference.aptSeq.eq(identifier)
+            & self.reference.contract_date.ge(context['reference_start_inclusive'])
+            & self.reference.contract_date.lt(context['reference_end_exclusive'])]
+
+    def area_configurations(self, own, item):
+        # Observations prove only these public attribute combinations, not an
+        # exhaustive building/unit inventory. Never fill gaps or round areas.
+        rows = own.loc[own.built_year.eq(item['built_year'])
+            & own.area.between(self.bounds['area']['min'], self.bounds['area']['max'])
+            & own.floor.between(self.bounds['floor']['min'], self.bounds['floor']['max'])
+            & own.floor.mod(1).eq(0)]
+        return [AreaConfiguration(area=float(area), floors=sorted({int(v) for v in group.floor}))
+            for area, group in rows.groupby('area', sort=True)]
+
+    def configurations(self, identifier):
+        context = self.context()
+        item = self.selection(identifier)
+        return ApartmentConfigurations(apartment_id=identifier, built_year=item['built_year'],
+            as_of_date=context['as_of_date'], reference_start_inclusive=context['reference_start_inclusive'],
+            areas=self.area_configurations(self.own_reference(identifier, context), item)).model_dump()
+
     def predict(self, values):
         context = self.context()
-        scope = self.candidate.data.review.policy['scope']
-        item = self.candidate.data.review.items.get(values.apartment_id)
-        if (item is None or item['selection_status'] != 'selectable'
-                or values.apartment_id in scope['known_conflict_ids']):
-            raise DemoUnavailable('identity_review_required', '단지 정보를 확인할 수 없습니다. 다른 단지를 선택하세요.')
+        item = self.selection(values.apartment_id)
         if item['built_year'] != values.built_year:
             raise DemoUnavailable('reported_year_mismatch', '건축연도를 선택한 단지의 연도와 맞춰주세요.')
         if any(not bounds['min'] <= getattr(values, key) <= bounds['max'] for key, bounds in self.bounds.items()):
             raise DemoUnavailable('outside_supported_range', '입력값이 지원 범위를 벗어났습니다.')
-        own = self.reference.loc[self.reference.aptSeq.eq(values.apartment_id)
-            & self.reference.contract_date.ge(context['reference_start_inclusive'])]
+        own = self.own_reference(values.apartment_id, context)
+        if not any(option.area == values.area and values.floor in option.floors
+                for option in self.area_configurations(own, item)):
+            raise DemoUnavailable('unobserved_configuration', '거래 자료에서 확인된 전용면적과 층수를 선택해주세요.')
         if len(own) < 3:
             raise DemoUnavailable('insufficient_own_history', '이 단지는 비교할 거래 기록이 부족합니다.')
         codes = set(own.public_road_code) - {''}
@@ -259,6 +306,11 @@ def register_trial(application, loader=load_trial):
     @application.post('/api/v1/predictions', response_model=TrialPrediction, responses=ERRORS, tags=['시험 서비스'])
     def trial_prediction(values: TrialInput):
         return guard(lambda: estimator().predict(values))
+
+    @application.get('/api/v1/apartments/{apartment_id}/configurations',
+        response_model=ApartmentConfigurations, responses=ERRORS, tags=['시험 서비스'])
+    def trial_configurations(apartment_id: str = PathParameter(pattern=r'^43113-\d+$', max_length=40)):
+        return guard(lambda: estimator().configurations(apartment_id))
 
     @application.get('/api/v1/apartments', response_model=ApartmentPage, responses={503: ERRORS[503], 422: ERRORS[422]}, tags=['시험 서비스'])
     def trial_apartments(q: str = Query(default='', max_length=80), limit: int = Query(default=20, ge=1, le=100),

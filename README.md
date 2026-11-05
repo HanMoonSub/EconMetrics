@@ -426,10 +426,10 @@ python -m pip install -r backend/requirements.txt
 ### 3. 백엔드 실행
 
 ```bash
-python -m uvicorn backend.main:app --host 127.0.0.1 --reload --port 8000 --no-access-log
+./scripts/run_demo.sh
 ```
 
-API 주소는 `http://localhost:8000`입니다. FastAPI의 기본 자동 문서 설정을 사용하는 경우 [Swagger UI](http://localhost:8000/docs)에서 요청을 확인할 수 있습니다.
+현재 예측 화면은 기본 8012 포트의 모델 서버와 연결합니다. 이 명령은 화면 빌드와 실제 모델 API를 함께 제공하며, 이 Mac의 로컬 모델·입력 자료가 필요합니다. 기존 `backend.main:app`의 세 입력 API만 실행하면 현재 `/api/v1` 예측 기능은 제공되지 않습니다.
 
 ### 4. 프론트엔드 실행
 
@@ -443,7 +443,7 @@ npm run dev -- --port 5173
 
 브라우저에서 터미널에 표시된 개발 서버 주소를 엽니다. 기본 예시는 `http://localhost:5173`입니다. 5173이 사용 중이면 서버가 종료됩니다. 다른 포트를 쓰면 백엔드 CORS 허용 주소도 맞춰주세요.
 
-`frontend/src/App.jsx`의 제출 이벤트가 `src/api/predict.js`의 `predictPrice` 함수를 호출합니다. `App.css`에서 화면 스타일을 수정할 수 있습니다. 기본 API 주소는 `http://localhost:8000`이며, `VITE_API_BASE_URL` 설정으로 변경할 수 있습니다. 실제 연결 시 백엔드 CORS 설정에 프론트엔드 출처를 허용해야 합니다.
+`frontend/src/App.jsx`는 홈·예측·랭킹을 연결합니다. 예측 화면은 `frontend/src/pages/predict/PredictPage.jsx`, 스타일은 같은 폴더의 `PredictPage.module.css`에서 수정합니다. 예측 요청은 `src/api/trial.js`를 사용합니다. 개발 서버(5173)는 기본적으로 실제 모델 서버(8012)에 API를 전달합니다. 다른 API 포트는 `ECONMETRICS_API_TARGET`으로 지정하고, 고정 예제 API(8000) 사용 방법은 프론트엔드 안내를 따르세요. 별도 출처로 직접 연결할 때만 `VITE_API_BASE_URL`과 백엔드 CORS 허용 주소를 맞춥니다.
 
 입력 폼과 결과 화면은 React 컴포넌트에서 구성합니다. `index.html`은 React를 불러오는 진입 HTML이며, `docs/prototype.html`은 독립된 화면 참고용 프로토타입입니다.
 

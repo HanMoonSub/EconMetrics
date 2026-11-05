@@ -57,6 +57,36 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(result['reference_rows'], 3)
         self.assertEqual(result['reference_start_inclusive'], '2025-11-05')
 
+    def test_configuration_options_keep_exact_pairs_without_filling_gaps(self):
+        self.reference.loc[0, ['area', 'floor']] = [80.1234, 2]
+        self.reference.loc[1, ['area', 'floor']] = [90.5678, 20]
+        self.reference.loc[2, ['area', 'floor']] = [80.1234, 5]
+        self.reference.loc[3, ['area', 'floor']] = [80.1234, 5]
+        result = self.estimator().configurations('43113-1')
+        self.assertEqual(result['areas'], [
+            {'area': 80.1234, 'floors': [2, 5]}, {'area': 90.5678, 'floors': [20]}])
+        self.assertFalse(result['complete_inventory'])
+        self.assertEqual(result['source'], 'selected_reference_trades')
+        self.assertNotIn('price_manwon', json.dumps(result))
+        self.clock.return_value = date(2026, 11, 5)
+        self.assertEqual(self.estimator().configurations('43113-1')['areas'][0]['floors'], [5])
+
+    def test_unobserved_area_floor_and_cross_area_pairs_never_call_model(self):
+        self.reference.loc[0, ['area', 'floor']] = [90., 20]
+        service = self.estimator()
+        with patch('backend.trial.predict_prepared') as predict:
+            for change in [{'area': 80.0001}, {'floor': 9}, {'area': 80., 'floor': 20}, {'area': 90., 'floor': 10}]:
+                with self.subTest(change=change), self.assertRaises(DemoUnavailable) as error:
+                    service.predict(TrialInput(**{**self.input, **change}))
+                self.assertEqual(error.exception.code, 'unobserved_configuration')
+        predict.assert_not_called()
+
+    def test_empty_other_complex_and_blocked_inventory_never_fabricate_options(self):
+        self.reference.loc[:, 'aptSeq'] = '43113-2'
+        service = self.estimator()
+        self.assertEqual(service.configurations('43113-1')['areas'], [])
+        with self.assertRaises(DemoUnavailable): service.configurations('43113-51')
+
     def test_blocked_or_not_yet_available_requests_never_call_a_model(self):
         service = self.estimator()
         with patch('backend.trial.predict_prepared') as predict:
@@ -93,15 +123,18 @@ class TrialTests(unittest.TestCase):
         self.assertEqual(result['source'], 'reviewed_trade_observations')
         self.assertEqual(len(service.reference), len(self.reference))
 
+
     def test_area_inventory_rejects_future_rows_without_model_calls(self):
         invalid = self.reference.copy(); invalid.loc[0, 'contract_date'] = pd.Timestamp('2026-10-01')
         with patch('backend.trial.predict_prepared') as predict, self.assertRaises(ValueError):
             TrialEstimator(self.candidate, self.reference, self.policy, area_reference=invalid)
         predict.assert_not_called()
 
+
     def test_no_observed_area_is_an_empty_inventory_not_a_fabricated_type(self):
         self.candidate.data.review.items['43113-2'] = dict(self.candidate.data.review.items['43113-1'])
         self.assertEqual(self.estimator().areas('43113-2')['areas'], [])
+
 
     def test_v1_http_catalog_schema_and_sanitized_error_contract(self):
         app = create_app(); register_trial(app, loader=self.estimator)
@@ -116,6 +149,15 @@ class TrialTests(unittest.TestCase):
             self.assertNotIn('experimental_price_available', page)
             self.assertEqual(client.get('/api/v1/apartments/43113-1/areas').json()['areas'], [80.])
             self.assertEqual(client.get('/api/v1/apartments/43113-999999/areas').status_code, 404)
+            options = client.get('/api/v1/apartments/43113-1/configurations')
+            self.assertEqual(options.status_code, 200)
+            self.assertEqual(options.json()['areas'], [{'area': 80., 'floors': [10]}])
+            self.assertEqual(client.get('/api/v1/apartments/43113-51/configurations').status_code, 409)
+            self.assertEqual(client.get('/api/v1/apartments/not-an-id/configurations').status_code, 422)
+            invalid = client.post('/api/v1/predictions', json={**self.input, 'floor': 20})
+            self.assertEqual(invalid.status_code, 409)
+            self.assertEqual(invalid.json()['detail']['code'], 'unobserved_configuration')
+            self.assertNotIn('predicted_price', invalid.json())
             self.assertEqual(client.get('/api/v1/model').status_code, 200)
             for extra in [{'as_of_date': '1900-01-01'}, {'actual_price': 'private-marker'}, {'model_path': 'private-marker'}]:
                 bad = client.post('/api/v1/predictions', json={**self.input, **extra})
