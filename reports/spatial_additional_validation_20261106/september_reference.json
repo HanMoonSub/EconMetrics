@@ -1,0 +1,183 @@
+{
+  "checked_at": "2026-11-06T14:33:13.678305+09:00",
+  "common_target_rows": 229,
+  "original_contract_lag_rows": 229,
+  "scores": {
+    "contract_lag": {
+      "control": {
+        "rows": 229,
+        "mae_manwon": 1877.7216951189178,
+        "rmse_manwon": 2719.3566858021118,
+        "r2": 0.9885897380038147,
+        "within_10_percent_count": 194,
+        "within_10_percent_rate": 0.8471615720524017
+      },
+      "school": {
+        "rows": 229,
+        "mae_manwon": 1870.37603734458,
+        "rmse_manwon": 2709.2325952478936,
+        "r2": 0.9886745400381658,
+        "within_10_percent_count": 193,
+        "within_10_percent_rate": 0.8427947598253275
+      },
+      "bus": {
+        "rows": 229,
+        "mae_manwon": 1848.6854149836795,
+        "rmse_manwon": 2674.0392932840364,
+        "r2": 0.9889668674865325,
+        "within_10_percent_count": 193,
+        "within_10_percent_rate": 0.8427947598253275
+      },
+      "school_bus": {
+        "rows": 229,
+        "mae_manwon": 1853.211339528078,
+        "rmse_manwon": 2678.153031381131,
+        "r2": 0.9889328946652407,
+        "within_10_percent_count": 192,
+        "within_10_percent_rate": 0.8384279475982532
+      }
+    },
+    "monthly_mature": {
+      "control": {
+        "rows": 229,
+        "mae_manwon": 1922.016590450848,
+        "rmse_manwon": 2739.62597962567,
+        "r2": 0.9884190065263927,
+        "within_10_percent_count": 190,
+        "within_10_percent_rate": 0.8296943231441049
+      },
+      "school": {
+        "rows": 229,
+        "mae_manwon": 1911.4613757632862,
+        "rmse_manwon": 2717.8886993938845,
+        "r2": 0.9886020538493367,
+        "within_10_percent_count": 188,
+        "within_10_percent_rate": 0.8209606986899564
+      },
+      "bus": {
+        "rows": 229,
+        "mae_manwon": 1905.1088739177494,
+        "rmse_manwon": 2705.7776748460524,
+        "r2": 0.9887034069679427,
+        "within_10_percent_count": 189,
+        "within_10_percent_rate": 0.8253275109170306
+      },
+      "school_bus": {
+        "rows": 229,
+        "mae_manwon": 1901.984276736364,
+        "rmse_manwon": 2703.5910947219068,
+        "r2": 0.9887216574882534,
+        "within_10_percent_count": 189,
+        "within_10_percent_rate": 0.8253275109170306
+      }
+    }
+  },
+  "cluster_intervals": {
+    "contract_lag": {
+      "school": {
+        "clusters": 82,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -16.690716453458034,
+            31.733762683496305
+          ],
+          "within_10_percentage_point_change_95": [
+            -1.4563106796116505,
+            0.0
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "bus": {
+        "clusters": 82,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -0.2312591927434679,
+            60.78723534044078
+          ],
+          "within_10_percentage_point_change_95": [
+            -1.4563106796116505,
+            0.0
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "school_bus": {
+        "clusters": 82,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -8.286986459453143,
+            56.42074909837186
+          ],
+          "within_10_percentage_point_change_95": [
+            -2.2222222222222223,
+            0.0
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      }
+    },
+    "monthly_mature": {
+      "school": {
+        "clusters": 82,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -22.00228046981881,
+            39.93253713213214
+          ],
+          "within_10_percentage_point_change_95": [
+            -2.314859502359502,
+            0.0
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "bus": {
+        "clusters": 82,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -10.056971434910276,
+            45.543250940556256
+          ],
+          "within_10_percentage_point_change_95": [
+            -2.049232870954182,
+            0.9951492537313427
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "school_bus": {
+        "clusters": 82,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -12.669000267852173,
+            50.84850801991178
+          ],
+          "within_10_percentage_point_change_95": [
+            -2.010304045479925,
+            0.9435080032191714
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      }
+    }
+  },
+  "original_predictions_exactly_reproduced": true,
+  "models_retrained": false,
+  "historical_facility_availability_verified": false,
+  "unseen_final_test": false,
+  "future_targets_opened": false,
+  "predictions_sha256": "71b121a0273e7ba7310034dce885b0743ac66382ff8f0e836f061b25f7504a89"
+}
