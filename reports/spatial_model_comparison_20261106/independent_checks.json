@@ -1,0 +1,17 @@
+{
+  "study_id": "school-bus-snapshot-sensitivity-20261106-v1",
+  "checked_at": "2026-11-06T12:31:41.573502+09:00",
+  "all_comparisons_match": true,
+  "paired_targets_checked": 229,
+  "common_training_rows_checked": 9128,
+  "fitted_tree_sample_counts_checked": 1200,
+  "direct_pipeline_predictions_checked": 916,
+  "current_model_predictions_checked": 229,
+  "protected_files_checked": 19,
+  "existing_forward_forecasts_preserved": 895,
+  "forward_forecast_count_matches_seal": true,
+  "models_fitted_during_audit": false,
+  "future_targets_opened": false,
+  "historical_availability_verified": false,
+  "serving_changed": false
+}
