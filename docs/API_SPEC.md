@@ -1,8 +1,10 @@
 # 아파트 가격 예측 API 명세
 
+2026-11-06 기본 `/api/v1/*` 웹 예측을 학교·버스 접근성 모델 `school-bus-residual-20261106-v1`로 시험 전환했습니다. 접근성 12개 변수를 서버에서 연결하며 미지원 단지는 409, 모델 누락은 503입니다. [현재 구조·실행·검증](SPATIAL_WEB_MODEL.md). 아래 이전 시연 기록과 구분합니다.
+
 ## 현재 기본 웹: 개발 모델 v1
 
-기본 웹은 `/api/v1/model`·`/api/v1/apartments`·`/api/v1/predictions`와 단지별 `GET /api/v1/apartments/{apartment_id}/configurations`를 사용한다. 기존 면적 조회 `/api/v1/apartments/{apartment_id}/areas`도 호환용으로 유지한다. [리디자인 인계와 오류/화면 계약](redesign_handoff/README.md), [OpenAPI](redesign_handoff/openapi.json), [실제 예제](redesign_handoff/examples.json)를 우선 따른다. 아래 `/demo/*`는 보존한 9월 재현 경로이며 기본 화면은 호출하지 않는다. 기존 `/predict`는 구형 세 입력 모델이다. 미래 검증 상태는 인계 문서와 프로젝트 보고로 전달하고 화면에 별도 배지를 추가하지 않는다.
+기본 웹은 `/api/v1/model`·`/api/v1/apartments`·`/api/v1/predictions`와 단지별 `GET /api/v1/apartments/{apartment_id}/configurations`를 사용한다. 기존 면적 조회 `/api/v1/apartments/{apartment_id}/areas`도 호환용으로 유지한다. [리디자인 인계와 오류/화면 계약](redesign_handoff/README.md), [OpenAPI](redesign_handoff/openapi.json), [고정 예제](redesign_handoff/examples.json)를 우선 따른다. 아래 `/demo/*`는 보존한 9월 재현 경로이며 기본 화면은 호출하지 않는다. 기존 `/predict`는 구형 세 입력 모델이다. 미래 검증 상태는 인계 문서와 프로젝트 보고로 전달하고 화면에 별도 배지를 추가하지 않는다.
 
 ## 현재 웹 시연: 9월 기준 새 후보
 

@@ -1,0 +1,14 @@
+{
+  "service_version": "spatial-trial-web-20261106-v1",
+  "model_version": "school-bus-residual-20261106-v1",
+  "variant": "school_bus",
+  "bundle_sha256": "41867f4552ca42e7a9263bf6133f24bb199000cd1fbf392d6bb737c1b473edaf",
+  "source_model_sha256": "ca092034011398311c7e5154b44fb7314805794db0d4f02b07d51cc002c164e9",
+  "source_spatial_sha256": "6a426fbee6ff4d7fce9559c1905767cb13ddf57875ed69e5ea99c60644279085",
+  "facility_snapshot_date": "2026-11-06",
+  "mapped_apartment_years": 127,
+  "local_web_trial_authorized": true,
+  "external_artifact_upload_allowed": false,
+  "automatic_adoption_threshold_met": false,
+  "future_validation_complete": false
+}

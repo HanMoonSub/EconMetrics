@@ -4,10 +4,12 @@ import { getApartmentAreas, getTrialConfigurations, getTrialStatus, predictTrial
 
 afterEach(() => mock.restoreAll())
 const input = { region_code: '43113', apartment_id: '43113-540', area: 84.5, floor: 10, built_year: 2020 }
-const context = { service_version: 'trial-web-20261104-v1', model_version: 'reviewed-split-residual-20261103-input-v1',
-  mode: 'trial_estimate', as_of_date: '2026-11-04', forecast_start_inclusive: '2026-11-05', forecast_end_inclusive: '2026-12-04',
-  data_end_date: '2026-09-30', reference_start_inclusive: '2025-11-04', reference_end_exclusive: '2026-10-01',
-  price_unit: '만원', live_price: false, final_evaluation_complete: false }
+const context = { service_version: 'spatial-trial-web-20261106-v1', model_version: 'school-bus-residual-20261106-v1',
+  mode: 'trial_estimate', as_of_date: '2026-11-06', forecast_start_inclusive: '2026-11-07', forecast_end_inclusive: '2026-12-06',
+  data_end_date: '2026-09-30', reference_start_inclusive: '2025-11-06', reference_end_exclusive: '2026-10-01',
+  price_unit: '만원', live_price: false, final_evaluation_complete: false,
+  accessibility_features_applied: true, accessibility_feature_count: 12,
+  facility_snapshot_date: '2026-11-06', distance_measure: 'straight_line' }
 const result = { ...context, apartment_id: input.apartment_id, inputs: { area: 84.5, floor: 10, built_year: 2020 },
   predicted_price: 65000, reference_rows: 77 }
 
@@ -20,7 +22,9 @@ test('trial sends only five fields to the versioned model endpoint', async () =>
 })
 test('old model, inconsistent dates, claims or physical inputs never become prices', async () => {
   for (const changes of [{ mode: 'retrospective_demo' }, { model_version: 'old' }, { live_price: true },
-    { final_evaluation_complete: true }, { forecast_end_inclusive: '2026-11-05' }, { predicted_price: 0 },
+    { final_evaluation_complete: true }, { accessibility_features_applied: false },
+    { accessibility_feature_count: 0 }, { facility_snapshot_date: '2026-11-07' },
+    { distance_measure: 'walking' }, { model_version: 'reviewed-split-residual-20261103-input-v1' }, { forecast_end_inclusive: '2026-11-07' }, { predicted_price: 0 },
     { reference_rows: 2 }, { inputs: { ...result.inputs, floor: 11 } }, { apartment_id: '43113-1' }]) {
     mock.restoreAll(); mock.method(globalThis, 'fetch', async () => Response.json({ ...result, ...changes }))
     await assert.rejects(predictTrial(input, { context }), (error) => error.code === 'invalid_response')
@@ -30,16 +34,22 @@ test('model status exposes current context and actual bounds without a hardcoded
   mock.method(globalThis, 'fetch', async () => Response.json({ ...context, available: true, region_code: '43113',
     minimum_reference_rows: 3, feature_bounds: { area: { min: 14.98, max: 239.3692 }, floor: { min: 1, max: 49 },
       built_year: { min: 1981, max: 2025 } } }))
-  assert.equal((await getTrialStatus()).as_of_date, '2026-11-04')
+  assert.equal((await getTrialStatus()).as_of_date, '2026-11-06')
 })
 test('a response from a different current day requires refreshing context', async () => {
-  mock.method(globalThis, 'fetch', async () => Response.json({ ...result, as_of_date: '2026-11-05',
-    forecast_start_inclusive: '2026-11-06', forecast_end_inclusive: '2026-12-05', reference_start_inclusive: '2025-11-05' }))
+  mock.method(globalThis, 'fetch', async () => Response.json({ ...result, as_of_date: '2026-11-07',
+    forecast_start_inclusive: '2026-11-08', forecast_end_inclusive: '2026-12-07', reference_start_inclusive: '2025-11-07' }))
   await assert.rejects(predictTrial(input, { context }), (error) => error.code === 'stale_context')
 })
 test('curated rejection messages never reflect raw server text or fallback amounts', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ detail: { code: 'insufficient_own_history', message: 'private-marker' } }, { status: 409 }))
   await assert.rejects(predictTrial(input), (error) => error.code === 'unsupported' && !error.message.includes('private-marker'))
+})
+test('missing school and bus coverage explains that another apartment is needed without a fallback price', async () => {
+  mock.method(globalThis, 'fetch', async () => Response.json({ detail: {
+    code: 'spatial_features_unavailable', message: 'private-marker' } }, { status: 409 }))
+  await assert.rejects(predictTrial(input), (error) => error.code === 'unsupported'
+    && error.message.includes('학교·버스 접근성') && !error.message.includes('private-marker'))
 })
 test('search uses v1 pagination and validates the selected identity', async () => {
   mock.method(globalThis, 'fetch', async (url) => {
@@ -89,7 +99,7 @@ test('wrong apartment, year, provenance, dates, malformed or duplicated options 
 
 test('changed configuration day requires refreshing model context; cancelled lookup never fetches', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ ...configurations,
-    as_of_date: '2026-11-05', reference_start_inclusive: '2025-11-05' }))
+    as_of_date: '2026-11-07', reference_start_inclusive: '2025-11-07' }))
   await assert.rejects(getTrialConfigurations(apartment, { context: selectionContext }), (error) => error.code === 'stale_context')
   mock.restoreAll()
   const controller = new AbortController(); controller.abort()

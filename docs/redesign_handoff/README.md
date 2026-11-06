@@ -1,6 +1,6 @@
 # 리디자인 담당자 인계
 
-이 폴더와 기존 `frontend/`를 기준으로 작업하면 됩니다. 기본 검색·선택·입력·결과·초기화·오류 처리는 구현돼 있습니다. 현재 저장 후보 모델을 웹에 연결했으며 디자인은 기존 카드 스타일을 유지합니다. 모델·Python·개별 거래 자료를 받지 않아도 아래 고정 예제 API로 화면 작업을 시작할 수 있습니다.
+이 폴더와 기존 `frontend/`를 기준으로 작업하면 됩니다. 기본 검색·선택·입력·결과·초기화·오류 처리는 구현돼 있습니다. 현재 학교·버스 접근성 모델을 웹에 연결했으며 디자인은 기존 카드 스타일을 유지합니다. 모델·Python·개별 거래 자료를 받지 않아도 아래 고정 예제 API로 화면 작업을 시작할 수 있습니다.
 
 홈·예측·랭킹은 페이지별 폴더로 분리했습니다. 홈과 랭킹은 제목·이동 버튼만 있는 작업 시작 틀이며, 기존 기능은 `/#/predict`에서 확인합니다. [페이지별 담당 범위](../../frontend/README.md#페이지별-공동-작업)를 먼저 확인하세요.
 
@@ -9,7 +9,7 @@
 | 파일 | 용도 |
 |---|---|
 | [openapi.json](openapi.json) | 실제 FastAPI 코드에서 생성한 기본 API의 타입·필드·응답 상태 |
-| [examples.json](examples.json) | 실제 로컬 HTTP로 확인한 모델 상태·검색·요청·응답 예제 |
+| [examples.json](examples.json) | 현재 계약에 맞춘 모델 상태·검색·요청·고정 응답 예제 (가격은 레이아웃용) |
 | `frontend/src/api/trial.js` | 이미 검증한 실제 API 클라이언트·취소·시간 초과·응답 검사 |
 | `frontend/src/pages/predict/PredictPage.jsx` | 입력·결과·재연결·초기화 흐름 |
 | `frontend/src/pages/predict/components/ApartmentLookup.jsx` | 검색·목록·페이지·선택·변경 시 초기화 |
@@ -69,6 +69,7 @@ npm run mock:api
 
 | HTTP | 대표 코드 | 처리 |
 |---|---|---|
+| 409 | `spatial_features_unavailable` | 학교·버스 측정값 없음·식별 모호. 다른 단지 선택 |
 | 409 | `insufficient_own_history` | 과거 이력 부족. 다른 단지 선택 |
 | 409 | `reported_year_mismatch` | 선택 단지의 신고 연도로 수정 |
 | 409 | `identity_review_required` | 단지 식별 확인 필요 |
@@ -84,8 +85,10 @@ npm run mock:api
 
 ## 담당자에게만 필요한 현재 모델 정보
 
-현재 개발 모델은 `reviewed-split-residual-20261103-input-v1`, 서비스 계약은 `trial-web-20261104-v1`입니다. 학습은 2026년8월까지, 참조는 9월까지의 고정 자료이며 아직 실제 미래 성능 검증 전입니다. `live_price=false`, `final_evaluation_complete=false`는 API 메타데이터로 유지합니다. 데이터 기준일을 오늘로 바꾸거나 성능을 보장하는 수치를 화면에 임의로 넣지 않습니다.
+현재 개발 모델은 `school-bus-residual-20261106-v1`, 서비스 계약은 `spatial-trial-web-20261106-v1`입니다. 학습은 2026년8월까지, 참조는 9월까지의 고정 자료이며 아직 실제 미래 성능 검증 전입니다. `live_price=false`, `final_evaluation_complete=false`는 API 메타데이터로 유지합니다. 데이터 기준일을 오늘로 바꾸거나 성능을 보장하는 수치를 화면에 임의로 넣지 않습니다.
 
-이번 API의 조회일은 실제 한국 날짜, 금액은 다음 30일의 공개 속성 일치 거래에 대한 점 추정입니다. 895개 장기 사전 예측 원장과 11월11일 발표용 예비 평가는 별도로 보존합니다. 웹에서 조회해도 그 원장에 평가 예측을 추가하거나 기존 기록을 덮어쓰지 않습니다.
+상태·가격 응답에는 `accessibility_features_applied=true`, `accessibility_feature_count=12`, `facility_snapshot_date=2026-11-06`, `distance_measure=straight_line`이 추가됩니다. 기존 모델의 응답을 새 모델로 표시하지 않습니다. 화면에는 학교·버스 변수 반영과 시설 기준일·직선거리임을 표시하며, 결과에는 거래 자료 기준일도 표시합니다. 자세한 입력·검증·자료 복원은 [현재 모델 안내](../SPATIAL_WEB_MODEL.md)를 따릅니다.
+
+이번 API의 조회일은 실제 한국 날짜, 금액은 다음 30일의 공개 속성 일치 거래에 대한 점 추정입니다. 기존 895개 및 추가 890개 사전 예측 원장과 11월11일 발표용 예비 평가는 별도로 보존합니다. 웹에서 조회해도 그 원장에 평가 예측을 추가하거나 기존 기록을 덮어쓰지 않습니다.
 
 검증은 `cd frontend && npm test`와 `npm run build`로 실행합니다. 사용자 직접 화면·모바일 확인은 별도 항목이며 자동 브라우저 검증 완료로 간주하지 않습니다.

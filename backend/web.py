@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.main import create_app
 from backend.research_demo import register_demo
-from backend.trial import register_trial
+from backend.spatial_trial import register_spatial_trial
 
 DIST = Path(__file__).resolve().parents[1] / 'frontend/dist'
 
@@ -19,7 +19,7 @@ def create_web_app(frontend_dir=None, enable_demo=True, enable_trial=None, trial
         register_demo(application)
     trial_enabled = enable_demo if enable_trial is None else enable_trial
     if trial_enabled:
-        register_trial(application, **({'loader': trial_loader} if trial_loader is not None else {}))
+        register_spatial_trial(application, **({'loader': trial_loader} if trial_loader is not None else {}))
     # API routes are registered first; only the built public directory is served.
     application.mount('/', StaticFiles(directory=folder, html=True), name='web')
     return application

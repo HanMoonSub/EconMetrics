@@ -1,5 +1,7 @@
 # EconMetrics 예측 API
 
+2026-11-06 기본 `/api/v1/*` 웹 예측을 학교·버스 접근성 모델 `school-bus-residual-20261106-v1`로 시험 전환했습니다. 접근성 12개 변수를 서버에서 연결하며 미지원 단지는 409, 모델 누락은 503입니다. [현재 구조·실행·검증](../docs/SPATIAL_WEB_MODEL.md). 아래 이전 시연 기록과 구분합니다.
+
 ## 현재 기본 웹의 개발 모델 연결
 
 `./scripts/run_demo.sh`의 기본 웹은 새 `/api/v1/*`를 사용한다. [리디자인 API 인계](../docs/redesign_handoff/README.md)를 우선 읽는다. 9월 재현 `/demo/*`와 기존 세 입력 `/predict`는 호환용으로 보존한다. 모델·자료가 없으면 503이며 이전 모델로 대체하지 않는다.

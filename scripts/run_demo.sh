@@ -2,7 +2,9 @@
 set -eu
 project_root=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 cd "$project_root"
-if [ -x .work/python-env/bin/python ]; then
+if [ -n "${ECONMETRICS_PYTHON:-}" ]; then
+  python_runtime="$ECONMETRICS_PYTHON"
+elif [ -x .work/python-env/bin/python ]; then
   python_runtime=.work/python-env/bin/python
 elif [ -x .venv/bin/python ]; then
   python_runtime=.venv/bin/python

@@ -1,7 +1,7 @@
 {
   "model": {
-    "service_version": "trial-web-20261104-v1",
-    "model_version": "reviewed-split-residual-20261103-input-v1",
+    "service_version": "spatial-trial-web-20261106-v1",
+    "model_version": "school-bus-residual-20261106-v1",
     "mode": "trial_estimate",
     "as_of_date": "2026-11-06",
     "forecast_start_inclusive": "2026-11-07",
@@ -28,7 +28,11 @@
         "min": 1981.0,
         "max": 2025.0
       }
-    }
+    },
+    "accessibility_features_applied": true,
+    "accessibility_feature_count": 12,
+    "facility_snapshot_date": "2026-11-06",
+    "distance_measure": "straight_line"
   },
   "request": {
     "region_code": "43113",
@@ -38,8 +42,8 @@
     "built_year": 2020
   },
   "response": {
-    "service_version": "trial-web-20261104-v1",
-    "model_version": "reviewed-split-residual-20261103-input-v1",
+    "service_version": "spatial-trial-web-20261106-v1",
+    "model_version": "school-bus-residual-20261106-v1",
     "mode": "trial_estimate",
     "as_of_date": "2026-11-06",
     "forecast_start_inclusive": "2026-11-07",
@@ -56,8 +60,12 @@
       "floor": 10,
       "built_year": 2020
     },
-    "predicted_price": 66871.0658455784,
-    "reference_rows": 73
+    "predicted_price": 65000,
+    "reference_rows": 73,
+    "accessibility_features_applied": true,
+    "accessibility_feature_count": 12,
+    "facility_snapshot_date": "2026-11-06",
+    "distance_measure": "straight_line"
   },
   "apartments": {
     "region_code": "43113",

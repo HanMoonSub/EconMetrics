@@ -1,8 +1,8 @@
 import { API_BASE_URL } from './base.js'
 import { PredictionError } from './predict.js'
 
-const MODEL = 'reviewed-split-residual-20261103-input-v1'
-const VERSION = 'trial-web-20261104-v1'
+const MODEL = 'school-bus-residual-20261106-v1'
+const VERSION = 'spatial-trial-web-20261106-v1'
 const fields = ['region_code', 'apartment_id', 'area', 'floor', 'built_year']
 const invalid = () => new PredictionError('계산 결과를 확인하지 못했습니다. 다시 시도해주세요.', 'invalid_response')
 const validDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s)
@@ -13,6 +13,9 @@ function checkContext(data) {
   if (!validDate(data?.as_of_date) || data.service_version !== VERSION || data.model_version !== MODEL
       || data.mode !== 'trial_estimate' || data.data_end_date !== '2026-09-30' || data.price_unit !== '만원'
       || data.live_price !== false || data.final_evaluation_complete !== false
+      || data.accessibility_features_applied !== true || data.accessibility_feature_count !== 12
+      || data.facility_snapshot_date !== '2026-11-06' || data.distance_measure !== 'straight_line'
+      || data.as_of_date < data.facility_snapshot_date
       || data.forecast_start_inclusive !== shift(data.as_of_date, 1)
       || data.forecast_end_inclusive !== shift(data.as_of_date, 30)
       || data.reference_start_inclusive !== shift(data.as_of_date, -365)
@@ -44,6 +47,7 @@ async function request(path, body, { signal, timeoutMs = 15000 } = {}) {
         data_not_available: '현재 날짜에 사용할 수 있는 예측 자료가 없습니다.',
         apartment_not_found: '등록된 단지를 찾을 수 없습니다. 다시 선택해주세요.',
         unobserved_configuration: '거래 자료에서 확인된 전용면적과 층수를 다시 선택해주세요.',
+        spatial_features_unavailable: '이 단지의 학교·버스 접근성 자료가 확인되지 않아 예측할 수 없습니다. 다른 단지를 선택해주세요.',
       }
       throw new PredictionError(messages[code] || (response.status === 422 ? '입력값과 허용 범위를 확인해주세요.'
         : '서버에 연결하지 못했습니다. 잠시 후 다시 시도해주세요.'),

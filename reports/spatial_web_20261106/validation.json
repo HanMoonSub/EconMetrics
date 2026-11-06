@@ -1,0 +1,29 @@
+{
+  "model_version": "school-bus-residual-20261106-v1",
+  "registered_requests_checked": 890,
+  "http_status_counts": {
+    "409": 97,
+    "200": 793
+  },
+  "supported_predictions_matched": 793,
+  "maximum_price_difference_manwon": 0.0,
+  "sealed_ledger_preserved": true,
+  "future_outcomes_read": false,
+  "new_accuracy_metrics_computed": false,
+  "private_data_published": false,
+  "automated_tests": {
+    "backend_passed": 75,
+    "frontend_passed": 51,
+    "changed_backend_tests_rechecked": 8,
+    "frontend_production_build_passed": true
+  },
+  "browser_verification": {
+    "browser": "Chrome",
+    "local_origin": "http://127.0.0.1:8012",
+    "selected_configuration_prediction_displayed": true,
+    "accessibility_notice_visible": true,
+    "trade_and_facility_dates_visible": true,
+    "screenshot_kept_local": true,
+    "real_mobile_device_tested": false
+  }
+}

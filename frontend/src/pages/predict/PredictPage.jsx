@@ -115,7 +115,7 @@ export default function PredictPage() {
       if (activeRequest.current !== controller) return
       setResult({ price: response.predicted_price, inputs: values,
         apartmentName: selectedApartment.display_name, asOfDate: response.as_of_date,
-        dataEndDate: response.data_end_date })
+        dataEndDate: response.data_end_date, facilitySnapshotDate: response.facility_snapshot_date })
       setStatus('success')
     } catch (cause) {
       if (activeRequest.current !== controller) return
@@ -142,6 +142,8 @@ export default function PredictPage() {
 
         <h2 className={styles['prediction-heading']}>예상 매매가 조회</h2>
         <p className={styles['field-help']}>선택한 단지와 입력 조건으로 계산합니다.</p>
+        {demo && <p className={styles['field-help']}>학교·버스 접근성 12개 변수를 함께 반영합니다.
+          시설 자료 기준 {demo.facility_snapshot_date} · 거리는 직선거리입니다.</p>}
 
         {configurations.status === 'loading' && <p className={styles['request-status']} role="status">선택 가능한 면적과 층수를 불러오는 중입니다.</p>}
         {configurations.status === 'error' && <div className={styles['request-error']} role="alert">
@@ -198,6 +200,8 @@ export default function PredictPage() {
               {result.apartmentName} · {result.inputs.area}㎡ · {result.inputs.floor}층 · {result.inputs.built_year}년 건축
             </p>
             <p className={styles['result-note']}>조회일 {result.asOfDate} · 금액은 반올림해 표시합니다.</p>
+            <p className={styles['result-note']}>학교·버스 접근성 반영 · 거래 자료 {result.dataEndDate}까지
+              · 시설 자료 {result.facilitySnapshotDate} 기준</p>
           </section>
         )}
         <p className={styles['model-note']}>참고용 예상 금액이며 실제 거래와 차이가 있을 수 있습니다.</p>

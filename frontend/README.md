@@ -1,5 +1,7 @@
 # EconMetrics 프론트엔드
 
+2026-11-06 기본 `/api/v1/*` 웹 예측을 학교·버스 접근성 모델 `school-bus-residual-20261106-v1`로 시험 전환했습니다. 접근성 12개 변수를 서버에서 연결하며 미지원 단지는 409, 모델 누락은 503입니다. [현재 구조·실행·검증](../docs/SPATIAL_WEB_MODEL.md). 아래 이전 시연 기록과 구분합니다.
+
 ## 페이지별 공동 작업
 
 현재 진입 화면은 홈입니다. 홈과 랭킹에는 제목과 페이지 이동 버튼만 있으며, 기존 예측 기능은 예측 페이지로 이동했습니다. 모든 페이지에서 공통 상단 메뉴를 사용할 수 있습니다.
@@ -19,9 +21,9 @@
 
 기본 화면은 선택 단지·면적·층·건축연도를 새 `/api/v1/predictions`에 보내 현재 개발 후보로 계산한다. 기존 기본 디자인과 오류/초기화 기능을 유지한다. 화면에 별도의 시험·검증 대기 배지는 넣지 않는다.
 
-[리디자인 담당자 시작 안내](../docs/redesign_handoff/README.md) · [API 명세](../docs/redesign_handoff/openapi.json) · [실제 예제](../docs/redesign_handoff/examples.json)
+[리디자인 담당자 시작 안내](../docs/redesign_handoff/README.md) · [API 명세](../docs/redesign_handoff/openapi.json) · [고정 예제](../docs/redesign_handoff/examples.json)
 
-실제 모델: 루트 `./scripts/run_demo.sh`, http://127.0.0.1:8012/. 모델 없는 디자인 개발: `cd frontend`에서 `npm run mock:api`, 다른 터미널에서 `ECONMETRICS_API_TARGET=http://127.0.0.1:8000 npm run dev`. Vite의 기본 API 대상은 실제 모델 서버인 8012이며 고정 예제 사용 시에만 8000으로 지정한다. 예제 API는 개발자가 명시적으로 켤 때만 사용한다. 새 예시는 가경자이 84.839㎡·10층·2020년으로 약 6억 6,871만원이다. 아래 9월 시연 내용은 이전 버전 기록이다.
+실제 모델: 루트 `./scripts/run_demo.sh`, http://127.0.0.1:8012/. 모델 없는 디자인 개발: `cd frontend`에서 `npm run mock:api`, 다른 터미널에서 `ECONMETRICS_API_TARGET=http://127.0.0.1:8000 npm run dev`. Vite의 기본 API 대상은 실제 모델 서버인 8012이며 고정 예제 사용 시에만 8000으로 지정한다. 예제 API는 개발자가 명시적으로 켤 때만 사용한다. 고정 예시는 가경자이 84.839㎡·10층·2020년, 레이아웃 확인용 6억5천만원이며 실제 예측 결과가 아니다. 아래 9월 시연 내용은 이전 버전 기록이다.
 
 현재 화면은 **2026년9월30일 기준 새 모델 시연**입니다. 선택 단지와 면적·층수·건축연도를 `POST /demo/predict`에 보내 저장된 reviewed 후보로 계산합니다. 현재 시세 제공·최종 운영 채택과 구분합니다. 리디자인은 별도 담당자에게 맡기며, 이번에는 문구 정리와 실제 시연 연결을 반영했습니다.
 
