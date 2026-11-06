@@ -1,0 +1,108 @@
+{
+  "study_id": "school-bus-snapshot-sensitivity-20261106-v1",
+  "completed_at": "2026-11-06T12:25:51.684940+09:00",
+  "mode": "current_snapshot_sensitivity",
+  "training_rows_before_spatial_filter": 11308,
+  "common_training_rows": 9128,
+  "admitted_september_rows": 270,
+  "common_target_rows": 229,
+  "excluded_target_rows": 41,
+  "spatial_source_summary": {
+    "source_rows": 4666,
+    "complete_rows": 4116,
+    "missing_spatial_rows": 550,
+    "ambiguous_apartment_years_excluded": 5,
+    "mapped_apartment_years": 127
+  },
+  "scores": {
+    "control": {
+      "rows": 229,
+      "mae_manwon": 1877.7216951189178,
+      "rmse_manwon": 2719.3566858021118,
+      "r2": 0.9885897380038147,
+      "within_10_percent_count": 194,
+      "within_10_percent_rate": 0.8471615720524017
+    },
+    "school": {
+      "rows": 229,
+      "mae_manwon": 1870.37603734458,
+      "rmse_manwon": 2709.2325952478936,
+      "r2": 0.9886745400381658,
+      "within_10_percent_count": 193,
+      "within_10_percent_rate": 0.8427947598253275
+    },
+    "bus": {
+      "rows": 229,
+      "mae_manwon": 1848.6854149836795,
+      "rmse_manwon": 2674.0392932840364,
+      "r2": 0.9889668674865325,
+      "within_10_percent_count": 193,
+      "within_10_percent_rate": 0.8427947598253275
+    },
+    "school_bus": {
+      "rows": 229,
+      "mae_manwon": 1853.211339528078,
+      "rmse_manwon": 2678.153031381131,
+      "r2": 0.9889328946652407,
+      "within_10_percent_count": 192,
+      "within_10_percent_rate": 0.8384279475982532
+    },
+    "saved_current_model": {
+      "rows": 229,
+      "mae_manwon": 1877.3178373394808,
+      "rmse_manwon": 2710.886044058901,
+      "r2": 0.9886607119286007,
+      "within_10_percent_count": 193,
+      "within_10_percent_rate": 0.8427947598253275
+    }
+  },
+  "comparisons": {
+    "school": {
+      "relative_mae_reduction_vs_control": 0.003912005593498025,
+      "within_10_percentage_point_change": -0.4366812227074246
+    },
+    "bus": {
+      "relative_mae_reduction_vs_control": 0.015463569607102712,
+      "within_10_percentage_point_change": -0.4366812227074246
+    },
+    "school_bus": {
+      "relative_mae_reduction_vs_control": 0.01305324194450841,
+      "within_10_percentage_point_change": -0.8733624454148492
+    }
+  },
+  "model_fitted": true,
+  "performance_computed": true,
+  "serialization_exact_match": true,
+  "model_sha256": "ca092034011398311c7e5154b44fb7314805794db0d4f02b07d51cc002c164e9",
+  "plan_sha256": "1cf96d32444a30b9a642f569e09fda3680ae180c27eb463db9d4899d433a36a2",
+  "historical_availability_verified": false,
+  "unseen_final_test": false,
+  "causal_effect_estimated": false,
+  "automatic_selection_or_activation": false,
+  "serving_changed": false,
+  "october_targets_read": false,
+  "interpretation": "Paired retrospective current-snapshot sensitivity on covered IDs only; not historical live, future, causal or region-wide validation.",
+  "distinct_target_ids": 82,
+  "source_preparation": {
+    "trade_rows": 4666,
+    "unique_entrance_points": 138,
+    "school_source_counts": {
+      "source_rows": 12004,
+      "usable_high": 2402,
+      "usable_elem": 6286,
+      "usable_middle": 3316
+    },
+    "school_reference_dates": [
+      "2026-10-01"
+    ],
+    "bus_source_rows": 7794,
+    "original_trade_values_preserved": true
+  },
+  "decision": "retain_current_serving_model_pending_further_validation",
+  "tests": {
+    "new_spatial_comparison": 14,
+    "existing_spatial_features": 6,
+    "existing_model_and_diagnostic": 33,
+    "total_passed": 53
+  }
+}

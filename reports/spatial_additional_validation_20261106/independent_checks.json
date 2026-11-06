@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-11-06T14:37:34.181368+09:00",
+  "rolling": {
+    "checked_at": "2026-11-06T14:35:40.660503+09:00",
+    "all_comparisons_match": true,
+    "unique_paired_targets_checked": 2196,
+    "folds_checked": 3,
+    "reference_modes_checked": 2,
+    "fitted_tree_sample_counts_checked": 3600,
+    "original_forecasts_preserved": 895,
+    "future_outcomes_opened": false,
+    "models_retrained": false
+  },
+  "forward": {
+    "checked_at": "2026-11-06T12:54:47.574722+09:00",
+    "all_comparisons_match": true,
+    "registered_configurations_checked": 890,
+    "supported_configurations_checked": 793,
+    "blocked_configurations_checked": 97,
+    "direct_price_reconstructions": 5551,
+    "original_forecasts_preserved": 895,
+    "future_outcomes_opened": false,
+    "new_accuracy_metrics_computed": false,
+    "models_retrained": false
+  },
+  "early_access": {
+    "rejected_before_source_path_or_price_access": true,
+    "outcome_attempt_created": false,
+    "outcomes_not_before": "2027-01-31"
+  },
+  "cached_execution_equivalence": {
+    "synthetic_tests_passed": 2,
+    "real_rows_per_mode": 2,
+    "reference_modes": 2,
+    "exact_match": true,
+    "settings_changed": false
+  },
+  "tests": {
+    "new": 16,
+    "existing_forward": 22,
+    "total_passed": 38
+  },
+  "web_model_changed": false
+}

@@ -1,0 +1,807 @@
+{
+  "study_id": "school-bus-additional-validation-20261106-v1-cached-v1",
+  "completed_at": "2026-11-06T14:35:15.869340+09:00",
+  "folds": [
+    {
+      "fold": 0,
+      "start_inclusive": "2026-01-01",
+      "end_exclusive": "2026-03-01",
+      "training_end_exclusive": "2025-12-02",
+      "raw_training_rows": 7815,
+      "common_training_rows": 6059,
+      "raw_target_rows": 824,
+      "common_target_rows": 709,
+      "excluded_target_rows": 115,
+      "target_ids": 107,
+      "scores": {
+        "contract_lag": {
+          "control": {
+            "rows": 709,
+            "mae_manwon": 1995.8234623390392,
+            "rmse_manwon": 3203.1164775915186,
+            "r2": 0.9841257951935404,
+            "within_10_percent_count": 621,
+            "within_10_percent_rate": 0.8758815232722144
+          },
+          "school": {
+            "rows": 709,
+            "mae_manwon": 1969.4780118186402,
+            "rmse_manwon": 3178.875988174744,
+            "r2": 0.984365151121184,
+            "within_10_percent_count": 622,
+            "within_10_percent_rate": 0.8772919605077574
+          },
+          "bus": {
+            "rows": 709,
+            "mae_manwon": 1955.5962243475462,
+            "rmse_manwon": 3167.861357948584,
+            "r2": 0.9844733111922259,
+            "within_10_percent_count": 623,
+            "within_10_percent_rate": 0.8787023977433004
+          },
+          "school_bus": {
+            "rows": 709,
+            "mae_manwon": 1944.9466332040072,
+            "rmse_manwon": 3158.4622481679075,
+            "r2": 0.984565310517355,
+            "within_10_percent_count": 624,
+            "within_10_percent_rate": 0.8801128349788434
+          }
+        },
+        "monthly_mature": {
+          "control": {
+            "rows": 709,
+            "mae_manwon": 1997.7564695078822,
+            "rmse_manwon": 3204.2219135116343,
+            "r2": 0.9841148365260534,
+            "within_10_percent_count": 621,
+            "within_10_percent_rate": 0.8758815232722144
+          },
+          "school": {
+            "rows": 709,
+            "mae_manwon": 1970.8596908375805,
+            "rmse_manwon": 3180.59026529689,
+            "r2": 0.9843482837185278,
+            "within_10_percent_count": 623,
+            "within_10_percent_rate": 0.8787023977433004
+          },
+          "bus": {
+            "rows": 709,
+            "mae_manwon": 1958.045446105122,
+            "rmse_manwon": 3169.673725263851,
+            "r2": 0.9844555401411953,
+            "within_10_percent_count": 624,
+            "within_10_percent_rate": 0.8801128349788434
+          },
+          "school_bus": {
+            "rows": 709,
+            "mae_manwon": 1946.7452974873108,
+            "rmse_manwon": 3160.4999619675827,
+            "r2": 0.9845453884015275,
+            "within_10_percent_count": 625,
+            "within_10_percent_rate": 0.8815232722143864
+          }
+        }
+      },
+      "in_sample_scores": {
+        "control": {
+          "rows": 6059,
+          "mae_manwon": 930.585576715891,
+          "rmse_manwon": 1718.8641998839055,
+          "r2": 0.9939838509333172,
+          "within_10_percent_count": 5806,
+          "within_10_percent_rate": 0.9582439346426803
+        },
+        "school": {
+          "rows": 6059,
+          "mae_manwon": 922.7155559479354,
+          "rmse_manwon": 1709.869428462373,
+          "r2": 0.9940466508885688,
+          "within_10_percent_count": 5804,
+          "within_10_percent_rate": 0.9579138471694999
+        },
+        "bus": {
+          "rows": 6059,
+          "mae_manwon": 923.9050683856882,
+          "rmse_manwon": 1713.0510802289082,
+          "r2": 0.9940244748017258,
+          "within_10_percent_count": 5808,
+          "within_10_percent_rate": 0.9585740221158607
+        },
+        "school_bus": {
+          "rows": 6059,
+          "mae_manwon": 920.3313337281604,
+          "rmse_manwon": 1707.4642309726091,
+          "r2": 0.9940633877331057,
+          "within_10_percent_count": 5809,
+          "within_10_percent_rate": 0.958739065852451
+        }
+      },
+      "model_sha256": "a0ada4a40912993228e19100b47323742de43d14a29d6ce84af985a0e58b3b91",
+      "predictions_sha256": "809be72947e7c31f15c7166fdb30a51ae4e4b9a448769071d305bfe6b11591ea",
+      "serialization_exact_match": true,
+      "future_targets_opened": false
+    },
+    {
+      "fold": 1,
+      "start_inclusive": "2026-03-01",
+      "end_exclusive": "2026-05-01",
+      "training_end_exclusive": "2026-01-30",
+      "raw_training_rows": 8553,
+      "common_training_rows": 6697,
+      "raw_target_rows": 850,
+      "common_target_rows": 749,
+      "excluded_target_rows": 101,
+      "target_ids": 114,
+      "scores": {
+        "contract_lag": {
+          "control": {
+            "rows": 749,
+            "mae_manwon": 1990.9886430860672,
+            "rmse_manwon": 3501.8858843455578,
+            "r2": 0.9820029249878502,
+            "within_10_percent_count": 633,
+            "within_10_percent_rate": 0.8451268357810414
+          },
+          "school": {
+            "rows": 749,
+            "mae_manwon": 1978.2727149559,
+            "rmse_manwon": 3492.9408990923116,
+            "r2": 0.9820947486354576,
+            "within_10_percent_count": 633,
+            "within_10_percent_rate": 0.8451268357810414
+          },
+          "bus": {
+            "rows": 749,
+            "mae_manwon": 1973.102962974753,
+            "rmse_manwon": 3495.8263941662944,
+            "r2": 0.9820651536000008,
+            "within_10_percent_count": 635,
+            "within_10_percent_rate": 0.8477970627503337
+          },
+          "school_bus": {
+            "rows": 749,
+            "mae_manwon": 1963.8893441781581,
+            "rmse_manwon": 3488.5154388868805,
+            "r2": 0.9821400908172268,
+            "within_10_percent_count": 637,
+            "within_10_percent_rate": 0.8504672897196262
+          }
+        },
+        "monthly_mature": {
+          "control": {
+            "rows": 749,
+            "mae_manwon": 1997.6001352009273,
+            "rmse_manwon": 3507.300521411125,
+            "r2": 0.9819472275895287,
+            "within_10_percent_count": 634,
+            "within_10_percent_rate": 0.8464619492656876
+          },
+          "school": {
+            "rows": 749,
+            "mae_manwon": 1984.472377502733,
+            "rmse_manwon": 3497.828971110589,
+            "r2": 0.9820445998350098,
+            "within_10_percent_count": 634,
+            "within_10_percent_rate": 0.8464619492656876
+          },
+          "bus": {
+            "rows": 749,
+            "mae_manwon": 1979.1319752866004,
+            "rmse_manwon": 3500.134584617489,
+            "r2": 0.9820209212289853,
+            "within_10_percent_count": 637,
+            "within_10_percent_rate": 0.8504672897196262
+          },
+          "school_bus": {
+            "rows": 749,
+            "mae_manwon": 1969.9424248691537,
+            "rmse_manwon": 3493.080618617941,
+            "r2": 0.982093316167326,
+            "within_10_percent_count": 638,
+            "within_10_percent_rate": 0.8518024032042724
+          }
+        }
+      },
+      "in_sample_scores": {
+        "control": {
+          "rows": 6697,
+          "mae_manwon": 943.6758115608413,
+          "rmse_manwon": 1752.3884357064462,
+          "r2": 0.9940430487300224,
+          "within_10_percent_count": 6424,
+          "within_10_percent_rate": 0.9592354785724951
+        },
+        "school": {
+          "rows": 6697,
+          "mae_manwon": 937.2212525111613,
+          "rmse_manwon": 1743.3011639709027,
+          "r2": 0.9941046698613835,
+          "within_10_percent_count": 6421,
+          "within_10_percent_rate": 0.9587875167985666
+        },
+        "bus": {
+          "rows": 6697,
+          "mae_manwon": 939.9136170062868,
+          "rmse_manwon": 1749.297625912405,
+          "r2": 0.994064043580093,
+          "within_10_percent_count": 6422,
+          "within_10_percent_rate": 0.9589368373898761
+        },
+        "school_bus": {
+          "rows": 6697,
+          "mae_manwon": 935.7473780387205,
+          "rmse_manwon": 1742.1097197986232,
+          "r2": 0.9941127253329807,
+          "within_10_percent_count": 6427,
+          "within_10_percent_rate": 0.9596834403464237
+        }
+      },
+      "model_sha256": "bbf89e7ac60b55def72515ebd2b52be58bf761b679bd5fafbdb649bfbd8cf066",
+      "predictions_sha256": "e16f7d805f8402ccb71d9abff7ec3d8b120cb063a4ce1d5fd6250d08f39bc8dc",
+      "serialization_exact_match": true,
+      "future_targets_opened": false
+    },
+    {
+      "fold": 2,
+      "start_inclusive": "2026-05-01",
+      "end_exclusive": "2026-07-01",
+      "training_end_exclusive": "2026-04-01",
+      "raw_training_rows": 9441,
+      "common_training_rows": 7470,
+      "raw_target_rows": 835,
+      "common_target_rows": 738,
+      "excluded_target_rows": 97,
+      "target_ids": 115,
+      "scores": {
+        "contract_lag": {
+          "control": {
+            "rows": 738,
+            "mae_manwon": 3075.479742741221,
+            "rmse_manwon": 5638.303598197173,
+            "r2": 0.968731453339559,
+            "within_10_percent_count": 600,
+            "within_10_percent_rate": 0.8130081300813008
+          },
+          "school": {
+            "rows": 738,
+            "mae_manwon": 3081.405117597384,
+            "rmse_manwon": 5647.47286719867,
+            "r2": 0.9686296699428723,
+            "within_10_percent_count": 601,
+            "within_10_percent_rate": 0.8143631436314364
+          },
+          "bus": {
+            "rows": 738,
+            "mae_manwon": 3068.8628725991775,
+            "rmse_manwon": 5636.958724467686,
+            "r2": 0.968746368191512,
+            "within_10_percent_count": 604,
+            "within_10_percent_rate": 0.8184281842818428
+          },
+          "school_bus": {
+            "rows": 738,
+            "mae_manwon": 3068.7029187315948,
+            "rmse_manwon": 5633.201441343991,
+            "r2": 0.9687880181709964,
+            "within_10_percent_count": 605,
+            "within_10_percent_rate": 0.8197831978319783
+          }
+        },
+        "monthly_mature": {
+          "control": {
+            "rows": 738,
+            "mae_manwon": 3075.479742741221,
+            "rmse_manwon": 5638.303598197173,
+            "r2": 0.968731453339559,
+            "within_10_percent_count": 600,
+            "within_10_percent_rate": 0.8130081300813008
+          },
+          "school": {
+            "rows": 738,
+            "mae_manwon": 3081.405117597384,
+            "rmse_manwon": 5647.47286719867,
+            "r2": 0.9686296699428723,
+            "within_10_percent_count": 601,
+            "within_10_percent_rate": 0.8143631436314364
+          },
+          "bus": {
+            "rows": 738,
+            "mae_manwon": 3068.8628725991775,
+            "rmse_manwon": 5636.958724467686,
+            "r2": 0.968746368191512,
+            "within_10_percent_count": 604,
+            "within_10_percent_rate": 0.8184281842818428
+          },
+          "school_bus": {
+            "rows": 738,
+            "mae_manwon": 3068.7029187315948,
+            "rmse_manwon": 5633.201441343991,
+            "r2": 0.9687880181709964,
+            "within_10_percent_count": 605,
+            "within_10_percent_rate": 0.8197831978319783
+          }
+        }
+      },
+      "in_sample_scores": {
+        "control": {
+          "rows": 7470,
+          "mae_manwon": 948.2208544459413,
+          "rmse_manwon": 1744.302001742827,
+          "r2": 0.9942065034830976,
+          "within_10_percent_count": 7154,
+          "within_10_percent_rate": 0.9576974564926373
+        },
+        "school": {
+          "rows": 7470,
+          "mae_manwon": 941.8893055565499,
+          "rmse_manwon": 1735.8157575217824,
+          "r2": 0.9942627385035595,
+          "within_10_percent_count": 7158,
+          "within_10_percent_rate": 0.9582329317269076
+        },
+        "bus": {
+          "rows": 7470,
+          "mae_manwon": 941.9202987101331,
+          "rmse_manwon": 1738.3523877786408,
+          "r2": 0.9942459579843557,
+          "within_10_percent_count": 7157,
+          "within_10_percent_rate": 0.95809906291834
+        },
+        "school_bus": {
+          "rows": 7470,
+          "mae_manwon": 940.2118762350982,
+          "rmse_manwon": 1734.5105053058087,
+          "r2": 0.9942713635638185,
+          "within_10_percent_count": 7166,
+          "within_10_percent_rate": 0.9593038821954485
+        }
+      },
+      "model_sha256": "be88775e9cbefbfaa537c96645e93fd027ca0611d6f9867a03faa225ef382ef2",
+      "predictions_sha256": "338ade04a62359d6c2a647109d5539beaa675e1afc4572b12e77f6ee92bbceea",
+      "serialization_exact_match": true,
+      "future_targets_opened": false
+    }
+  ],
+  "pooled": {
+    "contract_lag": {
+      "control": {
+        "rows": 2196,
+        "mae_manwon": 2357.00973525176,
+        "rmse_manwon": 4263.66941128568,
+        "r2": 0.9771649759823997,
+        "within_10_percent_count": 1854,
+        "within_10_percent_rate": 0.8442622950819673
+      },
+      "school": {
+        "rows": 2196,
+        "mae_manwon": 2346.1580831822653,
+        "rmse_manwon": 4259.385621474302,
+        "r2": 0.9772108384978845,
+        "within_10_percent_count": 1856,
+        "within_10_percent_rate": 0.8451730418943534
+      },
+      "bus": {
+        "rows": 2196,
+        "mae_manwon": 2335.6979245485854,
+        "rmse_manwon": 4252.857977873091,
+        "r2": 0.9772806352000951,
+        "within_10_percent_count": 1862,
+        "within_10_percent_rate": 0.8479052823315119
+      },
+      "school_bus": {
+        "rows": 2196,
+        "mae_manwon": 2329.0633131853365,
+        "rmse_manwon": 4246.876071863129,
+        "r2": 0.9773445026163625,
+        "within_10_percent_count": 1866,
+        "within_10_percent_rate": 0.8497267759562842
+      }
+    },
+    "monthly_mature": {
+      "control": {
+        "rows": 2196,
+        "mae_manwon": 2359.8888380189455,
+        "rmse_manwon": 4265.455212209107,
+        "r2": 0.9771458434733015,
+        "within_10_percent_count": 1855,
+        "within_10_percent_rate": 0.8447176684881603
+      },
+      "school": {
+        "rows": 2196,
+        "mae_manwon": 2348.7187196449277,
+        "rmse_manwon": 4261.166582971243,
+        "r2": 0.9771917770143944,
+        "within_10_percent_count": 1858,
+        "within_10_percent_rate": 0.8460837887067395
+      },
+      "bus": {
+        "rows": 2196,
+        "mae_manwon": 2338.545023113109,
+        "rmse_manwon": 4254.502238321346,
+        "r2": 0.9772630640634008,
+        "within_10_percent_count": 1865,
+        "within_10_percent_rate": 0.849271402550091
+      },
+      "school_bus": {
+        "rows": 2196,
+        "mae_manwon": 2331.7085820443613,
+        "rmse_manwon": 4248.645007831351,
+        "r2": 0.9773256254605881,
+        "within_10_percent_count": 1868,
+        "within_10_percent_rate": 0.8506375227686703
+      }
+    }
+  },
+  "cluster_intervals": {
+    "contract_lag": {
+      "school": {
+        "clusters": 123,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            -0.14949037343928195,
+            21.015889186612508
+          ],
+          "within_10_percentage_point_change_95": [
+            -0.40062156124463233,
+            0.5637574512799748
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "bus": {
+        "clusters": 123,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            5.027349188466805,
+            37.28624614359014
+          ],
+          "within_10_percentage_point_change_95": [
+            -0.10194200535402473,
+            0.874000570358236
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "school_bus": {
+        "clusters": 123,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            12.04945589977522,
+            44.126277046853275
+          ],
+          "within_10_percentage_point_change_95": [
+            -0.09833326067686764,
+            1.2026809786158044
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      }
+    },
+    "monthly_mature": {
+      "school": {
+        "clusters": 123,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            0.02348856843952528,
+            21.77355698123136
+          ],
+          "within_10_percentage_point_change_95": [
+            -0.379322516604601,
+            0.617583486550117
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "bus": {
+        "clusters": 123,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            5.155168644668947,
+            37.79083073628501
+          ],
+          "within_10_percentage_point_change_95": [
+            -0.04630384695039867,
+            0.9691714510875473
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      },
+      "school_bus": {
+        "clusters": 123,
+        "repetitions": 2000,
+        "seed": 42,
+        "interval": {
+          "mae_improvement_manwon_95": [
+            11.982326744779154,
+            44.98874192167992
+          ],
+          "within_10_percentage_point_change_95": [
+            -0.06033089289382847,
+            1.2746171274208646
+          ]
+        },
+        "interpretation": "Conditional paired uncertainty on observed IDs; not future or causal assurance."
+      }
+    }
+  },
+  "area_segments": {
+    "contract_lag": {
+      "up_to_60": {
+        "rows": 879,
+        "scores": {
+          "control": {
+            "rows": 879,
+            "mae_manwon": 1051.0054195655214,
+            "rmse_manwon": 1525.4840448784228,
+            "r2": 0.9849313878246666,
+            "within_10_percent_count": 728,
+            "within_10_percent_rate": 0.8282138794084186
+          },
+          "school": {
+            "rows": 879,
+            "mae_manwon": 1042.8683433401955,
+            "rmse_manwon": 1513.2000759121,
+            "r2": 0.9851730909037967,
+            "within_10_percent_count": 728,
+            "within_10_percent_rate": 0.8282138794084186
+          },
+          "bus": {
+            "rows": 879,
+            "mae_manwon": 1039.5420759459791,
+            "rmse_manwon": 1508.7233516372924,
+            "r2": 0.9852606904221501,
+            "within_10_percent_count": 727,
+            "within_10_percent_rate": 0.8270762229806599
+          },
+          "school_bus": {
+            "rows": 879,
+            "mae_manwon": 1039.099123827736,
+            "rmse_manwon": 1505.3503574275842,
+            "r2": 0.9853265209565322,
+            "within_10_percent_count": 731,
+            "within_10_percent_rate": 0.8316268486916951
+          }
+        }
+      },
+      "60_to_85": {
+        "rows": 992,
+        "scores": {
+          "control": {
+            "rows": 992,
+            "mae_manwon": 2481.864713938809,
+            "rmse_manwon": 3830.6376260996076,
+            "r2": 0.9552300734557377,
+            "within_10_percent_count": 869,
+            "within_10_percent_rate": 0.876008064516129
+          },
+          "school": {
+            "rows": 992,
+            "mae_manwon": 2472.850360836254,
+            "rmse_manwon": 3825.049714231043,
+            "r2": 0.9553605937300411,
+            "within_10_percent_count": 874,
+            "within_10_percent_rate": 0.8810483870967742
+          },
+          "bus": {
+            "rows": 992,
+            "mae_manwon": 2441.2867124601785,
+            "rmse_manwon": 3791.7826581991844,
+            "r2": 0.9561336889875183,
+            "within_10_percent_count": 877,
+            "within_10_percent_rate": 0.8840725806451613
+          },
+          "school_bus": {
+            "rows": 992,
+            "mae_manwon": 2439.508428513965,
+            "rmse_manwon": 3795.2674832819107,
+            "r2": 0.9560530215651613,
+            "within_10_percent_count": 876,
+            "within_10_percent_rate": 0.8830645161290323
+          }
+        }
+      },
+      "over_85": {
+        "rows": 325,
+        "scores": {
+          "control": {
+            "rows": 325,
+            "mae_manwon": 5508.1532879614515,
+            "rmse_manwon": 8470.563859760628,
+            "r2": 0.9487948195342503,
+            "within_10_percent_count": 257,
+            "within_10_percent_rate": 0.7907692307692308
+          },
+          "school": {
+            "rows": 325,
+            "mae_manwon": 5484.3517505312575,
+            "rmse_manwon": 8469.668311211157,
+            "r2": 0.9488056462753632,
+            "within_10_percent_count": 254,
+            "within_10_percent_rate": 0.7815384615384615
+          },
+          "bus": {
+            "rows": 325,
+            "mae_manwon": 5519.0115039744005,
+            "rmse_manwon": 8495.283720236017,
+            "r2": 0.9484955166959115,
+            "within_10_percent_count": 258,
+            "within_10_percent_rate": 0.7938461538461539
+          },
+          "school_bus": {
+            "rows": 325,
+            "mae_manwon": 5480.807830229431,
+            "rmse_manwon": 8471.89985148645,
+            "r2": 0.9487786659243134,
+            "within_10_percent_count": 259,
+            "within_10_percent_rate": 0.796923076923077
+          }
+        }
+      }
+    },
+    "monthly_mature": {
+      "up_to_60": {
+        "rows": 879,
+        "scores": {
+          "control": {
+            "rows": 879,
+            "mae_manwon": 1050.6020626435006,
+            "rmse_manwon": 1525.1542549877938,
+            "r2": 0.984937902397939,
+            "within_10_percent_count": 729,
+            "within_10_percent_rate": 0.8293515358361775
+          },
+          "school": {
+            "rows": 879,
+            "mae_manwon": 1042.5694067048057,
+            "rmse_manwon": 1512.8225990240803,
+            "r2": 0.9851804873049916,
+            "within_10_percent_count": 730,
+            "within_10_percent_rate": 0.8304891922639362
+          },
+          "bus": {
+            "rows": 879,
+            "mae_manwon": 1039.0835760479276,
+            "rmse_manwon": 1508.2040907088435,
+            "r2": 0.9852708344031496,
+            "within_10_percent_count": 730,
+            "within_10_percent_rate": 0.8304891922639362
+          },
+          "school_bus": {
+            "rows": 879,
+            "mae_manwon": 1038.633254343886,
+            "rmse_manwon": 1504.7510451745065,
+            "r2": 0.9853382022840099,
+            "within_10_percent_count": 733,
+            "within_10_percent_rate": 0.8339021615472128
+          }
+        }
+      },
+      "60_to_85": {
+        "rows": 992,
+        "scores": {
+          "control": {
+            "rows": 992,
+            "mae_manwon": 2487.8913798544268,
+            "rmse_manwon": 3833.4096304808068,
+            "r2": 0.9551652553510693,
+            "within_10_percent_count": 869,
+            "within_10_percent_rate": 0.876008064516129
+          },
+          "school": {
+            "rows": 992,
+            "mae_manwon": 2478.595972320601,
+            "rmse_manwon": 3828.488494086112,
+            "r2": 0.9552802945944782,
+            "within_10_percent_count": 874,
+            "within_10_percent_rate": 0.8810483870967742
+          },
+          "bus": {
+            "rows": 992,
+            "mae_manwon": 2447.492032553917,
+            "rmse_manwon": 3794.598706964313,
+            "r2": 0.9560685082780328,
+            "within_10_percent_count": 877,
+            "within_10_percent_rate": 0.8840725806451613
+          },
+          "school_bus": {
+            "rows": 992,
+            "mae_manwon": 2445.3973241331805,
+            "rmse_manwon": 3798.601281055357,
+            "r2": 0.9559757807975399,
+            "within_10_percent_count": 876,
+            "within_10_percent_rate": 0.8830645161290323
+          }
+        }
+      },
+      "over_85": {
+        "rows": 325,
+        "scores": {
+          "control": {
+            "rows": 325,
+            "mae_manwon": 5510.302850493464,
+            "rmse_manwon": 8472.971403196281,
+            "r2": 0.9487657078440327,
+            "within_10_percent_count": 257,
+            "within_10_percent_rate": 0.7907692307692308
+          },
+          "school": {
+            "rows": 325,
+            "mae_manwon": 5484.92490862985,
+            "rmse_manwon": 8471.161211566583,
+            "r2": 0.9487875972085442,
+            "within_10_percent_count": 254,
+            "within_10_percent_rate": 0.7815384615384615
+          },
+          "bus": {
+            "rows": 325,
+            "mae_manwon": 5520.548649590072,
+            "rmse_manwon": 8497.257916345527,
+            "r2": 0.9484715759380804,
+            "within_10_percent_count": 258,
+            "within_10_percent_rate": 0.7938461538461539
+          },
+          "school_bus": {
+            "rows": 325,
+            "mae_manwon": 5481.966984803156,
+            "rmse_manwon": 8473.620002347016,
+            "r2": 0.9487578636560415,
+            "within_10_percent_count": 259,
+            "within_10_percent_rate": 0.796923076923077
+          }
+        }
+      }
+    }
+  },
+  "screen": {
+    "school": {
+      "checks": {
+        "minimum_pooled_mae_reduction": false,
+        "every_window_lower_mae": false,
+        "both_modes_no_lower_within_10": true,
+        "positive_cluster_interval": false,
+        "conservative_pooled_improvement": true
+      },
+      "retrospective_screen_passed": false,
+      "web_activation_approved": false
+    },
+    "bus": {
+      "checks": {
+        "minimum_pooled_mae_reduction": false,
+        "every_window_lower_mae": true,
+        "both_modes_no_lower_within_10": true,
+        "positive_cluster_interval": true,
+        "conservative_pooled_improvement": true
+      },
+      "retrospective_screen_passed": false,
+      "web_activation_approved": false
+    },
+    "school_bus": {
+      "checks": {
+        "minimum_pooled_mae_reduction": false,
+        "every_window_lower_mae": true,
+        "both_modes_no_lower_within_10": true,
+        "positive_cluster_interval": true,
+        "conservative_pooled_improvement": true
+      },
+      "retrospective_screen_passed": false,
+      "web_activation_approved": false
+    }
+  },
+  "existing_forward_forecasts_preserved": 895,
+  "plan_sha256": "720dd649e865a0c952b65e82c6ca50536e5eb1a3ebdcf7c06192213bcf0fca16",
+  "historical_facility_availability_verified": false,
+  "unseen_final_test": false,
+  "web_activation_approved": false,
+  "future_targets_opened": false
+}

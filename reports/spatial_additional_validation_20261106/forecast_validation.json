@@ -1,0 +1,35 @@
+{
+  "study_id": "school-bus-forward-20261106-v1",
+  "started_at": "2026-11-06T12:49:25.256119+09:00",
+  "sealed_at": "2026-11-06T12:50:07.498042+09:00",
+  "forecast_date": "2026-11-06",
+  "target_start_inclusive": "2026-11-07",
+  "target_end_inclusive": "2026-12-06",
+  "outcomes_not_before": "2027-01-31",
+  "registered_requests": 890,
+  "registered_ids": 133,
+  "saved_forecasts": 793,
+  "blocked_requests": 97,
+  "blocking_reason_counts": {
+    "spatial_features_unavailable_or_insufficient_history": 97
+  },
+  "models": [
+    "control",
+    "school",
+    "bus",
+    "school_bus",
+    "current_model",
+    "legacy_three_input",
+    "past_unit_median"
+  ],
+  "reference_rows": 4118,
+  "plan_sha256": "aa64298fd94b960d2c5c7cae1e125dd9d5819dd3804cc7678b5b59bdbce32884",
+  "forecasts_sha256": "f1c2b35ad932f7967dedd58c41cfb1fdca095d8020a8186829b06db67d271e6c",
+  "original_forecasts_preserved": 895,
+  "accuracy_metrics": null,
+  "future_targets_opened": false,
+  "models_retrained": false,
+  "automatic_adoption": false,
+  "latest_30_day_reference_complete": false,
+  "external_timestamp_attestation": false
+}
