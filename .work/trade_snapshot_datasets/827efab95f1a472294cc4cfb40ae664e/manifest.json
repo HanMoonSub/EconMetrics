@@ -1,0 +1,263 @@
+{
+  "accounting": {
+    "cancelled_rows": 598,
+    "clean_rows": 11662,
+    "duplicates_deleted": false,
+    "flagged_identical_clean_rows": 65,
+    "raw_rows": 12260,
+    "region_code": "43113"
+  },
+  "available_from_date": "2026-11-04",
+  "dataset_id": "827efab95f1a472294cc4cfb40ae664e",
+  "files_sha256": {
+    "data/apt_trade_heungdeok_cancelled.csv": "fc8395f7495a46e349174a95d624260e641701b5e0b80fca7ff3f27a36f85da5",
+    "data/apt_trade_heungdeok_clean.csv": "a4953edb17dfa2e6ece2f862fca249313355db8a6a8a197fcb2d7a64af49f76c",
+    "data/preprocessing_summary.json": "400dd62eb61823823184fa77a8aed70577a1e7b863fafed159789e028bcda151",
+    "raw.csv": "5c303973d9a81cbe40c65e08ed4d1b462e331f2d3159be5fe695e79c4bef846f"
+  },
+  "first_publication_times_proven": false,
+  "implementation_sha256": {
+    "model_training/preprocess_data.py": "5aa8e48bd5aabd72470bbaf4d648db1a757e01dc8f363d5fb538cf66c12d6a2e",
+    "model_training/trade_snapshot_pipeline.py": "eccb0607994b30544c13274ee4c88e789108a7b14388bead941657e45a858dd0",
+    "model_training/trade_snapshot_store.py": "c1cdf8870519fee02ccace2aaf86a798f8a682897d305a49639ed15866a1f606"
+  },
+  "model_activated": false,
+  "model_fitted": false,
+  "prepared_at": "2026-11-03T15:28:25.525300+09:00",
+  "schema_version": 1,
+  "selection": null,
+  "sources": [
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "2380c10f03e82745c772b34eef03fac61a129d7b9c58912c926b3e2f1ae5b81a",
+      "month": "202401",
+      "raw_rows": 259,
+      "snapshot_id": "890e4487d81345429b75b4c217a9a284"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "282ab7b944687cef778c2a7863567821e96f2d41f94ac094e5f18ea5ec633e03",
+      "month": "202402",
+      "raw_rows": 288,
+      "snapshot_id": "0a2eac233bb14690a9cb8ead01b11e53"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "6c527066f0d3d81d1a012870cef6c61d2b2c088188eb59a01f6085f5b499e9fb",
+      "month": "202403",
+      "raw_rows": 353,
+      "snapshot_id": "3a7f1679d145408a8fab105a3b60d207"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "3c101cdb5d9e0a92231f2381dc88f6ed1b03074760385fd5e3971c575f9b38d4",
+      "month": "202404",
+      "raw_rows": 322,
+      "snapshot_id": "8ba239bdeb8a4492a01cedcbb35feaf5"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "2d592638e9f44c0ac0adb685f5df9a395435fb1de9962f377ce087577af02841",
+      "month": "202405",
+      "raw_rows": 316,
+      "snapshot_id": "944e1c0b04df4871af9606f860495256"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "fb1d68a8ae2979d0b5667356d387007165b4aa5d68df229dd2b93ad681dc9738",
+      "month": "202406",
+      "raw_rows": 286,
+      "snapshot_id": "1454ab31572c499182039d1be7870f0a"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "ed313f3d51855056c617d5a0801b3d5ff929a9831ef9b8497b46f5ebb9659e82",
+      "month": "202407",
+      "raw_rows": 311,
+      "snapshot_id": "0ea9bca832ed4386bb38752c8fcde713"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "04032a11819033b37d536184a03015baf68758eab39040cd2904cf14c9ab45c5",
+      "month": "202408",
+      "raw_rows": 336,
+      "snapshot_id": "cfab4bc0ba764f378c051c97286dd484"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "960e202754f13ad1739b4c7f2ed13d59963a1351c292ca4075246193363c061c",
+      "month": "202409",
+      "raw_rows": 269,
+      "snapshot_id": "62f78f3ff5e3466cb5e98573e9dc4c13"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "ae58338353ec7592ffab74633d90bd076ce97df9ff755e66679e122459039340",
+      "month": "202410",
+      "raw_rows": 373,
+      "snapshot_id": "d08b355b5fd8464c87b2d6e34cb795bf"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "2534771a71f56954a0a273574753b8df2428c5d9f1e4b9744bcedda24c4f8cfc",
+      "month": "202411",
+      "raw_rows": 297,
+      "snapshot_id": "dc9548bd6be04463a8e20993bc8bb6c9"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "5b126bec98c44de1bd89e79bdb32b15e231bb8dd3e08dc3b688ca45bfb532fa6",
+      "month": "202412",
+      "raw_rows": 348,
+      "snapshot_id": "9a5c6027f04e41a4b0cb3bd3bc4e172f"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "f830f580efe59b89365d7321e82de4f48d120bf7c9079d8eb90b1b295020d890",
+      "month": "202501",
+      "raw_rows": 283,
+      "snapshot_id": "d64ac23b3d0545b9abffc632260a821d"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "a41497e5ef41edc038959f2f5f482fb42b6f24baec91fda63ee7d8dfa688350e",
+      "month": "202502",
+      "raw_rows": 320,
+      "snapshot_id": "ddcd0a6e567d44f8a7e7b926d07e9439"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "ef1aa155942cab682a4f4fff086b9a83f6be1135b84d10debef65a23a77c9e03",
+      "month": "202503",
+      "raw_rows": 461,
+      "snapshot_id": "60ad460962ea46959c236d3443305689"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "5fce0e2fefd9143b0310c3f7b4fa16687bac77647a9e02aef8b0e93edc73dd55",
+      "month": "202504",
+      "raw_rows": 440,
+      "snapshot_id": "3d161e47c6734de2a2b90d069043df88"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "9eb6ac9a2bf87b05e41e070aaaff0677478e6f2d68124ce3882b2b709204f1c8",
+      "month": "202505",
+      "raw_rows": 581,
+      "snapshot_id": "f2186658d8a74a4eb3c03a634b4f3a3a"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "c8e91d8fc39a6bbcb8a28c44ea0b8da2056086908eae6de21b099da0dfa1f3cc",
+      "month": "202506",
+      "raw_rows": 469,
+      "snapshot_id": "2f3df38d3fc4426d86bd2e5e917d7d34"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "487567fc6a5931fb9548fc99b1a2dbafe60a1315e4373c8325b849af78b3a6bd",
+      "month": "202507",
+      "raw_rows": 425,
+      "snapshot_id": "70e3fce0d3064305a913a8c0f5243a03"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "0ef81369e4731d5bbf30f0440a59d3e7b1656ae11433e1e0ce3427864e3356a2",
+      "month": "202508",
+      "raw_rows": 374,
+      "snapshot_id": "6cf5b64eda4544baa625efdba59e9e00"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "13c5f42973ad60d1aedfda2c547572616c0f844666c86275898ba59daf6eb46f",
+      "month": "202509",
+      "raw_rows": 378,
+      "snapshot_id": "13830567fed444eba630ce581fea160c"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "ecd1ce51a6b49db0242bbe92419516c3e674a613f08841aecd31a8cc07c881e8",
+      "month": "202510",
+      "raw_rows": 383,
+      "snapshot_id": "775311b75615488f911eb7d61e57a8f6"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "fabf9e0f7ea610b8542df34b26f7fac02f5e82603846b0eb68716812ac8c94a7",
+      "month": "202511",
+      "raw_rows": 442,
+      "snapshot_id": "500611f8cbfe487e9a6fe5e99d0a16db"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "6d0b515cd7b0fb8d9d6bdf62864c0f64d7aa03b1ae2c762283f7e413190022e3",
+      "month": "202512",
+      "raw_rows": 389,
+      "snapshot_id": "7630172e4e734098af70af5b60a04af1"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "6e7c3a5eaf4733397311304f356aa024d145105b077efebc259efc7d86e39f48",
+      "month": "202601",
+      "raw_rows": 423,
+      "snapshot_id": "658166cad6fe43239c732fb55249c32b"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "c709cffd848106f24087874cb9a2da58b74253ba8fdcdf6992308d54796d2bcb",
+      "month": "202602",
+      "raw_rows": 429,
+      "snapshot_id": "febb2f3fd09044eabc3c268ab9f69078"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "860a61ae27cafd5311aed0397d9f5553084c839c092e5814f0a0915048a93f80",
+      "month": "202603",
+      "raw_rows": 458,
+      "snapshot_id": "47703ce9b2e5441782f7daae087fc530"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "7fbcec4e227fcfc91c85475ab3266e58df183db36b6e1b1548f66e1fc5632307",
+      "month": "202604",
+      "raw_rows": 442,
+      "snapshot_id": "88521f5aef3e4bd5aa1f707a5adc2590"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "953bc058b94c2006f079535a9703e301655224f705990918c29aed0cee26f607",
+      "month": "202605",
+      "raw_rows": 459,
+      "snapshot_id": "8c554c9837524169845df8043059c14f"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "a5550223e0c12bb4bc5c2e74a41230beb80c7e797684fe12db2c86fa7bbdcdaf",
+      "month": "202606",
+      "raw_rows": 423,
+      "snapshot_id": "73a6e5b3947f47529df4390b1d640a88"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "48bd52b0f1a4a728a2e1c76e8b67db65daacc9a35c7458d5e705028a60fab7e4",
+      "month": "202607",
+      "raw_rows": 371,
+      "snapshot_id": "fe89bf286b624940aa326774bace7dd1"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "7cabc572f688665686d1d38d4df5feb80d27deeed449522023805b1ba31d9458",
+      "month": "202608",
+      "raw_rows": 276,
+      "snapshot_id": "85493546509044a2828509f26fffe838"
+    },
+    {
+      "available_from_date": "2026-11-04",
+      "manifest_sha256": "e07bc665f05631cd3cdde8b44ecbaf433bd38aee5f7263bafc326aea72ee1513",
+      "month": "202609",
+      "raw_rows": 276,
+      "snapshot_id": "05fedbba110b4e9dbdd25b981196be4f"
+    }
+  ],
+  "usage": "preparation_only_unselected"
+}

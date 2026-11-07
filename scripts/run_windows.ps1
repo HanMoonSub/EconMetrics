@@ -1,5 +1,6 @@
 param([string]$SpatialBundle = "", [int]$Port = 8012)
 $ErrorActionPreference = "Stop"
+$env:PYTHONUTF8 = "1"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $Python = Join-Path $PWD ".venv-econmetrics/Scripts/python.exe"
 if (-not (Test-Path $Python)) { throw "Run scripts/setup_windows.ps1 first." }

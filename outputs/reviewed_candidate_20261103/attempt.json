@@ -1,0 +1,12 @@
+{
+  "artifact_version": "reviewed-split-residual-20261103-input-v1",
+  "plan_sha256": "2aa4c411ca0519c13100c105091fa0cce845c8d837601ad39c358bbd66fb796f",
+  "runtime": {
+    "joblib": "1.4.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.13.6",
+    "scikit_learn": "1.6.1"
+  },
+  "started_at": "2026-11-03T20:15:33.699138+09:00"
+}

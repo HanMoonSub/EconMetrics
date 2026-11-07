@@ -1,0 +1,32 @@
+{
+  "actual_october_targets_read": false,
+  "artifact_version": "reviewed-split-residual-20261103-input-v1",
+  "bundle_sha256": "291b94f2f539d6f94b81901bab031dffb640c17fe2785185ce6295dbf29179a5",
+  "consumer_binding": {
+    "contract_id": "quarantined-public-trade-model-data-v1",
+    "input_version": "reviewed-public-trades-20261103-827efab9",
+    "manifest_sha256": "1b356c4aeee90aee977ad2e06239f216b74129d59b05e40bf32289534f1eedf4"
+  },
+  "created_at": "2026-11-03T20:16:21.989612+09:00",
+  "data_files_sha256": {
+    "reference.csv": "d4e5adfe86905009745b3e88325e21b22e6786c29d8b03d911bff56b6cbdbc3a",
+    "training.csv": "3b959c543fceeb9f58a42db18cf4f73abc9ebcb5e6ece948d665ae82b138d299"
+  },
+  "final_evaluation_complete": false,
+  "new_accuracy_metrics_computed": false,
+  "plan_sha256": "2aa4c411ca0519c13100c105091fa0cce845c8d837601ad39c358bbd66fb796f",
+  "pre_save_result_sha256": "671fb4190498fbb6f72726364d58910ea0bb2568e505fc2457e2b74a91691558",
+  "reference_rows": 11578,
+  "runtime": {
+    "joblib": "1.4.2",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "python": "3.13.6",
+    "scikit_learn": "1.6.1"
+  },
+  "serialization_fixture_rows": 64,
+  "serving_enabled": false,
+  "training_feature_reference_rows": 11308,
+  "training_rows": 11308,
+  "warm_training_rows": 10349
+}

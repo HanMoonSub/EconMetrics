@@ -66,6 +66,23 @@ class PublicationAuditTests(unittest.TestCase):
         self.assertEqual(self.scan('basis.json', result), [])
         self.assertIn('unnecessary-contact', self.scan('basis.json', json.dumps(data)))
 
+    def test_private_team_exception_is_exact_and_keeps_credentials_blocked(self):
+        raw = b'loc_bus_nearest_straight_m\n1\n'
+        allowed = {'runtime/spatial/fixture.csv': {'sha256':hashlib.sha256(raw).hexdigest(),
+            'distribution':'private-team'}}
+        self.assertEqual(scan_content('runtime/spatial/fixture.csv',raw,allowed), [])
+        self.assertIn('populated-location-data', scan_content('runtime/spatial/fixture.csv',raw+b'2\n',allowed))
+        secret = ('api_key="'+'q'*32+'"').encode()
+        allowed['fixture.txt'] = {'sha256':hashlib.sha256(secret).hexdigest(),'distribution':'private-team'}
+        self.assertIn('credential-literal',scan_content('fixture.txt',secret,allowed))
+
+    def test_lfs_pointer_must_match_approved_original_digest_and_size(self):
+        oid=hashlib.sha256(b'\x00synthetic model').hexdigest()
+        allowed={'.work/fixture.joblib':{'sha256':oid,'size':16,'lfs':True,'distribution':'private-team'}}
+        pointer=('version https://git-lfs.github.com/spec/v1\noid sha256:'+oid+'\nsize 16\n').encode()
+        self.assertEqual(scan_content('.work/fixture.joblib',pointer,allowed),[])
+        self.assertTrue(scan_content('.work/fixture.joblib',pointer.replace(b'size 16',b'size 17'),allowed))
+
     def test_email_detection_and_public_noreply_policy(self):
         email = 'synthetic-person'+'@'+'private.invalid'
         self.assertIn('contact-email', self.scan('notes.txt', email))

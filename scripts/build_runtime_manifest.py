@@ -99,6 +99,7 @@ def build(root=ROOT):
     runtime = read('outputs/reviewed_candidate_20261103/metadata.json')['runtime']
     policy = read('backend/spatial_trial_policy_20261106.json')
     files = {}
+    team_assets = json.loads((root / 'docs/publication_allowlist.json').read_text())
     for name in sorted(names):
         if name not in tracked and not name.startswith((
             '.work/trade_snapshot_datasets/', '.work/model_input_review/',
@@ -108,8 +109,8 @@ def build(root=ROOT):
         )):
             raise ValueError('Unclassified runtime dependency: ' + name)
         raw = (root / name).read_bytes()
-        files[name] = {'sha256': hashlib.sha256(raw).hexdigest(), 'size': len(raw),
-                       'delivery': 'git' if name in tracked else 'public_archive'}
+        delivery = 'git' if name in tracked or team_assets.get(name, {}).get('distribution') == 'private-team' else 'public_archive'
+        files[name] = {'sha256': hashlib.sha256(raw).hexdigest(), 'size': len(raw), 'delivery': delivery}
     packages = {}
     for line in (root / 'backend/requirements.txt').read_text().splitlines():
         if '==' in line and not line.startswith('#') and ';' not in line:
@@ -119,11 +120,11 @@ def build(root=ROOT):
             'packages': packages,
             'model_version': policy['model_version'], 'service_version': policy['service_version'],
             'spatial_bundle_sha256': policy['bundle_sha256'],
-            'spatial_delivery': 'separate_approved_provisioning_only', 'files': files}
+            'spatial_delivery': 'git-lfs', 'files': files}
 
 
 if __name__ == '__main__':
     result = build()
     destination = Path(__file__).with_name('team_runtime_manifest.json')
     destination.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('Inventoried', len(result['files']), 'files; spatial model excluded.')
+    print('Inventoried', len(result['files']), 'files; the spatial model is separately pinned through Git LFS.')

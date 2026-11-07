@@ -30,7 +30,9 @@ VERSION = 'spatial-trial-web-20261106-v1'
 MODEL = 'school-bus-residual-20261106-v1'
 FORMAT = 'spatial-local-web-bundle-v1'
 POLICY = ROOT / 'backend/spatial_trial_policy_20261106.json'
-DEFAULT_BUNDLE = Path.home() / '.local/share/EconMetrics/private/spatial-20261106/web-v1/model.joblib'
+REPOSITORY_BUNDLE = ROOT / 'runtime/models/spatial/model.joblib'
+DEFAULT_BUNDLE = (REPOSITORY_BUNDLE if REPOSITORY_BUNDLE.exists() else
+    Path.home() / '.local/share/EconMetrics/private/spatial-20261106/web-v1/model.joblib')
 LOGGER = logging.getLogger(__name__)
 
 

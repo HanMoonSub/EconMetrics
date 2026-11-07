@@ -8,16 +8,16 @@ EconMetrics는 단지·전용면적·층·건축연도를 선택하면 과거 �
 
 ### Windows·macOS 팀원 실행
 
-현재 웹과 동일한 학교·버스 모델을 사용합니다. **Python 3.13.6**과 Git 제외 실행 자료가 필요하며, clone·패키지 설치만으로 실제 예측이 준비되지는 않습니다. [팀원 설치·복원·실행 안내](docs/TEAM_SETUP.md)를 먼저 확인하세요.
+현재 웹과 동일한 학교·버스 모델·CSV·실행 자료를 이 비공개 저장소에서 함께 버전 관리합니다. **Python 3.13.6**과 **Git LFS**를 준비하면 clone/pull로 같은 버전의 파일을 받습니다. 별도 ZIP 전달은 필요 없습니다. [팀원 설치·실행 안내](docs/TEAM_SETUP.md)를 먼저 확인하세요.
 
 Windows PowerShell의 저장소 최상위에서:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_windows.ps1 -RuntimeArchive "C:\runtime\public-runtime.zip"
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_windows.ps1 -SpatialBundle "C:\runtime\model.joblib"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_windows.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_windows.ps1
 ```
 
-공개 실행 ZIP은 관리자가 제공하는 고정 실거래 기반 자료입니다. 공간 모델은 이용 범위를 확인한 별도 제공이 필요하며 공개 ZIP·GitHub에 포함되지 않습니다. 누락·버전·해시 불일치가 있으면 사전 검사에서 중단하고 항목을 표시합니다. 기존 `.venv`·Python 3.15를 활성화한 상태와 관계없이 새 `.venv-econmetrics`를 직접 사용합니다.
+큰 모델·내비게이션DB 원본은 Git LFS, 선택된 거래·검토 자료는 Git으로 동기화합니다. 설치 스크립트가 실제 파일 다운로드와 빌드를 수행합니다. 누락·버전·해시 불일치는 사전 검사에서 중단합니다. 기존 `.venv`·Python 3.15 활성화 여부와 관계없이 `.venv-econmetrics`를 직접 사용합니다. [포함 자료](runtime/README.md)
 
 ### 모델·데이터 진행 기록
 

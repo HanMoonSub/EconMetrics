@@ -1,0 +1,29 @@
+{
+  "attempt_sha256": "04e784f34cac8a6a2a1e2b48b5a65f86274d72a25514a4b4a7eccfec7682f729",
+  "automatic_model_activation": false,
+  "availability_policy": "observed-complete-snapshot-next-local-day-v1",
+  "available_from_date": "2026-11-04",
+  "collection_completed_at": "2026-11-03T15:27:29.018228+09:00",
+  "collection_started_at": "2026-11-03T15:27:28.784505+09:00",
+  "cross_page_atomic_source_version_proven": false,
+  "first_publication_time_proven": false,
+  "month": "202603",
+  "page_size": 1000,
+  "pages": [
+    {
+      "file": "page0001.xml",
+      "page": 1,
+      "received_at": "2026-11-03T15:27:28.981611+09:00",
+      "request_started_at": "2026-11-03T15:27:28.786829+09:00",
+      "rows": 458,
+      "sha256": "e733243b546de323da211f4f5a44a63a090e58c6f23949735686bfb747224c76"
+    }
+  ],
+  "raw_rows": 458,
+  "record_kind": "prospective_local_request_log",
+  "region_code": "43113",
+  "reporting_complete_proven": false,
+  "schema_version": 1,
+  "snapshot_id": "47703ce9b2e5441782f7daae087fc530",
+  "source_url": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev"
+}

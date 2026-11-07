@@ -1,0 +1,8 @@
+{
+  "raw_rows": 12260,
+  "cancelled_rows": 598,
+  "clean_rows": 11662,
+  "flagged_identical_clean_rows": 65,
+  "duplicates_deleted": false,
+  "region_code": "43113"
+}

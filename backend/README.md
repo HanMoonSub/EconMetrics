@@ -1,6 +1,6 @@
 # EconMetrics 예측 API
 
-팀원 PC 최초 실행은 [팀원 설치 안내](../docs/TEAM_SETUP.md)를 우선합니다. 현재 선택 모델의 Python은 **3.13.6**으로 고정되어 있습니다. Windows는 `scripts/setup_windows.ps1` / `scripts/run_windows.ps1`을 사용하고, Git 제외 자료와 승인된 공간 모델을 별도로 준비합니다.
+팀원 PC 최초 실행은 [팀원 설치 안내](../docs/TEAM_SETUP.md)를 우선합니다. Python은 **3.13.6**입니다. Windows는 `scripts/setup_windows.ps1` / `scripts/run_windows.ps1`을 사용하며 모델·실행 자료는 이제 Git/Git LFS로 함께 받습니다.
 
 2026-11-06 기본 `/api/v1/*` 웹 예측을 학교·버스 접근성 모델 `school-bus-residual-20261106-v1`로 시험 전환했습니다. 접근성 12개 변수를 서버에서 연결하며 미지원 단지는 409, 모델 누락은 503입니다. [현재 구조·실행·검증](../docs/SPATIAL_WEB_MODEL.md). 아래 이전 시연 기록과 구분합니다.
 

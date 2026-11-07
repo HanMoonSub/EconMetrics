@@ -85,6 +85,17 @@ class RuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime.restore_public(self.root, self.manifest, self.archive([(self.name, self.raw)]))
 
+    def test_lfs_pointers_are_never_treated_as_ready_runtime_files(self):
+        path=self.root/self.name
+        path.parent.mkdir(parents=True)
+        info=self.manifest['files'][self.name]
+        pointer=('version https://git-lfs.github.com/spec/v1\noid sha256:'+info['sha256']+'\nsize '+str(info['size'])+'\n').encode()
+        path.write_bytes(pointer)
+        self.assertIn('LFS_POINTER',runtime.verify_files(self.root,self.manifest)[0])
+        self.assertEqual(runtime.verify_files(self.root,self.manifest,allow_lfs_pointers=True),[])
+        path.write_bytes(pointer.replace(b'size '+str(info['size']).encode(),b'size 999'))
+        self.assertTrue(runtime.verify_files(self.root,self.manifest,allow_lfs_pointers=True))
+
 
 if __name__ == '__main__':
     unittest.main()

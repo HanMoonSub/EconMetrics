@@ -42,7 +42,7 @@ def read_manifest(path=MANIFEST):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def verify_files(root, manifest, repair=False):
+def verify_files(root, manifest, repair=False, allow_lfs_pointers=False):
     issues = []
     for name, expected in manifest['files'].items():
         path = safe_file(root, name)
@@ -51,6 +51,13 @@ def verify_files(root, manifest, repair=False):
             continue
         raw = path.read_bytes()
         if digest(raw) == expected['sha256']:
+            continue
+        if raw.startswith(b'version https://git-lfs.github.com/spec/v1\n'):
+            pointer = ('version https://git-lfs.github.com/spec/v1\noid sha256:'
+                       + expected['sha256'] + '\nsize ' + str(expected['size']) + '\n').encode()
+            if allow_lfs_pointers and raw == pointer:
+                continue
+            issues.append('LFS_POINTER ' + name + ': run git lfs pull')
             continue
         lf = raw.replace(b'\r\n', b'\n')
         alternatives = [lf, lf.replace(b'\n', b'\r\n')]
@@ -65,7 +72,9 @@ def verify_files(root, manifest, repair=False):
 
 def spatial_path():
     configured = os.environ.get('ECONMETRICS_SPATIAL_BUNDLE')
-    return Path(configured) if configured else Path.home() / '.local/share/EconMetrics/private/spatial-20261106/web-v1/model.joblib'
+    repository = ROOT / 'runtime/models/spatial/model.joblib'
+    return (Path(configured) if configured else repository if repository.exists() else
+            Path.home() / '.local/share/EconMetrics/private/spatial-20261106/web-v1/model.joblib')
 
 
 def check(root, manifest, repair=False, load_model=False):
@@ -91,9 +100,12 @@ def check(root, manifest, repair=False, load_model=False):
     path = spatial_path()
     expected = manifest['spatial_bundle_sha256']
     if not path.is_file():
-        issues.append('SPATIAL_MODEL_MISSING: supply the approved model via ECONMETRICS_SPATIAL_BUNDLE; see docs/TEAM_SETUP.md')
+        issues.append('SPATIAL_MODEL_MISSING: run git lfs pull; see docs/TEAM_SETUP.md')
     elif digest(path.read_bytes()) != expected:
-        issues.append('SPATIAL_MODEL_HASH_MISMATCH')
+        if path.read_bytes().startswith(b'version https://git-lfs.github.com/spec/v1\n'):
+            issues.append('SPATIAL_MODEL_LFS_POINTER: run git lfs pull')
+        else:
+            issues.append('SPATIAL_MODEL_HASH_MISMATCH')
     if not (Path(root) / 'frontend/dist/index.html').is_file():
         issues.append('FRONTEND_BUILD_MISSING: npm --prefix frontend run build')
     if not issues and load_model:

@@ -2,6 +2,10 @@
 set -eu
 project_root=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 cd "$project_root"
+git lfs version >/dev/null || { printf 'Install Git LFS first: https://git-lfs.com/\n' >&2; exit 1; }
+git lfs install --local --skip-repo
+git config core.hooksPath .githooks
+git lfs pull
 python_runtime=${ECONMETRICS_PYTHON:-python3}
 version=$("$python_runtime" -c 'import platform; print(platform.python_version())')
 if [ "$version" != '3.13.6' ]; then
@@ -20,6 +24,5 @@ fi
 .venv/bin/python -m pip install -r backend/requirements.txt
 npm --prefix frontend ci
 npm --prefix frontend run build
-printf '\n패키지 설치 완료. 실제 모델 실행에는 별도로 보관한 로컬 모델·검증 자료가 필요합니다.\n'
-printf '자료 복원: .venv/bin/python scripts/team_runtime.py restore-public /path/to/public-runtime.zip\n'
-printf '공간 모델은 별도로 승인된 위치에 준비하세요. docs/TEAM_SETUP.md 참고.\n'
+printf '\n설치 완료. 모델·자료는 Git/Git LFS에서 같은 버전으로 받습니다.\n'
+printf './scripts/run_demo.sh로 실행하세요. docs/TEAM_SETUP.md 참고.\n'

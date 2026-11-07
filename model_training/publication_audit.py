@@ -75,10 +75,20 @@ def sensitive_location_field(name):
 
 def scan_content(path, raw, allowlist=None, historical=False):
     findings = set()
-    if private_path(path):
+    allowed = (allowlist or {}).get(path, {})
+    exact_asset = hashlib.sha256(raw).hexdigest() == allowed.get('sha256')
+    team_asset = exact_asset and allowed.get('distribution') == 'private-team'
+    # A reviewed LFS pointer is checked against the original bytes, not against
+    # another pointer. Additional fields/changed content never get this exception.
+    if allowed.get('lfs') is True:
+        pointer = ('version https://git-lfs.github.com/spec/v1\n'
+                   'oid sha256:' + allowed.get('sha256', '') + '\n'
+                   'size ' + str(allowed.get('size')) + '\n').encode()
+        if raw == pointer:
+            return []
+    if private_path(path) and not team_asset:
         findings.add('private-path')
     if b'\x00' in raw or Path(path).suffix.lower() in BINARY_SUFFIXES:
-        allowed = (allowlist or {}).get(path, {})
         if hashlib.sha256(raw).hexdigest() != allowed.get('sha256'):
             findings.add('unreviewed-binary')
         return sorted(findings)
@@ -94,6 +104,12 @@ def scan_content(path, raw, allowlist=None, historical=False):
             findings.add('invalid-json')
         if parsed is not None:
             text = json.dumps(without_digests(parsed), ensure_ascii=False)
+            if (team_asset and allowed.get('format') == 'sha256-path-map'
+                    and isinstance(parsed, dict) and parsed
+                    and all(isinstance(k, str) and '/' in k and not k.startswith('/')
+                            and '..' not in Path(k).parts and isinstance(v, str)
+                            and re.fullmatch(r'[0-9a-f]{64}', v) for k, v in parsed.items())):
+                text = json.dumps(list(parsed), ensure_ascii=False)
     if Path(path).suffix.lower() == '.csv':
         try:
             reader = csv.DictReader(io.StringIO(text))
@@ -132,6 +148,10 @@ def scan_content(path, raw, allowlist=None, historical=False):
     if any(m.group(1).lower() not in SAFE_EMAIL_DOMAINS and m.group().lower() not in SAFE_SYSTEM_EMAILS
            for m in EMAIL.finditer(text)):
         findings.add('contact-email')
+    if team_asset:
+        # This exact data/model revision was explicitly selected for the private
+        # team repository. Credentials, contacts and personal paths stay blocked.
+        findings.discard('populated-location-data')
     return sorted(findings)
 
 

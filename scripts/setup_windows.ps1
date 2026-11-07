@@ -1,13 +1,22 @@
 param(
-    [string]$PythonExe = "",
-    [string]$RuntimeArchive = ""
+    [string]$PythonExe = ""
 )
 $ErrorActionPreference = "Stop"
+$env:PYTHONUTF8 = "1"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
 function Check-Exit([string]$Step) {
     if ($LASTEXITCODE -ne 0) { throw "$Step failed (exit $LASTEXITCODE)." }
 }
+
+& git lfs version
+Check-Exit "Git LFS is required: https://git-lfs.com/"
+& git lfs install --local --skip-repo
+Check-Exit "Git LFS setup"
+& git config core.hooksPath .githooks
+Check-Exit "Repository hook setup"
+& git lfs pull
+Check-Exit "Versioned model/data download"
 
 if ($PythonExe) {
     $Version = & $PythonExe -c "import platform; print(platform.python_version())"
@@ -34,10 +43,6 @@ Check-Exit "Backend installation"
 Check-Exit "Frontend installation"
 & npm --prefix frontend run build
 Check-Exit "Frontend build"
-if ($RuntimeArchive) {
-    & $VenvPython scripts/team_runtime.py restore-public $RuntimeArchive
-    Check-Exit "Public runtime restore"
-}
 & $VenvPython scripts/team_runtime.py check --repair-line-endings --load-model
 Check-Exit "Runtime preflight (follow the missing-file instructions above)"
 Write-Host "Ready. Run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_windows.ps1"
