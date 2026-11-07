@@ -4,7 +4,7 @@
 
 ## 최초 한 번
 
-- Python **3.13.6 일반 64-bit**: [공식 설치 파일](https://www.python.org/downloads/release/python-3136/). 모델 로더가 패치 버전까지 비교한다.
+- Windows Python **3.13.6 또는 3.13.17 일반 64-bit**. 이미 3.13.17이 설치됐다면 그대로 사용한다. [3.13.17 공식 설치 파일](https://www.python.org/downloads/release/python-31317/). macOS는 기존 3.13.6을 유지한다. 모든 3.13 패치를 일괄 허용하는 것은 아니다.
 - Git과 [Git LFS](https://git-lfs.com/) 설치. 설치 후 `git lfs install`을 한 번 실행한다.
 - Node는 `frontend/package.json`의 버전 조건을 따른다.
 
@@ -15,10 +15,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_windows.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_windows.ps1
 ```
 
-이미 clone한 팀원은 `git pull` 후 위 설치·실행 명령을 사용한다. 기존 Python 3.15나 `.venv313`을 삭제할 필요는 없다. 설치 스크립트는 `.venv-econmetrics`를 따로 만들고 Python을 직접 지정하므로 가상환경 활성화는 필요 없다. 기본 3.13이 3.13.17 등이라면 정확한 실행 경로를 지정한다.
+이미 clone한 팀원은 `git pull origin main` 후 위 설치·실행 명령을 사용한다. 기존 Python 3.13.17·3.15나 `.venv313`을 삭제할 필요는 없다. 설치 스크립트는 `.venv-econmetrics`를 따로 만들고 Python을 직접 지정하므로 가상환경 활성화는 필요 없다. 여러 Python 중 지원하지 않는 버전이 선택될 때만 지원 버전의 실제 실행 경로를 지정한다.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_windows.ps1 -PythonExe "C:\Python3136\python.exe"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_windows.ps1 -PythonExe "C:\Python31317\python.exe"
 ```
 
 브라우저는 **http://127.0.0.1:8012/**. 서버 터미널을 계속 켜둔다. 5173은 별도의 프론트 개발 서버 주소다.
@@ -61,5 +61,9 @@ ECONMETRICS_PYTHON=/path/to/python3.13.6 ./scripts/setup_local.sh
 ```
 
 다른 위치의 동일 모델을 명시적으로 사용할 때만 `ECONMETRICS_SPATIAL_BUNDLE` 또는 `run_windows.ps1 -SpatialBundle`을 사용한다. 기본값은 이제 저장소 안의 모델이다. 현재 팀 공유 지시와 이전 자료 처리 기록은 [자료 취급 기록](LOCATION_DATA_HANDLING.md)에 구분해 기록한다. 실제 제공기관 약정 검토가 완료됐다는 의미로 기록하지 않는다.
+
+## Python 패치 버전 호환성
+
+학습 당시 Python 3.13.6 기록과 모델·입력 해시는 바꾸지 않는다. 원래 학습/검증 도구는 그대로 보존하며, 현재 웹의 별도 로더가 명시적으로 지원하는 Windows 패치 버전만 허용한다. 실제 Python 버전을 3.13.6으로 위장하지 않으며 scikit-learn·NumPy·pandas·joblib 버전 일치, 원본/가중치 해시, 입력·직렬화 검사는 유지한다. `scripts/check_python_compatibility.py`는 3.13.6에서 만든 611개 기준 응답과 예측 415개를 동일한 고정 날짜로 대조한다. 이것은 호환성 검사이며 실제 미래 거래 성능 검증은 아니다.
 
 [포함 파일 설명](../runtime/README.md) · [현재 모델](SPATIAL_WEB_MODEL.md)

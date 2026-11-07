@@ -1,0 +1,64 @@
+{
+  "verified_revision": "46df90eff5b50027c064d7865bb6d315a6c2c3f3",
+  "workflow_run_id": 42336137369,
+  "model_version": "school-bus-residual-20261106-v1",
+  "cases_reference": "reference.json",
+  "results": [
+    {
+      "python": "3.13.6",
+      "platform": "darwin",
+      "reference_python": "3.13.6",
+      "model_version": "school-bus-residual-20261106-v1",
+      "cases_checked": 611,
+      "predictions_matched": 415,
+      "http_status_counts": {
+        "200": 543,
+        "409": 67,
+        "422": 1
+      },
+      "maximum_price_difference_manwon": 0,
+      "model_retrained": false,
+      "future_outcomes_read": false,
+      "new_accuracy_metrics_computed": false
+    },
+    {
+      "python": "3.13.6",
+      "platform": "win32",
+      "reference_python": "3.13.6",
+      "model_version": "school-bus-residual-20261106-v1",
+      "cases_checked": 611,
+      "predictions_matched": 415,
+      "http_status_counts": {
+        "200": 543,
+        "409": 67,
+        "422": 1
+      },
+      "maximum_price_difference_manwon": 0,
+      "model_retrained": false,
+      "future_outcomes_read": false,
+      "new_accuracy_metrics_computed": false
+    },
+    {
+      "python": "3.13.17",
+      "platform": "win32",
+      "reference_python": "3.13.6",
+      "model_version": "school-bus-residual-20261106-v1",
+      "cases_checked": 611,
+      "predictions_matched": 415,
+      "http_status_counts": {
+        "200": 543,
+        "409": 67,
+        "422": 1
+      },
+      "maximum_price_difference_manwon": 0,
+      "model_retrained": false,
+      "future_outcomes_read": false,
+      "new_accuracy_metrics_computed": false
+    }
+  ],
+  "windows_31317_backend_tests_passed": 76,
+  "portable_tool_tests_passed": 10,
+  "model_weights_changed": false,
+  "historical_training_metadata_changed": false,
+  "supports_all_python_313_patches": false
+}

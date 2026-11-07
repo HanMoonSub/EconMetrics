@@ -8,7 +8,7 @@ EconMetrics는 단지·전용면적·층·건축연도를 선택하면 과거 �
 
 ### Windows·macOS 팀원 실행
 
-현재 웹과 동일한 학교·버스 모델·CSV·실행 자료를 이 비공개 저장소에서 함께 버전 관리합니다. **Python 3.13.6**과 **Git LFS**를 준비하면 clone/pull로 같은 버전의 파일을 받습니다. 별도 ZIP 전달은 필요 없습니다. [팀원 설치·실행 안내](docs/TEAM_SETUP.md)를 먼저 확인하세요.
+현재 웹과 동일한 학교·버스 모델·CSV·실행 자료를 이 비공개 저장소에서 함께 버전 관리합니다. **Windows Python 3.13.6 또는 3.13.17**(macOS는 3.13.6)과 **Git LFS**를 사용합니다. Windows에 3.13.17이 이미 있다면 유지해도 됩니다. 별도 ZIP 전달은 필요 없습니다. [팀원 설치·실행 안내](docs/TEAM_SETUP.md)를 먼저 확인하세요.
 
 Windows PowerShell의 저장소 최상위에서:
 

@@ -1,4 +1,4 @@
-# Current selected model requires Python 3.13.6 (including the patch version).
+# Training: Python 3.13.6. Explicit inference support: backend/python_support.json.
 fastapi==0.162.0
 uvicorn==0.54.0
 pydantic==2.14.2

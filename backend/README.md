@@ -1,6 +1,6 @@
 # EconMetrics 예측 API
 
-팀원 PC 최초 실행은 [팀원 설치 안내](../docs/TEAM_SETUP.md)를 우선합니다. Python은 **3.13.6**입니다. Windows는 `scripts/setup_windows.ps1` / `scripts/run_windows.ps1`을 사용하며 모델·실행 자료는 이제 Git/Git LFS로 함께 받습니다.
+팀원 PC 최초 실행은 [팀원 설치 안내](../docs/TEAM_SETUP.md)를 우선합니다. Windows는 **Python 3.13.6 / 3.13.17**과 `scripts/setup_windows.ps1` / `scripts/run_windows.ps1`을 사용합니다. 이미 설치한 3.13.17을 제거할 필요는 없습니다. macOS의 기존 3.13.6 지원과 모델·실행 자료의 Git/Git LFS 동기화는 유지합니다.
 
 2026-11-06 기본 `/api/v1/*` 웹 예측을 학교·버스 접근성 모델 `school-bus-residual-20261106-v1`로 시험 전환했습니다. 접근성 12개 변수를 서버에서 연결하며 미지원 단지는 409, 모델 누락은 503입니다. [현재 구조·실행·검증](../docs/SPATIAL_WEB_MODEL.md). 아래 이전 시연 기록과 구분합니다.
 
@@ -32,7 +32,7 @@
 
 ## 준비와 실행
 
-기본 API 패키지는 Python 3.11 이상이지만, 현재 웹에서 선택한 모델 로더는 학습 기록과 동일한 **Python 3.13.6**을 요구한다. 모든 명령은 **저장소 최상위 폴더**에서 실행한다. 팀원 최초 설정은 위 설치 안내를 따른다.
+기본 API 패키지의 최소 요구와 현재 모델의 검증된 실행 버전은 구분한다. 학습 기록은 **Python 3.13.6**으로 보존하며 Windows **3.13.17** 추론을 별도 호환 경로로 지원한다. 지원 목록은 `backend/python_support.json`이고 패키지 버전은 계속 고정한다. 모든 명령은 **저장소 최상위 폴더**에서 실행한다.
 
 ```bash
 python3 -m venv .venv
