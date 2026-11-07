@@ -1,5 +1,7 @@
 # EconMetrics 프로젝트 폴더에서 실행
 
+**새 팀원 PC / Windows:** 최신 명령은 [팀원 설치·복원 안내](TEAM_SETUP.md)를 우선합니다. 현재 웹의 실제 모델과 같은 버전을 유지하며 Python 3.13.6, 공개 실행 묶음, 승인된 공간 모델을 각각 검사합니다. 아래 Mac 준비 기록은 최초 clone만으로 자료가 준비된다는 의미가 아닙니다.
+
 VS Code에서 실제 `EconMetrics` 프로젝트 최상위 폴더를 엽니다. 최상위에는 `backend`, `frontend`, `model_training`, `scripts`가 있습니다. 폴더를 열었다는 것만으로 서버가 켜지지는 않으며, 해당 폴더의 터미널에서 실행 명령을 사용합니다.
 
 ## 이 Mac에 준비한 EconMetrics

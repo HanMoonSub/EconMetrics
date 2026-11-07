@@ -1,2 +1,27 @@
-# This reviewed input's frozen artifact digest was recorded with CRLF bytes.
+# Preserve pinned artifact bytes on every operating system.
+* text=auto eol=lf
+# These historical CSV artifacts were frozen with CRLF bytes.
+data/external/building_identity_20261102/registers.csv text eol=crlf
+data/external/building_review_20261027/registers.csv text eol=crlf
+data/external/macro_20261029/bok_rate_events.csv text eol=crlf
+data/external/macro_20261029/heungdeok_market_events.csv text eol=crlf
+reports/building_review_20261027/building_titles.csv text eol=crlf
+reports/building_review_20261027/parcel_recap.csv text eol=crlf
+reports/building_review_20261027/physical_groups.csv text eol=crlf
 reports/building_review_20261027/trade_register_review.csv text eol=crlf
+reports/kapt_matching_20261026/api_errors.csv text eol=crlf
+reports/kapt_matching_20261026/complex_mapping.csv text eol=crlf
+reports/kapt_matching_20261026/complex_review.csv text eol=crlf
+reports/kapt_matching_20261026/kapt_basis_snapshot.csv text eol=crlf
+reports/kapt_matching_20261026/trade_complex_inventory.csv text eol=crlf
+reports/kapt_matching_20261026/trades_enriched_snapshot.csv text eol=crlf
+reports/kapt_review_20261027/api_errors.csv text eol=crlf
+reports/kapt_review_20261027/case_review.csv text eol=crlf
+reports/kapt_review_20261027/complex_mapping.csv text eol=crlf
+reports/kapt_review_20261027/complex_review.csv text eol=crlf
+reports/kapt_review_20261027/kapt_basis_snapshot.csv text eol=crlf
+reports/kapt_review_20261027/trade_complex_inventory.csv text eol=crlf
+reports/kapt_review_20261027/trades_enriched_snapshot.csv text eol=crlf
+reports/location_preparation_20261028/address_targets.csv text eol=crlf
+reports/location_preparation_20261028/coordinates_template.csv text eol=crlf
+reports/location_preparation_20261028/trade_address_links.csv text eol=crlf

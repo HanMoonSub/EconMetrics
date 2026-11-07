@@ -1,4 +1,4 @@
-# Python 3.11+; tested serving dependencies; keep model v1 package versions.
+# Current selected model requires Python 3.13.6 (including the patch version).
 fastapi==0.162.0
 uvicorn==0.54.0
 pydantic==2.14.2
@@ -9,3 +9,4 @@ pandas==2.2.3
 scipy==1.15.3
 joblib==1.4.2
 requests==2.32.5
+tzdata>=2024.1; sys_platform == "win32"

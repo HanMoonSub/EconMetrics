@@ -14,4 +14,5 @@ else
   python_runtime=python3
 fi
 VITE_API_BASE_URL= npm --prefix frontend run build
+"$python_runtime" scripts/team_runtime.py check --repair-line-endings --load-model
 exec "$python_runtime" -m uvicorn backend.web:create_web_app --factory --host 127.0.0.1 --port "${ECONMETRICS_PORT:-8012}"

@@ -1,0 +1,34 @@
+name: Team runtime setup
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  portable-tools:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13.6'
+      - name: Test safe public-runtime restore
+        run: python -m unittest discover -s scripts -p test_team_runtime.py -v
+      - name: Verify checkout preserves frozen Git file bytes
+        run: >-
+          python -c "import sys; sys.path.insert(0, 'scripts'); import team_runtime as r;
+          m=r.read_manifest(); m['files']={k:v for k,v in m['files'].items() if v['delivery']=='git'};
+          issues=r.verify_files(r.ROOT,m); print('\n'.join(issues) or 'Git runtime bytes OK'); sys.exit(bool(issues))"
+      - name: Parse Windows entry points
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($path in @('scripts/setup_windows.ps1', 'scripts/run_windows.ps1')) {
+            $parseTokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $path), [ref]$parseTokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count -gt 0) { throw ($parseErrors | Out-String) }
+          }

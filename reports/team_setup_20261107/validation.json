@@ -1,0 +1,10 @@
+{
+  "public_runtime_files_restored": 163,
+  "runtime_files_verified": 248,
+  "simulated_crlf_checkout_repaired": true,
+  "model_version": "school-bus-residual-20261106-v1",
+  "same_model_api_prediction_matched": true,
+  "private_model_copied": false,
+  "new_accuracy_metrics_computed": false,
+  "windows_machine_tested": false
+}
