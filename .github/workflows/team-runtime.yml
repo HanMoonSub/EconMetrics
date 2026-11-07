@@ -13,6 +13,10 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.13.6']
+        include:
+          - os: windows-latest
+            python: '3.13.17'
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -21,7 +25,7 @@ jobs:
           lfs: ${{ runner.os == 'Windows' }}
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
-          python-version: '3.13.6'
+          python-version: ${{ matrix.python }}
       - name: Test safe public-runtime restore
         run: python -m unittest discover -s scripts -p test_team_runtime.py -v
       - name: Verify checkout preserves frozen Git file bytes
@@ -53,3 +57,9 @@ jobs:
       - name: Load the actual selected model on Windows
         if: runner.os == 'Windows'
         run: python scripts/team_runtime.py check --load-model --diagnose
+      - name: Match original Python 3.13.6 API predictions on Windows
+        if: runner.os == 'Windows'
+        run: python scripts/check_python_compatibility.py
+      - name: Run backend tests on the added Windows Python patch
+        if: runner.os == 'Windows' && matrix.python == '3.13.17'
+        run: python -m unittest discover -s backend/tests

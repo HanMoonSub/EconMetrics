@@ -1,0 +1,9 @@
+{
+  "training_python": "3.13.6",
+  "platforms": {
+    "win32": ["3.13.6", "3.13.17"],
+    "darwin": ["3.13.6"],
+    "linux": ["3.13.6"]
+  },
+  "compatibility_reference": "reports/python31317_compatibility_20261107/reference.json"
+}

@@ -108,6 +108,19 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(path.drive,'C:')
         self.assertEqual(path.parts,PureWindowsPath('C:/repo/.work/model_input_review/inventory.json').parts)
 
+    def test_python_patch_compatibility_is_explicit_and_preserves_packages(self):
+        sys.path.insert(0,str(runtime.ROOT))
+        from backend.runtime_support import fingerprints_compatible, python_supported
+        trained={'python':'3.13.6','scikit_learn':'1.6.1','numpy':'2.2.6','pandas':'2.2.3','joblib':'1.4.2'}
+        newer={**trained,'python':'3.13.17'}
+        self.assertTrue(fingerprints_compatible(trained,newer,'win32'))
+        self.assertFalse(fingerprints_compatible(trained,newer,'darwin'))
+        self.assertFalse(fingerprints_compatible(trained,{**newer,'numpy':'different'},'win32'))
+        self.assertFalse(fingerprints_compatible(trained,{**newer,'python':'3.15.0'},'win32'))
+        self.assertFalse(fingerprints_compatible(trained,{k:v for k,v in newer.items() if k!='joblib'},'win32'))
+        self.assertFalse(fingerprints_compatible(newer,newer,'win32'))
+        self.assertFalse(python_supported('3.13.18','win32'))
+
 
 if __name__ == '__main__':
     unittest.main()

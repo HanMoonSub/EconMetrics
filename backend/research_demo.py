@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'model_training'))
 from frozen_candidate import predict_prepared
 from past_trade_features import HistoryConfig, PastTradeIndex
 from peer_trade_features import PeerTradeIndex
-from reviewed_candidate import load_candidate
+from backend.model_runtime import load_candidate
 
 POLICY = ROOT / 'backend/research_demo_policy_20261104.json'
 LOGGER = logging.getLogger(__name__)

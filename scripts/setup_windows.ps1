@@ -24,8 +24,10 @@ if ($PythonExe) {
     $Version = & py -3.13 -c "import platform; print(platform.python_version())"
 }
 Check-Exit "Python selection"
-if ($Version.Trim() -ne "3.13.6") {
-    throw "This pinned model requires Python 3.13.6, not $Version. Install the 64-bit installer from https://www.python.org/downloads/release/python-3136/ and pass -PythonExe with its python.exe path."
+$Support = Get-Content -Raw -Encoding UTF8 backend/python_support.json | ConvertFrom-Json
+$AllowedVersions = @($Support.platforms.win32)
+if ($AllowedVersions -notcontains $Version.Trim()) {
+    throw "Supported Windows Python versions: $($AllowedVersions -join ', '); selected: $Version."
 }
 
 $VenvPython = Join-Path $PWD ".venv-econmetrics/Scripts/python.exe"
@@ -36,7 +38,7 @@ if (-not (Test-Path $VenvPython)) {
 }
 $VenvVersion = & $VenvPython -c "import platform; print(platform.python_version())"
 Check-Exit "Virtual environment check"
-if ($VenvVersion.Trim() -ne "3.13.6") { throw "Existing .venv-econmetrics uses another Python. Preserve or rename it before continuing." }
+if ($AllowedVersions -notcontains $VenvVersion.Trim()) { throw "Existing .venv-econmetrics uses an unsupported Python. Preserve or rename it before continuing." }
 & $VenvPython -m pip install -r backend/requirements.txt
 Check-Exit "Backend installation"
 & npm --prefix frontend ci

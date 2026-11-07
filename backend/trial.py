@@ -27,7 +27,7 @@ from frozen_candidate import predict_prepared
 from past_trade_features import HistoryConfig, PastTradeIndex
 from peer_trade_features import PeerTradeIndex
 from prospective_study import PLAN as STUDY_PLAN, selected_reference, verify_plan
-from reviewed_candidate import load_candidate
+from backend.model_runtime import load_candidate
 from versioned_model_data import ModelDataBundle, read_csv, sha256
 
 VERSION = 'trial-web-20261104-v1'

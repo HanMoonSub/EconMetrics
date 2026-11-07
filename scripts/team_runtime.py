@@ -79,8 +79,10 @@ def spatial_path():
 
 def check(root, manifest, repair=False, load_model=False, diagnose=False):
     issues = []
-    if platform.python_version() != manifest['python']:
-        issues.append('PYTHON expected=' + manifest['python'] + ' actual=' + platform.python_version())
+    sys.path.insert(0, str(root))
+    from backend.runtime_support import python_supported, supported_python_versions
+    if not python_supported(platform.python_version()):
+        issues.append('PYTHON expected=' + ','.join(supported_python_versions()) + ' actual=' + platform.python_version())
     if struct.calcsize('P') != 8:
         issues.append('ARCHITECTURE: use the regular 64-bit Python build')
     for name, expected in manifest['packages'].items():
