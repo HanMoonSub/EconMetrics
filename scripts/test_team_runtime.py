@@ -1,0 +1,90 @@
+"""Runtime restore checks using synthetic files, never the private model."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+import team_runtime as runtime
+
+
+class RuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.raw = b'a,b\n1,2\n'
+        self.name = '.work/test/input.csv'
+        self.manifest = {'files': {self.name: {
+            'sha256': hashlib.sha256(self.raw).hexdigest(), 'size': len(self.raw),
+            'delivery': 'public_archive'}}}
+
+    def archive(self, files):
+        path = self.root / 'runtime.zip'
+        with zipfile.ZipFile(path, 'w') as archive:
+            for name, raw in files:
+                archive.writestr(name, raw)
+        return path
+
+    def test_restore_and_idempotent_restore(self):
+        archive = self.archive([(self.name, self.raw)])
+        runtime.restore_public(self.root, self.manifest, archive)
+        runtime.restore_public(self.root, self.manifest, archive)
+        self.assertEqual((self.root / self.name).read_bytes(), self.raw)
+
+    def test_invalid_archive_writes_nothing(self):
+        archive = self.archive([(self.name, b'bad')])
+        with self.assertRaises(ValueError):
+            runtime.restore_public(self.root, self.manifest, archive)
+        self.assertFalse((self.root / '.work').exists())
+
+    def test_extra_and_traversal_entries_rejected(self):
+        archive = self.archive([(self.name, self.raw), ('../outside', b'bad')])
+        with self.assertRaises(ValueError):
+            runtime.restore_public(self.root, self.manifest, archive)
+        self.assertFalse((self.root / '.work').exists())
+
+    def test_existing_changed_file_is_preserved(self):
+        path = self.root / self.name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b'user work')
+        archive = self.archive([(self.name, self.raw)])
+        with self.assertRaises(ValueError):
+            runtime.restore_public(self.root, self.manifest, archive)
+        self.assertEqual(path.read_bytes(), b'user work')
+
+    def test_only_verified_line_endings_are_repaired(self):
+        path = self.root / self.name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.raw.replace(b'\n', b'\r\n'))
+        self.assertTrue(runtime.verify_files(self.root, self.manifest))
+        self.assertEqual(runtime.verify_files(self.root, self.manifest, repair=True), [])
+        path.write_bytes(b'changed,data\r\n')
+        self.assertTrue(runtime.verify_files(self.root, self.manifest, repair=True))
+        self.assertEqual(path.read_bytes(), b'changed,data\r\n')
+
+    def test_export_never_includes_unlisted_private_file(self):
+        path = self.root / self.name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.raw)
+        (self.root / 'private-model.joblib').write_bytes(b'not public')
+        output = self.root / 'public.zip'
+        runtime.export_public(self.root, self.manifest, output)
+        with zipfile.ZipFile(output) as archive:
+            self.assertEqual(archive.namelist(), [self.name])
+
+    def test_symlink_destination_rejected(self):
+        outside = self.root / 'outside'
+        outside.mkdir()
+        try:
+            (self.root / '.work').symlink_to(outside, target_is_directory=True)
+        except OSError:
+            self.skipTest('Creating symlinks requires additional Windows privileges')
+        with self.assertRaises(ValueError):
+            runtime.restore_public(self.root, self.manifest, self.archive([(self.name, self.raw)]))
+
+
+if __name__ == '__main__':
+    unittest.main()

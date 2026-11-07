@@ -6,6 +6,21 @@ EconMetrics는 단지·전용면적·층·건축연도를 선택하면 과거 �
 
 ## 현재 진행 상황
 
+### Windows·macOS 팀원 실행
+
+현재 웹과 동일한 학교·버스 모델을 사용합니다. **Python 3.13.6**과 Git 제외 실행 자료가 필요하며, clone·패키지 설치만으로 실제 예측이 준비되지는 않습니다. [팀원 설치·복원·실행 안내](docs/TEAM_SETUP.md)를 먼저 확인하세요.
+
+Windows PowerShell의 저장소 최상위에서:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_windows.ps1 -RuntimeArchive "C:\runtime\public-runtime.zip"
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_windows.ps1 -SpatialBundle "C:\runtime\model.joblib"
+```
+
+공개 실행 ZIP은 관리자가 제공하는 고정 실거래 기반 자료입니다. 공간 모델은 이용 범위를 확인한 별도 제공이 필요하며 공개 ZIP·GitHub에 포함되지 않습니다. 누락·버전·해시 불일치가 있으면 사전 검사에서 중단하고 항목을 표시합니다. 기존 `.venv`·Python 3.15를 활성화한 상태와 관계없이 새 `.venv-econmetrics`를 직접 사용합니다.
+
+### 모델·데이터 진행 기록
+
 - 2026-11-06 추가 사용자 요청으로 학교·버스 접근성 12개 변수를 학습한 `school_bus` 모델을 기본 웹에 시험 적용했습니다. 전체 사전예측 890조합을 웹 API와 대조해 지원 793건의 가격이 정확히 일치했고, 미지원 97건은 가격 없이 차단했습니다. 성능의 사전 개선 기준 미달·미래 검증 미완료 판단은 유지하며, 가중치·실제 접근성 측정값은 로컬 비공개로 보관합니다. [적용 검증](reports/spatial_web_20261106/README.md) · [현재 모델·실행](docs/SPATIAL_WEB_MODEL.md)
 
 - 2026-11-06 추가 검증에서는 2026년 1~6월 세 시간순 구간의 공통 거래 2,196건을 비교했습니다. 학교·버스 후보는 MAE가 대조군 대비 1.19% 감소하고 ±10% 비율이 84.43%에서 84.97%로 높아졌지만 사전 5% 개선 기준에는 미달해 검증 당시에는 웹 모델을 유지했습니다. 이후 사용자 요청으로 위의 별도 시험 적용을 진행했습니다. 두 참조 가정·단지별 재표본추출·9월 민감도 검사를 수행했고, 11월7일~12월6일 미래 거래용으로 890개 조합 중 지원되는 793개에 일곱 비교 가격을 실제 저장했습니다. 미래 오차는 아직 없습니다. [추가 검증·판단·사전 예측](reports/spatial_additional_validation_20261106/README.md)
