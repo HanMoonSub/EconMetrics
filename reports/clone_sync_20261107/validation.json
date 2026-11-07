@@ -1,0 +1,20 @@
+{
+  "git_clone_with_local_lfs_transfer": true,
+  "team_assets_verified": 166,
+  "same_model_prediction_response": true,
+  "model_version": "school-bus-residual-20261106-v1",
+  "original_private_data_directory_used": false,
+  "navigation_archive_included": true,
+  "model_retrained": false,
+  "new_accuracy_metrics_computed": false,
+  "verified_revision": "29e352d41545de315fd3b9688319d05c8fe3f0c6",
+  "windows_actual_model_load": true,
+  "windows_runner_job_id": 128280042749,
+  "workflow_run_id": 42331877895,
+  "backend_tests": 75,
+  "frontend_tests": 51,
+  "portable_tool_tests": 9,
+  "publication_guard_tests": 15,
+  "git_lfs_objects": 4,
+  "extra_codex_branches_remaining": 0
+}
