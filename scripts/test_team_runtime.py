@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+import sys
 
 import team_runtime as runtime
 
@@ -95,6 +96,17 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(runtime.verify_files(self.root,self.manifest,allow_lfs_pointers=True),[])
         path.write_bytes(pointer.replace(b'size '+str(info['size']).encode(),b'size 999'))
         self.assertTrue(runtime.verify_files(self.root,self.manifest,allow_lfs_pointers=True))
+
+    def test_windows_manifest_keys_use_the_original_posix_spelling(self):
+        from pathlib import PureWindowsPath
+        sys.path.insert(0,str(runtime.ROOT))
+        from backend.contract_paths import contract_path_class
+        compatible=contract_path_class(PureWindowsPath)
+        root=compatible('C:/repo')
+        path=root/'.work/model_input_review/inventory.json'
+        self.assertEqual(str(path.relative_to(root)),'.work/model_input_review/inventory.json')
+        self.assertEqual(path.drive,'C:')
+        self.assertEqual(path.parts,PureWindowsPath('C:/repo/.work/model_input_review/inventory.json').parts)
 
 
 if __name__ == '__main__':

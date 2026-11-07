@@ -77,7 +77,7 @@ def spatial_path():
             Path.home() / '.local/share/EconMetrics/private/spatial-20261106/web-v1/model.joblib')
 
 
-def check(root, manifest, repair=False, load_model=False):
+def check(root, manifest, repair=False, load_model=False, diagnose=False):
     issues = []
     if platform.python_version() != manifest['python']:
         issues.append('PYTHON expected=' + manifest['python'] + ' actual=' + platform.python_version())
@@ -114,6 +114,8 @@ def check(root, manifest, repair=False, load_model=False):
         from backend.input_review_binding import load_selected_review
         from backend.research_demo import load_demo
         from backend.spatial_trial import load_spatial_trial
+        from backend.contract_paths import configure_contract_paths
+        configure_contract_paths()
         for label, loader in [('catalog', ApartmentCatalog), ('selected_inputs', load_selected_review),
                               ('september_demo', load_demo), ('spatial_model', load_spatial_trial)]:
             try:
@@ -126,6 +128,8 @@ def check(root, manifest, repair=False, load_model=False):
                 print('READY ' + label)
             except Exception as error:
                 issues.append('LOAD_FAILED ' + label + ' (' + type(error).__name__ + ')')
+                if diagnose:
+                    issues.append('DETAIL ' + label + ': ' + str(error).replace(str(root), '<repo>')[:240])
     return issues
 
 
@@ -173,6 +177,7 @@ def main():
     checker = commands.add_parser('check')
     checker.add_argument('--repair-line-endings', action='store_true')
     checker.add_argument('--load-model', action='store_true')
+    checker.add_argument('--diagnose', action='store_true', help='Local/CI exception detail; never an HTTP response')
     for name in ('export-public', 'restore-public'):
         command = commands.add_parser(name)
         command.add_argument('archive', type=Path)
@@ -180,7 +185,7 @@ def main():
     manifest = read_manifest()
     try:
         if args.command == 'check':
-            issues = check(ROOT, manifest, args.repair_line_endings, args.load_model)
+            issues = check(ROOT, manifest, args.repair_line_endings, args.load_model, args.diagnose)
             for issue in issues:
                 print(issue)
             if issues:
