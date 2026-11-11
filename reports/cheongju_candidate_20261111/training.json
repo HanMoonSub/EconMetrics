@@ -1,0 +1,16 @@
+{
+  "version": "cheongju-ensemble-20261111-v1",
+  "created_at": "2026-11-11T21:55:36+09:00",
+  "plan_sha256": "235b21e505dbc7dcb3594eb6f3175b2075ee7e4409ce6c46b2ab0ade867fdb2f",
+  "bundle_sha256": "d9c6f72ba007f93d408f73b5cbe3b456c3875fbd2da103aac6f68399836db4d1",
+  "training_rows": 31436,
+  "training_rows_by_component": {
+    "rf_ratio_geo": 28447,
+    "gb_log_typeanchor": 29013,
+    "baseline_rf": 28447
+  },
+  "fixture_rows": 200,
+  "fixture_prediction_sha256": "c1c999a403b493267e54941dcece02ab4f9e3384f8d016ec7a12570a63202d21",
+  "serving_changed": false,
+  "october_targets_read": false
+}
