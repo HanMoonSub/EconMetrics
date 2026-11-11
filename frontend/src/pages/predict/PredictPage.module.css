@@ -101,3 +101,61 @@
 }
 
 .area-form select:disabled, .area-form input[readonly] { background: #f3f6f4; color: #52635b; }
+
+/* ── 단계형 입력 UI ───────────────────────────── */
+.stepper {
+  list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin: 24px 0 0; padding: 0;
+}
+.step { position: relative; }
+/* 단계 사이 연결선: 이전 단계 원의 중심에서 현재 단계 원까지 */
+.step + .step::before {
+  content: ''; position: absolute; top: 17px; height: 2px;
+  left: calc(-50% + 14px); right: calc(50% + 22px); background: #d9e5dd;
+}
+.step-reachable + .step-reachable::before { background: #174b3c; }
+.step-button {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 0; border: 0; background: none; color: #52635b; font-size: .8rem; cursor: pointer;
+}
+.step-button:disabled { cursor: default; opacity: .6; }
+.step-button:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; border-radius: 8px; }
+.step-number {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px;
+  border: 2px solid #aebfb4; border-radius: 50%; background: #fff; font-weight: 700;
+}
+.step-done .step-number { border-color: #174b3c; background: #eaf3ee; color: #174b3c; }
+.step-active .step-number { border-color: #174b3c; background: #174b3c; color: #fff; }
+.step-active .step-label { color: #174b3c; font-weight: 700; }
+
+.step-panel { margin-top: 24px; }
+.step-panel[hidden] { display: none; }
+.step-panel:focus { outline: none; }
+.step-panel .catalog-section { margin: 0; padding: 0; border: 0; }
+
+.selected-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 14px 0 8px; padding: 12px 14px; background: #f3f6f4; border: 1px solid #d9e5dd;
+  border-radius: 8px; color: #345d4a; font-size: .9rem; line-height: 1.5;
+}
+.selected-summary p { margin: 0; }
+.selected-summary strong { color: #174b3c; }
+.selected-summary .secondary-button { flex: 0 0 auto; }
+
+.step-actions { display: flex; gap: 8px; margin-top: 24px; }
+.step-actions > button { flex: 1; min-height: 48px; }
+.step-actions-wrap { flex-wrap: wrap; }
+.step-actions-wrap > .primary-button { flex-basis: 100%; }
+.primary-button {
+  padding: 12px 16px; color: #fff; background: #174b3c; border: 0; border-radius: 8px;
+  font-weight: 600; cursor: pointer;
+}
+.primary-button:hover:not(:disabled) { background: #103b2e; }
+.primary-button:disabled { background: #5f7a6e; cursor: not-allowed; }
+.primary-button:focus-visible, .step-actions .secondary-button:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; }
+.area-form button.secondary-button { width: 100%; min-height: 44px; }
+
+@media (max-width: 420px) {
+  .step-label { font-size: .75rem; }
+  .selected-summary { flex-direction: column; align-items: stretch; }
+}
