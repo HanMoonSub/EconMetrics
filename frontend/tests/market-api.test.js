@@ -9,6 +9,7 @@ test('rankings send filters as query parameters and no body', async () => {
     const parsed = new URL(url, 'http://localhost')
     assert.equal(parsed.pathname, '/api/v1/rankings')
     assert.equal(parsed.searchParams.get('sort'), 'change_rate')
+    assert.equal(parsed.searchParams.get('district'), '43113')
     assert.equal(parsed.searchParams.get('dong'), '오송읍')
     assert.equal(parsed.searchParams.get('area_band'), '60_85')
     assert.equal(parsed.searchParams.get('period'), '3m')
@@ -16,7 +17,7 @@ test('rankings send filters as query parameters and no body', async () => {
     assert.equal(options.body, undefined)
     return Response.json({ items: [], total: 0, limit: 20, offset: 0, criteria: {} })
   })
-  assert.equal((await getRankings({ sort: 'change_rate', dong: '오송읍', area_band: '60_85' })).total, 0)
+  assert.equal((await getRankings({ sort: 'change_rate', district: '43113', dong: '오송읍', area_band: '60_85' })).total, 0)
 })
 
 test('summary and trends hit their paths', async () => {

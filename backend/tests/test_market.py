@@ -95,8 +95,16 @@ class MarketApiTests(unittest.TestCase):
         with TestClient(create_app()) as client:
             summary = client.get('/api/v1/summary')
             self.assertEqual(summary.status_code, 200)
-            self.assertEqual(summary.json()['trade_count'], 11661)
-            self.assertEqual(client.get('/api/v1/rankings/filters').json()['dongs'][0]['apartment_count'], 189)
+            self.assertEqual(summary.json()['trade_count'], 32128)
+            self.assertEqual(summary.json()['region_codes'], ['43111', '43112', '43113', '43114'])
+            self.assertEqual(summary.json()['model']['model_version'], 'cheongju-public-20261112-v1')
+            filters = client.get('/api/v1/rankings/filters').json()
+            self.assertEqual(filters['dongs'][0]['apartment_count'], 601)
+            self.assertEqual([d['label'] for d in filters['districts']], ['전체', '상당구', '서원구', '흥덕구', '청원구'])
+            cheongwon = client.get('/api/v1/rankings', params={'district': '43114', 'limit': 100}).json()
+            self.assertTrue(cheongwon['items'])
+            self.assertTrue(all(item['district_name'] == '청원구' for item in cheongwon['items']))
+            self.assertEqual(client.get('/api/v1/apartments/43111-1/trend').status_code, 200)
             ranking = client.get('/api/v1/rankings', params={'area_band': '60_85', 'limit': 5}).json()
             self.assertLessEqual(len(ranking['items']), 5)
             prices = [item['median_price'] for item in ranking['items']]
@@ -106,7 +114,8 @@ class MarketApiTests(unittest.TestCase):
 
     def test_invalid_queries_return_field_names_only(self):
         with TestClient(create_app()) as client:
-            for params, field in [({'dong': '없는동'}, 'dong'), ({'sort': 'x'}, 'sort'), ({'period': '1y'}, 'period'),
+            for params, field in [({'dong': '없는동'}, 'dong'), ({'district': '11110'}, 'district'),
+                                  ({'sort': 'x'}, 'sort'), ({'period': '1y'}, 'period'),
                                   ({'limit': 0}, 'limit')]:
                 with self.subTest(params=params):
                     response = client.get('/api/v1/rankings', params=params)

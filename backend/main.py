@@ -178,7 +178,7 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
         # known field names so accidental credentials in extra fields are not echoed.
         fields = sorted({part for item in error.errors() for part in item.get('loc', [])
                          if isinstance(part, str) and part in FEATURES + ['q', 'limit', 'offset', 'as_of_date', 'region_code', 'apartment_id',
-                                                     'sort', 'dong', 'area_band', 'period', 'min_trades', 'months']})
+                                                     'sort', 'district', 'dong', 'area_band', 'period', 'min_trades', 'months']})
         return JSONResponse(status_code=422, content={'detail': {
             'code': 'invalid_input', 'message': '입력 형식과 범위를 확인해주세요.', 'fields': fields}})
 

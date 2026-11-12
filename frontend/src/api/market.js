@@ -49,7 +49,7 @@ export function getSummary(options) {
   return getJson('/api/v1/summary', null, options)
 }
 
-/** 랭킹: 동·면적 구간·기간 선택지 */
+/** 랭킹: 구(상당·서원·흥덕·청원)·동·면적 구간·기간 선택지 */
 export function getRankingFilters(options) {
   return getJson('/api/v1/rankings/filters', null, options)
 }
@@ -59,13 +59,13 @@ export function getRankingFilters(options) {
  * sort: 'price' | 'price_per_m2' | 'change_rate' | 'trade_count'
  * area_band: 'all' | 'up_to_60' | '60_85' | 'over_85', period: '3m' | '6m' | '12m'
  */
-export function getRankings({ sort = 'price', dong = '', area_band = 'all', period = '3m', min_trades, limit = 20, offset = 0 } = {}, options) {
-  return getJson('/api/v1/rankings', { sort, dong, area_band, period, min_trades, limit, offset }, options)
+export function getRankings({ sort = 'price', district = '', dong = '', area_band = 'all', period = '3m', min_trades, limit = 20, offset = 0 } = {}, options) {
+  return getJson('/api/v1/rankings', { sort, district, dong, area_band, period, min_trades, limit, offset }, options)
 }
 
-/** 흥덕구 전체 또는 동별 월별 중앙값 추이 */
-export function getMarketTrend({ dong = '', area_band = 'all', months = 12 } = {}, options) {
-  return getJson('/api/v1/market/trend', { dong, area_band, months }, options)
+/** 청주 전체·구별(district: '43111'~'43114')·동별 월별 중앙값 추이 */
+export function getMarketTrend({ district = '', dong = '', area_band = 'all', months = 12 } = {}, options) {
+  return getJson('/api/v1/market/trend', { district, dong, area_band, months }, options)
 }
 
 /** 단지별 월별 중앙값 추이 */
