@@ -77,6 +77,8 @@ docs/file_organization_manifest.json
 *.onnx
 *.h5
 *.keras
+# Public model reviewed 2026-11-12: no restricted location inputs (docs: reports/cheongju_public_20261112).
+!runtime/models/public/model.joblib
 
 # Local planning workbook and duplicate generated charts (review before publishing)
 docs/planning/*.xlsx

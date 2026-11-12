@@ -40,6 +40,15 @@ MODEL = candidate.VERSION
 POLICY = ROOT / 'backend/public_model_policy_20261112.json'
 
 
+# Public assets shipped with the repository (Git LFS); the owner's private copies are the fallback.
+PUBLIC_BUNDLE = ROOT / 'runtime/models/public/model.joblib'
+PUBLIC_TRADES = ROOT / 'runtime/data/trades_cheongju.csv'
+
+
+def _first(*paths):
+    return next((p for p in paths if Path(p).exists()), paths[-1])
+
+
 def _load_restricted():
     ex.DATA = 'cheongju'
     return ex.load()
@@ -55,9 +64,10 @@ SPECS = {
                            'runtime_spatial_csv': ROOT / 'runtime/spatial/trades_with_spatial_features.csv'},
         'load': _load_restricted},
     'cheongju_public_candidate_20261112': {
-        'module': public, 'plan': public.PLAN, 'bundle': public.BUNDLE / 'model.joblib',
-        'inputs': lambda: {'trades_cheongju.csv': public.TRADES, 'cheongju_kapt_facts_20261112.csv': public.KAPT},
-        'load': public.load_trades},
+        'module': public, 'plan': public.PLAN, 'bundle': _first(PUBLIC_BUNDLE, public.BUNDLE / 'model.joblib'),
+        'inputs': lambda: {'trades_cheongju.csv': _first(PUBLIC_TRADES, public.TRADES),
+                           'cheongju_kapt_facts_20261112.csv': public.KAPT},
+        'load': lambda: public.load_trades(trades_path=_first(PUBLIC_TRADES, public.TRADES))},
 }
 CATALOG = ROOT / 'data/processed/cheongju_catalog_20261112.json'
 REGIONS = ('43111', '43112', '43113', '43114')

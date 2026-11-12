@@ -33,3 +33,5 @@ outputs/reviewed_candidate_20261103/candidate.joblib filter=lfs diff=lfs merge=l
 runtime/models/spatial/model.joblib filter=lfs diff=lfs merge=lfs -text
 runtime/sources/navigation_202609_full.7z filter=lfs diff=lfs merge=lfs -text
 runtime/spatial/trades_with_spatial_features.csv -text -whitespace
+runtime/models/public/model.joblib filter=lfs diff=lfs merge=lfs -text
+runtime/data/trades_cheongju.csv -text -whitespace

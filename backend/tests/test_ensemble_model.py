@@ -187,7 +187,7 @@ class EnsembleTests(unittest.TestCase):
         lock = json.loads((em.public.REPORT / 'plan_lock.json').read_text())
         training = json.loads((em.public.REPORT / 'training.json').read_text())
         self.assertEqual(policy['plan_sha256'], lock['plan_sha256'])
-        self.assertEqual(policy['bundle_sha256'], training['bundle_sha256'])
+        self.assertEqual(policy['source_bundle_sha256'], training['bundle_sha256'])
         self.assertEqual(policy['model_module'], 'cheongju_public_candidate_20261112')
         self.assertFalse(policy['restricted_location_inputs_used'])
         self.assertEqual(set(policy['inputs_sha256']), {'trades_cheongju.csv', 'cheongju_kapt_facts_20261112.csv'})
