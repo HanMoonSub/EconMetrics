@@ -108,6 +108,11 @@ def check(root, manifest, repair=False, load_model=False, diagnose=False):
             issues.append('SPATIAL_MODEL_LFS_POINTER: run git lfs pull')
         else:
             issues.append('SPATIAL_MODEL_HASH_MISMATCH')
+    public_model = Path(root) / 'runtime/models/public/model.joblib'
+    if not public_model.is_file():
+        issues.append('PUBLIC_MODEL_MISSING: run git lfs pull; see docs/TEAM_SETUP.md')
+    elif public_model.read_bytes()[:64].startswith(b'version https://git-lfs.github.com/spec/v1\n'):
+        issues.append('PUBLIC_MODEL_LFS_POINTER: run git lfs pull')
     if not (Path(root) / 'frontend/dist/index.html').is_file():
         issues.append('FRONTEND_BUILD_MISSING: npm --prefix frontend run build')
     if not issues and load_model:
@@ -117,9 +122,11 @@ def check(root, manifest, repair=False, load_model=False, diagnose=False):
         from backend.research_demo import load_demo
         from backend.spatial_trial import load_spatial_trial
         from backend.contract_paths import configure_contract_paths
+        from backend.ensemble_model import load_ensemble
         configure_contract_paths()
         for label, loader in [('catalog', ApartmentCatalog), ('selected_inputs', load_selected_review),
-                              ('september_demo', load_demo), ('spatial_model', load_spatial_trial)]:
+                              ('september_demo', load_demo), ('spatial_model', load_spatial_trial),
+                              ('public_model', load_ensemble)]:
             try:
                 loaded = loader()
                 if label == 'spatial_model':
@@ -127,6 +134,9 @@ def check(root, manifest, repair=False, load_model=False, diagnose=False):
                     if (context['model_version'] != manifest['model_version']
                             or context['service_version'] != manifest['service_version']):
                         raise ValueError('Unexpected model identity')
+                if label == 'public_model':
+                    print('READY public_model ' + loaded.status()['model_version'])
+                    continue
                 print('READY ' + label)
             except Exception as error:
                 issues.append('LOAD_FAILED ' + label + ' (' + type(error).__name__ + ')')

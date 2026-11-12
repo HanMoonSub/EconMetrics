@@ -1,6 +1,8 @@
 # clone/pull로 동일 모델과 자료 사용
 
-현재 웹과 모델은 `spatial-trial-web-20261106-v1` / `school-bus-residual-20261106-v1` 그대로다. 비공개 저장소에 고정 실행 자료를 포함했으며 별도 ZIP 전달이나 개인 폴더 경로 지정은 필요 없다.
+현재 웹 예측은 청주 4개 구 공개용 모델 `cheongju-public-20261112-v1`(`/api/v1/ensemble/*`)이다. 모델 파일은 `runtime/models/public/model.joblib`(Git LFS), 거래 자료는 `runtime/data/trades_cheongju.csv`로 저장소에 들어 있어 별도 전달이나 개인 폴더 경로 지정은 필요 없다. 예전 흥덕구 모델(`school-bus-residual-20261106-v1`)도 로컬 실행에서는 계속 불러오지만 화면은 더 이상 쓰지 않는다.
+
+**2026-11-12 모델 변경 후:** 설치·실행 명령은 그대로다. `git pull` 뒤 아래 "이후 업데이트"처럼 설치 스크립트를 한 번 다시 실행하면 새 모델(67MB)을 받고 화면을 다시 빌드한다. 점검 결과에 `READY public_model cheongju-public-20261112-v1`이 나오면 된다. 새 clone + Python 3.13.6 환경에서 점검 통과와 예측 가격 일치(345건)를 확인했다. Windows 3.13.17은 아직 직접 확인하지 않았다.
 
 ## 최초 한 번
 
