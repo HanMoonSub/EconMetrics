@@ -22,6 +22,7 @@ from sklearn.ensemble import RandomForestRegressor
 from backend.apartment_catalog import ApartmentCatalog, CATALOG_FILE, MANIFEST_FILE, TRADES_FILE
 from backend.model_input_contract import PreparedInputReview, today_seoul
 from backend.input_review_binding import DEFAULT_BINDING, load_selected_review
+from backend.market import register_market
 
 DIRECTORY = Path(__file__).resolve().parent
 FEATURES = ['area', 'floor', 'built_year']
@@ -176,7 +177,8 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
         # FastAPI's default errors include rejected input values. Return only
         # known field names so accidental credentials in extra fields are not echoed.
         fields = sorted({part for item in error.errors() for part in item.get('loc', [])
-                         if isinstance(part, str) and part in FEATURES + ['q', 'limit', 'offset', 'as_of_date', 'region_code', 'apartment_id']})
+                         if isinstance(part, str) and part in FEATURES + ['q', 'limit', 'offset', 'as_of_date', 'region_code', 'apartment_id',
+                                                     'sort', 'dong', 'area_band', 'period', 'min_trades', 'months']})
         return JSONResponse(status_code=422, content={'detail': {
             'code': 'invalid_input', 'message': '입력 형식과 범위를 확인해주세요.', 'fields': fields}})
 
@@ -250,6 +252,8 @@ def create_app(model_path=None, metadata_path=None, allowed_origins=None,
             raise HTTPException(status_code=422, detail={
                 'code': 'unsupported_reference_date', 'message': '지원하는 과거 조회일을 확인해주세요.'}) from None
 
+    # Trade-median summary, rankings and trends; independent of the prediction model.
+    register_market(application, trades_path=catalog_trades_path, catalog_path=catalog_path)
     return application
 
 

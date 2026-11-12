@@ -1,0 +1,351 @@
+"""Market summary, rankings and trends computed from recorded trades only.
+
+These endpoints never call the prediction model. Every price is a median of
+reported trade prices (만원) from the public trade file used elsewhere in the app.
+"""
+from contextlib import asynccontextmanager
+import json
+import logging
+from pathlib import Path
+from typing import Literal
+
+import pandas as pd
+from fastapi import HTTPException, Path as PathParameter, Query
+from pydantic import BaseModel
+
+from backend.apartment_catalog import CATALOG_FILE, ROOT, TRADES_FILE
+
+LOGGER = logging.getLogger(__name__)
+VALIDATION_FILE = ROOT / 'reports/spatial_additional_validation_20261106/rolling_validation.json'
+MODEL_VERSION = 'school-bus-residual-20261106-v1'
+REGION_CODE, REGION_NAME, PRICE_UNIT = '43113', '청주시 흥덕구', '만원'
+AREA_BANDS = {
+    'all': ('전체 면적', None, None),
+    'up_to_60': ('60㎡ 이하', None, 60.0),
+    '60_85': ('60~85㎡', 60.0, 85.0),
+    'over_85': ('85㎡ 초과', 85.0, None),
+}
+PERIODS = {'3m': ('최근 3개월', 3), '6m': ('최근 6개월', 6), '12m': ('최근 12개월', 12)}
+SUMMARY_MONTHS = 5
+SortKey = Literal['price', 'price_per_m2', 'change_rate', 'trade_count']
+AreaBand = Literal['all', 'up_to_60', '60_85', 'over_85']
+Period = Literal['3m', '6m', '12m']
+TAGS = ['시세·랭킹']
+
+
+class MonthlyPoint(BaseModel):
+    month: str
+    median_price: float | None
+    price_per_m2: float | None
+    trade_count: int
+
+
+class ModelValidation(BaseModel):
+    model_version: str
+    validation_period_start: str
+    validation_period_end: str
+    validation_rows: int
+    mae_manwon: float
+    within_10_percent_rate: float
+    note: str
+
+
+class Summary(BaseModel):
+    region_code: str
+    region_name: str
+    price_unit: str
+    data_start_date: str
+    data_end_date: str
+    trade_count: int
+    apartment_count: int
+    latest_month: str
+    latest_median_price: float | None
+    latest_median_price_change_rate: float | None
+    monthly_median_prices: list[MonthlyPoint]
+    model: ModelValidation | None
+
+
+class Option(BaseModel):
+    value: str
+    label: str
+    apartment_count: int | None = None
+
+
+class RankingFilters(BaseModel):
+    dongs: list[Option]
+    area_bands: list[Option]
+    periods: list[Option]
+    data_end_date: str
+
+
+class RankingCriteria(BaseModel):
+    sort: str
+    dong: str
+    area_band: str
+    period: str
+    min_trades: int
+    period_start: str
+    period_end: str
+    compare_start: str
+    compare_end: str
+    price_basis: Literal['trade_median'] = 'trade_median'
+    price_unit: str = PRICE_UNIT
+
+
+class RankingItem(BaseModel):
+    rank: int
+    apartment_id: str
+    name: str
+    dong_name: str
+    built_year: int
+    representative_area: float
+    median_price: float
+    price_per_m2: float
+    trade_count: int
+    previous_median_price: float | None
+    previous_price_per_m2: float | None
+    previous_trade_count: int
+    change_rate: float | None
+    sparkline: list[float | None]
+
+
+class RankingPage(BaseModel):
+    criteria: RankingCriteria
+    items: list[RankingItem]
+    total: int
+    limit: int
+    offset: int
+
+
+class Trend(BaseModel):
+    apartment_id: str | None = None
+    dong: str
+    area_band: str
+    price_unit: str = PRICE_UNIT
+    points: list[MonthlyPoint]
+
+
+def dong_group(name):
+    """'오송읍 연제리' → '오송읍'; urban dongs stay as they are."""
+    return name.split()[0]
+
+
+def _round(value, digits=1):
+    return None if value is None or pd.isna(value) else round(float(value), digits)
+
+
+def _invalid(field):
+    return HTTPException(422, detail={'code': 'invalid_input', 'message': '입력 형식과 범위를 확인해주세요.', 'fields': [field]})
+
+
+class MarketData:
+    def __init__(self, trades_path=TRADES_FILE, catalog_path=CATALOG_FILE, validation_path=VALIDATION_FILE):
+        catalog = json.loads(Path(catalog_path).read_text(encoding='utf-8'))
+        if catalog.get('region_code') != REGION_CODE:
+            raise ValueError('Unexpected catalog region')
+        self.items = {item['apartment_id']: item for item in catalog['items']}
+        trades = pd.read_csv(trades_path, dtype={'aptSeq': str, 'sggCd': str, 'umdCd': str}, encoding='utf-8-sig')
+        required = {'aptSeq', 'sggCd', 'area', 'price_manwon', 'contract_date'}
+        if not required <= set(trades.columns):
+            raise ValueError('Trade file is missing columns')
+        if not trades.sggCd.eq(REGION_CODE).all() or not trades.aptSeq.isin(self.items.keys()).all():
+            raise ValueError('Trade rows outside the catalog')
+        frame = pd.DataFrame({
+            'apartment_id': trades.aptSeq,
+            'date': pd.to_datetime(trades.contract_date, format='%Y-%m-%d'),
+            'area': trades.area.astype(float),
+            'price': trades.price_manwon.astype(float),
+        })
+        if (frame.area <= 0).any() or (frame.price <= 0).any():
+            raise ValueError('Non-positive trade values')
+        frame['month'] = frame.date.dt.to_period('M')
+        frame['price_per_m2'] = frame.price / frame.area
+        frame['dong'] = frame.apartment_id.map(lambda key: dong_group(self.items[key]['dong_name']))
+        self.trades = frame
+        self.start_date, self.end_date = frame.date.min().date(), frame.date.max().date()
+        self.last_month = frame.month.max()
+        self.dongs = sorted({dong_group(item['dong_name']) for item in self.items.values()})
+        self.model = self._load_validation(validation_path)
+
+    @staticmethod
+    def _load_validation(path):
+        try:
+            report = json.loads(Path(path).read_text(encoding='utf-8'))
+            scores = report['pooled']['contract_lag']['school_bus']
+            folds = report['folds']
+            last_day = (pd.Timestamp(folds[-1]['end_exclusive']) - pd.Timedelta(days=1)).date().isoformat()
+            return ModelValidation(
+                model_version=MODEL_VERSION, validation_period_start=folds[0]['start_inclusive'],
+                validation_period_end=last_day, validation_rows=int(scores['rows']),
+                mae_manwon=round(float(scores['mae_manwon']), 1),
+                within_10_percent_rate=round(float(scores['within_10_percent_rate']), 4),
+                note='과거 거래에 대한 시간순 회고 검증 결과이며 미래 정확도를 보장하지 않습니다.')
+        except Exception as error:
+            LOGGER.warning('Model validation summary unavailable (%s)', type(error).__name__)
+            return None
+
+    # ----- helpers -----
+    def _filter(self, dong='', area_band='all'):
+        frame = self.trades
+        if dong:
+            if dong not in self.dongs:
+                raise _invalid('dong')
+            frame = frame[frame.dong.eq(dong)]
+        _, low, high = AREA_BANDS[area_band]
+        if low is not None:
+            frame = frame[frame.area > low]
+        if high is not None:
+            frame = frame[frame.area <= high]
+        return frame
+
+    def _months(self, count, end=None):
+        end = end or self.last_month
+        return [end - offset for offset in range(count - 1, -1, -1)]
+
+    @staticmethod
+    def _monthly(frame, months):
+        grouped = frame.groupby('month').agg(median_price=('price', 'median'),
+            price_per_m2=('price_per_m2', 'median'), trade_count=('price', 'size'))
+        points = []
+        for month in months:
+            row = grouped.loc[month] if month in grouped.index else None
+            points.append(MonthlyPoint(month=str(month),
+                median_price=_round(row.median_price) if row is not None else None,
+                price_per_m2=_round(row.price_per_m2) if row is not None else None,
+                trade_count=int(row.trade_count) if row is not None else 0))
+        return points
+
+    # ----- endpoints -----
+    def summary(self):
+        months = self._monthly(self.trades, self._months(SUMMARY_MONTHS))
+        latest, previous = months[-1], months[-2]
+        change = None
+        if latest.median_price is not None and previous.median_price:
+            change = round(latest.median_price / previous.median_price - 1, 4)
+        return Summary(region_code=REGION_CODE, region_name=REGION_NAME, price_unit=PRICE_UNIT,
+            data_start_date=self.start_date.isoformat(), data_end_date=self.end_date.isoformat(),
+            trade_count=len(self.trades), apartment_count=len(self.items),
+            latest_month=str(self.last_month), latest_median_price=latest.median_price,
+            latest_median_price_change_rate=change, monthly_median_prices=months, model=self.model)
+
+    def filters(self):
+        counts = {}
+        for item in self.items.values():
+            counts[dong_group(item['dong_name'])] = counts.get(dong_group(item['dong_name']), 0) + 1
+        dongs = [Option(value='', label='전체', apartment_count=len(self.items))]
+        dongs += [Option(value=name, label=name, apartment_count=counts[name])
+                  for name in sorted(self.dongs, key=lambda name: (-counts[name], name))]
+        return RankingFilters(dongs=dongs,
+            area_bands=[Option(value=key, label=label) for key, (label, _, _) in AREA_BANDS.items()],
+            periods=[Option(value=key, label=label) for key, (label, _) in PERIODS.items()],
+            data_end_date=self.end_date.isoformat())
+
+    def rankings(self, sort='price', dong='', area_band='all', period='3m', min_trades=3, limit=20, offset=0):
+        length = PERIODS[period][1]
+        current_months = self._months(length)
+        previous_months = self._months(length, current_months[0] - 1)
+        frame = self._filter(dong, area_band)
+        current = frame[frame.month.isin(current_months)]
+        previous = frame[frame.month.isin(previous_months)]
+        prev_stats = previous.groupby('apartment_id').agg(median=('price', 'median'),
+            per_m2=('price_per_m2', 'median'), size=('price', 'size'))
+        rows = []
+        for identifier, group in current.groupby('apartment_id'):
+            if len(group) < min_trades:
+                continue
+            median = float(group.price.median())
+            per_m2 = float(group.price_per_m2.median())
+            prev_median, prev_per_m2, prev_count = None, None, 0
+            if identifier in prev_stats.index:
+                prev_count = int(prev_stats.loc[identifier, 'size'])
+                if prev_count >= min_trades:
+                    prev_median = float(prev_stats.loc[identifier, 'median'])
+                    prev_per_m2 = float(prev_stats.loc[identifier, 'per_m2'])
+            areas = group.area.value_counts()
+            representative = float(sorted(areas.index, key=lambda area: (-areas[area], area))[0])
+            monthly = group.groupby('month').price.median()
+            item = self.items[identifier]
+            rows.append({
+                'apartment_id': identifier, 'name': item['display_name'], 'dong_name': item['dong_name'],
+                'built_year': int(item['built_year']), 'representative_area': representative,
+                'median_price': _round(median), 'price_per_m2': _round(per_m2),
+                'trade_count': len(group), 'previous_median_price': _round(prev_median),
+                'previous_price_per_m2': _round(prev_per_m2), 'previous_trade_count': prev_count,
+                # Per-㎡ medians so a shift in which sizes traded is not reported as a price change.
+                'change_rate': round(per_m2 / prev_per_m2 - 1, 4) if prev_per_m2 else None,
+                'sparkline': [_round(monthly.get(month)) for month in current_months],
+            })
+        if sort == 'change_rate':
+            rows = [row for row in rows if row['change_rate'] is not None]
+        column = 'median_price' if sort == 'price' else sort
+        rows.sort(key=lambda row: (-row[column], int(row['apartment_id'].split('-')[1])))
+        page = [RankingItem(rank=offset + index + 1, **row) for index, row in enumerate(rows[offset:offset + limit])]
+        return RankingPage(criteria=RankingCriteria(sort=sort, dong=dong, area_band=area_band, period=period,
+                min_trades=min_trades,
+                period_start=current_months[0].start_time.date().isoformat(),
+                period_end=current_months[-1].end_time.date().isoformat(),
+                compare_start=previous_months[0].start_time.date().isoformat(),
+                compare_end=previous_months[-1].end_time.date().isoformat()),
+            items=page, total=len(rows), limit=limit, offset=offset)
+
+    def trend(self, dong='', area_band='all', months=12):
+        frame = self._filter(dong, area_band)
+        return Trend(dong=dong, area_band=area_band, points=self._monthly(frame, self._months(months)))
+
+    def apartment_trend(self, identifier, area_band='all', months=12):
+        if identifier not in self.items:
+            raise HTTPException(404, detail={'code': 'apartment_not_found', 'message': '단지를 찾을 수 없습니다.'})
+        frame = self._filter('', area_band)
+        frame = frame[frame.apartment_id.eq(identifier)]
+        return Trend(apartment_id=identifier, dong='', area_band=area_band,
+            points=self._monthly(frame, self._months(months)))
+
+
+def register_market(application, trades_path=None, catalog_path=None, validation_path=None):
+    original = application.router.lifespan_context
+    application.state.market = None
+
+    @asynccontextmanager
+    async def lifespan(app):
+        async with original(app):
+            try:
+                app.state.market = MarketData(trades_path or TRADES_FILE, catalog_path or CATALOG_FILE,
+                                              validation_path or VALIDATION_FILE)
+            except Exception as error:
+                LOGGER.error('Market data initialization failed (%s)', type(error).__name__)
+            try:
+                yield
+            finally:
+                app.state.market = None
+    application.router.lifespan_context = lifespan
+
+    def market():
+        data = application.state.market
+        if data is None:
+            raise HTTPException(503, detail={'code': 'market_unavailable', 'message': '거래 자료를 불러오지 못했습니다.'})
+        return data
+
+    @application.get('/api/v1/summary', response_model=Summary, tags=TAGS)
+    def summary():
+        return market().summary()
+
+    @application.get('/api/v1/rankings/filters', response_model=RankingFilters, tags=TAGS)
+    def ranking_filters():
+        return market().filters()
+
+    @application.get('/api/v1/rankings', response_model=RankingPage, tags=TAGS)
+    def rankings(sort: SortKey = 'price', dong: str = Query(default='', max_length=20),
+                 area_band: AreaBand = 'all', period: Period = '3m',
+                 min_trades: int = Query(default=3, ge=1, le=50),
+                 limit: int = Query(default=20, ge=1, le=100), offset: int = Query(default=0, ge=0)):
+        return market().rankings(sort, dong, area_band, period, min_trades, limit, offset)
+
+    @application.get('/api/v1/market/trend', response_model=Trend, tags=TAGS)
+    def market_trend(dong: str = Query(default='', max_length=20), area_band: AreaBand = 'all',
+                     months: int = Query(default=12, ge=1, le=36)):
+        return market().trend(dong, area_band, months)
+
+    @application.get('/api/v1/apartments/{apartment_id}/trend', response_model=Trend, tags=TAGS)
+    def apartment_trend(apartment_id: str = PathParameter(pattern=r'^43113-\d+$', max_length=40),
+                        area_band: AreaBand = 'all', months: int = Query(default=12, ge=1, le=36)):
+        return market().apartment_trend(apartment_id, area_band, months)
