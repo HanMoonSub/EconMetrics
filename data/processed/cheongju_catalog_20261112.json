@@ -1,0 +1,5421 @@
+{
+ "catalog_version": "cheongju-20261112",
+ "region_codes": [
+  "43111",
+  "43112",
+  "43113",
+  "43114"
+ ],
+ "source": "MOLIT apartment trade rows 2024-01..2026-09; 43113 reviewed catalog",
+ "items": [
+  {
+   "apartment_id": "43111-1",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "평화",
+   "dong_name": "영동",
+   "built_year": 1982,
+   "display_name": "평화"
+  },
+  {
+   "apartment_id": "43111-2",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "대우타워",
+   "dong_name": "북문로3가",
+   "built_year": 1997,
+   "display_name": "대우타워"
+  },
+  {
+   "apartment_id": "43111-3",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "정원",
+   "dong_name": "북문로3가",
+   "built_year": 1982,
+   "display_name": "정원"
+  },
+  {
+   "apartment_id": "43111-4",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼일",
+   "dong_name": "서운동",
+   "built_year": 1986,
+   "display_name": "삼일 (서운동)"
+  },
+  {
+   "apartment_id": "43111-5",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "남주상가",
+   "dong_name": "남주동",
+   "built_year": 1985,
+   "display_name": "남주상가"
+  },
+  {
+   "apartment_id": "43111-6",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "신일마트",
+   "dong_name": "남주동",
+   "built_year": 1996,
+   "display_name": "신일마트"
+  },
+  {
+   "apartment_id": "43111-8",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "덕일",
+   "dong_name": "수동",
+   "built_year": 1986,
+   "display_name": "덕일"
+  },
+  {
+   "apartment_id": "43111-10",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼덕",
+   "dong_name": "탑동",
+   "built_year": 1997,
+   "display_name": "삼덕"
+  },
+  {
+   "apartment_id": "43111-11",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼일",
+   "dong_name": "탑동",
+   "built_year": 1988,
+   "display_name": "삼일 (탑동)"
+  },
+  {
+   "apartment_id": "43111-12",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "석탑",
+   "dong_name": "탑동",
+   "built_year": 1984,
+   "display_name": "석탑"
+  },
+  {
+   "apartment_id": "43111-13",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "소망",
+   "dong_name": "탑동",
+   "built_year": 1987,
+   "display_name": "소망"
+  },
+  {
+   "apartment_id": "43111-15",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "현대",
+   "dong_name": "탑동",
+   "built_year": 1991,
+   "display_name": "현대 (탑동)"
+  },
+  {
+   "apartment_id": "43111-17",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "무지개",
+   "dong_name": "대성동",
+   "built_year": 1985,
+   "display_name": "무지개"
+  },
+  {
+   "apartment_id": "43111-18",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "우성",
+   "dong_name": "대성동",
+   "built_year": 1991,
+   "display_name": "우성"
+  },
+  {
+   "apartment_id": "43111-19",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "이화",
+   "dong_name": "대성동",
+   "built_year": 1980,
+   "display_name": "이화"
+  },
+  {
+   "apartment_id": "43111-20",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장미",
+   "dong_name": "대성동",
+   "built_year": 1982,
+   "display_name": "장미 (대성동)"
+  },
+  {
+   "apartment_id": "43111-21",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "대원",
+   "dong_name": "영운동",
+   "built_year": 1989,
+   "display_name": "대원"
+  },
+  {
+   "apartment_id": "43111-22",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "두산하이츠",
+   "dong_name": "영운동",
+   "built_year": 1992,
+   "display_name": "두산하이츠"
+  },
+  {
+   "apartment_id": "43111-23",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "미림",
+   "dong_name": "영운동",
+   "built_year": 1991,
+   "display_name": "미림"
+  },
+  {
+   "apartment_id": "43111-25",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼일",
+   "dong_name": "영운동",
+   "built_year": 1992,
+   "display_name": "삼일 (영운동)"
+  },
+  {
+   "apartment_id": "43111-26",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼진",
+   "dong_name": "영운동",
+   "built_year": 1992,
+   "display_name": "삼진"
+  },
+  {
+   "apartment_id": "43111-27",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼진화랑",
+   "dong_name": "영운동",
+   "built_year": 1994,
+   "display_name": "삼진화랑"
+  },
+  {
+   "apartment_id": "43111-28",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "신라송림",
+   "dong_name": "영운동",
+   "built_year": 1995,
+   "display_name": "신라송림"
+  },
+  {
+   "apartment_id": "43111-29",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "은성맨션",
+   "dong_name": "영운동",
+   "built_year": 1990,
+   "display_name": "은성맨션"
+  },
+  {
+   "apartment_id": "43111-30",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "신정화(135-8)",
+   "dong_name": "영운동",
+   "built_year": 1985,
+   "display_name": "신정화(135-8)"
+  },
+  {
+   "apartment_id": "43111-31",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "진흥",
+   "dong_name": "영운동",
+   "built_year": 1987,
+   "display_name": "진흥 (영운동)"
+  },
+  {
+   "apartment_id": "43111-32",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주",
+   "dong_name": "영운동",
+   "built_year": 1985,
+   "display_name": "청주"
+  },
+  {
+   "apartment_id": "43111-33",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "태암수정",
+   "dong_name": "영운동",
+   "built_year": 1995,
+   "display_name": "태암수정"
+  },
+  {
+   "apartment_id": "43111-34",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "한일",
+   "dong_name": "영운동",
+   "built_year": 1987,
+   "display_name": "한일"
+  },
+  {
+   "apartment_id": "43111-35",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "한진신세대",
+   "dong_name": "영운동",
+   "built_year": 1997,
+   "display_name": "한진신세대"
+  },
+  {
+   "apartment_id": "43111-36",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "형제가동나동",
+   "dong_name": "영운동",
+   "built_year": 1989,
+   "display_name": "형제가동나동"
+  },
+  {
+   "apartment_id": "43111-37",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "경희",
+   "dong_name": "금천동",
+   "built_year": 1997,
+   "display_name": "경희"
+  },
+  {
+   "apartment_id": "43111-38",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "뉴타운",
+   "dong_name": "금천동",
+   "built_year": 1993,
+   "display_name": "뉴타운"
+  },
+  {
+   "apartment_id": "43111-39",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "덕성",
+   "dong_name": "금천동",
+   "built_year": 1993,
+   "display_name": "덕성"
+  },
+  {
+   "apartment_id": "43111-40",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "동산",
+   "dong_name": "금천동",
+   "built_year": 1993,
+   "display_name": "동산"
+  },
+  {
+   "apartment_id": "43111-41",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼일",
+   "dong_name": "금천동",
+   "built_year": 1987,
+   "display_name": "삼일 (금천동)"
+  },
+  {
+   "apartment_id": "43111-42",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "수정",
+   "dong_name": "금천동",
+   "built_year": 1993,
+   "display_name": "수정"
+  },
+  {
+   "apartment_id": "43111-43",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "양지",
+   "dong_name": "금천동",
+   "built_year": 1990,
+   "display_name": "양지"
+  },
+  {
+   "apartment_id": "43111-44",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장미",
+   "dong_name": "금천동",
+   "built_year": 1990,
+   "display_name": "장미 (금천동)"
+  },
+  {
+   "apartment_id": "43111-45",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "진주",
+   "dong_name": "금천동",
+   "built_year": 1985,
+   "display_name": "진주 (금천동)"
+  },
+  {
+   "apartment_id": "43111-46",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "진흥",
+   "dong_name": "금천동",
+   "built_year": 1987,
+   "display_name": "진흥 (금천동)"
+  },
+  {
+   "apartment_id": "43111-47",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "풍림",
+   "dong_name": "금천동",
+   "built_year": 1992,
+   "display_name": "풍림"
+  },
+  {
+   "apartment_id": "43111-48",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "현대",
+   "dong_name": "금천동",
+   "built_year": 1992,
+   "display_name": "현대 (금천동)"
+  },
+  {
+   "apartment_id": "43111-49",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "효성",
+   "dong_name": "금천동",
+   "built_year": 1998,
+   "display_name": "효성 (금천동)"
+  },
+  {
+   "apartment_id": "43111-50",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을현대(2단지)",
+   "dong_name": "금천동",
+   "built_year": 2002,
+   "display_name": "장자마을현대(2단지)"
+  },
+  {
+   "apartment_id": "43111-51",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "우람아트빌",
+   "dong_name": "용담동",
+   "built_year": 2000,
+   "display_name": "우람아트빌"
+  },
+  {
+   "apartment_id": "43111-52",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "진양",
+   "dong_name": "용담동",
+   "built_year": 1985,
+   "display_name": "진양"
+  },
+  {
+   "apartment_id": "43111-53",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "홍은모드니",
+   "dong_name": "용담동",
+   "built_year": 2009,
+   "display_name": "홍은모드니"
+  },
+  {
+   "apartment_id": "43111-54",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "건영",
+   "dong_name": "용암동",
+   "built_year": 1999,
+   "display_name": "건영"
+  },
+  {
+   "apartment_id": "43111-55",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "덕성그린타운",
+   "dong_name": "용암동",
+   "built_year": 1995,
+   "display_name": "덕성그린타운"
+  },
+  {
+   "apartment_id": "43111-56",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "삼일무지개",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "삼일무지개"
+  },
+  {
+   "apartment_id": "43111-58",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "세원한아름",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "세원한아름"
+  },
+  {
+   "apartment_id": "43111-59",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "소라",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "소라"
+  },
+  {
+   "apartment_id": "43111-60",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "임광",
+   "dong_name": "용암동",
+   "built_year": 1996,
+   "display_name": "임광"
+  },
+  {
+   "apartment_id": "43111-61",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주용암주공1단지아파트(해누리)",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "청주용암주공1단지아파트(해누리)"
+  },
+  {
+   "apartment_id": "43111-62",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "진흥한우리",
+   "dong_name": "용암동",
+   "built_year": 1995,
+   "display_name": "진흥한우리"
+  },
+  {
+   "apartment_id": "43111-63",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "태산그린",
+   "dong_name": "용암동",
+   "built_year": 1995,
+   "display_name": "태산그린"
+  },
+  {
+   "apartment_id": "43111-64",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "현대",
+   "dong_name": "용암동",
+   "built_year": 1995,
+   "display_name": "현대 (용암동)"
+  },
+  {
+   "apartment_id": "43111-65",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "현대1",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "현대1"
+  },
+  {
+   "apartment_id": "43111-66",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "현대2",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "현대2"
+  },
+  {
+   "apartment_id": "43111-67",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "현대3",
+   "dong_name": "용암동",
+   "built_year": 1995,
+   "display_name": "현대3"
+  },
+  {
+   "apartment_id": "43111-68",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "형석",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "형석"
+  },
+  {
+   "apartment_id": "43111-69",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "효성",
+   "dong_name": "용암동",
+   "built_year": 1994,
+   "display_name": "효성 (용암동)"
+  },
+  {
+   "apartment_id": "43111-70",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "용암대원칸타빌",
+   "dong_name": "용암동",
+   "built_year": 2002,
+   "display_name": "용암대원칸타빌"
+  },
+  {
+   "apartment_id": "43111-71",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "세중참사랑",
+   "dong_name": "방서동",
+   "built_year": 2001,
+   "display_name": "세중참사랑"
+  },
+  {
+   "apartment_id": "43111-72",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "유신아파트",
+   "dong_name": "미원면 미원리",
+   "built_year": 1989,
+   "display_name": "유신아파트"
+  },
+  {
+   "apartment_id": "43111-73",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "통경",
+   "dong_name": "미원면 미원리",
+   "built_year": 1992,
+   "display_name": "통경"
+  },
+  {
+   "apartment_id": "43111-74",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "부영E그린",
+   "dong_name": "용담동",
+   "built_year": 2003,
+   "display_name": "부영E그린 (용담동)"
+  },
+  {
+   "apartment_id": "43111-75",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "중흥마을마이빌아파트",
+   "dong_name": "용암동",
+   "built_year": 2003,
+   "display_name": "중흥마을마이빌아파트"
+  },
+  {
+   "apartment_id": "43111-76",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "하은베스트빌",
+   "dong_name": "용정동",
+   "built_year": 2003,
+   "display_name": "하은베스트빌"
+  },
+  {
+   "apartment_id": "43111-77",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "세영첼시빌",
+   "dong_name": "용담동",
+   "built_year": 2005,
+   "display_name": "세영첼시빌"
+  },
+  {
+   "apartment_id": "43111-78",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "한전사택",
+   "dong_name": "영동",
+   "built_year": 1989,
+   "display_name": "한전사택"
+  },
+  {
+   "apartment_id": "43111-79",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "중흥마을부영",
+   "dong_name": "용암동",
+   "built_year": 2001,
+   "display_name": "중흥마을부영"
+  },
+  {
+   "apartment_id": "43111-80",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청우",
+   "dong_name": "용정동",
+   "built_year": 2003,
+   "display_name": "청우"
+  },
+  {
+   "apartment_id": "43111-82",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "한신(135-20)",
+   "dong_name": "영운동",
+   "built_year": 2004,
+   "display_name": "한신(135-20)"
+  },
+  {
+   "apartment_id": "43111-83",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "보성트윈힐스",
+   "dong_name": "탑동",
+   "built_year": 1998,
+   "display_name": "보성트윈힐스"
+  },
+  {
+   "apartment_id": "43111-85",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "효성2차",
+   "dong_name": "금천동",
+   "built_year": 1998,
+   "display_name": "효성2차"
+  },
+  {
+   "apartment_id": "43111-86",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(275-7단지)",
+   "dong_name": "금천동",
+   "built_year": 2001,
+   "display_name": "장자마을부영(275-7단지)"
+  },
+  {
+   "apartment_id": "43111-87",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(318-10단지)",
+   "dong_name": "금천동",
+   "built_year": 2002,
+   "display_name": "장자마을부영(318-10단지)"
+  },
+  {
+   "apartment_id": "43111-88",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(320)-8단지",
+   "dong_name": "금천동",
+   "built_year": 2002,
+   "display_name": "장자마을부영(320)-8단지"
+  },
+  {
+   "apartment_id": "43111-89",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(324-3단지)",
+   "dong_name": "금천동",
+   "built_year": 2003,
+   "display_name": "장자마을부영(324-3단지)"
+  },
+  {
+   "apartment_id": "43111-90",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(325-1단지)",
+   "dong_name": "금천동",
+   "built_year": 2004,
+   "display_name": "장자마을부영(325-1단지)"
+  },
+  {
+   "apartment_id": "43111-91",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "가좌마을부영(418)",
+   "dong_name": "용담동",
+   "built_year": 2004,
+   "display_name": "가좌마을부영(418)"
+  },
+  {
+   "apartment_id": "43111-92",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(9단지)",
+   "dong_name": "금천동",
+   "built_year": 2002,
+   "display_name": "장자마을부영(9단지)"
+  },
+  {
+   "apartment_id": "43111-93",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "가좌마을부영",
+   "dong_name": "용담동",
+   "built_year": 2003,
+   "display_name": "가좌마을부영"
+  },
+  {
+   "apartment_id": "43111-94",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "가좌마을용담이-편한세상",
+   "dong_name": "용담동",
+   "built_year": 2004,
+   "display_name": "가좌마을용담이-편한세상"
+  },
+  {
+   "apartment_id": "43111-95",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "부영",
+   "dong_name": "용암동",
+   "built_year": 1996,
+   "display_name": "부영"
+  },
+  {
+   "apartment_id": "43111-97",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영(312)",
+   "dong_name": "금천동",
+   "built_year": 2003,
+   "display_name": "장자마을부영(312)"
+  },
+  {
+   "apartment_id": "43111-98",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "중흥마을부영(2433)",
+   "dong_name": "용암동",
+   "built_year": 2001,
+   "display_name": "중흥마을부영(2433)"
+  },
+  {
+   "apartment_id": "43111-99",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주2차",
+   "dong_name": "영운동",
+   "built_year": 1985,
+   "display_name": "청주2차"
+  },
+  {
+   "apartment_id": "43111-101",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "중앙상가(95-2)",
+   "dong_name": "북문로2가",
+   "built_year": 1979,
+   "display_name": "중앙상가(95-2)"
+  },
+  {
+   "apartment_id": "43111-105",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "한양서우맨션",
+   "dong_name": "탑동",
+   "built_year": 1984,
+   "display_name": "한양서우맨션"
+  },
+  {
+   "apartment_id": "43111-106",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "정화(118)",
+   "dong_name": "영운동",
+   "built_year": 1984,
+   "display_name": "정화(118)"
+  },
+  {
+   "apartment_id": "43111-109",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "중흥마을부영(2542-0)",
+   "dong_name": "용암동",
+   "built_year": 2003,
+   "display_name": "중흥마을부영(2542-0)"
+  },
+  {
+   "apartment_id": "43111-110",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "하은A동B동",
+   "dong_name": "영운동",
+   "built_year": 2001,
+   "display_name": "하은A동B동"
+  },
+  {
+   "apartment_id": "43111-325",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "에브라임리치빌101동",
+   "dong_name": "영운동",
+   "built_year": 2005,
+   "display_name": "에브라임리치빌101동"
+  },
+  {
+   "apartment_id": "43111-328",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "장자마을부영그린타운2차",
+   "dong_name": "금천동",
+   "built_year": 2005,
+   "display_name": "장자마을부영그린타운2차"
+  },
+  {
+   "apartment_id": "43111-330",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "부영E그린",
+   "dong_name": "용암동",
+   "built_year": 2005,
+   "display_name": "부영E그린 (용암동)"
+  },
+  {
+   "apartment_id": "43111-331",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "강변뜨란채",
+   "dong_name": "용암동",
+   "built_year": 2005,
+   "display_name": "강변뜨란채"
+  },
+  {
+   "apartment_id": "43111-332",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "형제아파트(다동)",
+   "dong_name": "영운동",
+   "built_year": 1989,
+   "display_name": "형제아파트(다동)"
+  },
+  {
+   "apartment_id": "43111-333",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "진주",
+   "dong_name": "금천동",
+   "built_year": 1984,
+   "display_name": "진주 (금천동)"
+  },
+  {
+   "apartment_id": "43111-336",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "참좋은하얀마을",
+   "dong_name": "방서동",
+   "built_year": 2006,
+   "display_name": "참좋은하얀마을"
+  },
+  {
+   "apartment_id": "43111-338",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "효자마을",
+   "dong_name": "남일면 효촌리",
+   "built_year": 2007,
+   "display_name": "효자마을"
+  },
+  {
+   "apartment_id": "43111-344",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "성화누리안2차",
+   "dong_name": "영운동",
+   "built_year": 2008,
+   "display_name": "성화누리안2차"
+  },
+  {
+   "apartment_id": "43111-345",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "성화누리안1차",
+   "dong_name": "영운동",
+   "built_year": 2008,
+   "display_name": "성화누리안1차"
+  },
+  {
+   "apartment_id": "43111-374",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "북문로한신휴플러스",
+   "dong_name": "북문로3가",
+   "built_year": 2013,
+   "display_name": "북문로한신휴플러스"
+  },
+  {
+   "apartment_id": "43111-376",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주용정한라비발디",
+   "dong_name": "용정동",
+   "built_year": 2013,
+   "display_name": "청주용정한라비발디"
+  },
+  {
+   "apartment_id": "43111-390",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "탑클래스아파트",
+   "dong_name": "탑동",
+   "built_year": 2014,
+   "display_name": "탑클래스아파트"
+  },
+  {
+   "apartment_id": "43111-400",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "금천우미린",
+   "dong_name": "금천동",
+   "built_year": 2014,
+   "display_name": "금천우미린"
+  },
+  {
+   "apartment_id": "43111-416",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "아트에비뉴198",
+   "dong_name": "북문로2가",
+   "built_year": 2016,
+   "display_name": "아트에비뉴198"
+  },
+  {
+   "apartment_id": "43111-418",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "트레비앙",
+   "dong_name": "남문로1가",
+   "built_year": 2016,
+   "display_name": "트레비앙"
+  },
+  {
+   "apartment_id": "43111-429",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "우미린에듀파크1단지",
+   "dong_name": "용정동",
+   "built_year": 2017,
+   "display_name": "우미린에듀파크1단지"
+  },
+  {
+   "apartment_id": "43111-433",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "우미린에듀파크2단지",
+   "dong_name": "용담동",
+   "built_year": 2018,
+   "display_name": "우미린에듀파크2단지"
+  },
+  {
+   "apartment_id": "43111-435",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "중흥에스-클래스더퍼스트",
+   "dong_name": "방서동",
+   "built_year": 2018,
+   "display_name": "중흥에스-클래스더퍼스트"
+  },
+  {
+   "apartment_id": "43111-436",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주센트럴자이",
+   "dong_name": "방서동",
+   "built_year": 2018,
+   "display_name": "청주센트럴자이"
+  },
+  {
+   "apartment_id": "43111-437",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "파모스라움아파트",
+   "dong_name": "영운동",
+   "built_year": 2018,
+   "display_name": "파모스라움아파트"
+  },
+  {
+   "apartment_id": "43111-438",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "용암서희스타힐스",
+   "dong_name": "용암동",
+   "built_year": 2018,
+   "display_name": "용암서희스타힐스"
+  },
+  {
+   "apartment_id": "43111-439",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "문화동센트럴칸타빌",
+   "dong_name": "문화동",
+   "built_year": 2018,
+   "display_name": "문화동센트럴칸타빌"
+  },
+  {
+   "apartment_id": "43111-440",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주하트리움리버파크",
+   "dong_name": "방서동",
+   "built_year": 2019,
+   "display_name": "청주하트리움리버파크"
+  },
+  {
+   "apartment_id": "43111-442",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "칸타빌더테라스1단지",
+   "dong_name": "용암동",
+   "built_year": 2019,
+   "display_name": "칸타빌더테라스1단지"
+  },
+  {
+   "apartment_id": "43111-443",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "칸타빌더테라스2단지",
+   "dong_name": "용암동",
+   "built_year": 2019,
+   "display_name": "칸타빌더테라스2단지"
+  },
+  {
+   "apartment_id": "43111-444",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "시티프라디움1단지",
+   "dong_name": "용암동",
+   "built_year": 2020,
+   "display_name": "시티프라디움1단지"
+  },
+  {
+   "apartment_id": "43111-445",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "시티프라디움2단지",
+   "dong_name": "용암동",
+   "built_year": 2020,
+   "display_name": "시티프라디움2단지"
+  },
+  {
+   "apartment_id": "43111-447",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "동남힐데스하임",
+   "dong_name": "용암동",
+   "built_year": 2020,
+   "display_name": "동남힐데스하임"
+  },
+  {
+   "apartment_id": "43111-449",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "동남지구대성베르힐1차",
+   "dong_name": "용암동",
+   "built_year": 2020,
+   "display_name": "동남지구대성베르힐1차"
+  },
+  {
+   "apartment_id": "43111-450",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "동남지구대성베르힐2차",
+   "dong_name": "용암동",
+   "built_year": 2020,
+   "display_name": "동남지구대성베르힐2차"
+  },
+  {
+   "apartment_id": "43111-451",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "우미린풀하우스",
+   "dong_name": "방서동",
+   "built_year": 2020,
+   "display_name": "우미린풀하우스"
+  },
+  {
+   "apartment_id": "43111-452",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주행정타운코아루휴티스",
+   "dong_name": "북문로3가",
+   "built_year": 2020,
+   "display_name": "청주행정타운코아루휴티스"
+  },
+  {
+   "apartment_id": "43111-453",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "금천센트럴파크스타힐스",
+   "dong_name": "금천동",
+   "built_year": 2020,
+   "display_name": "금천센트럴파크스타힐스"
+  },
+  {
+   "apartment_id": "43111-455",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주동남우미린에듀포레",
+   "dong_name": "용암동",
+   "built_year": 2021,
+   "display_name": "청주동남우미린에듀포레"
+  },
+  {
+   "apartment_id": "43111-457",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "청주동남파라곤아파트",
+   "dong_name": "용암동",
+   "built_year": 2022,
+   "display_name": "청주동남파라곤아파트"
+  },
+  {
+   "apartment_id": "43111-469",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "센트럴힐데스하임",
+   "dong_name": "탑동",
+   "built_year": 2022,
+   "display_name": "센트럴힐데스하임"
+  },
+  {
+   "apartment_id": "43111-480",
+   "region_code": "43111",
+   "district_name": "상당구",
+   "name": "동남지구호반써밋브룩사이드",
+   "dong_name": "방서동",
+   "built_year": 2023,
+   "display_name": "동남지구호반써밋브룩사이드"
+  },
+  {
+   "apartment_id": "43112-1",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "덕희",
+   "dong_name": "사직동",
+   "built_year": 1994,
+   "display_name": "덕희"
+  },
+  {
+   "apartment_id": "43112-3",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "미호",
+   "dong_name": "사직동",
+   "built_year": 1979,
+   "display_name": "미호"
+  },
+  {
+   "apartment_id": "43112-4",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "백두",
+   "dong_name": "사직동",
+   "built_year": 1992,
+   "display_name": "백두"
+  },
+  {
+   "apartment_id": "43112-5",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "벨라맨션에이동",
+   "dong_name": "사직동",
+   "built_year": 1982,
+   "display_name": "벨라맨션에이동"
+  },
+  {
+   "apartment_id": "43112-7",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼영",
+   "dong_name": "사직동",
+   "built_year": 1980,
+   "display_name": "삼영"
+  },
+  {
+   "apartment_id": "43112-8",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼원",
+   "dong_name": "사직동",
+   "built_year": 1984,
+   "display_name": "삼원"
+  },
+  {
+   "apartment_id": "43112-9",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "쌍용",
+   "dong_name": "사직동",
+   "built_year": 1989,
+   "display_name": "쌍용"
+  },
+  {
+   "apartment_id": "43112-12",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "평화",
+   "dong_name": "사직동",
+   "built_year": 1985,
+   "display_name": "평화"
+  },
+  {
+   "apartment_id": "43112-13",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "한진빌라트",
+   "dong_name": "사직동",
+   "built_year": 1997,
+   "display_name": "한진빌라트"
+  },
+  {
+   "apartment_id": "43112-14",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "로얄",
+   "dong_name": "사창동",
+   "built_year": 1984,
+   "display_name": "로얄"
+  },
+  {
+   "apartment_id": "43112-15",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "부흥",
+   "dong_name": "사창동",
+   "built_year": 1984,
+   "display_name": "부흥"
+  },
+  {
+   "apartment_id": "43112-17",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "서울",
+   "dong_name": "사창동",
+   "built_year": 1978,
+   "display_name": "서울"
+  },
+  {
+   "apartment_id": "43112-18",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "신라",
+   "dong_name": "사창동",
+   "built_year": 1986,
+   "display_name": "신라"
+  },
+  {
+   "apartment_id": "43112-20",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주성",
+   "dong_name": "사창동",
+   "built_year": 1977,
+   "display_name": "주성"
+  },
+  {
+   "apartment_id": "43112-21",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "중앙아파트",
+   "dong_name": "사창동",
+   "built_year": 1985,
+   "display_name": "중앙아파트"
+  },
+  {
+   "apartment_id": "43112-22",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청우",
+   "dong_name": "사창동",
+   "built_year": 1979,
+   "display_name": "청우"
+  },
+  {
+   "apartment_id": "43112-23",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "통경목련",
+   "dong_name": "사창동",
+   "built_year": 1994,
+   "display_name": "통경목련"
+  },
+  {
+   "apartment_id": "43112-24",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "평화(253-4)",
+   "dong_name": "사창동",
+   "built_year": 1981,
+   "display_name": "평화(253-4)"
+  },
+  {
+   "apartment_id": "43112-25",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "현대(150-1)",
+   "dong_name": "사창동",
+   "built_year": 1985,
+   "display_name": "현대(150-1)"
+  },
+  {
+   "apartment_id": "43112-26",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "금호타운",
+   "dong_name": "모충동",
+   "built_year": 1995,
+   "display_name": "금호타운"
+  },
+  {
+   "apartment_id": "43112-27",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "덕일",
+   "dong_name": "모충동",
+   "built_year": 1984,
+   "display_name": "덕일"
+  },
+  {
+   "apartment_id": "43112-28",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두산한솔",
+   "dong_name": "모충동",
+   "built_year": 1994,
+   "display_name": "두산한솔 (모충동)"
+  },
+  {
+   "apartment_id": "43112-29",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "보영",
+   "dong_name": "모충동",
+   "built_year": 1991,
+   "display_name": "보영"
+  },
+  {
+   "apartment_id": "43112-30",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "그린맨션",
+   "dong_name": "모충동",
+   "built_year": 1987,
+   "display_name": "그린맨션"
+  },
+  {
+   "apartment_id": "43112-31",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼우",
+   "dong_name": "모충동",
+   "built_year": 1986,
+   "display_name": "삼우"
+  },
+  {
+   "apartment_id": "43112-32",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼익세라믹",
+   "dong_name": "모충동",
+   "built_year": 1989,
+   "display_name": "삼익세라믹"
+  },
+  {
+   "apartment_id": "43112-33",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼호",
+   "dong_name": "모충동",
+   "built_year": 1991,
+   "display_name": "삼호"
+  },
+  {
+   "apartment_id": "43112-34",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "세진",
+   "dong_name": "모충동",
+   "built_year": 1986,
+   "display_name": "세진"
+  },
+  {
+   "apartment_id": "43112-35",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "원당맨션",
+   "dong_name": "모충동",
+   "built_year": 1990,
+   "display_name": "원당맨션"
+  },
+  {
+   "apartment_id": "43112-36",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공1",
+   "dong_name": "모충동",
+   "built_year": 1985,
+   "display_name": "주공1 (모충동)"
+  },
+  {
+   "apartment_id": "43112-37",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공2",
+   "dong_name": "모충동",
+   "built_year": 1989,
+   "display_name": "주공2"
+  },
+  {
+   "apartment_id": "43112-38",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청송",
+   "dong_name": "모충동",
+   "built_year": 1994,
+   "display_name": "청송"
+  },
+  {
+   "apartment_id": "43112-39",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "형석",
+   "dong_name": "모충동",
+   "built_year": 1983,
+   "display_name": "형석"
+  },
+  {
+   "apartment_id": "43112-40",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대원",
+   "dong_name": "분평동",
+   "built_year": 2000,
+   "display_name": "대원"
+  },
+  {
+   "apartment_id": "43112-41",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "럭키",
+   "dong_name": "분평동",
+   "built_year": 1992,
+   "display_name": "럭키"
+  },
+  {
+   "apartment_id": "43112-42",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "보성",
+   "dong_name": "분평동",
+   "built_year": 1992,
+   "display_name": "보성"
+  },
+  {
+   "apartment_id": "43112-43",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평주공2",
+   "dong_name": "분평동",
+   "built_year": 1997,
+   "display_name": "분평주공2"
+  },
+  {
+   "apartment_id": "43112-44",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평주공3",
+   "dong_name": "분평동",
+   "built_year": 1997,
+   "display_name": "분평주공3"
+  },
+  {
+   "apartment_id": "43112-45",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평주공5단지아파트",
+   "dong_name": "분평동",
+   "built_year": 1998,
+   "display_name": "분평주공5단지아파트"
+  },
+  {
+   "apartment_id": "43112-46",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평주공7",
+   "dong_name": "분평동",
+   "built_year": 1997,
+   "display_name": "분평주공7"
+  },
+  {
+   "apartment_id": "43112-47",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "우성1",
+   "dong_name": "분평동",
+   "built_year": 1990,
+   "display_name": "우성1"
+  },
+  {
+   "apartment_id": "43112-48",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "우성2",
+   "dong_name": "분평동",
+   "built_year": 1990,
+   "display_name": "우성2"
+  },
+  {
+   "apartment_id": "43112-49",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평주공4",
+   "dong_name": "분평동",
+   "built_year": 1999,
+   "display_name": "분평주공4"
+  },
+  {
+   "apartment_id": "43112-50",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평주공6",
+   "dong_name": "분평동",
+   "built_year": 1999,
+   "display_name": "분평주공6"
+  },
+  {
+   "apartment_id": "43112-51",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주은프레지던트",
+   "dong_name": "분평동",
+   "built_year": 2001,
+   "display_name": "주은프레지던트"
+  },
+  {
+   "apartment_id": "43112-52",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "현대대우8단지",
+   "dong_name": "분평동",
+   "built_year": 1999,
+   "display_name": "현대대우8단지"
+  },
+  {
+   "apartment_id": "43112-53",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공3단지2차",
+   "dong_name": "분평동",
+   "built_year": 1997,
+   "display_name": "주공3단지2차"
+  },
+  {
+   "apartment_id": "43112-54",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대림2",
+   "dong_name": "수곡동",
+   "built_year": 1987,
+   "display_name": "대림2"
+  },
+  {
+   "apartment_id": "43112-55",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대림1",
+   "dong_name": "수곡동",
+   "built_year": 1985,
+   "display_name": "대림1"
+  },
+  {
+   "apartment_id": "43112-56",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두진",
+   "dong_name": "수곡동",
+   "built_year": 1990,
+   "display_name": "두진"
+  },
+  {
+   "apartment_id": "43112-57",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두진백로",
+   "dong_name": "수곡동",
+   "built_year": 1995,
+   "display_name": "두진백로 (수곡동)"
+  },
+  {
+   "apartment_id": "43112-58",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "모란",
+   "dong_name": "수곡동",
+   "built_year": 1979,
+   "display_name": "모란"
+  },
+  {
+   "apartment_id": "43112-59",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "목화맨션",
+   "dong_name": "수곡동",
+   "built_year": 1985,
+   "display_name": "목화맨션 (수곡동)"
+  },
+  {
+   "apartment_id": "43112-60",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼덕",
+   "dong_name": "수곡동",
+   "built_year": 1995,
+   "display_name": "삼덕 (수곡동)"
+  },
+  {
+   "apartment_id": "43112-61",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼일",
+   "dong_name": "수곡동",
+   "built_year": 1984,
+   "display_name": "삼일"
+  },
+  {
+   "apartment_id": "43112-62",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼일맨션",
+   "dong_name": "수곡동",
+   "built_year": 1986,
+   "display_name": "삼일맨션"
+  },
+  {
+   "apartment_id": "43112-63",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "세원",
+   "dong_name": "수곡동",
+   "built_year": 1989,
+   "display_name": "세원"
+  },
+  {
+   "apartment_id": "43112-64",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "세원청실",
+   "dong_name": "수곡동",
+   "built_year": 1995,
+   "display_name": "세원청실"
+  },
+  {
+   "apartment_id": "43112-65",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "세원홍실",
+   "dong_name": "수곡동",
+   "built_year": 1996,
+   "display_name": "세원홍실"
+  },
+  {
+   "apartment_id": "43112-66",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "수정",
+   "dong_name": "수곡동",
+   "built_year": 1989,
+   "display_name": "수정"
+  },
+  {
+   "apartment_id": "43112-67",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공1",
+   "dong_name": "수곡동",
+   "built_year": 1990,
+   "display_name": "주공1 (수곡동)"
+  },
+  {
+   "apartment_id": "43112-68",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공3",
+   "dong_name": "수곡동",
+   "built_year": 1991,
+   "display_name": "주공3"
+  },
+  {
+   "apartment_id": "43112-69",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "산남주공4단지아파트",
+   "dong_name": "수곡동",
+   "built_year": 1993,
+   "display_name": "산남주공4단지아파트"
+  },
+  {
+   "apartment_id": "43112-70",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "진흥",
+   "dong_name": "수곡동",
+   "built_year": 1989,
+   "display_name": "진흥"
+  },
+  {
+   "apartment_id": "43112-71",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "한마음1",
+   "dong_name": "수곡동",
+   "built_year": 1995,
+   "display_name": "한마음1"
+  },
+  {
+   "apartment_id": "43112-72",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "한마음2",
+   "dong_name": "수곡동",
+   "built_year": 1995,
+   "display_name": "한마음2"
+  },
+  {
+   "apartment_id": "43112-73",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "세원2",
+   "dong_name": "수곡동",
+   "built_year": 1989,
+   "display_name": "세원2"
+  },
+  {
+   "apartment_id": "43112-74",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두산한솔",
+   "dong_name": "개신동",
+   "built_year": 1993,
+   "display_name": "두산한솔 (개신동)"
+  },
+  {
+   "apartment_id": "43112-75",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두산한솔2",
+   "dong_name": "개신동",
+   "built_year": 1993,
+   "display_name": "두산한솔2"
+  },
+  {
+   "apartment_id": "43112-76",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두진백로",
+   "dong_name": "개신동",
+   "built_year": 1993,
+   "display_name": "두진백로 (개신동)"
+  },
+  {
+   "apartment_id": "43112-77",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두진백로2",
+   "dong_name": "개신동",
+   "built_year": 1993,
+   "display_name": "두진백로2"
+  },
+  {
+   "apartment_id": "43112-78",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼익1",
+   "dong_name": "개신동",
+   "built_year": 1991,
+   "display_name": "삼익1"
+  },
+  {
+   "apartment_id": "43112-79",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼익2",
+   "dong_name": "개신동",
+   "built_year": 1993,
+   "display_name": "삼익2"
+  },
+  {
+   "apartment_id": "43112-80",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "송학삼익맨숀",
+   "dong_name": "개신동",
+   "built_year": 1992,
+   "display_name": "송학삼익맨숀"
+  },
+  {
+   "apartment_id": "43112-81",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주",
+   "dong_name": "개신동",
+   "built_year": 1990,
+   "display_name": "청주"
+  },
+  {
+   "apartment_id": "43112-82",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "한사랑",
+   "dong_name": "개신동",
+   "built_year": 1995,
+   "display_name": "한사랑"
+  },
+  {
+   "apartment_id": "43112-83",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "현대",
+   "dong_name": "개신동",
+   "built_year": 1990,
+   "display_name": "현대"
+  },
+  {
+   "apartment_id": "43112-84",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "평화(272-2)",
+   "dong_name": "사창동",
+   "built_year": 1980,
+   "display_name": "평화(272-2)"
+  },
+  {
+   "apartment_id": "43112-85",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "현대주택",
+   "dong_name": "사창동",
+   "built_year": 1985,
+   "display_name": "현대주택"
+  },
+  {
+   "apartment_id": "43112-86",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "현대(227-2)",
+   "dong_name": "사창동",
+   "built_year": 1988,
+   "display_name": "현대(227-2)"
+  },
+  {
+   "apartment_id": "43112-87",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "그린빌",
+   "dong_name": "개신동",
+   "built_year": 2003,
+   "display_name": "그린빌"
+  },
+  {
+   "apartment_id": "43112-88",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공4단지2차",
+   "dong_name": "분평동",
+   "built_year": 1998,
+   "display_name": "주공4단지2차"
+  },
+  {
+   "apartment_id": "43112-89",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼호2",
+   "dong_name": "모충동",
+   "built_year": 1991,
+   "display_name": "삼호2"
+  },
+  {
+   "apartment_id": "43112-91",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "남부상가",
+   "dong_name": "모충동",
+   "built_year": 1981,
+   "display_name": "남부상가"
+  },
+  {
+   "apartment_id": "43112-93",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "서원아파트",
+   "dong_name": "모충동",
+   "built_year": 1987,
+   "display_name": "서원아파트"
+  },
+  {
+   "apartment_id": "43112-94",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "힐탑아파트",
+   "dong_name": "모충동",
+   "built_year": 1991,
+   "display_name": "힐탑아파트"
+  },
+  {
+   "apartment_id": "43112-95",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼덕",
+   "dong_name": "모충동",
+   "built_year": 1997,
+   "display_name": "삼덕 (모충동)"
+  },
+  {
+   "apartment_id": "43112-96",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "일신베네스트",
+   "dong_name": "모충동",
+   "built_year": 2004,
+   "display_name": "일신베네스트"
+  },
+  {
+   "apartment_id": "43112-98",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대승스카이빌",
+   "dong_name": "분평동",
+   "built_year": 2001,
+   "display_name": "대승스카이빌"
+  },
+  {
+   "apartment_id": "43112-99",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평1단지뜨란채",
+   "dong_name": "분평동",
+   "built_year": 2000,
+   "display_name": "분평1단지뜨란채"
+  },
+  {
+   "apartment_id": "43112-102",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "산남주공3",
+   "dong_name": "수곡동",
+   "built_year": 1991,
+   "display_name": "산남주공3"
+  },
+  {
+   "apartment_id": "43112-103",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "우정한가람",
+   "dong_name": "개신동",
+   "built_year": 1997,
+   "display_name": "우정한가람"
+  },
+  {
+   "apartment_id": "43112-105",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "한진",
+   "dong_name": "개신동",
+   "built_year": 1996,
+   "display_name": "한진"
+  },
+  {
+   "apartment_id": "43112-106",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "재원",
+   "dong_name": "개신동",
+   "built_year": 1998,
+   "display_name": "재원"
+  },
+  {
+   "apartment_id": "43112-107",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "휴먼시아",
+   "dong_name": "개신동",
+   "built_year": 2001,
+   "display_name": "휴먼시아"
+  },
+  {
+   "apartment_id": "43112-108",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주개신푸르지오",
+   "dong_name": "개신동",
+   "built_year": 2004,
+   "display_name": "청주개신푸르지오"
+  },
+  {
+   "apartment_id": "43112-109",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주공뜨란채",
+   "dong_name": "개신동",
+   "built_year": 2000,
+   "display_name": "주공뜨란채"
+  },
+  {
+   "apartment_id": "43112-111",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주가경3주공",
+   "dong_name": "죽림동",
+   "built_year": 2003,
+   "display_name": "청주가경3주공"
+  },
+  {
+   "apartment_id": "43112-252",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "태암베스트윙",
+   "dong_name": "개신동",
+   "built_year": 2005,
+   "display_name": "태암베스트윙"
+  },
+  {
+   "apartment_id": "43112-255",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "삼포",
+   "dong_name": "남이면 척북리",
+   "built_year": 2000,
+   "display_name": "삼포"
+  },
+  {
+   "apartment_id": "43112-256",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주현진에버빌",
+   "dong_name": "산남동",
+   "built_year": 2006,
+   "display_name": "청주현진에버빌"
+  },
+  {
+   "apartment_id": "43112-257",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "산남퀸덤아파트",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "산남퀸덤아파트"
+  },
+  {
+   "apartment_id": "43112-258",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대원칸타빌1차",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "대원칸타빌1차"
+  },
+  {
+   "apartment_id": "43112-259",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대우푸르지오",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "대우푸르지오"
+  },
+  {
+   "apartment_id": "43112-260",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "부영사랑으로",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "부영사랑으로"
+  },
+  {
+   "apartment_id": "43112-261",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대원칸타빌2차",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "대원칸타빌2차"
+  },
+  {
+   "apartment_id": "43112-262",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "계룡리슈빌",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "계룡리슈빌"
+  },
+  {
+   "apartment_id": "43112-265",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "유승한내들",
+   "dong_name": "산남동",
+   "built_year": 2007,
+   "display_name": "유승한내들"
+  },
+  {
+   "apartment_id": "43112-266",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주성7동",
+   "dong_name": "사창동",
+   "built_year": 1980,
+   "display_name": "주성7동"
+  },
+  {
+   "apartment_id": "43112-267",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "주성9동",
+   "dong_name": "사창동",
+   "built_year": 1981,
+   "display_name": "주성9동"
+  },
+  {
+   "apartment_id": "43112-270",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "목화맨션",
+   "dong_name": "수곡동",
+   "built_year": 1984,
+   "display_name": "목화맨션 (수곡동)"
+  },
+  {
+   "apartment_id": "43112-271",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "대원칸타빌",
+   "dong_name": "사창동",
+   "built_year": 2008,
+   "display_name": "대원칸타빌"
+  },
+  {
+   "apartment_id": "43112-272",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평계룡리슈빌2단지",
+   "dong_name": "분평동",
+   "built_year": 2008,
+   "display_name": "분평계룡리슈빌2단지"
+  },
+  {
+   "apartment_id": "43112-273",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "분평리슈빌1단지",
+   "dong_name": "분평동",
+   "built_year": 2008,
+   "display_name": "분평리슈빌1단지"
+  },
+  {
+   "apartment_id": "43112-274",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "남양휴튼",
+   "dong_name": "성화동",
+   "built_year": 2008,
+   "display_name": "남양휴튼"
+  },
+  {
+   "apartment_id": "43112-276",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "성화센트럴파크아파트",
+   "dong_name": "성화동",
+   "built_year": 2009,
+   "display_name": "성화센트럴파크아파트"
+  },
+  {
+   "apartment_id": "43112-277",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두산위브더제니스",
+   "dong_name": "사직동",
+   "built_year": 2009,
+   "display_name": "두산위브더제니스"
+  },
+  {
+   "apartment_id": "43112-279",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "푸르지오캐슬(301~302)",
+   "dong_name": "사직동",
+   "built_year": 2010,
+   "display_name": "푸르지오캐슬(301~302)"
+  },
+  {
+   "apartment_id": "43112-280",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "푸르지오캐슬(401~413)",
+   "dong_name": "사직동",
+   "built_year": 2010,
+   "display_name": "푸르지오캐슬(401~413)"
+  },
+  {
+   "apartment_id": "43112-281",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "푸르지오캐슬(101~117)",
+   "dong_name": "사직동",
+   "built_year": 2010,
+   "display_name": "푸르지오캐슬(101~117)"
+  },
+  {
+   "apartment_id": "43112-282",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "푸르지오캐슬(201)",
+   "dong_name": "사직동",
+   "built_year": 2010,
+   "display_name": "푸르지오캐슬(201)"
+  },
+  {
+   "apartment_id": "43112-283",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "푸르지오캐슬(501~508)",
+   "dong_name": "사직동",
+   "built_year": 2010,
+   "display_name": "푸르지오캐슬(501~508)"
+  },
+  {
+   "apartment_id": "43112-285",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "벨라맨션씨동",
+   "dong_name": "사직동",
+   "built_year": 1983,
+   "display_name": "벨라맨션씨동"
+  },
+  {
+   "apartment_id": "43112-291",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "성화호반베르디움",
+   "dong_name": "성화동",
+   "built_year": 2012,
+   "display_name": "성화호반베르디움"
+  },
+  {
+   "apartment_id": "43112-292",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "라임스토리",
+   "dong_name": "개신동",
+   "built_year": 2012,
+   "display_name": "라임스토리"
+  },
+  {
+   "apartment_id": "43112-306",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주성화2다안채6단지",
+   "dong_name": "성화동",
+   "built_year": 2013,
+   "display_name": "청주성화2다안채6단지"
+  },
+  {
+   "apartment_id": "43112-318",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "어웰빌리지",
+   "dong_name": "개신동",
+   "built_year": 2013,
+   "display_name": "어웰빌리지"
+  },
+  {
+   "apartment_id": "43112-323",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "두진하트리움에덴",
+   "dong_name": "사창동",
+   "built_year": 2014,
+   "display_name": "두진하트리움에덴"
+  },
+  {
+   "apartment_id": "43112-325",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "라임스토리2",
+   "dong_name": "개신동",
+   "built_year": 2014,
+   "display_name": "라임스토리2"
+  },
+  {
+   "apartment_id": "43112-329",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "포스필",
+   "dong_name": "모충동",
+   "built_year": 2015,
+   "display_name": "포스필"
+  },
+  {
+   "apartment_id": "43112-337",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "동일센타시아",
+   "dong_name": "모충동",
+   "built_year": 2016,
+   "display_name": "동일센타시아"
+  },
+  {
+   "apartment_id": "43112-339",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "수팰리스",
+   "dong_name": "개신동",
+   "built_year": 2016,
+   "display_name": "수팰리스"
+  },
+  {
+   "apartment_id": "43112-346",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주가마힐데스하임",
+   "dong_name": "남이면 가마리",
+   "built_year": 2016,
+   "display_name": "청주가마힐데스하임"
+  },
+  {
+   "apartment_id": "43112-356",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "더샵청주퍼스트파크",
+   "dong_name": "수곡동",
+   "built_year": 2021,
+   "display_name": "더샵청주퍼스트파크"
+  },
+  {
+   "apartment_id": "43112-358",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주모충LH트릴로채",
+   "dong_name": "모충동",
+   "built_year": 2021,
+   "display_name": "청주모충LH트릴로채"
+  },
+  {
+   "apartment_id": "43112-360",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "우평원더라움",
+   "dong_name": "개신동",
+   "built_year": 2022,
+   "display_name": "우평원더라움"
+  },
+  {
+   "apartment_id": "43112-361",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주센트럴리슈빌DS",
+   "dong_name": "사창동",
+   "built_year": 2023,
+   "display_name": "청주센트럴리슈빌DS"
+  },
+  {
+   "apartment_id": "43112-808",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "한화포레나청주매봉",
+   "dong_name": "모충동",
+   "built_year": 2025,
+   "display_name": "한화포레나청주매봉"
+  },
+  {
+   "apartment_id": "43112-809",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "청주동일하이빌파크레인1단지",
+   "dong_name": "개신동",
+   "built_year": 2026,
+   "display_name": "청주동일하이빌파크레인1단지"
+  },
+  {
+   "apartment_id": "43112-810",
+   "region_code": "43112",
+   "district_name": "서원구",
+   "name": "더샵청주그리니티",
+   "dong_name": "개신동",
+   "built_year": 2026,
+   "display_name": "더샵청주그리니티"
+  },
+  {
+   "apartment_id": "43113-1",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼일무지개",
+   "dong_name": "운천동",
+   "built_year": 1994,
+   "display_name": "삼일무지개"
+  },
+  {
+   "apartment_id": "43113-2",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원",
+   "dong_name": "운천동",
+   "built_year": 1986,
+   "display_name": "세원 (운천동)"
+  },
+  {
+   "apartment_id": "43113-3",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "일심",
+   "dong_name": "운천동",
+   "built_year": 1984,
+   "display_name": "일심"
+  },
+  {
+   "apartment_id": "43113-4",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "진양",
+   "dong_name": "운천동",
+   "built_year": 1986,
+   "display_name": "진양"
+  },
+  {
+   "apartment_id": "43113-5",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "형석",
+   "dong_name": "운천동",
+   "built_year": 1987,
+   "display_name": "형석"
+  },
+  {
+   "apartment_id": "43113-6",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "두진하트리움",
+   "dong_name": "신봉동",
+   "built_year": 1993,
+   "display_name": "두진하트리움 (신봉동)"
+  },
+  {
+   "apartment_id": "43113-7",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼성레미안",
+   "dong_name": "신봉동",
+   "built_year": 1992,
+   "display_name": "삼성레미안"
+  },
+  {
+   "apartment_id": "43113-8",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼정백조",
+   "dong_name": "신봉동",
+   "built_year": 1995,
+   "display_name": "삼정백조 (신봉동)"
+  },
+  {
+   "apartment_id": "43113-9",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "주공",
+   "dong_name": "신봉동",
+   "built_year": 1986,
+   "display_name": "주공"
+  },
+  {
+   "apartment_id": "43113-10",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "한성",
+   "dong_name": "신봉동",
+   "built_year": 1988,
+   "display_name": "한성"
+  },
+  {
+   "apartment_id": "43113-11",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대림",
+   "dong_name": "가경동",
+   "built_year": 1993,
+   "display_name": "대림 (가경동)"
+  },
+  {
+   "apartment_id": "43113-12",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대원",
+   "dong_name": "가경동",
+   "built_year": 1997,
+   "display_name": "대원 (가경동)"
+  },
+  {
+   "apartment_id": "43113-13",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "덕일한마음",
+   "dong_name": "가경동",
+   "built_year": 1997,
+   "display_name": "덕일한마음"
+  },
+  {
+   "apartment_id": "43113-14",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "동부",
+   "dong_name": "가경동",
+   "built_year": 1998,
+   "display_name": "동부"
+  },
+  {
+   "apartment_id": "43113-15",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "벽산",
+   "dong_name": "가경동",
+   "built_year": 1992,
+   "display_name": "벽산 (가경동)"
+  },
+  {
+   "apartment_id": "43113-16",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼일원앙",
+   "dong_name": "가경동",
+   "built_year": 1997,
+   "display_name": "삼일원앙"
+  },
+  {
+   "apartment_id": "43113-17",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원2차",
+   "dong_name": "가경동",
+   "built_year": 1992,
+   "display_name": "세원2차"
+  },
+  {
+   "apartment_id": "43113-18",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원가경골",
+   "dong_name": "가경동",
+   "built_year": 1997,
+   "display_name": "세원가경골"
+  },
+  {
+   "apartment_id": "43113-19",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신라",
+   "dong_name": "가경동",
+   "built_year": 1993,
+   "display_name": "신라 (가경동)"
+  },
+  {
+   "apartment_id": "43113-20",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "진로",
+   "dong_name": "가경동",
+   "built_year": 1999,
+   "display_name": "진로"
+  },
+  {
+   "apartment_id": "43113-21",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "태암수정",
+   "dong_name": "가경동",
+   "built_year": 1997,
+   "display_name": "태암수정 (가경동)"
+  },
+  {
+   "apartment_id": "43113-22",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "형석1",
+   "dong_name": "가경동",
+   "built_year": 1992,
+   "display_name": "형석1"
+  },
+  {
+   "apartment_id": "43113-23",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "형석2",
+   "dong_name": "가경동",
+   "built_year": 1993,
+   "display_name": "형석2"
+  },
+  {
+   "apartment_id": "43113-24",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "효성",
+   "dong_name": "가경동",
+   "built_year": 1997,
+   "display_name": "효성 (가경동)"
+  },
+  {
+   "apartment_id": "43113-25",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대원",
+   "dong_name": "복대동",
+   "built_year": 1999,
+   "display_name": "대원 (복대동)"
+  },
+  {
+   "apartment_id": "43113-26",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "덕성",
+   "dong_name": "복대동",
+   "built_year": 1991,
+   "display_name": "덕성"
+  },
+  {
+   "apartment_id": "43113-27",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "덕성그린",
+   "dong_name": "복대동",
+   "built_year": 1996,
+   "display_name": "덕성그린"
+  },
+  {
+   "apartment_id": "43113-28",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "덕일",
+   "dong_name": "복대동",
+   "built_year": 1989,
+   "display_name": "덕일"
+  },
+  {
+   "apartment_id": "43113-29",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "두진하트리움",
+   "dong_name": "복대동",
+   "built_year": 1999,
+   "display_name": "두진하트리움 (복대동)"
+  },
+  {
+   "apartment_id": "43113-30",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "명성",
+   "dong_name": "복대동",
+   "built_year": 1988,
+   "display_name": "명성 (복대동)"
+  },
+  {
+   "apartment_id": "43113-31",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "벽산",
+   "dong_name": "복대동",
+   "built_year": 1999,
+   "display_name": "벽산 (복대동)"
+  },
+  {
+   "apartment_id": "43113-32",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼보",
+   "dong_name": "복대동",
+   "built_year": 1987,
+   "display_name": "삼보"
+  },
+  {
+   "apartment_id": "43113-33",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼일",
+   "dong_name": "복대동",
+   "built_year": 1990,
+   "display_name": "삼일 (복대동)"
+  },
+  {
+   "apartment_id": "43113-34",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "성광아파트",
+   "dong_name": "복대동",
+   "built_year": 1982,
+   "display_name": "성광아파트"
+  },
+  {
+   "apartment_id": "43113-35",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원",
+   "dong_name": "복대동",
+   "built_year": 1990,
+   "display_name": "세원 (복대동)"
+  },
+  {
+   "apartment_id": "43113-36",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원느티마을",
+   "dong_name": "복대동",
+   "built_year": 1999,
+   "display_name": "세원느티마을"
+  },
+  {
+   "apartment_id": "43113-37",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원테마빌",
+   "dong_name": "복대동",
+   "built_year": 2001,
+   "display_name": "세원테마빌"
+  },
+  {
+   "apartment_id": "43113-38",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "시영",
+   "dong_name": "복대동",
+   "built_year": 1991,
+   "display_name": "시영"
+  },
+  {
+   "apartment_id": "43113-39",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "재원",
+   "dong_name": "복대동",
+   "built_year": 1994,
+   "display_name": "재원 (복대동)"
+  },
+  {
+   "apartment_id": "43113-41",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청송",
+   "dong_name": "복대동",
+   "built_year": 1981,
+   "display_name": "청송"
+  },
+  {
+   "apartment_id": "43113-42",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "하복대삼일",
+   "dong_name": "복대동",
+   "built_year": 1998,
+   "display_name": "하복대삼일"
+  },
+  {
+   "apartment_id": "43113-43",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "하복대현대1",
+   "dong_name": "복대동",
+   "built_year": 1999,
+   "display_name": "하복대현대1"
+  },
+  {
+   "apartment_id": "43113-44",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "현대",
+   "dong_name": "복대동",
+   "built_year": 1986,
+   "display_name": "현대"
+  },
+  {
+   "apartment_id": "43113-45",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "현대(908-2)",
+   "dong_name": "복대동",
+   "built_year": 1984,
+   "display_name": "현대(908-2)"
+  },
+  {
+   "apartment_id": "43113-46",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "현대2",
+   "dong_name": "복대동",
+   "built_year": 1999,
+   "display_name": "현대2"
+  },
+  {
+   "apartment_id": "43113-47",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "형석(2442)",
+   "dong_name": "복대동",
+   "built_year": 1990,
+   "display_name": "형석(2442)"
+  },
+  {
+   "apartment_id": "43113-48",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "효성",
+   "dong_name": "복대동",
+   "built_year": 1985,
+   "display_name": "효성 (복대동)"
+  },
+  {
+   "apartment_id": "43113-49",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "주은",
+   "dong_name": "복대동",
+   "built_year": 2002,
+   "display_name": "주은"
+  },
+  {
+   "apartment_id": "43113-50",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "백봉",
+   "dong_name": "봉명동",
+   "built_year": 1992,
+   "display_name": "백봉"
+  },
+  {
+   "apartment_id": "43113-51",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼정아파트",
+   "dong_name": "봉명동",
+   "built_year": 1988,
+   "display_name": "삼정아파트"
+  },
+  {
+   "apartment_id": "43113-52",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼정백조",
+   "dong_name": "봉명동",
+   "built_year": 1993,
+   "display_name": "삼정백조 (봉명동)"
+  },
+  {
+   "apartment_id": "43113-53",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼정주택",
+   "dong_name": "봉명동",
+   "built_year": 1987,
+   "display_name": "삼정주택"
+  },
+  {
+   "apartment_id": "43113-54",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세원",
+   "dong_name": "봉명동",
+   "built_year": 1993,
+   "display_name": "세원 (봉명동)"
+  },
+  {
+   "apartment_id": "43113-55",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신라",
+   "dong_name": "봉명동",
+   "built_year": 1985,
+   "display_name": "신라 (봉명동)"
+  },
+  {
+   "apartment_id": "43113-57",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "주공2",
+   "dong_name": "봉명동",
+   "built_year": 1985,
+   "display_name": "주공2"
+  },
+  {
+   "apartment_id": "43113-60",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "봉명주연맨션",
+   "dong_name": "봉명동",
+   "built_year": 1990,
+   "display_name": "봉명주연맨션"
+  },
+  {
+   "apartment_id": "43113-61",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "초원",
+   "dong_name": "봉명동",
+   "built_year": 1992,
+   "display_name": "초원"
+  },
+  {
+   "apartment_id": "43113-62",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "푸른",
+   "dong_name": "봉명동",
+   "built_year": 1994,
+   "display_name": "푸른"
+  },
+  {
+   "apartment_id": "43113-63",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "낙원",
+   "dong_name": "강서동",
+   "built_year": 1989,
+   "display_name": "낙원"
+  },
+  {
+   "apartment_id": "43113-64",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대림",
+   "dong_name": "강서동",
+   "built_year": 1990,
+   "display_name": "대림 (강서동)"
+  },
+  {
+   "apartment_id": "43113-65",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "덕흥",
+   "dong_name": "강서동",
+   "built_year": 1992,
+   "display_name": "덕흥"
+  },
+  {
+   "apartment_id": "43113-66",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "우림",
+   "dong_name": "강서동",
+   "built_year": 2001,
+   "display_name": "우림"
+  },
+  {
+   "apartment_id": "43113-67",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "우정",
+   "dong_name": "강서동",
+   "built_year": 1992,
+   "display_name": "우정"
+  },
+  {
+   "apartment_id": "43113-68",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청도",
+   "dong_name": "강서동",
+   "built_year": 2000,
+   "display_name": "청도"
+  },
+  {
+   "apartment_id": "43113-69",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "미림",
+   "dong_name": "비하동",
+   "built_year": 1990,
+   "display_name": "미림"
+  },
+  {
+   "apartment_id": "43113-70",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼일",
+   "dong_name": "비하동",
+   "built_year": 1990,
+   "display_name": "삼일 (비하동)"
+  },
+  {
+   "apartment_id": "43113-71",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "송곡그린",
+   "dong_name": "비하동",
+   "built_year": 2000,
+   "display_name": "송곡그린"
+  },
+  {
+   "apartment_id": "43113-72",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "재원",
+   "dong_name": "비하동",
+   "built_year": 1991,
+   "display_name": "재원 (비하동)"
+  },
+  {
+   "apartment_id": "43113-73",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "평화",
+   "dong_name": "비하동",
+   "built_year": 1988,
+   "display_name": "평화"
+  },
+  {
+   "apartment_id": "43113-75",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "효성2차",
+   "dong_name": "비하동",
+   "built_year": 1997,
+   "display_name": "효성2차"
+  },
+  {
+   "apartment_id": "43113-76",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "선광한빛",
+   "dong_name": "강내면 탑연리",
+   "built_year": 1996,
+   "display_name": "선광한빛"
+  },
+  {
+   "apartment_id": "43113-77",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "주은반석",
+   "dong_name": "강내면 탑연리",
+   "built_year": 2000,
+   "display_name": "주은반석"
+  },
+  {
+   "apartment_id": "43113-78",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "서호이타운",
+   "dong_name": "강내면 황탄리",
+   "built_year": 2001,
+   "display_name": "서호이타운"
+  },
+  {
+   "apartment_id": "43113-79",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "태암수정",
+   "dong_name": "강내면 월탄리",
+   "built_year": 1997,
+   "display_name": "태암수정 (강내면 월탄리)"
+  },
+  {
+   "apartment_id": "43113-80",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "두진",
+   "dong_name": "강내면 월곡리",
+   "built_year": 1991,
+   "display_name": "두진"
+  },
+  {
+   "apartment_id": "43113-81",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "월곡조합",
+   "dong_name": "강내면 월곡리",
+   "built_year": 1985,
+   "display_name": "월곡조합"
+  },
+  {
+   "apartment_id": "43113-82",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "일송그린",
+   "dong_name": "강내면 월곡리",
+   "built_year": 1998,
+   "display_name": "일송그린"
+  },
+  {
+   "apartment_id": "43113-83",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "진흥1",
+   "dong_name": "강내면 월곡리",
+   "built_year": 1988,
+   "display_name": "진흥1"
+  },
+  {
+   "apartment_id": "43113-84",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "진흥2",
+   "dong_name": "강내면 월곡리",
+   "built_year": 1989,
+   "display_name": "진흥2"
+  },
+  {
+   "apartment_id": "43113-86",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "재원",
+   "dong_name": "오송읍 오송리",
+   "built_year": 1996,
+   "display_name": "재원 (오송읍 오송리)"
+  },
+  {
+   "apartment_id": "43113-87",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "진흥",
+   "dong_name": "오송읍 오송리",
+   "built_year": 1991,
+   "display_name": "진흥"
+  },
+  {
+   "apartment_id": "43113-88",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼진",
+   "dong_name": "오송읍 궁평리",
+   "built_year": 1996,
+   "display_name": "삼진"
+  },
+  {
+   "apartment_id": "43113-90",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼부청솔",
+   "dong_name": "오송읍 봉산리",
+   "built_year": 1996,
+   "display_name": "삼부청솔"
+  },
+  {
+   "apartment_id": "43113-91",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "개나리",
+   "dong_name": "오송읍 정중리",
+   "built_year": 1994,
+   "display_name": "개나리"
+  },
+  {
+   "apartment_id": "43113-92",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "금정2",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1997,
+   "display_name": "금정2"
+  },
+  {
+   "apartment_id": "43113-93",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대신",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1993,
+   "display_name": "대신"
+  },
+  {
+   "apartment_id": "43113-94",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대창",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1992,
+   "display_name": "대창"
+  },
+  {
+   "apartment_id": "43113-95",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼덕",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1992,
+   "display_name": "삼덕"
+  },
+  {
+   "apartment_id": "43113-96",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼영",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1989,
+   "display_name": "삼영"
+  },
+  {
+   "apartment_id": "43113-97",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "한울1",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1992,
+   "display_name": "한울1"
+  },
+  {
+   "apartment_id": "43113-98",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "한울2",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1994,
+   "display_name": "한울2"
+  },
+  {
+   "apartment_id": "43113-99",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "화인테크노빌",
+   "dong_name": "옥산면 가락리",
+   "built_year": 2002,
+   "display_name": "화인테크노빌"
+  },
+  {
+   "apartment_id": "43113-100",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "형석(992)",
+   "dong_name": "복대동",
+   "built_year": 1990,
+   "display_name": "형석(992)"
+  },
+  {
+   "apartment_id": "43113-101",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼성(167)",
+   "dong_name": "신봉동",
+   "built_year": 1990,
+   "display_name": "삼성(167)"
+  },
+  {
+   "apartment_id": "43113-102",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "아름다운나날영조1",
+   "dong_name": "복대동",
+   "built_year": 2003,
+   "display_name": "아름다운나날영조1"
+  },
+  {
+   "apartment_id": "43113-103",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "두진하트리움",
+   "dong_name": "봉명동",
+   "built_year": 2003,
+   "display_name": "두진하트리움 (봉명동)"
+  },
+  {
+   "apartment_id": "43113-105",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "2단지주공",
+   "dong_name": "가경동",
+   "built_year": 2002,
+   "display_name": "2단지주공"
+  },
+  {
+   "apartment_id": "43113-107",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "현대(881-2)",
+   "dong_name": "복대동",
+   "built_year": 1985,
+   "display_name": "현대(881-2)"
+  },
+  {
+   "apartment_id": "43113-108",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "아름다운나날2차",
+   "dong_name": "복대동",
+   "built_year": 2004,
+   "display_name": "아름다운나날2차"
+  },
+  {
+   "apartment_id": "43113-113",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "공영한솔빌리지",
+   "dong_name": "봉명동",
+   "built_year": 1993,
+   "display_name": "공영한솔빌리지"
+  },
+  {
+   "apartment_id": "43113-115",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신라(임대)",
+   "dong_name": "봉명동",
+   "built_year": 1991,
+   "display_name": "신라(임대)"
+  },
+  {
+   "apartment_id": "43113-117",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "극동주얼리",
+   "dong_name": "봉명동",
+   "built_year": 1991,
+   "display_name": "극동주얼리"
+  },
+  {
+   "apartment_id": "43113-118",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "효성아파트",
+   "dong_name": "비하동",
+   "built_year": 1995,
+   "display_name": "효성아파트"
+  },
+  {
+   "apartment_id": "43113-119",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "송정",
+   "dong_name": "비하동",
+   "built_year": 2002,
+   "display_name": "송정"
+  },
+  {
+   "apartment_id": "43113-120",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "옥산금정",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1997,
+   "display_name": "옥산금정"
+  },
+  {
+   "apartment_id": "43113-121",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "아트빌",
+   "dong_name": "옥산면 오산리",
+   "built_year": 1998,
+   "display_name": "아트빌"
+  },
+  {
+   "apartment_id": "43113-154",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "봉명아이파크",
+   "dong_name": "봉명동",
+   "built_year": 2005,
+   "display_name": "봉명아이파크"
+  },
+  {
+   "apartment_id": "43113-388",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가경주공8단지",
+   "dong_name": "가경동",
+   "built_year": 2005,
+   "display_name": "가경주공8단지"
+  },
+  {
+   "apartment_id": "43113-389",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가경주공7단지",
+   "dong_name": "가경동",
+   "built_year": 2005,
+   "display_name": "가경주공7단지"
+  },
+  {
+   "apartment_id": "43113-390",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가경푸르지오",
+   "dong_name": "가경동",
+   "built_year": 2006,
+   "display_name": "가경푸르지오"
+  },
+  {
+   "apartment_id": "43113-393",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "(161-0)",
+   "dong_name": "비하동",
+   "built_year": 2002,
+   "display_name": "(161-0)"
+  },
+  {
+   "apartment_id": "43113-394",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "그린나래",
+   "dong_name": "오송읍 서평리",
+   "built_year": 2006,
+   "display_name": "그린나래"
+  },
+  {
+   "apartment_id": "43113-395",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "삼덕아파트",
+   "dong_name": "강서동",
+   "built_year": 1998,
+   "display_name": "삼덕아파트"
+  },
+  {
+   "apartment_id": "43113-396",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "비하동계룡리슈빌",
+   "dong_name": "비하동",
+   "built_year": 2006,
+   "display_name": "비하동계룡리슈빌"
+  },
+  {
+   "apartment_id": "43113-400",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "우림필유",
+   "dong_name": "신봉동",
+   "built_year": 2007,
+   "display_name": "우림필유"
+  },
+  {
+   "apartment_id": "43113-401",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "명성",
+   "dong_name": "복대동",
+   "built_year": 1988,
+   "display_name": "명성 (복대동)"
+  },
+  {
+   "apartment_id": "43113-402",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청원쌍용예가2단지",
+   "dong_name": "강내면 월곡리",
+   "built_year": 2007,
+   "display_name": "청원쌍용예가2단지"
+  },
+  {
+   "apartment_id": "43113-403",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청원쌍용예가1단지",
+   "dong_name": "강내면 월곡리",
+   "built_year": 2007,
+   "display_name": "청원쌍용예가1단지"
+  },
+  {
+   "apartment_id": "43113-405",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대주피오레1차",
+   "dong_name": "비하동",
+   "built_year": 2008,
+   "display_name": "대주피오레1차"
+  },
+  {
+   "apartment_id": "43113-407",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가로수마을선광로즈웰",
+   "dong_name": "가경동",
+   "built_year": 2008,
+   "display_name": "가로수마을선광로즈웰"
+  },
+  {
+   "apartment_id": "43113-408",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가로수마을호반베르디움",
+   "dong_name": "가경동",
+   "built_year": 2008,
+   "display_name": "가로수마을호반베르디움"
+  },
+  {
+   "apartment_id": "43113-409",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가로수마을한라비발디",
+   "dong_name": "가경동",
+   "built_year": 2008,
+   "display_name": "가로수마을한라비발디"
+  },
+  {
+   "apartment_id": "43113-411",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가로수마을대원칸타빌",
+   "dong_name": "가경동",
+   "built_year": 2008,
+   "display_name": "가로수마을대원칸타빌"
+  },
+  {
+   "apartment_id": "43113-412",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가경이-편한세상",
+   "dong_name": "가경동",
+   "built_year": 2008,
+   "display_name": "가경이-편한세상"
+  },
+  {
+   "apartment_id": "43113-413",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "대주피오레2차",
+   "dong_name": "비하동",
+   "built_year": 2008,
+   "display_name": "대주피오레2차"
+  },
+  {
+   "apartment_id": "43113-414",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신성청원미소지움",
+   "dong_name": "강내면 탑연리",
+   "built_year": 2008,
+   "display_name": "신성청원미소지움"
+  },
+  {
+   "apartment_id": "43113-416",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "어울림",
+   "dong_name": "복대동",
+   "built_year": 2009,
+   "display_name": "어울림 (복대동)"
+  },
+  {
+   "apartment_id": "43113-417",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "어울림",
+   "dong_name": "복대동",
+   "built_year": 2009,
+   "display_name": "어울림 (복대동)"
+  },
+  {
+   "apartment_id": "43113-420",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송경남아너스빌",
+   "dong_name": "오송읍 만수리",
+   "built_year": 2009,
+   "display_name": "오송경남아너스빌"
+  },
+  {
+   "apartment_id": "43113-421",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신영지웰",
+   "dong_name": "복대동",
+   "built_year": 2009,
+   "display_name": "신영지웰"
+  },
+  {
+   "apartment_id": "43113-422",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주비하계룡리슈빌2차",
+   "dong_name": "비하동",
+   "built_year": 2009,
+   "display_name": "청주비하계룡리슈빌2차"
+  },
+  {
+   "apartment_id": "43113-426",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신영지웰시티1차",
+   "dong_name": "복대동",
+   "built_year": 2010,
+   "display_name": "신영지웰시티1차"
+  },
+  {
+   "apartment_id": "43113-427",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송호반베르디움",
+   "dong_name": "오송읍 연제리",
+   "built_year": 2010,
+   "display_name": "오송호반베르디움"
+  },
+  {
+   "apartment_id": "43113-428",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송상록롯데캐슬",
+   "dong_name": "오송읍 연제리",
+   "built_year": 2010,
+   "display_name": "오송상록롯데캐슬"
+  },
+  {
+   "apartment_id": "43113-429",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송힐데스하임",
+   "dong_name": "오송읍 연제리",
+   "built_year": 2010,
+   "display_name": "오송힐데스하임"
+  },
+  {
+   "apartment_id": "43113-430",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "모아미래도",
+   "dong_name": "오송읍 연제리",
+   "built_year": 2010,
+   "display_name": "모아미래도"
+  },
+  {
+   "apartment_id": "43113-432",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송대원칸타빌",
+   "dong_name": "오송읍 연제리",
+   "built_year": 2011,
+   "display_name": "오송대원칸타빌"
+  },
+  {
+   "apartment_id": "43113-454",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "주산휴네스트",
+   "dong_name": "강서동",
+   "built_year": 2013,
+   "display_name": "주산휴네스트"
+  },
+  {
+   "apartment_id": "43113-455",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "경성하늘샵",
+   "dong_name": "강서동",
+   "built_year": 2013,
+   "display_name": "경성하늘샵"
+  },
+  {
+   "apartment_id": "43113-457",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "(1028-0)",
+   "dong_name": "가경동",
+   "built_year": 2013,
+   "display_name": "(1028-0)"
+  },
+  {
+   "apartment_id": "43113-461",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "세솔타운",
+   "dong_name": "강서동",
+   "built_year": 2013,
+   "display_name": "세솔타운"
+  },
+  {
+   "apartment_id": "43113-467",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "미소랑",
+   "dong_name": "강서동",
+   "built_year": 2014,
+   "display_name": "미소랑"
+  },
+  {
+   "apartment_id": "43113-474",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "두산위브지웰시티2차",
+   "dong_name": "복대동",
+   "built_year": 2015,
+   "display_name": "두산위브지웰시티2차"
+  },
+  {
+   "apartment_id": "43113-476",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "하이젠시티",
+   "dong_name": "봉명동",
+   "built_year": 2015,
+   "display_name": "하이젠시티"
+  },
+  {
+   "apartment_id": "43113-481",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "복대두진하트리움",
+   "dong_name": "복대동",
+   "built_year": 2015,
+   "display_name": "복대두진하트리움"
+  },
+  {
+   "apartment_id": "43113-482",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "강서베리굿",
+   "dong_name": "강서동",
+   "built_year": 2015,
+   "display_name": "강서베리굿"
+  },
+  {
+   "apartment_id": "43113-484",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "미소랑2차아파트",
+   "dong_name": "강서동",
+   "built_year": 2015,
+   "display_name": "미소랑2차아파트"
+  },
+  {
+   "apartment_id": "43113-486",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "운천동거성하모니",
+   "dong_name": "운천동",
+   "built_year": 2016,
+   "display_name": "운천동거성하모니"
+  },
+  {
+   "apartment_id": "43113-487",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "경도펠리스",
+   "dong_name": "강서동",
+   "built_year": 2016,
+   "display_name": "경도펠리스"
+  },
+  {
+   "apartment_id": "43113-493",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주강서동광모닝스카이",
+   "dong_name": "강서동",
+   "built_year": 2016,
+   "display_name": "청주강서동광모닝스카이"
+  },
+  {
+   "apartment_id": "43113-496",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "강서베리굿2차",
+   "dong_name": "강서동",
+   "built_year": 2016,
+   "display_name": "강서베리굿2차"
+  },
+  {
+   "apartment_id": "43113-497",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "우양센트럴",
+   "dong_name": "강서동",
+   "built_year": 2016,
+   "display_name": "우양센트럴"
+  },
+  {
+   "apartment_id": "43113-499",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "흥덕코오롱하늘채아파트",
+   "dong_name": "옥산면 가락리",
+   "built_year": 2016,
+   "display_name": "흥덕코오롱하늘채아파트"
+  },
+  {
+   "apartment_id": "43113-500",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "포빌",
+   "dong_name": "복대동",
+   "built_year": 2017,
+   "display_name": "포빌"
+  },
+  {
+   "apartment_id": "43113-503",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "IJFOCUS",
+   "dong_name": "봉명동",
+   "built_year": 2017,
+   "display_name": "IJFOCUS"
+  },
+  {
+   "apartment_id": "43113-512",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "강서베리굿3차",
+   "dong_name": "강서동",
+   "built_year": 2017,
+   "display_name": "강서베리굿3차"
+  },
+  {
+   "apartment_id": "43113-515",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "신해블루지움",
+   "dong_name": "강서동",
+   "built_year": 2017,
+   "display_name": "신해블루지움"
+  },
+  {
+   "apartment_id": "43113-516",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주비하1차대광로제비앙",
+   "dong_name": "비하동",
+   "built_year": 2018,
+   "display_name": "청주비하1차대광로제비앙"
+  },
+  {
+   "apartment_id": "43113-517",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주비하2차대광로제비앙",
+   "dong_name": "비하동",
+   "built_year": 2018,
+   "display_name": "청주비하2차대광로제비앙"
+  },
+  {
+   "apartment_id": "43113-521",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "테크노폴리스우미린",
+   "dong_name": "송절동",
+   "built_year": 2018,
+   "display_name": "테크노폴리스우미린"
+  },
+  {
+   "apartment_id": "43113-522",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "강내두진하트리움",
+   "dong_name": "강내면 월곡리",
+   "built_year": 2018,
+   "display_name": "강내두진하트리움"
+  },
+  {
+   "apartment_id": "43113-523",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주복대2차두진하트리움아파트",
+   "dong_name": "복대동",
+   "built_year": 2018,
+   "display_name": "청주복대2차두진하트리움아파트"
+  },
+  {
+   "apartment_id": "43113-524",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주테크노폴리스우방아이유쉘1단지",
+   "dong_name": "송절동",
+   "built_year": 2018,
+   "display_name": "청주테크노폴리스우방아이유쉘1단지"
+  },
+  {
+   "apartment_id": "43113-525",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주테크노폴리스우방아이유쉘2단지",
+   "dong_name": "송절동",
+   "built_year": 2018,
+   "display_name": "청주테크노폴리스우방아이유쉘2단지"
+  },
+  {
+   "apartment_id": "43113-526",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주테크노폴리스푸르지오",
+   "dong_name": "송절동",
+   "built_year": 2018,
+   "display_name": "청주테크노폴리스푸르지오"
+  },
+  {
+   "apartment_id": "43113-528",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주가경IPARK1차",
+   "dong_name": "가경동",
+   "built_year": 2019,
+   "display_name": "청주가경IPARK1차"
+  },
+  {
+   "apartment_id": "43113-529",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주리버파크자이",
+   "dong_name": "옥산면 가락리",
+   "built_year": 2019,
+   "display_name": "청주리버파크자이"
+  },
+  {
+   "apartment_id": "43113-530",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "이랜드타운힐스싱글스위트청주",
+   "dong_name": "강서동",
+   "built_year": 2019,
+   "display_name": "이랜드타운힐스싱글스위트청주"
+  },
+  {
+   "apartment_id": "43113-531",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "서청주파크자이",
+   "dong_name": "비하동",
+   "built_year": 2019,
+   "display_name": "서청주파크자이"
+  },
+  {
+   "apartment_id": "43113-532",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주지웰시티푸르지오",
+   "dong_name": "복대동",
+   "built_year": 2019,
+   "display_name": "청주지웰시티푸르지오"
+  },
+  {
+   "apartment_id": "43113-533",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주테크노폴리스지웰아파트",
+   "dong_name": "송절동",
+   "built_year": 2020,
+   "display_name": "청주테크노폴리스지웰아파트"
+  },
+  {
+   "apartment_id": "43113-534",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주가경아이파크2단지",
+   "dong_name": "가경동",
+   "built_year": 2020,
+   "display_name": "청주가경아이파크2단지"
+  },
+  {
+   "apartment_id": "43113-538",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송역동아라이크텐",
+   "dong_name": "오송읍 봉산리",
+   "built_year": 2020,
+   "display_name": "오송역동아라이크텐"
+  },
+  {
+   "apartment_id": "43113-539",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "봉명베리굿",
+   "dong_name": "봉명동",
+   "built_year": 2020,
+   "display_name": "봉명베리굿"
+  },
+  {
+   "apartment_id": "43113-540",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가경자이",
+   "dong_name": "가경동",
+   "built_year": 2020,
+   "display_name": "가경자이"
+  },
+  {
+   "apartment_id": "43113-541",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "나보나시티",
+   "dong_name": "강서동",
+   "built_year": 2021,
+   "display_name": "나보나시티"
+  },
+  {
+   "apartment_id": "43113-542",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주가경아이파크3단지",
+   "dong_name": "가경동",
+   "built_year": 2021,
+   "display_name": "청주가경아이파크3단지"
+  },
+  {
+   "apartment_id": "43113-543",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주가경아이파크4단지",
+   "dong_name": "가경동",
+   "built_year": 2022,
+   "display_name": "청주가경아이파크4단지"
+  },
+  {
+   "apartment_id": "43113-544",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주테크노폴리스신영지웰푸르지오",
+   "dong_name": "문암동",
+   "built_year": 2022,
+   "display_name": "청주테크노폴리스신영지웰푸르지오"
+  },
+  {
+   "apartment_id": "43113-548",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "가경아이파크5단지",
+   "dong_name": "강서동",
+   "built_year": 2023,
+   "display_name": "가경아이파크5단지"
+  },
+  {
+   "apartment_id": "43113-551",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "리치먼드시티",
+   "dong_name": "봉명동",
+   "built_year": 2023,
+   "display_name": "리치먼드시티"
+  },
+  {
+   "apartment_id": "43113-552",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "봉명베리굿2차",
+   "dong_name": "봉명동",
+   "built_year": 2023,
+   "display_name": "봉명베리굿2차"
+  },
+  {
+   "apartment_id": "43113-553",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송역파라곤센트럴시티",
+   "dong_name": "오송읍 봉산리",
+   "built_year": 2023,
+   "display_name": "오송역파라곤센트럴시티"
+  },
+  {
+   "apartment_id": "43113-555",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "HS포레",
+   "dong_name": "봉명동",
+   "built_year": 2023,
+   "display_name": "HS포레"
+  },
+  {
+   "apartment_id": "43113-564",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "청주SKVIEW자이",
+   "dong_name": "봉명동",
+   "built_year": 2024,
+   "display_name": "청주SKVIEW자이"
+  },
+  {
+   "apartment_id": "43113-565",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "흥덕칸타빌더뉴",
+   "dong_name": "강내면 월곡리",
+   "built_year": 2024,
+   "display_name": "흥덕칸타빌더뉴"
+  },
+  {
+   "apartment_id": "43113-810",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "더샵청주센트럴",
+   "dong_name": "복대동",
+   "built_year": 2025,
+   "display_name": "더샵청주센트럴"
+  },
+  {
+   "apartment_id": "43113-812",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "힐스테이트청주센트럴2차",
+   "dong_name": "가경동",
+   "built_year": 2025,
+   "display_name": "힐스테이트청주센트럴2차"
+  },
+  {
+   "apartment_id": "43113-814",
+   "region_code": "43113",
+   "district_name": "흥덕구",
+   "name": "오송역서한이다음노블리스",
+   "dong_name": "오송읍 봉산리",
+   "built_year": 2025,
+   "display_name": "오송역서한이다음노블리스"
+  },
+  {
+   "apartment_id": "43114-1",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "덕일한마음",
+   "dong_name": "우암동",
+   "built_year": 1996,
+   "display_name": "덕일한마음 (우암동)"
+  },
+  {
+   "apartment_id": "43114-2",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "목화",
+   "dong_name": "우암동",
+   "built_year": 1983,
+   "display_name": "목화"
+  },
+  {
+   "apartment_id": "43114-3",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "문화아파트",
+   "dong_name": "우암동",
+   "built_year": 1984,
+   "display_name": "문화아파트"
+  },
+  {
+   "apartment_id": "43114-4",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼일",
+   "dong_name": "우암동",
+   "built_year": 1982,
+   "display_name": "삼일 (우암동)"
+  },
+  {
+   "apartment_id": "43114-5",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우정",
+   "dong_name": "우암동",
+   "built_year": 1993,
+   "display_name": "우정"
+  },
+  {
+   "apartment_id": "43114-6",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "평화",
+   "dong_name": "우암동",
+   "built_year": 1984,
+   "display_name": "평화"
+  },
+  {
+   "apartment_id": "43114-7",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "평화상가",
+   "dong_name": "우암동",
+   "built_year": 1995,
+   "display_name": "평화상가"
+  },
+  {
+   "apartment_id": "43114-8",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "금성계전",
+   "dong_name": "내덕동",
+   "built_year": 1979,
+   "display_name": "금성계전"
+  },
+  {
+   "apartment_id": "43114-9",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "내덕시장",
+   "dong_name": "내덕동",
+   "built_year": 1986,
+   "display_name": "내덕시장"
+  },
+  {
+   "apartment_id": "43114-10",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "늘봄",
+   "dong_name": "내덕동",
+   "built_year": 1985,
+   "display_name": "늘봄"
+  },
+  {
+   "apartment_id": "43114-12",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대진",
+   "dong_name": "내덕동",
+   "built_year": 1985,
+   "display_name": "대진"
+  },
+  {
+   "apartment_id": "43114-13",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "롯데삼성",
+   "dong_name": "내덕동",
+   "built_year": 1986,
+   "display_name": "롯데삼성"
+  },
+  {
+   "apartment_id": "43114-14",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "보성1",
+   "dong_name": "내덕동",
+   "built_year": 1985,
+   "display_name": "보성1"
+  },
+  {
+   "apartment_id": "43114-15",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "보성2",
+   "dong_name": "내덕동",
+   "built_year": 1986,
+   "display_name": "보성2"
+  },
+  {
+   "apartment_id": "43114-16",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "보성3",
+   "dong_name": "내덕동",
+   "built_year": 1987,
+   "display_name": "보성3"
+  },
+  {
+   "apartment_id": "43114-17",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼덕",
+   "dong_name": "내덕동",
+   "built_year": 1991,
+   "display_name": "삼덕"
+  },
+  {
+   "apartment_id": "43114-18",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼일",
+   "dong_name": "내덕동",
+   "built_year": 1989,
+   "display_name": "삼일 (내덕동)"
+  },
+  {
+   "apartment_id": "43114-19",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "세원빌리지",
+   "dong_name": "내덕동",
+   "built_year": 1988,
+   "display_name": "세원빌리지"
+  },
+  {
+   "apartment_id": "43114-20",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "시영아파트",
+   "dong_name": "내덕동",
+   "built_year": 1982,
+   "display_name": "시영아파트"
+  },
+  {
+   "apartment_id": "43114-21",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "신라",
+   "dong_name": "내덕동",
+   "built_year": 1988,
+   "display_name": "신라 (내덕동)"
+  },
+  {
+   "apartment_id": "43114-22",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "신화",
+   "dong_name": "내덕동",
+   "built_year": 1990,
+   "display_name": "신화"
+  },
+  {
+   "apartment_id": "43114-23",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우성",
+   "dong_name": "내덕동",
+   "built_year": 1984,
+   "display_name": "우성"
+  },
+  {
+   "apartment_id": "43114-25",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한마음주택조합",
+   "dong_name": "내덕동",
+   "built_year": 1992,
+   "display_name": "한마음주택조합"
+  },
+  {
+   "apartment_id": "43114-26",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "형제",
+   "dong_name": "내덕동",
+   "built_year": 1991,
+   "display_name": "형제"
+  },
+  {
+   "apartment_id": "43114-27",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대창",
+   "dong_name": "율량동",
+   "built_year": 1993,
+   "display_name": "대창"
+  },
+  {
+   "apartment_id": "43114-28",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대창2",
+   "dong_name": "율량동",
+   "built_year": 1994,
+   "display_name": "대창2"
+  },
+  {
+   "apartment_id": "43114-29",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대창3",
+   "dong_name": "율량동",
+   "built_year": 1995,
+   "display_name": "대창3"
+  },
+  {
+   "apartment_id": "43114-30",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "덕성",
+   "dong_name": "율량동",
+   "built_year": 1989,
+   "display_name": "덕성"
+  },
+  {
+   "apartment_id": "43114-31",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "동아",
+   "dong_name": "율량동",
+   "built_year": 1990,
+   "display_name": "동아"
+  },
+  {
+   "apartment_id": "43114-32",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "두진",
+   "dong_name": "율량동",
+   "built_year": 1990,
+   "display_name": "두진"
+  },
+  {
+   "apartment_id": "43114-33",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "두진백로그린타운",
+   "dong_name": "율량동",
+   "built_year": 1996,
+   "display_name": "두진백로그린타운"
+  },
+  {
+   "apartment_id": "43114-34",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "럭키",
+   "dong_name": "율량동",
+   "built_year": 1991,
+   "display_name": "럭키"
+  },
+  {
+   "apartment_id": "43114-35",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량럭키아파트7동,8동",
+   "dong_name": "율량동",
+   "built_year": 1992,
+   "display_name": "율량럭키아파트7동,8동"
+  },
+  {
+   "apartment_id": "43114-36",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "목화1",
+   "dong_name": "율량동",
+   "built_year": 1994,
+   "display_name": "목화1"
+  },
+  {
+   "apartment_id": "43114-37",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "목화2",
+   "dong_name": "율량동",
+   "built_year": 1994,
+   "display_name": "목화2"
+  },
+  {
+   "apartment_id": "43114-38",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "부강",
+   "dong_name": "율량동",
+   "built_year": 1993,
+   "display_name": "부강"
+  },
+  {
+   "apartment_id": "43114-39",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼성",
+   "dong_name": "율량동",
+   "built_year": 1996,
+   "display_name": "삼성"
+  },
+  {
+   "apartment_id": "43114-40",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼정1",
+   "dong_name": "율량동",
+   "built_year": 1991,
+   "display_name": "삼정1"
+  },
+  {
+   "apartment_id": "43114-41",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼정2",
+   "dong_name": "율량동",
+   "built_year": 1992,
+   "display_name": "삼정2"
+  },
+  {
+   "apartment_id": "43114-42",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "서우",
+   "dong_name": "율량동",
+   "built_year": 1988,
+   "display_name": "서우"
+  },
+  {
+   "apartment_id": "43114-43",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "성원",
+   "dong_name": "율량동",
+   "built_year": 1995,
+   "display_name": "성원"
+  },
+  {
+   "apartment_id": "43114-44",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "신라",
+   "dong_name": "율량동",
+   "built_year": 1989,
+   "display_name": "신라 (율량동)"
+  },
+  {
+   "apartment_id": "43114-45",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "영숭새하늘빌리지",
+   "dong_name": "율량동",
+   "built_year": 2001,
+   "display_name": "영숭새하늘빌리지"
+  },
+  {
+   "apartment_id": "43114-46",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량동재원",
+   "dong_name": "율량동",
+   "built_year": 1993,
+   "display_name": "율량동재원"
+  },
+  {
+   "apartment_id": "43114-47",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량효성",
+   "dong_name": "율량동",
+   "built_year": 1996,
+   "display_name": "율량효성"
+  },
+  {
+   "apartment_id": "43114-48",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량효성2",
+   "dong_name": "율량동",
+   "built_year": 1997,
+   "display_name": "율량효성2"
+  },
+  {
+   "apartment_id": "43114-49",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "진화하이츠",
+   "dong_name": "율량동",
+   "built_year": 1994,
+   "display_name": "진화하이츠"
+  },
+  {
+   "apartment_id": "43114-50",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "통일신세대",
+   "dong_name": "율량동",
+   "built_year": 1996,
+   "display_name": "통일신세대"
+  },
+  {
+   "apartment_id": "43114-51",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한울",
+   "dong_name": "율량동",
+   "built_year": 1991,
+   "display_name": "한울"
+  },
+  {
+   "apartment_id": "43114-52",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한울2",
+   "dong_name": "율량동",
+   "built_year": 1996,
+   "display_name": "한울2"
+  },
+  {
+   "apartment_id": "43114-53",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "현대(1206)",
+   "dong_name": "율량동",
+   "built_year": 1992,
+   "display_name": "현대(1206)"
+  },
+  {
+   "apartment_id": "43114-54",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "효성",
+   "dong_name": "율량동",
+   "built_year": 1993,
+   "display_name": "효성"
+  },
+  {
+   "apartment_id": "43114-55",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "사천동아아파트",
+   "dong_name": "사천동",
+   "built_year": 1994,
+   "display_name": "사천동아아파트"
+  },
+  {
+   "apartment_id": "43114-56",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "동아2",
+   "dong_name": "사천동",
+   "built_year": 1996,
+   "display_name": "동아2"
+  },
+  {
+   "apartment_id": "43114-57",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "보성아파트",
+   "dong_name": "사천동",
+   "built_year": 1989,
+   "display_name": "보성아파트"
+  },
+  {
+   "apartment_id": "43114-58",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "신동아",
+   "dong_name": "사천동",
+   "built_year": 1993,
+   "display_name": "신동아"
+  },
+  {
+   "apartment_id": "43114-59",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창재원",
+   "dong_name": "오창읍 장대리",
+   "built_year": 1992,
+   "display_name": "오창재원"
+  },
+  {
+   "apartment_id": "43114-60",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "진달래",
+   "dong_name": "오창읍 복현리",
+   "built_year": 1995,
+   "display_name": "진달래"
+  },
+  {
+   "apartment_id": "43114-61",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "수정",
+   "dong_name": "오창읍 복현리",
+   "built_year": 1991,
+   "display_name": "수정"
+  },
+  {
+   "apartment_id": "43114-62",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "경희",
+   "dong_name": "오창읍 창리",
+   "built_year": 1992,
+   "display_name": "경희"
+  },
+  {
+   "apartment_id": "43114-63",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "낙원",
+   "dong_name": "오창읍 창리",
+   "built_year": 1991,
+   "display_name": "낙원"
+  },
+  {
+   "apartment_id": "43114-64",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창금정",
+   "dong_name": "오창읍 창리",
+   "built_year": 1995,
+   "display_name": "오창금정"
+  },
+  {
+   "apartment_id": "43114-65",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창금정2",
+   "dong_name": "오창읍 창리",
+   "built_year": 1997,
+   "display_name": "오창금정2"
+  },
+  {
+   "apartment_id": "43114-66",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "진양",
+   "dong_name": "오창읍 창리",
+   "built_year": 1990,
+   "display_name": "진양"
+  },
+  {
+   "apartment_id": "43114-67",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "진주1",
+   "dong_name": "내수읍 마산리",
+   "built_year": 1993,
+   "display_name": "진주1"
+  },
+  {
+   "apartment_id": "43114-68",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "진주2",
+   "dong_name": "내수읍 마산리",
+   "built_year": 1994,
+   "display_name": "진주2"
+  },
+  {
+   "apartment_id": "43114-69",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "내수진흥아파트",
+   "dong_name": "내수읍 마산리",
+   "built_year": 1990,
+   "display_name": "내수진흥아파트"
+  },
+  {
+   "apartment_id": "43114-70",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "진흥2차아파트",
+   "dong_name": "내수읍 마산리",
+   "built_year": 1992,
+   "display_name": "진흥2차아파트"
+  },
+  {
+   "apartment_id": "43114-71",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "천일베리굿",
+   "dong_name": "내수읍 은곡리",
+   "built_year": 2000,
+   "display_name": "천일베리굿"
+  },
+  {
+   "apartment_id": "43114-72",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "덕일한마음",
+   "dong_name": "내수읍 은곡리",
+   "built_year": 1997,
+   "display_name": "덕일한마음 (내수읍 은곡리)"
+  },
+  {
+   "apartment_id": "43114-73",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우창진주1",
+   "dong_name": "내수읍 도원리",
+   "built_year": 1995,
+   "display_name": "우창진주1"
+  },
+  {
+   "apartment_id": "43114-74",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우창진주2",
+   "dong_name": "내수읍 도원리",
+   "built_year": 1997,
+   "display_name": "우창진주2"
+  },
+  {
+   "apartment_id": "43114-75",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우창진주3차아파트",
+   "dong_name": "내수읍 도원리",
+   "built_year": 1998,
+   "display_name": "우창진주3차아파트"
+  },
+  {
+   "apartment_id": "43114-76",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "강우스파빌",
+   "dong_name": "내수읍 우산리",
+   "built_year": 2002,
+   "display_name": "강우스파빌"
+  },
+  {
+   "apartment_id": "43114-77",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "삼일",
+   "dong_name": "내수읍 내수리",
+   "built_year": 1996,
+   "display_name": "삼일 (내수읍 내수리)"
+  },
+  {
+   "apartment_id": "43114-78",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "수정로얄",
+   "dong_name": "내수읍 내수리",
+   "built_year": 1995,
+   "display_name": "수정로얄"
+  },
+  {
+   "apartment_id": "43114-79",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "카운티스",
+   "dong_name": "사천동",
+   "built_year": 2003,
+   "display_name": "카운티스"
+  },
+  {
+   "apartment_id": "43114-80",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대창1차",
+   "dong_name": "사천동",
+   "built_year": 1998,
+   "display_name": "대창1차"
+  },
+  {
+   "apartment_id": "43114-81",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "보성(231-4)",
+   "dong_name": "사천동",
+   "built_year": 1988,
+   "display_name": "보성(231-4)"
+  },
+  {
+   "apartment_id": "43114-82",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "현대(890)",
+   "dong_name": "율량동",
+   "built_year": 1991,
+   "display_name": "현대(890)"
+  },
+  {
+   "apartment_id": "43114-83",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "은곡무지개아파트",
+   "dong_name": "내수읍 은곡리",
+   "built_year": 2000,
+   "display_name": "은곡무지개아파트"
+  },
+  {
+   "apartment_id": "43114-84",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "천일은곡",
+   "dong_name": "내수읍 은곡리",
+   "built_year": 2000,
+   "display_name": "천일은곡"
+  },
+  {
+   "apartment_id": "43114-85",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대창4차아파트",
+   "dong_name": "율량동",
+   "built_year": 1996,
+   "display_name": "대창4차아파트"
+  },
+  {
+   "apartment_id": "43114-86",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "경희주택",
+   "dong_name": "내덕동",
+   "built_year": 1991,
+   "display_name": "경희주택"
+  },
+  {
+   "apartment_id": "43114-88",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우암세원",
+   "dong_name": "우암동",
+   "built_year": 1999,
+   "display_name": "우암세원"
+  },
+  {
+   "apartment_id": "43114-89",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "영우예인촌",
+   "dong_name": "내덕동",
+   "built_year": 1997,
+   "display_name": "영우예인촌"
+  },
+  {
+   "apartment_id": "43114-90",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량동대창5차아파트",
+   "dong_name": "율량동",
+   "built_year": 2000,
+   "display_name": "율량동대창5차아파트"
+  },
+  {
+   "apartment_id": "43114-91",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "정도드림-빌",
+   "dong_name": "사천동",
+   "built_year": 1999,
+   "display_name": "정도드림-빌"
+  },
+  {
+   "apartment_id": "43114-92",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "일신힐-사이드아파트",
+   "dong_name": "사천동",
+   "built_year": 2003,
+   "display_name": "일신힐-사이드아파트"
+  },
+  {
+   "apartment_id": "43114-93",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "사천동대창2차101동",
+   "dong_name": "사천동",
+   "built_year": 2000,
+   "display_name": "사천동대창2차101동"
+  },
+  {
+   "apartment_id": "43114-94",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "덕성그린아파트",
+   "dong_name": "사천동",
+   "built_year": 1997,
+   "display_name": "덕성그린아파트"
+  },
+  {
+   "apartment_id": "43114-95",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한울아파트302동",
+   "dong_name": "율량동",
+   "built_year": 1999,
+   "display_name": "한울아파트302동"
+  },
+  {
+   "apartment_id": "43114-96",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한울아파트301동",
+   "dong_name": "율량동",
+   "built_year": 1998,
+   "display_name": "한울아파트301동"
+  },
+  {
+   "apartment_id": "43114-98",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "신라(1292-0)",
+   "dong_name": "율량동",
+   "built_year": 1995,
+   "display_name": "신라(1292-0)"
+  },
+  {
+   "apartment_id": "43114-128",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "동양",
+   "dong_name": "내덕동",
+   "built_year": 1983,
+   "display_name": "동양"
+  },
+  {
+   "apartment_id": "43114-166",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "신라개발",
+   "dong_name": "율량동",
+   "built_year": 1986,
+   "display_name": "신라개발"
+  },
+  {
+   "apartment_id": "43114-193",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "덕성그린",
+   "dong_name": "오창읍 괴정리",
+   "built_year": 1998,
+   "display_name": "덕성그린"
+  },
+  {
+   "apartment_id": "43114-194",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "원진맨션",
+   "dong_name": "율량동",
+   "built_year": 2005,
+   "display_name": "원진맨션"
+  },
+  {
+   "apartment_id": "43114-196",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "이안오창",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "이안오창"
+  },
+  {
+   "apartment_id": "43114-197",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한라비발디",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "한라비발디"
+  },
+  {
+   "apartment_id": "43114-198",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "중앙하이츠빌",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "중앙하이츠빌"
+  },
+  {
+   "apartment_id": "43114-199",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우림필유1차",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "우림필유1차"
+  },
+  {
+   "apartment_id": "43114-200",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "쌍용스윗닷홈오창예가",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "쌍용스윗닷홈오창예가"
+  },
+  {
+   "apartment_id": "43114-203",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "코아루",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "코아루"
+  },
+  {
+   "apartment_id": "43114-204",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대원칸타빌",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "대원칸타빌"
+  },
+  {
+   "apartment_id": "43114-205",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우림필유2차",
+   "dong_name": "오창읍 각리",
+   "built_year": 2006,
+   "display_name": "우림필유2차"
+  },
+  {
+   "apartment_id": "43114-209",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "실루엣",
+   "dong_name": "율량동",
+   "built_year": 2007,
+   "display_name": "실루엣"
+  },
+  {
+   "apartment_id": "43114-213",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "실루엣201동",
+   "dong_name": "율량동",
+   "built_year": 2008,
+   "display_name": "실루엣201동"
+  },
+  {
+   "apartment_id": "43114-217",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "이랜드해가든",
+   "dong_name": "내덕동",
+   "built_year": 2009,
+   "display_name": "이랜드해가든"
+  },
+  {
+   "apartment_id": "43114-220",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "남광하우스토리A단지",
+   "dong_name": "사천동",
+   "built_year": 2011,
+   "display_name": "남광하우스토리A단지"
+  },
+  {
+   "apartment_id": "43114-221",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "남광하우스토리",
+   "dong_name": "사천동",
+   "built_year": 2011,
+   "display_name": "남광하우스토리"
+  },
+  {
+   "apartment_id": "43114-234",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대원칸타빌1차아파트",
+   "dong_name": "주성동",
+   "built_year": 2013,
+   "display_name": "대원칸타빌1차아파트"
+  },
+  {
+   "apartment_id": "43114-247",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "충북오창사랑으로부영6단지",
+   "dong_name": "오창읍 주성리",
+   "built_year": 2014,
+   "display_name": "충북오창사랑으로부영6단지"
+  },
+  {
+   "apartment_id": "43114-248",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대원칸타빌2차",
+   "dong_name": "주중동",
+   "built_year": 2014,
+   "display_name": "대원칸타빌2차"
+  },
+  {
+   "apartment_id": "43114-251",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량7단지선광로즈웰1차",
+   "dong_name": "율량동",
+   "built_year": 2014,
+   "display_name": "율량7단지선광로즈웰1차"
+  },
+  {
+   "apartment_id": "43114-261",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량5단지선광로즈웰2차",
+   "dong_name": "주성동",
+   "built_year": 2014,
+   "display_name": "율량5단지선광로즈웰2차"
+  },
+  {
+   "apartment_id": "43114-272",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대원칸타빌3차아파트",
+   "dong_name": "주성동",
+   "built_year": 2015,
+   "display_name": "대원칸타빌3차아파트"
+  },
+  {
+   "apartment_id": "43114-275",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창대성베르힐",
+   "dong_name": "오창읍 주성리",
+   "built_year": 2015,
+   "display_name": "오창대성베르힐"
+  },
+  {
+   "apartment_id": "43114-278",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "일진캠퍼스타워",
+   "dong_name": "우암동",
+   "built_year": 2015,
+   "display_name": "일진캠퍼스타워"
+  },
+  {
+   "apartment_id": "43114-280",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "충북오창사랑으로부영8단지",
+   "dong_name": "오창읍 주성리",
+   "built_year": 2015,
+   "display_name": "충북오창사랑으로부영8단지"
+  },
+  {
+   "apartment_id": "43114-281",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "충북오창사랑으로부영5단지",
+   "dong_name": "오창읍 주성리",
+   "built_year": 2015,
+   "display_name": "충북오창사랑으로부영5단지"
+  },
+  {
+   "apartment_id": "43114-283",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대원칸타빌4차아파트",
+   "dong_name": "율량동",
+   "built_year": 2015,
+   "display_name": "대원칸타빌4차아파트"
+  },
+  {
+   "apartment_id": "43114-286",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "해피라이프",
+   "dong_name": "우암동",
+   "built_year": 2016,
+   "display_name": "해피라이프"
+  },
+  {
+   "apartment_id": "43114-287",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창모아미래도와이드시티",
+   "dong_name": "오창읍 주성리",
+   "built_year": 2016,
+   "display_name": "오창모아미래도와이드시티"
+  },
+  {
+   "apartment_id": "43114-289",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창모아미래도와이드파크",
+   "dong_name": "오창읍 창리",
+   "built_year": 2016,
+   "display_name": "오창모아미래도와이드파크"
+  },
+  {
+   "apartment_id": "43114-292",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량서희스타힐스",
+   "dong_name": "내덕동",
+   "built_year": 2016,
+   "display_name": "율량서희스타힐스"
+  },
+  {
+   "apartment_id": "43114-295",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "제일풍경채",
+   "dong_name": "율량동",
+   "built_year": 2016,
+   "display_name": "제일풍경채"
+  },
+  {
+   "apartment_id": "43114-298",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "우암동삼일브리제하임",
+   "dong_name": "우암동",
+   "built_year": 2016,
+   "display_name": "우암동삼일브리제하임"
+  },
+  {
+   "apartment_id": "43114-302",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "내수현석원앙아파트",
+   "dong_name": "내수읍 내수리",
+   "built_year": 2017,
+   "display_name": "내수현석원앙아파트"
+  },
+  {
+   "apartment_id": "43114-305",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "대원칸타빌아파트",
+   "dong_name": "오창읍 창리",
+   "built_year": 2017,
+   "display_name": "대원칸타빌아파트"
+  },
+  {
+   "apartment_id": "43114-312",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "라임미소가",
+   "dong_name": "우암동",
+   "built_year": 2017,
+   "display_name": "라임미소가"
+  },
+  {
+   "apartment_id": "43114-313",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "한신더휴센트럴파크",
+   "dong_name": "오창읍 각리",
+   "built_year": 2018,
+   "display_name": "한신더휴센트럴파크"
+  },
+  {
+   "apartment_id": "43114-318",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "청주사천푸르지오",
+   "dong_name": "사천동",
+   "built_year": 2018,
+   "display_name": "청주사천푸르지오"
+  },
+  {
+   "apartment_id": "43114-319",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창롯데캐슬더하이스트",
+   "dong_name": "오창읍 양청리",
+   "built_year": 2018,
+   "display_name": "오창롯데캐슬더하이스트"
+  },
+  {
+   "apartment_id": "43114-328",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "(371-9)",
+   "dong_name": "우암동",
+   "built_year": 2020,
+   "display_name": "(371-9)"
+  },
+  {
+   "apartment_id": "43114-329",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "청주힐즈파크푸르지오",
+   "dong_name": "내덕동",
+   "built_year": 2020,
+   "display_name": "청주힐즈파크푸르지오"
+  },
+  {
+   "apartment_id": "43114-364",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "율량금호어울림센트로",
+   "dong_name": "율량동",
+   "built_year": 2022,
+   "display_name": "율량금호어울림센트로"
+  },
+  {
+   "apartment_id": "43114-365",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "오창반도유보라퍼스티지",
+   "dong_name": "오창읍 각리",
+   "built_year": 2024,
+   "display_name": "오창반도유보라퍼스티지"
+  },
+  {
+   "apartment_id": "43114-366",
+   "region_code": "43114",
+   "district_name": "청원구",
+   "name": "청주시온숲속의아침뷰",
+   "dong_name": "내수읍 마산리",
+   "built_year": 2024,
+   "display_name": "청주시온숲속의아침뷰"
+  }
+ ]
+}

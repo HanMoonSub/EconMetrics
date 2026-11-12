@@ -130,6 +130,35 @@ class EnsembleTests(unittest.TestCase):
                 prices = list(pool.map(call, range(24)))
         self.assertEqual(len(set(prices)), 1)
 
+    def test_search_marks_predictable_complexes(self):
+        catalog = {'catalog_version': 't', 'items': [
+            {'apartment_id': '43111-1', 'region_code': '43111', 'district_name': '상당구', 'name': '가람',
+             'display_name': '가람', 'dong_name': '영동', 'built_year': 2010},
+            {'apartment_id': '43114-2', 'region_code': '43114', 'district_name': '청원구', 'name': '나래',
+             'display_name': '나래', 'dong_name': '율량동', 'built_year': 2010},
+            {'apartment_id': '43114-9', 'region_code': '43114', 'district_name': '청원구', 'name': '없음',
+             'display_name': '없음', 'dong_name': '율량동', 'built_year': 2010}]}
+        e = em.EnsembleEstimator(bundle(), trades(), POLICY, today=lambda: pd.Timestamp('2026-11-12'), catalog=catalog)
+        app = create_app()
+        em.register_ensemble(app, loader=lambda: e)
+        with TestClient(app) as c:
+            page = c.get('/api/v1/ensemble/apartments', params={'q': '청원구'}).json()
+            self.assertEqual(page['total'], 1)  # unknown complexes are not listed
+            self.assertEqual(page['items'][0]['apartment_id'], '43114-2')
+            self.assertFalse(page['items'][0]['prediction_available'])
+            first = c.get('/api/v1/ensemble/apartments', params={'q': '상당구 영동'}).json()['items'][0]
+            self.assertTrue(first['prediction_available'])
+            self.assertGreaterEqual(first['recent_trades'], 3)
+            self.assertEqual(c.get('/api/v1/ensemble/apartments', params={'limit': 101}).status_code, 422)
+
+    def test_configurations(self):
+        with client(estimator) as c:
+            body = c.get('/api/v1/ensemble/apartments/43111-1/configurations').json()
+            self.assertEqual(body['areas'], [{'area': 84.0, 'floors': [5]}])
+            self.assertFalse(body['complete_inventory'])
+            self.assertEqual(c.get('/api/v1/ensemble/apartments/43111-99/configurations').status_code, 404)
+            self.assertEqual(c.get('/api/v1/ensemble/apartments/11110-1/configurations').status_code, 422)
+
     def test_status(self):
         with client(estimator) as c:
             body = c.get('/api/v1/ensemble/model').json()

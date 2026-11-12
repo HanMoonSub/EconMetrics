@@ -108,7 +108,8 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
           }}>
             <option value="">단지를 선택해주세요</option>
             {list.items.map((item) => <option key={item.apartment_id} value={item.apartment_id}>
-              {item.dong_name} · {item.display_name} · {item.built_year}년
+              {item.district_name ? `${item.district_name} ` : ''}{item.dong_name} · {item.display_name} · {item.built_year}년
+              {item.prediction_available === false ? ' · 최근 거래 부족' : ''}
             </option>)}
           </select>
           <div className={styles['catalog-pagination']}>

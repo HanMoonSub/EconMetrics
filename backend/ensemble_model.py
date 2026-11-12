@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import HTTPException, Path as PathParameter
+from fastapi import HTTPException, Path as PathParameter, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +34,7 @@ SERVICE = 'ensemble-web-20261112-v1'
 MODEL = candidate.VERSION
 POLICY = ROOT / 'backend/ensemble_policy_20261112.json'
 DEFAULT_BUNDLE = candidate.BUNDLE / 'model.joblib'
+CATALOG = ROOT / 'data/processed/cheongju_catalog_20261112.json'
 REGIONS = ('43111', '43112', '43113', '43114')
 KST = ZoneInfo('Asia/Seoul')
 LOGGER = logging.getLogger(__name__)
@@ -103,6 +104,39 @@ class Prediction(Context):
     price_ranges: list[PriceRange] = Field(description='개발 구간 오차 분포로 만든 범위. 보장 구간이 아님')
 
 
+class ApartmentItem(BaseModel):
+    apartment_id: str
+    region_code: str
+    district_name: str
+    name: str
+    display_name: str
+    dong_name: str
+    built_year: int
+    recent_trades: int = Field(description='조회일 기준 참조 기간(최근 1년) 안의 거래 수')
+    prediction_available: bool
+
+
+class ApartmentPage(BaseModel):
+    catalog_version: str
+    total: int
+    limit: int
+    offset: int
+    items: list[ApartmentItem]
+
+
+class AreaOption(BaseModel):
+    area: float
+    floors: list[int]
+
+
+class Configurations(BaseModel):
+    apartment_id: str
+    as_of_date: str
+    source: Literal['observed_trades_2024_01_to_data_end'] = 'observed_trades_2024_01_to_data_end'
+    complete_inventory: Literal[False] = False
+    areas: list[AreaOption]
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with open(path, 'rb') as handle:
@@ -121,7 +155,7 @@ def clean(value):
 
 
 class EnsembleEstimator:
-    def __init__(self, bundle, trades, policy, today=today_kst):
+    def __init__(self, bundle, trades, policy, today=today_kst, catalog=None):
         names = list(candidate.COMPONENTS) + ['baseline_rf']
         if (bundle.get('version') != MODEL or policy['model_version'] != MODEL
                 or set(bundle['models']) != set(names)
@@ -144,6 +178,17 @@ class EnsembleEstimator:
         self.floor_max = grouped.floor.max()
         self.cache = {}
         self.lock = RLock()
+        self.trade_dates = {a: g.date.to_numpy() for a, g in grouped}
+        self.observed = {a: g.groupby(g.area.round(2)).floor.agg(lambda v: sorted({int(x) for x in v if x >= 1}))
+                         for a, g in grouped}
+        if catalog is None:
+            catalog = {'catalog_version': 'from-trades', 'items': [
+                {'apartment_id': a, 'region_code': str(r.sggCd), 'district_name': str(r.sggCd), 'name': a,
+                 'display_name': a, 'dong_name': str(r.umdCd), 'built_year': int(r.built_year)}
+                for a, r in self.complexes.iterrows()]}
+        self.catalog_version = catalog['catalog_version']
+        self.catalog = [i for i in catalog['items'] if i['apartment_id'] in self.complexes.index
+                        and int(self.complexes.loc[i['apartment_id'], 'built_year']) == i['built_year']]
 
     def context(self):
         as_of = self.today()
@@ -155,6 +200,31 @@ class EnsembleEstimator:
     def status(self):
         return Status(**self.context(), region_codes=sorted(self.complexes.sggCd.astype(str).unique()),
                       apartments=len(self.complexes)).model_dump()
+
+    def recent_trades(self, identifier, context):
+        dates = self.trade_dates[identifier]
+        start = np.datetime64(pd.Timestamp(context['as_of_date']) - pd.Timedelta(days=ex.LOOK))
+        end = np.datetime64(pd.Timestamp(context['as_of_date']) - pd.Timedelta(days=ex.GAP))
+        return int(((dates >= start) & (dates < end)).sum())
+
+    def search(self, query, limit, offset):
+        context = self.context()
+        words = query.split()
+        found = [i for i in self.catalog if all(
+            w in f"{i['district_name']} {i['dong_name']} {i['name']} {i['display_name']}" for w in words)]
+        items = []
+        for item in found[offset:offset + limit]:
+            n = self.recent_trades(item['apartment_id'], context)
+            items.append(ApartmentItem(**item, recent_trades=n, prediction_available=n >= 3))
+        return ApartmentPage(catalog_version=self.catalog_version, total=len(found), limit=limit, offset=offset,
+                             items=items).model_dump()
+
+    def configurations(self, identifier):
+        if identifier not in self.complexes.index:
+            raise Unavailable('apartment_not_found', '등록된 단지를 찾을 수 없습니다.', 404)
+        options = [AreaOption(area=float(a), floors=f) for a, f in self.observed[identifier].items() if f]
+        return Configurations(apartment_id=identifier, as_of_date=self.context()['as_of_date'],
+                              areas=options).model_dump()
 
     def warm(self):
         # Build the monthly index for today's cutoff once, outside request handling.
@@ -231,7 +301,7 @@ def load_ensemble(bundle_path=None, policy_path=POLICY):
         raise ValueError('Ensemble input digest mismatch')
     ex.DATA = 'cheongju'
     trades = ex.load()
-    estimator = EnsembleEstimator(joblib.load(path), trades, policy)
+    estimator = EnsembleEstimator(joblib.load(path), trades, policy, catalog=json.loads(CATALOG.read_text()))
     estimator.warm()
     return estimator
 
@@ -270,6 +340,16 @@ def register_ensemble(application, loader=load_ensemble):
     @application.get('/api/v1/ensemble/model', response_model=Status, tags=['앙상블'])
     def ensemble_status():
         return guard(lambda estimator: estimator.status())
+
+    @application.get('/api/v1/ensemble/apartments', response_model=ApartmentPage, tags=['앙상블'])
+    def ensemble_apartments(q: str = Query(default='', max_length=80), limit: int = Query(default=20, ge=1, le=100),
+                            offset: int = Query(default=0, ge=0)):
+        return guard(lambda estimator: estimator.search(q, limit, offset))
+
+    @application.get('/api/v1/ensemble/apartments/{apartment_id}/configurations', response_model=Configurations,
+                     tags=['앙상블'])
+    def ensemble_configurations(apartment_id: str = PathParameter(pattern=ID_PATTERN, max_length=40)):
+        return guard(lambda estimator: estimator.configurations(apartment_id))
 
     @application.post('/api/v1/ensemble/predictions', response_model=Prediction, tags=['앙상블'])
     def ensemble_prediction(values: EnsembleInput):
