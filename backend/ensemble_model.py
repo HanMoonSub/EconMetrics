@@ -82,6 +82,13 @@ class Comparison(BaseModel):
     naive_complex_median: Optional[float] = Field(description='단지 365일 ㎡당 중위가 × 면적')
 
 
+class PriceRange(BaseModel):
+    level: Literal['80', '90']
+    low: float
+    high: float
+    september_coverage: float = Field(description='9월 실제 거래가 이 범위에 든 비율(진단)')
+
+
 class Prediction(Context):
     apartment_id: str
     region_code: str
@@ -93,6 +100,7 @@ class Prediction(Context):
     components: Components
     comparison: Comparison
     reference_rows_365d: int = Field(ge=3)
+    price_ranges: list[PriceRange] = Field(description='개발 구간 오차 분포로 만든 범위. 보장 구간이 아님')
 
 
 def sha256(path):
@@ -197,7 +205,16 @@ class EnsembleEstimator:
             components=Components(rf_ratio_geo=clean(out.rf_ratio_geo), gb_log_typeanchor=gb),
             comparison=Comparison(baseline_rf=clean(out.baseline_rf),
                                   naive_complex_median=clean(out.naive_complex_median)),
-            reference_rows_365d=int(rows.c_n365.iloc[0])).model_dump()
+            reference_rows_365d=int(rows.c_n365.iloc[0]),
+            price_ranges=self.ranges(price)).model_dump()
+
+    def ranges(self, price):
+        interval = self.policy.get('price_interval')
+        if not interval:
+            return []
+        return [PriceRange(level=level, low=round(price * math.exp(lo), 1), high=round(price * math.exp(hi), 1),
+                           september_coverage=interval['september_coverage'][level])
+                for level, (lo, hi) in sorted(interval['log_error_quantiles'].items())]
 
 
 def load_ensemble(bundle_path=None, policy_path=POLICY):

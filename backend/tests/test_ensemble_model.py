@@ -71,6 +71,25 @@ class EnsembleTests(unittest.TestCase):
         self.assertGreaterEqual(body['reference_rows_365d'], 3)
         self.assertFalse(body['final_evaluation_complete'])
 
+    def test_price_ranges_from_policy(self):
+        policy = {**POLICY, 'price_interval': {'log_error_quantiles': {'80': [-0.1, 0.1], '90': [-0.2, 0.2]},
+                                               'september_coverage': {'80': 0.75, '90': 0.88}}}
+        e = em.EnsembleEstimator(bundle(), trades(), policy, today=lambda: pd.Timestamp('2026-11-12'))
+        body = e.predict(em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=7))
+        r80, r90 = body['price_ranges']
+        self.assertEqual(r80['level'], '80')
+        self.assertAlmostEqual(r80['low'], round(42000 * np.exp(-0.1), 1))
+        self.assertLess(r90['low'], r80['low'])
+        self.assertLess(r80['low'], body['predicted_price'])
+        self.assertLess(body['predicted_price'], r80['high'])
+        self.assertEqual(r90['september_coverage'], 0.88)
+
+    def test_committed_interval_comes_from_ratio_study(self):
+        policy = json.loads(em.POLICY.read_text())
+        study = json.loads((em.ROOT / 'reports/ratio_study_20261112/ratio_study.json').read_text())
+        self.assertEqual(policy['price_interval']['log_error_quantiles'],
+                         study['interval_log_error_quantiles_from_development'])
+
     def test_reference_window_respects_thirty_day_gap(self):
         self.assertEqual(estimator('2026-10-15').context()['reference_end_exclusive'], '2026-09-15')
 

@@ -11,5 +11,23 @@
   },
   "data_end_date": "2026-09-30",
   "adoption_status": "pending_provisional_evaluation",
-  "replaces_main_prediction_endpoint": false
+  "replaces_main_prediction_endpoint": false,
+  "price_interval": {
+    "log_error_quantiles": {
+      "80": [
+        -0.07891,
+        0.08226
+      ],
+      "90": [
+        -0.11606,
+        0.11803
+      ]
+    },
+    "source": "development folds 2025-07..2026-06 (12,223 in-scope trades), set before September was checked",
+    "september_coverage": {
+      "80": 0.7493,
+      "90": 0.8769
+    },
+    "report": "reports/ratio_study_20261112/ratio_study.json"
+  }
 }
