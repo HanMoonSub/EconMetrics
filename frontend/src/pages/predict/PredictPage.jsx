@@ -138,7 +138,7 @@ export default function PredictPage() {
 
         <h2 className={styles['prediction-heading']}>예상 매매가 조회</h2>
         <p className={styles['field-help']}>선택한 단지와 입력 조건으로 계산합니다.</p>
-        {demo && <p className={styles['field-help']}>같은 단지·평형의 과거 거래와 입지 정보를 함께 쓰는 두 모델의 평균입니다.
+        {demo && <p className={styles['field-help']}>같은 단지·평형의 과거 거래와 단지 정보(세대수·최고층 등)를 쓰는 두 모델의 평균입니다.
           거래 자료 {demo.data_end_date}까지 · 조회일 30일 전 거래까지 참고합니다.</p>}
         {unavailable && <p className={styles['request-status']} role="status">이 단지는 최근 1년 거래가 3건 미만이라 예측하지 않습니다. 다른 단지를 선택해주세요.</p>}
 

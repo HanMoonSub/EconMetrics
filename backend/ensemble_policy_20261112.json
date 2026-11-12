@@ -29,5 +29,6 @@
       "90": 0.8769
     },
     "report": "reports/ratio_study_20261112/ratio_study.json"
-  }
+  },
+  "model_module": "cheongju_candidate_20261111"
 }

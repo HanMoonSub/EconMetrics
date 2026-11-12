@@ -1,0 +1,16 @@
+{
+  "version": "cheongju-public-20261112-v1",
+  "created_at": "2026-11-12T21:26:25+09:00",
+  "plan_sha256": "064e9ca0b8dbe4c97fd0615cc7a80e71f0d1d18bf69ce604e4a116ff430e7185",
+  "bundle_sha256": "51c192646dc2023d5af6e5e22e9e9349bea2756e0f52706f6812b7329c1adf37",
+  "training_rows": 31436,
+  "training_rows_by_component": {
+    "rf_ratio_newf": 28447,
+    "gb_log_typeanchor": 29013,
+    "baseline_rf": 28447
+  },
+  "fixture_rows": 200,
+  "fixture_prediction_sha256": "b5a9269a2bdd2c1c52f285b77abe345161320ce7885c108b124b132b28215eb4",
+  "restricted_location_inputs_used": false,
+  "october_targets_read": false
+}

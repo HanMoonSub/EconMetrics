@@ -86,7 +86,7 @@ class EnsembleTests(unittest.TestCase):
 
     def test_committed_interval_comes_from_ratio_study(self):
         policy = json.loads(em.POLICY.read_text())
-        study = json.loads((em.ROOT / 'reports/ratio_study_20261112/ratio_study.json').read_text())
+        study = json.loads((em.ROOT / 'reports/cheongju_public_20261112/ratio_study.json').read_text())
         self.assertEqual(policy['price_interval']['log_error_quantiles'],
                          study['interval_log_error_quantiles_from_development'])
 
@@ -184,11 +184,15 @@ class EnsembleTests(unittest.TestCase):
 
     def test_committed_policy_matches_locked_plan(self):
         policy = json.loads(em.POLICY.read_text())
-        lock = json.loads((em.candidate.REPORT / 'plan_lock.json').read_text())
-        training = json.loads((em.candidate.REPORT / 'training.json').read_text())
+        lock = json.loads((em.public.REPORT / 'plan_lock.json').read_text())
+        training = json.loads((em.public.REPORT / 'training.json').read_text())
         self.assertEqual(policy['plan_sha256'], lock['plan_sha256'])
         self.assertEqual(policy['bundle_sha256'], training['bundle_sha256'])
-        self.assertFalse(policy['replaces_main_prediction_endpoint'])
+        self.assertEqual(policy['model_module'], 'cheongju_public_candidate_20261112')
+        self.assertFalse(policy['restricted_location_inputs_used'])
+        self.assertEqual(set(policy['inputs_sha256']), {'trades_cheongju.csv', 'cheongju_kapt_facts_20261112.csv'})
+        old = json.loads((em.ROOT / 'backend/ensemble_policy_20261112.json').read_text())
+        self.assertEqual(old['plan_sha256'], json.loads((em.candidate.REPORT / 'plan_lock.json').read_text())['plan_sha256'])
 
 
 if __name__ == '__main__':

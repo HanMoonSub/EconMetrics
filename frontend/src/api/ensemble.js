@@ -1,7 +1,7 @@
 import { API_BASE_URL } from './base.js'
 import { PredictionError } from './predict.js'
 
-const MODEL = 'cheongju-ensemble-20261111-v1'
+const MODEL = 'cheongju-public-20261112-v1'
 const SERVICE = 'ensemble-web-20261112-v1'
 const ID = /^431(11|12|13|14)-\d+$/
 const invalid = () => new PredictionError('계산 결과를 확인하지 못했습니다. 다시 시도해주세요.', 'invalid_response')

@@ -113,5 +113,35 @@ def main():
                   {k: v['median_ratio'] for k, v in s['by_price_quintile'].items()})
 
 
+def public():
+    """Same diagnostics for cheongju-public-20261112-v1 (location-free components)."""
+    import cheongju_public_candidate_20261112 as pc
+    pc.check_plan()
+    dev = pd.read_csv(DEV, dtype={'sggCd': str})
+    dev['candidate'] = dev[['gb_new', 'rf_cur_newf']].mean(axis=1)
+    dev = dev.rename(columns={'rf_cur': 'baseline_rf', 'naive_cur': 'naive_complex_median'}).dropna(
+        subset=['candidate', 'baseline_rf', 'naive_complex_median'])
+    q = interval_quantiles(dev.candidate, dev.y)
+    d = pc.table()
+    sept = d[(d.date >= '2026-09-01') & (d.date < '2026-10-01')]
+    p = pc.predict(pc.fit_components(d[d.date < pd.Timestamp('2026-08-02')]), sept)
+    p = p[p.in_scope].copy()
+    p['y'] = sept.loc[p.index, 'price_manwon']
+    p['sggCd'] = sept.loc[p.index, 'sggCd'].astype(str)
+    models = ['candidate', 'baseline_rf', 'naive_complex_median']
+    result = {'model_version': pc.VERSION,
+              'development_2025-07_2026-06': report(dev, models, group='sggCd'),
+              'september_2026_diagnostic': report(p, models, group='sggCd'),
+              'interval_log_error_quantiles_from_development': q,
+              'interval_coverage_september': coverage(p.candidate, p.y, q),
+              'note': 'interval set from development folds only; September checked once'}
+    out = ROOT / 'reports/cheongju_public_20261112/ratio_study.json'
+    out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
+    print(q, result['interval_coverage_september'])
+    for period in ['development_2025-07_2026-06', 'september_2026_diagnostic']:
+        c = result[period]['candidate']
+        print(period, {k: c[k] for k in ('n', 'median_ratio', 'cod', 'prd', 'prb')})
+
+
 if __name__ == '__main__':
-    main()
+    public() if sys.argv[1:] == ['public'] else main()

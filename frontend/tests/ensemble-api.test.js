@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import { getEnsembleConfigurations, predictEnsemble, searchEnsembleApartments } from '../src/api/ensemble.js'
 
 afterEach(() => mock.restoreAll())
-const context = { service_version: 'ensemble-web-20261112-v1', model_version: 'cheongju-ensemble-20261111-v1',
+const context = { service_version: 'ensemble-web-20261112-v1', model_version: 'cheongju-public-20261112-v1',
   as_of_date: '2026-11-12', reference_end_exclusive: '2026-10-01', data_end_date: '2026-09-30',
   price_unit: '만원', adoption_status: 'pending_provisional_evaluation', final_evaluation_complete: false }
 const input = { apartment_id: '43111-1', area: 84.5, floor: 7 }
 const result = { ...context, ...input, region_code: '43111', built_year: 2010, predicted_price: 30000,
   calculation_path: 'ensemble_mean', reference_rows_365d: 12,
-  components: { rf_ratio_geo: 29900, gb_log_typeanchor: 30100 },
+  components: { rf_ratio_newf: 29900, gb_log_typeanchor: 30100 },
   comparison: { baseline_rf: 29800, naive_complex_median: 29000 },
   price_ranges: [{ level: '80', low: 27700, high: 32600, september_coverage: 0.75 }] }
 

@@ -1,0 +1,142 @@
+{
+  "artifact_version": "cheongju-public-20261112-v1",
+  "recorded_at": "2026-11-12T21:25:28+09:00",
+  "region_codes": [
+    "43111",
+    "43112",
+    "43113",
+    "43114"
+  ],
+  "restricted_location_inputs_used": false,
+  "training": {
+    "contract_date_end_exclusive": "2026-09-01",
+    "reference_gap_days": 30
+  },
+  "scope": "own complex has >= 3 trades in [date-365, date-30)",
+  "components": {
+    "rf_ratio_newf": {
+      "anchor": "anchor_cur",
+      "features": [
+        "floor",
+        "area",
+        "age",
+        "dong",
+        "sgg",
+        "c_n365",
+        "c_med365",
+        "c_n730",
+        "c_last_days",
+        "d_med",
+        "g_med",
+        "g_mom",
+        "c_adj_med",
+        "c_adj_wmean",
+        "t_n",
+        "t_adj_med",
+        "t_last_adj",
+        "rel_floor",
+        "floor_vs_c",
+        "area_vs_c",
+        "idx_slope3",
+        "idx_lag",
+        "kapt_households",
+        "kapt_top_floor",
+        "kapt_buildings",
+        "c_floor_max",
+        "c_types",
+        "rel_floor_obs"
+      ],
+      "learner": "rf",
+      "target": "ratio"
+    },
+    "gb_log_typeanchor": {
+      "anchor": "anchor_new",
+      "features": [
+        "floor",
+        "area",
+        "age",
+        "dong",
+        "sgg",
+        "c_n365",
+        "c_med365",
+        "c_n730",
+        "c_last_days",
+        "d_med",
+        "g_med",
+        "g_mom",
+        "c_adj_med",
+        "c_adj_wmean",
+        "t_n",
+        "t_adj_med",
+        "t_last_adj",
+        "rel_floor",
+        "floor_vs_c",
+        "area_vs_c",
+        "idx_slope3",
+        "idx_lag",
+        "kapt_households",
+        "kapt_top_floor",
+        "kapt_buildings",
+        "c_floor_max",
+        "c_types",
+        "rel_floor_obs"
+      ],
+      "learner": "gb",
+      "target": "log"
+    }
+  },
+  "ensemble": "arithmetic mean of available component prices",
+  "baseline": {
+    "anchor": "anchor_cur",
+    "features": [
+      "floor",
+      "area",
+      "age",
+      "dong",
+      "sgg",
+      "c_n365",
+      "c_med365",
+      "c_n730",
+      "c_last_days",
+      "d_med",
+      "g_med",
+      "g_mom"
+    ],
+    "learner": "rf",
+    "target": "ratio"
+  },
+  "selection_evidence": "development folds 2025-07..2026-06 (12,223 in-scope trades): best location-free pair of six; MAPE 5.33%, within10 86.8%. Those folds used an older feature cache whose rel_floor lacked K-apt outside 43113; fit/serving use current public K-apt facts",
+  "september_diagnostic": "model trained < 2026-08-02; reported once, no reselection",
+  "provisional_october": {
+    "opens": "2026-11-23",
+    "targets": "trades reported by run day",
+    "once": true
+  },
+  "october_evaluation": {
+    "opens": "2026-11-30",
+    "once": true,
+    "final": true
+  },
+  "decision_rule": {
+    "min_in_scope_rows": 150,
+    "candidate_holds": "candidate mape <= baseline_rf mape AND within10 >= baseline_rf",
+    "baseline_better": "otherwise",
+    "insufficient": "fewer in-scope rows than minimum"
+  },
+  "inputs_sha256": {
+    "trades_cheongju.csv": "3b2cb9275b0a8eb58020640b7181a1e159e28c2bf37f29a0712ae6bfb71e8dc0",
+    "cheongju_kapt_facts_20261112.csv": "3d4f2e09f5b38e529788ad20ff0d6d2f059754d0c3adc8c4f517644931fd65e7",
+    "feature_cache": "effb7b6edef2414270bb6b35e3ec775d761a385e3ca1c33f90ddc63003a42dbc"
+  },
+  "code_sha256": {
+    "cheongju_public_candidate_20261112.py": "9774c8b645aa31e4c8aa2e716e94448847025ffc7c37a126ce6fd29f34960d95",
+    "improvement_experiment_20261109.py": "82f20ee4e07155be87e463dc5a4de8d3b033b3743401590f265c6873513d7de3"
+  },
+  "runtime": {
+    "python": "3.13.12",
+    "sklearn": "1.6.1",
+    "numpy": "2.2.0",
+    "pandas": "2.2.3"
+  },
+  "october_targets_read": false
+}

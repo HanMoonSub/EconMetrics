@@ -1,4 +1,8 @@
-"""Serve the locked all-Cheongju ensemble (cheongju-ensemble-20261111-v1) beside the current trial.
+"""Serve an all-Cheongju ensemble model to the web (default: location-free public model).
+
+The model is chosen by the committed policy (`model_module`): cheongju-public-20261112-v1 uses only
+public MOLIT trades and K-apt facts; cheongju-ensemble-20261111-v1 also uses restricted coordinates
+and is kept for local comparison only.
 
 B3 loader: checks the committed policy (plan, bundle and input digests) before deserializing the
 weights, rebuilds the same as-of features the evaluation uses, and loads once at startup.
@@ -29,11 +33,32 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'model_training'))
 import improvement_experiment_20261109 as ex  # noqa: E402
 import cheongju_candidate_20261111 as candidate  # noqa: E402
+import cheongju_public_candidate_20261112 as public  # noqa: E402
 
 SERVICE = 'ensemble-web-20261112-v1'
 MODEL = candidate.VERSION
-POLICY = ROOT / 'backend/ensemble_policy_20261112.json'
-DEFAULT_BUNDLE = candidate.BUNDLE / 'model.joblib'
+POLICY = ROOT / 'backend/public_model_policy_20261112.json'
+
+
+def _load_restricted():
+    ex.DATA = 'cheongju'
+    return ex.load()
+
+
+# model_module -> how to find, verify and load it
+SPECS = {
+    'cheongju_candidate_20261111': {
+        'module': candidate, 'plan': candidate.PLAN, 'bundle': candidate.BUNDLE / 'model.joblib',
+        'inputs': lambda: {'trades_cheongju.csv': ex.PRIVATE / 'trades_cheongju.csv',
+                           'complex_spatial.csv': ex.PRIVATE / 'complex_spatial.csv',
+                           'complex_kapt_new.csv': ex.PRIVATE / 'complex_kapt_new.csv',
+                           'runtime_spatial_csv': ROOT / 'runtime/spatial/trades_with_spatial_features.csv'},
+        'load': _load_restricted},
+    'cheongju_public_candidate_20261112': {
+        'module': public, 'plan': public.PLAN, 'bundle': public.BUNDLE / 'model.joblib',
+        'inputs': lambda: {'trades_cheongju.csv': public.TRADES, 'cheongju_kapt_facts_20261112.csv': public.KAPT},
+        'load': public.load_trades},
+}
 CATALOG = ROOT / 'data/processed/cheongju_catalog_20261112.json'
 REGIONS = ('43111', '43112', '43113', '43114')
 KST = ZoneInfo('Asia/Seoul')
@@ -57,7 +82,7 @@ class EnsembleInput(BaseModel):
 
 class Context(BaseModel):
     service_version: Literal['ensemble-web-20261112-v1'] = SERVICE
-    model_version: Literal['cheongju-ensemble-20261111-v1'] = MODEL
+    model_version: str
     as_of_date: str = Field(description='실제 한국 조회일')
     reference_end_exclusive: str = Field(description='이 날짜 전 거래만 참조(조회일−30일과 자료 마지막 날 다음 중 이른 날)')
     data_end_date: str
@@ -71,11 +96,6 @@ class Status(Context):
     region_codes: list[str]
     apartments: int
     minimum_reference_rows: Literal[3] = 3
-
-
-class Components(BaseModel):
-    rf_ratio_geo: Optional[float]
-    gb_log_typeanchor: Optional[float]
 
 
 class Comparison(BaseModel):
@@ -97,8 +117,8 @@ class Prediction(Context):
     floor: int
     built_year: int
     predicted_price: float = Field(gt=0, allow_inf_nan=False, description='만원, 두 구성 모델 가격의 평균')
-    calculation_path: Literal['ensemble_mean', 'rf_only_no_type_anchor']
-    components: Components
+    calculation_path: Literal['ensemble_mean', 'partial_components']
+    components: dict[str, Optional[float]]
     comparison: Comparison
     reference_rows_365d: int = Field(ge=3)
     price_ranges: list[PriceRange] = Field(description='개발 구간 오차 분포로 만든 범위. 보장 구간이 아님')
@@ -156,15 +176,17 @@ def clean(value):
 
 class EnsembleEstimator:
     def __init__(self, bundle, trades, policy, today=today_kst, catalog=None):
-        names = list(candidate.COMPONENTS) + ['baseline_rf']
-        if (bundle.get('version') != MODEL or policy['model_version'] != MODEL
+        self.spec = SPECS[policy.get('model_module', 'cheongju_candidate_20261111')]['module']
+        names = list(self.spec.COMPONENTS) + ['baseline_rf']
+        if (bundle.get('version') != self.spec.VERSION or policy['model_version'] != self.spec.VERSION
                 or set(bundle['models']) != set(names)
-                or {k: tuple(v) for k, v in bundle['components'].items()} != candidate.COMPONENTS):
+                or {k: tuple(v) for k, v in bundle['components'].items()} != self.spec.COMPONENTS):
             raise ValueError('Unexpected ensemble bundle')
         self.models = bundle['models']
         self.policy = policy
         self.today = today
-        self.pool = trades.sort_values('date').reset_index(drop=True)
+        # Stable sort: same-day order must match training (t_last_adj takes the last same-type trade).
+        self.pool = trades.sort_values('date', kind='mergesort').reset_index(drop=True)
         self.data_end = pd.Timestamp(policy['data_end_date'])
         if self.pool.date.max() > self.data_end:
             raise ValueError('Trades extend past the bound data end date')
@@ -193,7 +215,8 @@ class EnsembleEstimator:
     def context(self):
         as_of = self.today()
         end = min(as_of - pd.Timedelta(days=ex.GAP), self.data_end + pd.Timedelta(days=1))
-        return Context(as_of_date=str(as_of.date()), reference_end_exclusive=str(end.date()),
+        return Context(model_version=self.spec.VERSION,
+                       as_of_date=str(as_of.date()), reference_end_exclusive=str(end.date()),
                        data_end_date=str(self.data_end.date()),
                        adoption_status=self.policy['adoption_status']).model_dump()
 
@@ -260,19 +283,19 @@ class EnsembleEstimator:
         if not rows.c_n365.ge(3).iloc[0]:
             raise Unavailable('insufficient_own_history',
                               '최근 1년(조회일 30일 전까지) 이 단지 거래가 3건 미만이라 예측하지 않습니다.')
-        out = candidate.predict(self.models, rows).iloc[0]
+        out = self.spec.predict(self.models, rows).iloc[0]
         price = clean(out.candidate) if out.in_scope else None
         if price is None or price <= 0:
             raise ValueError('Invalid ensemble output')
-        gb = clean(out.gb_log_typeanchor)
+        components = {k: clean(out[k]) for k in self.spec.COMPONENTS}
         if self.context() != context:
             raise Unavailable('date_changed', '조회일이 변경됐습니다. 다시 조회하세요.')
         return Prediction(
             **context, apartment_id=identifier, region_code=str(rows.sggCd.iloc[0]),
             area=values.area, floor=values.floor, built_year=int(rows.built_year.iloc[0]),
             predicted_price=price,
-            calculation_path='ensemble_mean' if gb is not None else 'rf_only_no_type_anchor',
-            components=Components(rf_ratio_geo=clean(out.rf_ratio_geo), gb_log_typeanchor=gb),
+            calculation_path='ensemble_mean' if None not in components.values() else 'partial_components',
+            components=components,
             comparison=Comparison(baseline_rf=clean(out.baseline_rf),
                                   naive_complex_median=clean(out.naive_complex_median)),
             reference_rows_365d=int(rows.c_n365.iloc[0]),
@@ -288,19 +311,15 @@ class EnsembleEstimator:
 
 
 def load_ensemble(bundle_path=None, policy_path=POLICY):
-    policy = json.loads(Path(policy_path).read_text())
-    path = Path(bundle_path or os.environ.get('ECONMETRICS_ENSEMBLE_BUNDLE') or DEFAULT_BUNDLE)
+    policy = json.loads(Path(os.environ.get('ECONMETRICS_MODEL_POLICY') or policy_path).read_text())
+    spec = SPECS[policy.get('model_module', 'cheongju_candidate_20261111')]
+    path = Path(bundle_path or os.environ.get('ECONMETRICS_ENSEMBLE_BUNDLE') or spec['bundle'])
     # Committed digests are checked before any local weights are deserialized.
-    if sha256(path) != policy['bundle_sha256'] or sha256(candidate.PLAN) != policy['plan_sha256']:
+    if sha256(path) != policy['bundle_sha256'] or sha256(spec['plan']) != policy['plan_sha256']:
         raise ValueError('Ensemble bundle or plan digest mismatch')
-    inputs = {'trades_cheongju.csv': ex.PRIVATE / 'trades_cheongju.csv',
-              'complex_spatial.csv': ex.PRIVATE / 'complex_spatial.csv',
-              'complex_kapt_new.csv': ex.PRIVATE / 'complex_kapt_new.csv',
-              'runtime_spatial_csv': ROOT / 'runtime/spatial/trades_with_spatial_features.csv'}
-    if {k: sha256(v) for k, v in inputs.items()} != policy['inputs_sha256']:
+    if {k: sha256(v) for k, v in spec['inputs']().items()} != policy['inputs_sha256']:
         raise ValueError('Ensemble input digest mismatch')
-    ex.DATA = 'cheongju'
-    trades = ex.load()
+    trades = spec['load']()
     estimator = EnsembleEstimator(joblib.load(path), trades, policy, catalog=json.loads(CATALOG.read_text()))
     estimator.warm()
     return estimator
