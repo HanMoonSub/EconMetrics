@@ -2,7 +2,41 @@
 
 대상: `cheongju-ensemble-20261111-v1`. 단지 과거가 기준가를 만들고, RF와 GB가 그 기준가에 대한 비율을 예측하는 구조다. 모델·계획·평가 규칙은 11/11에 잠갔고, 11/23 잠정 평가와 11/30 확정 평가를 사전 등록했다. 그래서 **이번 검토에서는 가격을 내는 모델을 바꾸지 않았다.** 바꾸면 사전 등록 평가가 무의미해진다. 고친 것은 평가 지표와 API 응답이다. 모델 변경 제안은 v2 후보로 남긴다.
 
-## 참고 논문
+## 아파트 매매가 예측 모델 논문 기준 재검토 (2026-11-12 추가)
+
+사용자 요청으로 아파트 실거래가 예측 모델을 직접 만든 논문을 기준으로 다시 검토했다. 모델이 잘못됐으면 다음 주 안에 고치는 것을 전제로 했다.
+
+| 논문 | 자료 | 방법·결과 | 우리에게 주는 시사점 |
+|---|---|---|---|
+| Hong, Choi & Kim (2020), *A house price valuation based on the random forest approach: the mass appraisal of residential property in South Korea*, IJSPM 24(3) | 서울 강남구 아파트 거래 2006~2017 | RF와 OLS 헤도닉을 비교했다. 평균 오차율은 RF 약 5.5%, OLS 약 20%이고, ±5% 이내 비율은 RF 72%다. | 국내 아파트 RF의 대표 수치다. 우리 개발 구간 오차율 5.35%·9월 5.94%와 같은 수준이다. 다만 강남 단일 구·무작위 분할이라 우리 시점 분리 평가보다 쉬운 조건이다. |
+| Kim, Choi & Yi (2020), *Applying Comparable Sales Method to the Automated Estimation of Real Estate Prices*, Sustainability 12(14):5679 | 국토부 실거래가 공개시스템 | 비교사례법을 자동화했다. 인근의 비슷한 단지 거래와 과거 가격대가 비슷했던 거래를 특징으로 쓴다. | 우리에게 없던 **인근 유사 단지 비교사례**를 실험했다. 결과는 아래. |
+| Choi & Yi (2021), *Computational Valuation Model of Housing Price Using Pseudo Self Comparison Method*, Sustainability 13(20):11489 | 국내 아파트 | 같은 단지·같은 평형의 과거 거래를 시점 보정해 기준으로 삼는다(유사 자기비교). | 우리 GB 구성 모델의 평형 기준가(`t_adj_med`, ±3㎡ + 월별 지수 보정)가 같은 방식이다. 이미 반영되어 있다. |
+| Hong & Kim (2022), *Combination of machine learning-based automatic valuation models for residential properties in South Korea*, IJSPM 26(5) | 서울 아파트 2018년 약 5.7만 건 | SVM·RF·XGBoost·LightGBM·CatBoost를 비교했다. 트리 계열이 우수하고, 여러 모델의 평균이 단일 모델보다 낫다. | 우리 RF+GB 평균 앙상블과 같은 결론이다. |
+| Chun, Lee & Lee (2025), *Predicting Housing Price in Seoul using Explainable AI (XAI) and Machine Learning*, KSII TIIS 19(4) | 서울 아파트 2021~2023 61,593건 | 목표를 전용면적당 가격으로 두고 XGBoost·LightGBM·GBDT를 비교했다. XGBoost가 최고(R² 0.917)였고, 계약월·건축연도·역 거리·세대수가 중요 변수였다. | 우리도 ㎡당 가격 기준이고 계약 시점·연식·세대수를 쓴다. 청주에는 지하철이 없어 역 거리는 해당하지 않는다. |
+| Stang, Krämer, Nagl & Schäfers (2022), *From human business to machine learning — methods for automating real estate appraisals*, Z. Immobilienökonomie | 독일 주거용 121만 건 | 분기별로 학습 기간을 늘려 가며 다음 분기를 평가하는 시점 검증을 했다. XGBoost가 MAPE 14.7%로 최고였고, 지역별 최적 모델이 다르다. MAPE·MdAPE·±10%·±20%를 함께 보고한다. | 우리 월별 시점 검증이 이 방식과 같다. **MdAPE·±5%·±20%를 지표에 추가했다.** |
+
+### 직접 해 본 실험: 인근 유사 단지 비교사례 (Kim, Choi & Yi 2020)
+
+[`neighbor_experiment_20261112.py`](../model_training/neighbor_experiment_20261112.py)로 실험했다. 개발 구간은 기존과 같은 2025-07~2026-06 월별 12개 구간이다. 9월·10월 자료는 쓰지 않았다. [집계](../reports/neighbor_experiment_20261112/development_metrics.json)
+
+- 추가한 특징: 반경 1km 단지들의 시점 보정 ㎡당 중위가, 반경 2km·건축연도 ±5년 단지들의 중위가, 그중 면적 ±10㎡ 거래의 중위가, 자기 단지/인근 비율. 참조 거래는 모두 30일 이상 지난 거래만 썼다.
+
+| 모델 (12,223건) | MAPE | MdAPE | ±5% | ±10% | ±20% |
+|---|---:|---:|---:|---:|---:|
+| 잠근 앙상블 | 5.349% | 3.73% | 61.8% | 86.6% | 97.5% |
+| 인근 비교사례 추가 앙상블 | 5.336% | 3.70% | 62.0% | 86.6% | 97.6% |
+
+- 개선은 0.013%p이고 12개월 중 8개월에서만 나아졌다. 구별로도 엇갈린다. **특징 7개를 더할 만한 차이가 아니라서 채택하지 않았다.**
+- 과거 거래가 부족한 단지(현재 예측 제외 대상)에 인근 기준가를 대신 쓰는 방법도 시험했다. 오차율이 15.7%, ±10% 비율이 45.9%라서 **적용 범위를 넓히지 않는다.**
+
+### 결론: 모델을 다시 만들 필요는 없다
+
+- 구조(자기 단지·평형 과거가를 시점 보정한 기준가 + 트리 모델 보정 + 두 모델 평균)는 위 국내 아파트 논문들이 정확도를 높인 방법을 이미 모두 담고 있다.
+- 오차 수준도 국내 아파트 RF 논문(약 5.5%)과 같다. 우리는 더 엄격한 시점 분리 평가로 이 수준을 냈다.
+- 중위 오차율(MdAPE) 3.7%는 같은 단지·같은 평형·같은 달 거래끼리의 평균 차이 3.7%와 거의 같다. **남은 오차의 대부분은 모델이 아니라 거래 자체의 편차다.** 여러 모델을 다르게 섞어 봐도 개선은 최대 0.03%p였다.
+- 그래서 다음 주 작업은 모델 재설계보다 서비스 연결이 우선이다. 웹 기본 예측을 앙상블로 전환하고, 단지 목록을 4개 구로 확장하고, 가격 범위를 표시해야 한다.
+
+## 일반 이론·평가 기준 논문
 
 | # | 논문 | 핵심 내용 | 우리 모델과의 관계 |
 |---|---|---|---|
