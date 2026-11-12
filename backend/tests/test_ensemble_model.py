@@ -1,0 +1,147 @@
+"""Ensemble loader/API contract with synthetic trades and stand-in component models."""
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+import numpy as np
+import pandas as pd
+from fastapi.testclient import TestClient
+
+from backend import ensemble_model as em
+from backend.main import create_app
+
+POLICY = {'model_version': em.MODEL, 'data_end_date': '2026-09-30',
+          'adoption_status': 'pending_provisional_evaluation'}
+
+
+class Ratio:
+    """Stand-in learner: predicts ratio 1.0 (or log 0.0), so price = anchor × area."""
+    def __init__(self, log=False):
+        self.log = log
+
+    def predict(self, frame):
+        return np.zeros(len(frame)) if self.log else np.ones(len(frame))
+
+
+def bundle():
+    return {'version': em.MODEL, 'components': em.candidate.COMPONENTS, 'baseline': em.candidate.BASELINE,
+            'models': {'rf_ratio_geo': Ratio(), 'gb_log_typeanchor': Ratio(log=True), 'baseline_rf': Ratio()}}
+
+
+def trades():
+    rows = []
+    # A: 84㎡ every month at 500/㎡; B: one trade only (cold).
+    for month in pd.period_range('2025-09', '2026-09', freq='M'):
+        rows.append(('43111-1', 84.0, 5, 42000.0, month.start_time + pd.Timedelta(days=9), '43111', '10100'))
+    rows.append(('43114-2', 59.0, 3, 20000.0, pd.Timestamp('2026-06-01'), '43114', '25000'))
+    t = pd.DataFrame(rows, columns=['aptSeq', 'area', 'floor', 'price_manwon', 'date', 'sggCd', 'umdCd'])
+    t['built_year'] = 2010
+    t['ppsm'] = t.price_manwon / t.area
+    t['month'] = t.date.dt.to_period('M')
+    t['type_key'] = t.aptSeq + '|' + t.area.round(0).astype(int).astype(str)
+    for c in em.ex.SPATIAL + em.ex.STATIC:
+        t[c] = 1.0
+    t['kapt_top_floor'] = 15.0
+    return t
+
+
+def estimator(day='2026-11-12'):
+    return em.EnsembleEstimator(bundle(), trades(), POLICY, today=lambda: pd.Timestamp(day))
+
+
+def client(loader):
+    app = create_app()
+    em.register_ensemble(app, loader=loader)
+    return TestClient(app)
+
+
+class EnsembleTests(unittest.TestCase):
+    def test_price_contract(self):
+        with client(estimator) as c:
+            body = c.post('/api/v1/ensemble/predictions',
+                          json={'apartment_id': '43111-1', 'area': 84.0, 'floor': 7}).json()
+        self.assertEqual(body['model_version'], 'cheongju-ensemble-20261111-v1')
+        self.assertEqual(body['price_unit'], '만원')
+        self.assertEqual(body['reference_end_exclusive'], '2026-10-01')  # data end, not as_of − 30
+        self.assertEqual(body['calculation_path'], 'ensemble_mean')
+        self.assertAlmostEqual(body['predicted_price'], 42000.0, places=3)
+        self.assertAlmostEqual(body['comparison']['naive_complex_median'], 42000.0, places=3)
+        self.assertGreaterEqual(body['reference_rows_365d'], 3)
+        self.assertFalse(body['final_evaluation_complete'])
+
+    def test_reference_window_respects_thirty_day_gap(self):
+        self.assertEqual(estimator('2026-10-15').context()['reference_end_exclusive'], '2026-09-15')
+
+    def test_no_price_without_history_and_reasons(self):
+        with client(estimator) as c:
+            cases = {('43114-2', 59.0, 3): (409, 'insufficient_own_history'),
+                     ('43111-9', 84.0, 3): (404, 'apartment_not_found'),
+                     ('43111-1', 120.0, 3): (409, 'outside_supported_range'),
+                     ('43111-1', 84.0, 40): (409, 'outside_supported_range')}
+            for (apt, area, floor), (status, code) in cases.items():
+                r = c.post('/api/v1/ensemble/predictions', json={'apartment_id': apt, 'area': area, 'floor': floor})
+                self.assertEqual((r.status_code, r.json()['detail']['code']), (status, code), apt)
+                self.assertNotIn('predicted_price', r.json())
+
+    def test_invalid_input_is_422_without_echo(self):
+        with client(estimator) as c:
+            r = c.post('/api/v1/ensemble/predictions',
+                       json={'apartment_id': '43111-1', 'area': 84, 'floor': 3, 'token': 'secret'})
+            self.assertEqual(r.status_code, 422)
+            self.assertNotIn('secret', r.text)
+            self.assertEqual(c.post('/api/v1/ensemble/predictions',
+                                    json={'apartment_id': '11110-1', 'area': 84, 'floor': 3}).status_code, 422)
+
+    def test_load_failure_is_503(self):
+        def broken():
+            raise ValueError('digest')
+        with client(broken) as c:
+            self.assertEqual(c.get('/api/v1/ensemble/model').status_code, 503)
+            r = c.post('/api/v1/ensemble/predictions', json={'apartment_id': '43111-1', 'area': 84, 'floor': 3})
+            self.assertEqual((r.status_code, r.json()['detail']['code']), (503, 'ensemble_unavailable'))
+
+    def test_concurrent_requests_agree(self):
+        with client(estimator) as c:
+            def call(_):
+                return c.post('/api/v1/ensemble/predictions',
+                              json={'apartment_id': '43111-1', 'area': 84.0, 'floor': 7}).json()['predicted_price']
+            with ThreadPoolExecutor(8) as pool:
+                prices = list(pool.map(call, range(24)))
+        self.assertEqual(len(set(prices)), 1)
+
+    def test_status(self):
+        with client(estimator) as c:
+            body = c.get('/api/v1/ensemble/model').json()
+        self.assertEqual(body['region_codes'], ['43111', '43114'])
+        self.assertEqual(body['adoption_status'], 'pending_provisional_evaluation')
+
+    def test_rejects_unexpected_bundle_and_future_data(self):
+        wrong = bundle()
+        wrong['version'] = 'other'
+        with self.assertRaises(ValueError):
+            em.EnsembleEstimator(wrong, trades(), POLICY)
+        late = trades()
+        late.loc[0, 'date'] = pd.Timestamp('2026-10-02')
+        with self.assertRaises(ValueError):
+            em.EnsembleEstimator(bundle(), late, POLICY)
+
+    def test_loader_checks_digest_before_deserializing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            fake = Path(folder) / 'model.joblib'
+            fake.write_bytes(b'not a model')
+            with self.assertRaisesRegex(ValueError, 'digest'):
+                em.load_ensemble(bundle_path=fake)
+
+    def test_committed_policy_matches_locked_plan(self):
+        policy = json.loads(em.POLICY.read_text())
+        lock = json.loads((em.candidate.REPORT / 'plan_lock.json').read_text())
+        training = json.loads((em.candidate.REPORT / 'training.json').read_text())
+        self.assertEqual(policy['plan_sha256'], lock['plan_sha256'])
+        self.assertEqual(policy['bundle_sha256'], training['bundle_sha256'])
+        self.assertFalse(policy['replaces_main_prediction_endpoint'])
+
+
+if __name__ == '__main__':
+    unittest.main()

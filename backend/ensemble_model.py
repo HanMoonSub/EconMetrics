@@ -1,0 +1,259 @@
+"""Serve the locked all-Cheongju ensemble (cheongju-ensemble-20261111-v1) beside the current trial.
+
+B3 loader: checks the committed policy (plan, bundle and input digests) before deserializing the
+weights, rebuilds the same as-of features the evaluation uses, and loads once at startup.
+B4 contract: price in 만원 with model version, component prices, comparison prices, reference
+window and the reason when no price is returned. It does not replace /api/v1/predictions; the
+switch follows the pre-registered 2026-11-23 provisional October decision.
+"""
+from contextlib import asynccontextmanager
+from datetime import datetime
+import hashlib
+import json
+import logging
+import math
+import os
+from pathlib import Path
+import sys
+from threading import RLock
+from typing import Literal, Optional
+from zoneinfo import ZoneInfo
+
+import joblib
+import numpy as np
+import pandas as pd
+from fastapi import HTTPException, Path as PathParameter
+from pydantic import BaseModel, ConfigDict, Field
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'model_training'))
+import improvement_experiment_20261109 as ex  # noqa: E402
+import cheongju_candidate_20261111 as candidate  # noqa: E402
+
+SERVICE = 'ensemble-web-20261112-v1'
+MODEL = candidate.VERSION
+POLICY = ROOT / 'backend/ensemble_policy_20261112.json'
+DEFAULT_BUNDLE = candidate.BUNDLE / 'model.joblib'
+REGIONS = ('43111', '43112', '43113', '43114')
+KST = ZoneInfo('Asia/Seoul')
+LOGGER = logging.getLogger(__name__)
+ID_PATTERN = r'^431(11|12|13|14)-\d+$'
+
+
+class Unavailable(Exception):
+    def __init__(self, code, message, status=409):
+        super().__init__(code)
+        self.code, self.message, self.status = code, message, status
+
+
+class EnsembleInput(BaseModel):
+    """단지와 전용면적·층. 건축연도·날짜·참조 기간은 서버가 정한다."""
+    model_config = ConfigDict(extra='forbid')
+    apartment_id: str = Field(pattern=ID_PATTERN, max_length=40)
+    area: float = Field(gt=0, le=400, allow_inf_nan=False, description='전용면적(㎡)')
+    floor: int = Field(ge=-5, le=120)
+
+
+class Context(BaseModel):
+    service_version: Literal['ensemble-web-20261112-v1'] = SERVICE
+    model_version: Literal['cheongju-ensemble-20261111-v1'] = MODEL
+    as_of_date: str = Field(description='실제 한국 조회일')
+    reference_end_exclusive: str = Field(description='이 날짜 전 거래만 참조(조회일−30일과 자료 마지막 날 다음 중 이른 날)')
+    data_end_date: str
+    price_unit: Literal['만원'] = '만원'
+    adoption_status: str = Field(description='pending_provisional_evaluation 등 정책 파일의 상태')
+    final_evaluation_complete: Literal[False] = False
+
+
+class Status(Context):
+    available: Literal[True] = True
+    region_codes: list[str]
+    apartments: int
+    minimum_reference_rows: Literal[3] = 3
+
+
+class Components(BaseModel):
+    rf_ratio_geo: Optional[float]
+    gb_log_typeanchor: Optional[float]
+
+
+class Comparison(BaseModel):
+    baseline_rf: Optional[float] = Field(description='현재 서비스 방식 RF')
+    naive_complex_median: Optional[float] = Field(description='단지 365일 ㎡당 중위가 × 면적')
+
+
+class Prediction(Context):
+    apartment_id: str
+    region_code: str
+    area: float
+    floor: int
+    built_year: int
+    predicted_price: float = Field(gt=0, allow_inf_nan=False, description='만원, 두 구성 모델 가격의 평균')
+    calculation_path: Literal['ensemble_mean', 'rf_only_no_type_anchor']
+    components: Components
+    comparison: Comparison
+    reference_rows_365d: int = Field(ge=3)
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as handle:
+        for block in iter(lambda: handle.read(1 << 20), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def today_kst():
+    return pd.Timestamp(datetime.now(KST).date())
+
+
+def clean(value):
+    value = float(value)
+    return value if math.isfinite(value) else None
+
+
+class EnsembleEstimator:
+    def __init__(self, bundle, trades, policy, today=today_kst):
+        names = list(candidate.COMPONENTS) + ['baseline_rf']
+        if (bundle.get('version') != MODEL or policy['model_version'] != MODEL
+                or set(bundle['models']) != set(names)
+                or {k: tuple(v) for k, v in bundle['components'].items()} != candidate.COMPONENTS):
+            raise ValueError('Unexpected ensemble bundle')
+        self.models = bundle['models']
+        self.policy = policy
+        self.today = today
+        self.pool = trades.sort_values('date').reset_index(drop=True)
+        self.data_end = pd.Timestamp(policy['data_end_date'])
+        if self.pool.date.max() > self.data_end:
+            raise ValueError('Trades extend past the bound data end date')
+        static = list(dict.fromkeys(ex.SPATIAL + ex.STATIC))
+        first = self.pool.drop_duplicates('aptSeq').set_index('aptSeq')
+        self.complexes = first[['sggCd', 'umdCd', 'built_year'] + static]
+        if self.pool.groupby('aptSeq').built_year.nunique().gt(1).any():
+            raise ValueError('Ambiguous built year')
+        grouped = self.pool.groupby('aptSeq')
+        self.area_range = grouped.area.agg(['min', 'max'])
+        self.floor_max = grouped.floor.max()
+        self.cache = {}
+        self.lock = RLock()
+
+    def context(self):
+        as_of = self.today()
+        end = min(as_of - pd.Timedelta(days=ex.GAP), self.data_end + pd.Timedelta(days=1))
+        return Context(as_of_date=str(as_of.date()), reference_end_exclusive=str(end.date()),
+                       data_end_date=str(self.data_end.date()),
+                       adoption_status=self.policy['adoption_status']).model_dump()
+
+    def status(self):
+        return Status(**self.context(), region_codes=sorted(self.complexes.sggCd.astype(str).unique()),
+                      apartments=len(self.complexes)).model_dump()
+
+    def warm(self):
+        # Build the monthly index for today's cutoff once, outside request handling.
+        q = self.query(self.complexes.index[0], float(self.area_range.iloc[0]['min']), 1, self.today())
+        with self.lock:
+            ex.features(q, self.pool, self.cache)
+
+    def query(self, identifier, area, floor, day):
+        item = self.complexes.loc[identifier]
+        row = {'aptSeq': identifier, 'sggCd': str(item.sggCd), 'umdCd': str(item.umdCd),
+               'area': float(area), 'floor': int(floor), 'built_year': int(item.built_year), 'date': day,
+               **{c: item[c] for c in self.complexes.columns if c not in ('sggCd', 'umdCd', 'built_year')}}
+        return pd.DataFrame([row])
+
+    def predict(self, values):
+        context = self.context()
+        identifier = values.apartment_id
+        if identifier not in self.complexes.index:
+            raise Unavailable('apartment_not_found', '등록된 단지를 찾을 수 없습니다.', 404)
+        low, high = self.area_range.loc[identifier]
+        if not low - 3 <= values.area <= high + 3:
+            raise Unavailable('outside_supported_range', '이 단지에서 거래된 적 있는 전용면적 범위를 벗어났습니다.')
+        top = np.nanmax([self.floor_max.loc[identifier], self.complexes.loc[identifier, 'kapt_top_floor']])
+        if not 1 <= values.floor <= top:
+            raise Unavailable('outside_supported_range', '이 단지의 층수 범위를 벗어났습니다.')
+        q = self.query(identifier, values.area, values.floor, pd.Timestamp(context['as_of_date']))
+        with self.lock:
+            f = ex.features(q, self.pool, self.cache)
+        rows = pd.concat([q, f.drop(columns=[c for c in f if c in q])], axis=1)
+        for c in ['floor', 'area', 'age', 'dong', 'sgg']:
+            rows[c] = f[c]
+        rows['rel_floor'] = rows.floor / rows.kapt_top_floor
+        if not rows.c_n365.ge(3).iloc[0]:
+            raise Unavailable('insufficient_own_history',
+                              '최근 1년(조회일 30일 전까지) 이 단지 거래가 3건 미만이라 예측하지 않습니다.')
+        out = candidate.predict(self.models, rows).iloc[0]
+        price = clean(out.candidate) if out.in_scope else None
+        if price is None or price <= 0:
+            raise ValueError('Invalid ensemble output')
+        gb = clean(out.gb_log_typeanchor)
+        if self.context() != context:
+            raise Unavailable('date_changed', '조회일이 변경됐습니다. 다시 조회하세요.')
+        return Prediction(
+            **context, apartment_id=identifier, region_code=str(rows.sggCd.iloc[0]),
+            area=values.area, floor=values.floor, built_year=int(rows.built_year.iloc[0]),
+            predicted_price=price,
+            calculation_path='ensemble_mean' if gb is not None else 'rf_only_no_type_anchor',
+            components=Components(rf_ratio_geo=clean(out.rf_ratio_geo), gb_log_typeanchor=gb),
+            comparison=Comparison(baseline_rf=clean(out.baseline_rf),
+                                  naive_complex_median=clean(out.naive_complex_median)),
+            reference_rows_365d=int(rows.c_n365.iloc[0])).model_dump()
+
+
+def load_ensemble(bundle_path=None, policy_path=POLICY):
+    policy = json.loads(Path(policy_path).read_text())
+    path = Path(bundle_path or os.environ.get('ECONMETRICS_ENSEMBLE_BUNDLE') or DEFAULT_BUNDLE)
+    # Committed digests are checked before any local weights are deserialized.
+    if sha256(path) != policy['bundle_sha256'] or sha256(candidate.PLAN) != policy['plan_sha256']:
+        raise ValueError('Ensemble bundle or plan digest mismatch')
+    inputs = {'trades_cheongju.csv': ex.PRIVATE / 'trades_cheongju.csv',
+              'complex_spatial.csv': ex.PRIVATE / 'complex_spatial.csv',
+              'complex_kapt_new.csv': ex.PRIVATE / 'complex_kapt_new.csv',
+              'runtime_spatial_csv': ROOT / 'runtime/spatial/trades_with_spatial_features.csv'}
+    if {k: sha256(v) for k, v in inputs.items()} != policy['inputs_sha256']:
+        raise ValueError('Ensemble input digest mismatch')
+    ex.DATA = 'cheongju'
+    trades = ex.load()
+    estimator = EnsembleEstimator(joblib.load(path), trades, policy)
+    estimator.warm()
+    return estimator
+
+
+def register_ensemble(application, loader=load_ensemble):
+    original = application.router.lifespan_context
+    application.state.ensemble = None
+
+    @asynccontextmanager
+    async def lifespan(app):
+        async with original(app):
+            try:
+                app.state.ensemble = loader()
+            except Exception as error:
+                LOGGER.error('Ensemble initialization failed (%s)', type(error).__name__)
+            try:
+                yield
+            finally:
+                app.state.ensemble = None
+    application.router.lifespan_context = lifespan
+
+    def guard(call):
+        estimator = application.state.ensemble
+        if estimator is None:
+            raise HTTPException(503, detail={'code': 'ensemble_unavailable',
+                                             'message': '앙상블 모델을 불러오지 못했습니다.'})
+        try:
+            return call(estimator)
+        except Unavailable as error:
+            raise HTTPException(error.status, detail={'code': error.code, 'message': error.message}) from None
+        except Exception as error:
+            LOGGER.error('Ensemble calculation failed (%s)', type(error).__name__)
+            raise HTTPException(503, detail={'code': 'ensemble_unavailable',
+                                             'message': '계산하지 못했습니다. 서버 상태를 확인해주세요.'}) from None
+
+    @application.get('/api/v1/ensemble/model', response_model=Status, tags=['앙상블'])
+    def ensemble_status():
+        return guard(lambda estimator: estimator.status())
+
+    @application.post('/api/v1/ensemble/predictions', response_model=Prediction, tags=['앙상블'])
+    def ensemble_prediction(values: EnsembleInput):
+        return guard(lambda estimator: estimator.predict(values))

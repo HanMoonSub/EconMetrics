@@ -64,3 +64,18 @@ EXP_DATA=cheongju python cheongju_candidate_20261111.py october --trades-dir <10
 모델 번들(약 250MB)과 거래·좌표·K-apt 원본은 소유자 전용 폴더 `~/.local/share/EconMetrics/private/cheongju-20261109/`와 `.work/`에만 있다. 이 폴더에는 집계만 둔다.
 
 [계획](../../model_training/cheongju_candidate_plan_20261111.json) · [계획 잠금](plan_lock.json) · [학습](training.json) · [재로딩](reload.json) · [9월 진단](september_diagnostic.json) · [개발 구간](development_folds_warm.json) · [신규 단지](development_cold_start.json)
+
+## 11/23 잠정 10월 평가 (2026-11-12 사전 등록)
+
+발표일(11/30)과 확정 10월 평가 해제일이 같아서, 10월 거래를 수집하거나 읽기 **전에** 별도 계획을 잠갔다. 모델·입력·원 계획은 바꾸지 않았다.
+
+- 계획: `model_training/cheongju_provisional_october_plan_20261112.json` · 잠금: `provisional_october_plan_lock.json`
+- 11/23부터 한 번만 실행한다. 그날까지 신고된 10월 비해제 거래만 쓰므로 늦게 신고된 거래는 빠진다.
+- 판단 규칙: 적용 범위 거래가 150건 미만이면 `insufficient`(현재 웹 모델 유지). 앙상블의 MAPE가 `baseline_rf` 이하이고 ±10% 비율이 이상이면 `use_candidate_for_presentation`, 아니면 `keep_current_style_model`.
+- 11/30 확정 평가(`october`)는 그대로 실행하며 최종 결과다. 다만 10월을 처음 보는 평가가 아니게 된 점을 함께 보고한다. 10월 자료로 다시 학습하지 않는다.
+
+```bash
+cd model_training
+python cheongju_provisional_october_20261112.py collect   # 11/23 이후, 인증키 숨김 입력
+python cheongju_provisional_october_20261112.py run
+```
