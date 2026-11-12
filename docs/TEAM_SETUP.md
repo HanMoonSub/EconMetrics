@@ -50,7 +50,7 @@ ECONMETRICS_PYTHON=/path/to/python3.13.6 ./scripts/setup_local.sh
 - `.work/`의 선택된 공개 거래 스냅샷·정제 CSV·검토 기록과 `outputs/`의 고정 모델. 원래 검증 계약의 경로·해시를 유지한다.
 - `runtime/models/spatial/model.joblib`: 현재 학교·버스 모델.
 - `runtime/spatial/trades_with_spatial_features.csv`: 같은 공간 파생 CSV.
-- `runtime/sources/navigation_202609_full.7z`: 사용자가 받은 원본 압축파일. 추론 시 전체 압축을 해제하거나 읽지 않는다.
+- `runtime/sources/navigation_202609_full.7z`: 2026-11-12부터 저장소에서 제외했다. 웹 실행과 공개용 모델은 이 파일이 필요 없다. 청주 거래 자료를 처음부터 다시 만들 때(`cheongju_expansion_20261109.py`)만 필요하며, 소유자 PC에만 둔다.
 
 무작정 `.work` 전체를 추가하지 않고 `docs/publication_allowlist.json`에 고정한 파일만 추적한다. 가상환경·키·개인 문서·미래 거래 정답·기존 사전예측 원장은 포함하지 않는다. 기존 Git 제외 규칙이 남아 있어도 이미 추적한 파일의 수정은 Git이 계속 추적한다.
 

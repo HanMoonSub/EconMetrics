@@ -83,3 +83,6 @@ docs/file_organization_manifest.json
 # Local planning workbook and duplicate generated charts (review before publishing)
 docs/planning/*.xlsx
 reports/figures/
+
+# Navigation DB source archive: owner's local copy only (removed from the repository 2026-11-12).
+runtime/sources/
