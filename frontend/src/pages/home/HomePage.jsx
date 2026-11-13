@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './HomePage.module.css';
-// import { getSummary } from '../../api/market'; // API 명세서에 따라 향후 이 함수로 대체 가능
+import { getSummary } from '../../api/market.js';
+import { formatPriceManwon } from '../../utils/prediction.js';
 
 export default function HomePage() {
   const observerRef = useRef(null);
@@ -10,36 +11,85 @@ export default function HomePage() {
     totalTrades: '-',
     recentTrades: '-',
     modelMae: '-',
+    latestPrice: '-',
+    chartHeights: ['40%', '65%', '50%', '85%', '70%'],
   });
 
   useEffect(() => {
-    // 1. 백엔드 API(/api/v1/summary)에서 메인페이지 통계 데이터 가져오기
+    const controller = new AbortController();
+
+    // 백엔드 API(/api/v1/summary)에서 메인 요약 데이터 가져오기
     const fetchHomeStats = async () => {
       try {
-        // VITE_API_BASE_URL 사용 (비어있으면 같은 origin)
-        const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
-        const response = await fetch(`${baseUrl}/api/v1/summary`);
-        
-        if (response.ok) {
-          const data = await response.json();
-          setStats({
-            // 응답 데이터 구조에 맞춰 매핑 (명세서 데이터 범위 참고)
-            totalTrades: data.total_transactions ? `${data.total_transactions.toLocaleString()}건` : '11,661건',
-            recentTrades: data.recent_transactions ? `${data.recent_transactions.toLocaleString()}건` : '-',
-            // 명세서 규칙: '신뢰도' 대신 '평균 오차(mae_manwon)' 표기
-            modelMae: data.model?.mae_manwon ? `약 ${data.model.mae_manwon.toLocaleString()}만원` : '약 2,329만원',
-          });
+        const data = await getSummary({ signal: controller.signal });
+        if (!data) return;
+
+        // 1. 누적 학습 실거래가 데이터 건수
+        const totalTradesStr = data.trade_count
+          ? `${data.trade_count.toLocaleString()}건`
+          : '-';
+
+        // 2. 최근 청주시 아파트 거래 횟수 (최근 월 거래 건수)
+        const monthly = data.monthly_median_prices || [];
+        const latestPoint = monthly[monthly.length - 1];
+        const recentTradesStr = latestPoint?.trade_count
+          ? `${latestPoint.trade_count.toLocaleString()}건`
+          : '-';
+
+        // 3. 예측 모델 신뢰도 (명세서 규칙: '신뢰도 %' 대신 평균 오차 mae_manwon 표기)
+        let maeStr = '-';
+        if (data.model?.mae_manwon) {
+          maeStr = `약 ${Math.round(data.model.mae_manwon).toLocaleString()}만원`;
         }
+
+        // 대시보드 미니카드: 최근 청주시 실거래 중앙가 (명세서 규칙: 모델 예측값 아닌 실거래가 중앙값)
+        let latestPriceStr = '-';
+        if (data.latest_median_price) {
+          try {
+            latestPriceStr = formatPriceManwon(data.latest_median_price);
+          } catch {
+            latestPriceStr = `${Math.round(data.latest_median_price).toLocaleString()}만원`;
+          }
+        }
+
+        // 월별 추이 막대 높이 계산
+        let computedHeights = ['40%', '65%', '50%', '85%', '70%'];
+        if (monthly.length > 0) {
+          const prices = monthly.map((p) => p.median_price || 0);
+          const max = Math.max(...prices);
+          const min = Math.min(...prices.filter((p) => p > 0));
+          if (max > 0) {
+            computedHeights = prices.map((p) => {
+              if (max === min) return '65%';
+              const ratio = (p - min) / (max - min);
+              return `${Math.round(35 + ratio * 50)}%`;
+            });
+          }
+        }
+
+        setStats({
+          totalTrades: totalTradesStr,
+          recentTrades: recentTradesStr,
+          modelMae: maeStr,
+          latestPrice: latestPriceStr,
+          chartHeights: computedHeights,
+        });
       } catch (error) {
-        console.error('메인 요약 API(/api/v1/summary) 호출 실패:', error);
+        if (error.name !== 'AbortError') {
+          console.error('메인 요약 API(/api/v1/summary) 호출 실패:', error);
+        }
       }
     };
 
     fetchHomeStats();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   useEffect(() => {
-    // 2. 스크롤 감지 인터랙션
+    // 스크롤 감지 리빌 인터랙션
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -83,7 +133,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* 2. 대시보드 그래픽 (우측 미니카드 데이터도 API와 동기화) */}
+        {/* 2. 대시보드 그래픽 (베이지 라이트 모드) */}
         <div className={`${styles.heroImageWrapper} ${styles.reveal}`}>
           <div className={styles.mockupCard}>
             <div className={styles.mockupHeader}>
@@ -98,8 +148,8 @@ export default function HomePage() {
             <div className={styles.mockupBody}>
               <div className={styles.mockupStatRow}>
                 <div className={styles.miniCard}>
-                  <span className={styles.miniCardLabel}>최근 청주시 거래량</span>
-                  <span className={styles.miniCardValue}>{stats.recentTrades}</span>
+                  <span className={styles.miniCardLabel}>최근 청주시 중앙 시세</span>
+                  <span className={styles.miniCardValue}>{stats.latestPrice}</span>
                 </div>
                 <div className={styles.miniCard}>
                   <span className={styles.miniCardLabel}>예측 평균 오차</span>
@@ -109,11 +159,13 @@ export default function HomePage() {
 
               <div className={styles.chartContainer}>
                 <div className={styles.chartBarGroup}>
-                  <div className={styles.bar} style={{ height: '40%' }}></div>
-                  <div className={styles.bar} style={{ height: '65%' }}></div>
-                  <div className={styles.bar} style={{ height: '50%' }}></div>
-                  <div className={styles.barHighlight} style={{ height: '85%' }}></div>
-                  <div className={styles.bar} style={{ height: '70%' }}></div>
+                  {stats.chartHeights.map((height, idx) => (
+                    <div
+                      key={idx}
+                      className={idx === stats.chartHeights.length - 1 ? styles.barHighlight : styles.bar}
+                      style={{ height }}
+                    />
+                  ))}
                 </div>
                 <div className={styles.chartGridLine}></div>
               </div>
@@ -122,7 +174,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. 통계 카운터 (명세서 지침에 따라 신뢰도 대신 평균 오차 표기) */}
+      {/* 3. 통계 카운터: 실거래가 데이터, 최근 청주시 아파트 거래 횟수, 신뢰도 순서 */}
       <section className={`${styles.statsSection} ${styles.reveal}`}>
         <div className={styles.statBox}>
           <h3>{stats.totalTrades}</h3>
@@ -136,7 +188,7 @@ export default function HomePage() {
         <div className={styles.statDivider}></div>
         <div className={styles.statBox}>
           <h3>{stats.modelMae}</h3>
-          <p>예측 모델 평균 오차</p>
+          <p>예측 모델 신뢰도</p>
         </div>
       </section>
 
