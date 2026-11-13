@@ -36,10 +36,14 @@ export default function HomePage() {
           ? `${latestPoint.trade_count.toLocaleString()}건`
           : '-';
 
-        // 3. 예측 모델 신뢰도 (명세서 규칙: '신뢰도 %' 대신 평균 오차 mae_manwon 표기)
+        // 3. 예측 모델 신뢰도 / 평균 오차 (명세서 규칙: '신뢰도 %' 대신 평균 오차 mae_manwon 표기)
         let maeStr = '-';
         if (data.model?.mae_manwon) {
-          maeStr = `약 ${Math.round(data.model.mae_manwon).toLocaleString()}만원`;
+          try {
+            maeStr = `±${formatPriceManwon(data.model.mae_manwon)}`;
+          } catch {
+            maeStr = `±${Math.round(data.model.mae_manwon).toLocaleString()}만 원`;
+          }
         }
 
         // 대시보드 미니카드: 최근 청주시 실거래 중앙가 (명세서 규칙: 모델 예측값 아닌 실거래가 중앙값)
@@ -188,7 +192,7 @@ export default function HomePage() {
         <div className={styles.statDivider}></div>
         <div className={styles.statBox}>
           <h3>{stats.modelMae}</h3>
-          <p>예측 모델 신뢰도</p>
+          <p>예측 모델 평균 오차</p>
         </div>
       </section>
 
