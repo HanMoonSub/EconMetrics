@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
 import { PredictionError } from '../../api/predict.js'
-import { getTrialConfigurations, getTrialStatus, predictTrial, searchTrialApartments } from '../../api/trial.js'
+import { getEnsembleConfigurations, getEnsembleStatus, predictEnsemble, searchEnsembleApartments } from '../../api/ensemble.js'
 import { formatPriceManwon, validatePredictionInput } from '../../utils/prediction.js'
 import styles from './PredictPage.module.css'
 
@@ -22,7 +22,8 @@ export default function PredictPage() {
   const currentYear = new Date().getFullYear()
   const isLoading = status === 'loading'
   const currentConfigurations = configurations.data?.apartment_id === selectedApartment?.apartment_id
-    && configurations.data?.as_of_date === demo?.as_of_date ? configurations.data : null
+    ? configurations.data : null
+  const unavailable = selectedApartment?.prediction_available === false
   const areas = currentConfigurations?.areas ?? []
   const floors = areas.find((item) => String(item.area) === form.area)?.floors ?? []
   const hasSelection = floors.includes(Number(form.floor))
@@ -32,7 +33,7 @@ export default function PredictPage() {
   useEffect(() => {
     const controller = new AbortController()
     setDemo(null); setDemoError('')
-    getTrialStatus({ signal: controller.signal }).then(setDemo).catch((cause) => {
+    getEnsembleStatus({ signal: controller.signal }).then(setDemo).catch((cause) => {
       if (!controller.signal.aborted) setDemoError(cause.message)
     })
     return () => controller.abort()
@@ -60,7 +61,7 @@ export default function PredictPage() {
     clearPrediction()
     setForm({ area: '', floor: '', built_year: String(selectedApartment.built_year) })
     setConfigurations({ status: 'loading', data: null, error: '' })
-    getTrialConfigurations(selectedApartment, { signal: controller.signal, context: demo }).then((data) => {
+    getEnsembleConfigurations(selectedApartment.apartment_id, { signal: controller.signal }).then((data) => {
       if (!controller.signal.aborted) setConfigurations({ status: 'success', data, error: '' })
     }).catch((cause) => {
       if (!controller.signal.aborted) {
@@ -92,11 +93,6 @@ export default function PredictPage() {
     const { values, errors } = validatePredictionInput(form, currentYear)
     if (!areas.some((item) => item.area === values.area)) errors.area = '거래 자료에서 확인된 전용면적을 선택해주세요.'
     if (!hasSelection) errors.floor = '선택한 면적에서 확인된 층수를 선택해주세요.'
-    for (const name of ['area', 'floor', 'built_year']) {
-      if (values && !errors[name] && (values[name] < demo.feature_bounds[name].min || values[name] > demo.feature_bounds[name].max)) {
-        errors[name] = `${demo.feature_bounds[name].min}~${demo.feature_bounds[name].max} 범위로 입력해주세요.`
-      }
-    }
     setFieldErrors(errors)
     setResult(null)
     setError('')
@@ -110,19 +106,19 @@ export default function PredictPage() {
     activeRequest.current = controller
     setStatus('loading')
     try {
-      const response = await predictTrial({ region_code: '43113', apartment_id: selectedApartment.apartment_id, ...values }, { signal: controller.signal, context: demo })
+      const response = await predictEnsemble({ apartment_id: selectedApartment.apartment_id, area: values.area, floor: values.floor }, { signal: controller.signal })
       // An edited form or a newer request must never show an old response.
       if (activeRequest.current !== controller) return
       setResult({ price: response.predicted_price, inputs: values,
-        apartmentName: selectedApartment.display_name, asOfDate: response.as_of_date,
-        dataEndDate: response.data_end_date, facilitySnapshotDate: response.facility_snapshot_date })
+        apartmentName: `${selectedApartment.district_name} ${selectedApartment.display_name}`, asOfDate: response.as_of_date,
+        dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
+        range: response.price_ranges.find((r) => r.level === '80') ?? null })
       setStatus('success')
     } catch (cause) {
       if (activeRequest.current !== controller) return
       setError(cause instanceof PredictionError
         ? cause.message : '예측 결과를 불러오지 못했습니다. 다시 시도해주세요.')
       setStatus('error')
-      if (cause.code === 'stale_context') setConnectionAttempt((n) => n + 1)
     } finally {
       if (activeRequest.current === controller) activeRequest.current = null
     }
@@ -131,19 +127,20 @@ export default function PredictPage() {
   return (
     <main className={styles['app']} aria-label="EconMetrics">
       <section className={styles['card']} aria-labelledby="prediction-title">
-        <p className={styles['eyebrow']}>청주시 흥덕구 · 아파트 매매</p>
+        <p className={styles['eyebrow']}>청주시 상당·서원·흥덕·청원구 · 아파트 매매</p>
         <h1 id="prediction-title">아파트 매매가격 예측</h1>
         <p className={styles['description']}>단지를 고른 뒤 전용면적과 층수를 선택하세요.</p>
         {demoError && <div className={styles['request-error']} role="alert"><p>{demoError}</p>
           <button type="button" className={styles['secondary-button']} onClick={() => setConnectionAttempt((n) => n + 1)}>다시 연결</button>
         </div>}
 
-        <ApartmentLookup key={catalogKey} predictionMode search={searchTrialApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
+        <ApartmentLookup key={catalogKey} predictionMode search={searchEnsembleApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
 
         <h2 className={styles['prediction-heading']}>예상 매매가 조회</h2>
         <p className={styles['field-help']}>선택한 단지와 입력 조건으로 계산합니다.</p>
-        {demo && <p className={styles['field-help']}>학교·버스 접근성 12개 변수를 함께 반영합니다.
-          시설 자료 기준 {demo.facility_snapshot_date} · 거리는 직선거리입니다.</p>}
+        {demo && <p className={styles['field-help']}>같은 단지·평형의 과거 거래와 단지 정보(세대수·최고층 등)를 쓰는 두 모델의 평균입니다.
+          거래 자료 {demo.data_end_date}까지 · 조회일 30일 전 거래까지 참고합니다.</p>}
+        {unavailable && <p className={styles['request-status']} role="status">이 단지는 최근 1년 거래가 3건 미만이라 예측하지 않습니다. 다른 단지를 선택해주세요.</p>}
 
         {configurations.status === 'loading' && <p className={styles['request-status']} role="status">선택 가능한 면적과 층수를 불러오는 중입니다.</p>}
         {configurations.status === 'error' && <div className={styles['request-error']} role="alert">
@@ -181,7 +178,7 @@ export default function PredictPage() {
               <p className={styles['field-error']} id="year-error">{fieldErrors.built_year}</p>
             </div>
           </div>
-          <button type="submit" disabled={isLoading || !demo || !hasSelection}>
+          <button type="submit" disabled={isLoading || !demo || !hasSelection || unavailable}>
             {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !selectedApartment ? '단지를 선택하세요' : !form.area ? '전용면적을 선택하세요' : !form.floor ? '층수를 선택하세요' : '예상 가격 확인'}
           </button>
           <button type="button" className={styles['secondary-button']} onClick={() => {
@@ -200,8 +197,11 @@ export default function PredictPage() {
               {result.apartmentName} · {result.inputs.area}㎡ · {result.inputs.floor}층 · {result.inputs.built_year}년 건축
             </p>
             <p className={styles['result-note']}>조회일 {result.asOfDate} · 금액은 반올림해 표시합니다.</p>
-            <p className={styles['result-note']}>학교·버스 접근성 반영 · 거래 자료 {result.dataEndDate}까지
-              · 시설 자료 {result.facilitySnapshotDate} 기준</p>
+            {result.range && <p className={styles['result-inputs']}>
+              과거 오차 기준 범위 {formatPriceManwon(result.range.low)} ~ {formatPriceManwon(result.range.high)}</p>}
+            {result.range && <p className={styles['result-note']}>개발 기간 거래의 80%가 이 오차 안에 들었습니다
+              (2026년 9월 실제 거래는 {Math.round(result.range.september_coverage * 100)}%). 보장 범위가 아닙니다.</p>}
+            <p className={styles['result-note']}>최근 1년 같은 단지 거래 {result.referenceRows}건 참고 · 거래 자료 {result.dataEndDate}까지</p>
           </section>
         )}
         <p className={styles['model-note']}>참고용 예상 금액이며 실제 거래와 차이가 있을 수 있습니다.</p>

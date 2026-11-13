@@ -1,0 +1,36 @@
+{
+  "provisional_version": "cheongju-ensemble-20261111-v1-provisional-oct-20261123",
+  "recorded_at": "2026-11-12T20:43:23+09:00",
+  "model_version": "cheongju-ensemble-20261111-v1",
+  "base_plan_sha256": "235b21e505dbc7dcb3594eb6f3175b2075ee7e4409ce6c46b2ab0ade867fdb2f",
+  "bundle_sha256": "d9c6f72ba007f93d408f73b5cbe3b456c3875fbd2da103aac6f68399836db4d1",
+  "reason": "final October evaluation opens 2026-11-30, the presentation day",
+  "opens": "2026-11-23",
+  "month": "2026-10",
+  "regions": [
+    "43111",
+    "43112",
+    "43113",
+    "43114"
+  ],
+  "targets": "non-cancelled 2026-10 trades reported by the collection day; late reports are missing",
+  "scoring": "same query_rows/predict/score as the base plan; one access only",
+  "compare": [
+    "candidate",
+    "baseline_rf",
+    "naive_complex_median"
+  ],
+  "decision_rule": {
+    "min_in_scope_rows": 150,
+    "insufficient": "in_scope_rows < min -> keep the current web model",
+    "use_candidate_for_presentation": "candidate mape <= baseline_rf mape AND candidate within10 >= baseline_rf within10",
+    "keep_current_style_model": "otherwise"
+  },
+  "final_evaluation": "base plan october command on/after 2026-11-30 is unchanged and remains final; it will no longer be a first look at October, which is reported with it",
+  "no_refit_on_october": true,
+  "october_trades_collected_before_plan": false,
+  "code_sha256": {
+    "cheongju_provisional_october_20261112.py": "3e4df5a8dd8b63676f3f90569bd9a2148a5c98d7cec2709c4c7251360e24516c"
+  },
+  "serving_changed": false
+}

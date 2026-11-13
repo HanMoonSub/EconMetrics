@@ -1,0 +1,405 @@
+{
+  "development_2025-07_2026-06": {
+    "candidate": {
+      "n": 12223,
+      "median_ratio": 0.9973,
+      "cod": 5.36,
+      "prd": 1.0111,
+      "prb": -0.0101,
+      "by_price_quintile": {
+        "Q1": {
+          "median_ratio": 1.0116,
+          "n": 2480
+        },
+        "Q2": {
+          "median_ratio": 1.0061,
+          "n": 2417
+        },
+        "Q3": {
+          "median_ratio": 1.0017,
+          "n": 2444
+        },
+        "Q4": {
+          "median_ratio": 0.9974,
+          "n": 2490
+        },
+        "Q5": {
+          "median_ratio": 0.9766,
+          "n": 2392
+        }
+      }
+    },
+    "baseline_rf": {
+      "n": 12223,
+      "median_ratio": 0.9995,
+      "cod": 5.79,
+      "prd": 1.011,
+      "prb": -0.0106,
+      "by_price_quintile": {
+        "Q1": {
+          "median_ratio": 1.0164,
+          "n": 2480
+        },
+        "Q2": {
+          "median_ratio": 1.009,
+          "n": 2417
+        },
+        "Q3": {
+          "median_ratio": 1.0026,
+          "n": 2444
+        },
+        "Q4": {
+          "median_ratio": 0.998,
+          "n": 2490
+        },
+        "Q5": {
+          "median_ratio": 0.9799,
+          "n": 2392
+        }
+      }
+    },
+    "naive_complex_median": {
+      "n": 12223,
+      "median_ratio": 0.9885,
+      "cod": 6.92,
+      "prd": 1.0161,
+      "prb": -0.01,
+      "by_price_quintile": {
+        "Q1": {
+          "median_ratio": 1.0003,
+          "n": 2480
+        },
+        "Q2": {
+          "median_ratio": 0.995,
+          "n": 2417
+        },
+        "Q3": {
+          "median_ratio": 0.9979,
+          "n": 2444
+        },
+        "Q4": {
+          "median_ratio": 0.9926,
+          "n": 2490
+        },
+        "Q5": {
+          "median_ratio": 0.9585,
+          "n": 2392
+        }
+      }
+    },
+    "by_group": {
+      "43111": {
+        "candidate": {
+          "n": 2508,
+          "median_ratio": 1.0048,
+          "cod": 5.53,
+          "prd": 1.0051,
+          "prb": -0.0046
+        },
+        "baseline_rf": {
+          "n": 2508,
+          "median_ratio": 1.0071,
+          "cod": 6.03,
+          "prd": 1.007,
+          "prb": -0.0078
+        },
+        "naive_complex_median": {
+          "n": 2508,
+          "median_ratio": 0.9988,
+          "cod": 6.64,
+          "prd": 1.0045,
+          "prb": -0.002
+        }
+      },
+      "43112": {
+        "candidate": {
+          "n": 2621,
+          "median_ratio": 1.0076,
+          "cod": 5.61,
+          "prd": 1.0045,
+          "prb": -0.0033
+        },
+        "baseline_rf": {
+          "n": 2621,
+          "median_ratio": 1.0065,
+          "cod": 6.0,
+          "prd": 1.0059,
+          "prb": -0.0053
+        },
+        "naive_complex_median": {
+          "n": 2621,
+          "median_ratio": 1.0048,
+          "cod": 7.04,
+          "prd": 1.0005,
+          "prb": 0.0065
+        }
+      },
+      "43113": {
+        "candidate": {
+          "n": 4733,
+          "median_ratio": 0.9878,
+          "cod": 5.08,
+          "prd": 1.0139,
+          "prb": -0.0144
+        },
+        "baseline_rf": {
+          "n": 4733,
+          "median_ratio": 0.9905,
+          "cod": 5.51,
+          "prd": 1.0126,
+          "prb": -0.0138
+        },
+        "naive_complex_median": {
+          "n": 4733,
+          "median_ratio": 0.9728,
+          "cod": 6.8,
+          "prd": 1.0246,
+          "prb": -0.0205
+        }
+      },
+      "43114": {
+        "candidate": {
+          "n": 2361,
+          "median_ratio": 0.9975,
+          "cod": 5.14,
+          "prd": 1.007,
+          "prb": -0.007
+        },
+        "baseline_rf": {
+          "n": 2361,
+          "median_ratio": 1.0002,
+          "cod": 5.65,
+          "prd": 1.008,
+          "prb": -0.0078
+        },
+        "naive_complex_median": {
+          "n": 2361,
+          "median_ratio": 0.9902,
+          "cod": 6.86,
+          "prd": 1.0026,
+          "prb": 0.0011
+        }
+      }
+    }
+  },
+  "interval_log_error_quantiles_from_development": {
+    "80": [
+      -0.07891,
+      0.08226
+    ],
+    "90": [
+      -0.11606,
+      0.11803
+    ]
+  },
+  "interval_coverage_development_in_sample": {
+    "80": 0.8,
+    "90": 0.8999
+  },
+  "september_2026_diagnostic": {
+    "candidate": {
+      "n": 674,
+      "median_ratio": 1.0053,
+      "cod": 5.89,
+      "prd": 1.0104,
+      "prb": -0.0121,
+      "by_price_quintile": {
+        "Q1": {
+          "median_ratio": 1.0306,
+          "n": 138
+        },
+        "Q2": {
+          "median_ratio": 1.008,
+          "n": 132
+        },
+        "Q3": {
+          "median_ratio": 1.0195,
+          "n": 135
+        },
+        "Q4": {
+          "median_ratio": 1.003,
+          "n": 134
+        },
+        "Q5": {
+          "median_ratio": 0.992,
+          "n": 135
+        }
+      }
+    },
+    "baseline_rf": {
+      "n": 674,
+      "median_ratio": 1.0036,
+      "cod": 6.24,
+      "prd": 1.0105,
+      "prb": -0.0141,
+      "by_price_quintile": {
+        "Q1": {
+          "median_ratio": 1.0378,
+          "n": 138
+        },
+        "Q2": {
+          "median_ratio": 1.002,
+          "n": 132
+        },
+        "Q3": {
+          "median_ratio": 1.0136,
+          "n": 135
+        },
+        "Q4": {
+          "median_ratio": 0.9998,
+          "n": 134
+        },
+        "Q5": {
+          "median_ratio": 0.9881,
+          "n": 135
+        }
+      }
+    },
+    "naive_complex_median": {
+      "n": 674,
+      "median_ratio": 0.9899,
+      "cod": 7.63,
+      "prd": 1.0233,
+      "prb": -0.0197,
+      "by_price_quintile": {
+        "Q1": {
+          "median_ratio": 1.0323,
+          "n": 138
+        },
+        "Q2": {
+          "median_ratio": 0.9975,
+          "n": 132
+        },
+        "Q3": {
+          "median_ratio": 1.0189,
+          "n": 135
+        },
+        "Q4": {
+          "median_ratio": 0.9866,
+          "n": 134
+        },
+        "Q5": {
+          "median_ratio": 0.9633,
+          "n": 135
+        }
+      }
+    },
+    "by_group": {
+      "43111": {
+        "candidate": {
+          "n": 129,
+          "median_ratio": 1.0093,
+          "cod": 5.43,
+          "prd": 1.0062,
+          "prb": -0.0105
+        },
+        "baseline_rf": {
+          "n": 129,
+          "median_ratio": 0.9988,
+          "cod": 5.64,
+          "prd": 1.0125,
+          "prb": -0.0224
+        },
+        "naive_complex_median": {
+          "n": 129,
+          "median_ratio": 0.988,
+          "cod": 6.6,
+          "prd": 1.0053,
+          "prb": -0.0072
+        }
+      },
+      "43112": {
+        "candidate": {
+          "n": 136,
+          "median_ratio": 1.0012,
+          "cod": 6.23,
+          "prd": 1.0088,
+          "prb": -0.0175
+        },
+        "baseline_rf": {
+          "n": 136,
+          "median_ratio": 1.0033,
+          "cod": 6.59,
+          "prd": 1.0114,
+          "prb": -0.0234
+        },
+        "naive_complex_median": {
+          "n": 136,
+          "median_ratio": 1.0068,
+          "cod": 7.17,
+          "prd": 1.0081,
+          "prb": -0.013
+        }
+      },
+      "43113": {
+        "candidate": {
+          "n": 265,
+          "median_ratio": 1.0044,
+          "cod": 5.54,
+          "prd": 1.0123,
+          "prb": -0.0136
+        },
+        "baseline_rf": {
+          "n": 265,
+          "median_ratio": 1.004,
+          "cod": 5.85,
+          "prd": 1.0095,
+          "prb": -0.0117
+        },
+        "naive_complex_median": {
+          "n": 265,
+          "median_ratio": 0.9795,
+          "cod": 8.06,
+          "prd": 1.0358,
+          "prb": -0.0326
+        }
+      },
+      "43114": {
+        "candidate": {
+          "n": 144,
+          "median_ratio": 1.0115,
+          "cod": 6.54,
+          "prd": 1.0076,
+          "prb": -0.0082
+        },
+        "baseline_rf": {
+          "n": 144,
+          "median_ratio": 1.0057,
+          "cod": 7.15,
+          "prd": 1.0093,
+          "prb": -0.0106
+        },
+        "naive_complex_median": {
+          "n": 144,
+          "median_ratio": 0.9947,
+          "cod": 8.02,
+          "prd": 1.0072,
+          "prb": -0.0064
+        }
+      }
+    }
+  },
+  "interval_coverage_september": {
+    "80": 0.7493,
+    "90": 0.8769
+  },
+  "interval_coverage_september_by_district": {
+    "43111": {
+      "80": 0.7597,
+      "90": 0.8915
+    },
+    "43112": {
+      "80": 0.7206,
+      "90": 0.8529
+    },
+    "43113": {
+      "80": 0.7887,
+      "90": 0.9019
+    },
+    "43114": {
+      "80": 0.6944,
+      "90": 0.8403
+    }
+  },
+  "note": "diagnostic only; model, plan and decision rules unchanged; September was not used to set the interval"
+}

@@ -1,6 +1,8 @@
 # clone/pull로 동일 모델과 자료 사용
 
-현재 웹과 모델은 `spatial-trial-web-20261106-v1` / `school-bus-residual-20261106-v1` 그대로다. 비공개 저장소에 고정 실행 자료를 포함했으며 별도 ZIP 전달이나 개인 폴더 경로 지정은 필요 없다.
+현재 웹 예측은 청주 4개 구 공개용 모델 `cheongju-public-20261112-v1`(`/api/v1/ensemble/*`)이다. 모델 파일은 `runtime/models/public/model.joblib`(Git LFS), 거래 자료는 `runtime/data/trades_cheongju.csv`로 저장소에 들어 있어 별도 전달이나 개인 폴더 경로 지정은 필요 없다. 예전 흥덕구 모델(`school-bus-residual-20261106-v1`)도 로컬 실행에서는 계속 불러오지만 화면은 더 이상 쓰지 않는다.
+
+**2026-11-12 모델 변경 후:** 설치·실행 명령은 그대로다. `git pull` 뒤 아래 "이후 업데이트"처럼 설치 스크립트를 한 번 다시 실행하면 새 모델(67MB)을 받고 화면을 다시 빌드한다. 점검 결과에 `READY public_model cheongju-public-20261112-v1`이 나오면 된다. 새 clone + Python 3.13.6 환경에서 점검 통과와 예측 가격 일치(345건)를 확인했다. Windows 3.13.17은 아직 직접 확인하지 않았다.
 
 ## 최초 한 번
 
@@ -50,7 +52,7 @@ ECONMETRICS_PYTHON=/path/to/python3.13.6 ./scripts/setup_local.sh
 - `.work/`의 선택된 공개 거래 스냅샷·정제 CSV·검토 기록과 `outputs/`의 고정 모델. 원래 검증 계약의 경로·해시를 유지한다.
 - `runtime/models/spatial/model.joblib`: 현재 학교·버스 모델.
 - `runtime/spatial/trades_with_spatial_features.csv`: 같은 공간 파생 CSV.
-- `runtime/sources/navigation_202609_full.7z`: 사용자가 받은 원본 압축파일. 추론 시 전체 압축을 해제하거나 읽지 않는다.
+- `runtime/sources/navigation_202609_full.7z`: 2026-11-12부터 저장소에서 제외했다. 웹 실행과 공개용 모델은 이 파일이 필요 없다. 청주 거래 자료를 처음부터 다시 만들 때(`cheongju_expansion_20261109.py`)만 필요하며, 소유자 PC에만 둔다.
 
 무작정 `.work` 전체를 추가하지 않고 `docs/publication_allowlist.json`에 고정한 파일만 추적한다. 가상환경·키·개인 문서·미래 거래 정답·기존 사전예측 원장은 포함하지 않는다. 기존 Git 제외 규칙이 남아 있어도 이미 추적한 파일의 수정은 Git이 계속 추적한다.
 
