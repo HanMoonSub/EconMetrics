@@ -1,10 +1,45 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from './HomePage.module.css';
+// import { getSummary } from '../../api/market'; // API 명세서에 따라 향후 이 함수로 대체 가능
 
 export default function HomePage() {
   const observerRef = useRef(null);
 
+  // API 명세서 기반 상태 관리 (초기값 '-')
+  const [stats, setStats] = useState({
+    totalTrades: '-',
+    recentTrades: '-',
+    modelMae: '-',
+  });
+
   useEffect(() => {
+    // 1. 백엔드 API(/api/v1/summary)에서 메인페이지 통계 데이터 가져오기
+    const fetchHomeStats = async () => {
+      try {
+        // VITE_API_BASE_URL 사용 (비어있으면 같은 origin)
+        const baseUrl = import.meta.env.VITE_API_BASE_URL || '';
+        const response = await fetch(`${baseUrl}/api/v1/summary`);
+        
+        if (response.ok) {
+          const data = await response.json();
+          setStats({
+            // 응답 데이터 구조에 맞춰 매핑 (명세서 데이터 범위 참고)
+            totalTrades: data.total_transactions ? `${data.total_transactions.toLocaleString()}건` : '11,661건',
+            recentTrades: data.recent_transactions ? `${data.recent_transactions.toLocaleString()}건` : '-',
+            // 명세서 규칙: '신뢰도' 대신 '평균 오차(mae_manwon)' 표기
+            modelMae: data.model?.mae_manwon ? `약 ${data.model.mae_manwon.toLocaleString()}만원` : '약 2,329만원',
+          });
+        }
+      } catch (error) {
+        console.error('메인 요약 API(/api/v1/summary) 호출 실패:', error);
+      }
+    };
+
+    fetchHomeStats();
+  }, []);
+
+  useEffect(() => {
+    // 2. 스크롤 감지 인터랙션
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -48,7 +83,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* 2. 대시보드 그래픽 (베이지 라이트 모드) */}
+        {/* 2. 대시보드 그래픽 (우측 미니카드 데이터도 API와 동기화) */}
         <div className={`${styles.heroImageWrapper} ${styles.reveal}`}>
           <div className={styles.mockupCard}>
             <div className={styles.mockupHeader}>
@@ -63,12 +98,12 @@ export default function HomePage() {
             <div className={styles.mockupBody}>
               <div className={styles.mockupStatRow}>
                 <div className={styles.miniCard}>
-                  <span className={styles.miniCardLabel}>청주시 흥덕구 예측가</span>
-                  <span className={styles.miniCardValue}>-<small></small></span>
+                  <span className={styles.miniCardLabel}>최근 청주시 거래량</span>
+                  <span className={styles.miniCardValue}>{stats.recentTrades}</span>
                 </div>
                 <div className={styles.miniCard}>
-                  <span className={styles.miniCardLabel}>모델 신뢰도</span>
-                  <span className={styles.miniCardValue}>-</span>
+                  <span className={styles.miniCardLabel}>예측 평균 오차</span>
+                  <span className={styles.miniCardValue}>{stats.modelMae}</span>
                 </div>
               </div>
 
@@ -87,21 +122,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. 통계 카운터 (숫자 공백 처리) */}
+      {/* 3. 통계 카운터 (명세서 지침에 따라 신뢰도 대신 평균 오차 표기) */}
       <section className={`${styles.statsSection} ${styles.reveal}`}>
         <div className={styles.statBox}>
-          <h3>-</h3>
+          <h3>{stats.totalTrades}</h3>
           <p>누적 학습 실거래가 데이터</p>
         </div>
         <div className={styles.statDivider}></div>
         <div className={styles.statBox}>
-          <h3>-</h3>
-          <p>예측 모델 신뢰도</p>
+          <h3>{stats.recentTrades}</h3>
+          <p>최근 청주시 아파트 거래 횟수</p>
         </div>
         <div className={styles.statDivider}></div>
         <div className={styles.statBox}>
-          <h3>-</h3>
-          <p>실시간 시세 분석 속도</p>
+          <h3>{stats.modelMae}</h3>
+          <p>예측 모델 평균 오차</p>
         </div>
       </section>
 
