@@ -16,6 +16,16 @@
 
 ## 남은 평가
 
+**2026-11-16 변경:** 잠정 평가를 11/23에서 **11/17**로 앞당겼다. 10월 자료를 수집·열람하기 전에 [변경 기록](../../model_training/october_check_amendment_plan_20261116.json)을 잠갔다. 모델·판단 규칙·11/30 확정 평가는 그대로다. 11/17에는 10월 후반 계약 중 아직 신고되지 않은 거래가 11/23보다 더 많이 빠진다. 그래서 결과와 함께 10월 거래 수를 9월(694건)과 비교해 기록한다.
+
+```bash
+cd model_training
+python october_check_amendment_20261116.py collect   # 11/17 이후, 인증키 숨김 입력
+python october_check_amendment_20261116.py run       # 공개용 모델 + 좌표 모델, 각 1회
+```
+
+아래 11/23 명령은 위 명령으로 대체됐다. 잠정 평가는 버전마다 한 번만 실행된다.
+
 ```bash
 cd model_training
 python cheongju_public_candidate_20261112.py collect       # 11/23 이후, 인증키 숨김 입력
