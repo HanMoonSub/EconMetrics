@@ -1,0 +1,101 @@
+{
+  "rows": 792,
+  "in_scope_rows": 773,
+  "in_scope_share": 0.976,
+  "complexes": 307,
+  "models": {
+    "candidate": {
+      "n": 773,
+      "mae_manwon": 1207.6,
+      "rmse_manwon": 2101.2,
+      "mape": 0.05686,
+      "within10": 0.82018
+    },
+    "baseline_rf": {
+      "n": 773,
+      "mae_manwon": 1312.0,
+      "rmse_manwon": 2197.3,
+      "mape": 0.06137,
+      "within10": 0.81371
+    },
+    "naive_complex_median": {
+      "n": 773,
+      "mae_manwon": 1910.6,
+      "rmse_manwon": 4440.0,
+      "mape": 0.07484,
+      "within10": 0.76067
+    }
+  },
+  "by_district": {
+    "43111": {
+      "candidate": {
+        "n": 163,
+        "mae_manwon": 1040.4,
+        "rmse_manwon": 1514.7,
+        "mape": 0.05241,
+        "within10": 0.82209
+      },
+      "baseline_rf": {
+        "n": 163,
+        "mae_manwon": 1196.7,
+        "rmse_manwon": 1772.0,
+        "mape": 0.05782,
+        "within10": 0.79141
+      }
+    },
+    "43112": {
+      "candidate": {
+        "n": 180,
+        "mae_manwon": 1122.0,
+        "rmse_manwon": 1588.6,
+        "mape": 0.0627,
+        "within10": 0.78889
+      },
+      "baseline_rf": {
+        "n": 180,
+        "mae_manwon": 1139.3,
+        "rmse_manwon": 1659.3,
+        "mape": 0.06312,
+        "within10": 0.78889
+      }
+    },
+    "43113": {
+      "candidate": {
+        "n": 264,
+        "mae_manwon": 1515.4,
+        "rmse_manwon": 2924.0,
+        "mape": 0.0531,
+        "within10": 0.8447
+      },
+      "baseline_rf": {
+        "n": 264,
+        "mae_manwon": 1627.2,
+        "rmse_manwon": 2950.8,
+        "mape": 0.05654,
+        "within10": 0.84848
+      }
+    },
+    "43114": {
+      "candidate": {
+        "n": 166,
+        "mae_manwon": 974.8,
+        "rmse_manwon": 1404.6,
+        "mape": 0.06087,
+        "within10": 0.81325
+      },
+      "baseline_rf": {
+        "n": 166,
+        "mae_manwon": 1111.2,
+        "rmse_manwon": 1601.7,
+        "mape": 0.07063,
+        "within10": 0.80723
+      }
+    }
+  },
+  "period": "2026-10",
+  "provisional": true,
+  "evaluated_at": "2026-11-17T09:49:49+09:00",
+  "plan_sha256": "9ad6afdb6ff92131f3a76d16773da3e232329afb0c900a94e96668f3ed56edf7",
+  "decision": "use_candidate_for_presentation",
+  "note": "trades reported by the collection day only; final result is the 11-30 evaluation"
+}
