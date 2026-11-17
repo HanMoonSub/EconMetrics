@@ -97,7 +97,11 @@ class MarketApiTests(unittest.TestCase):
             self.assertEqual(summary.status_code, 200)
             self.assertEqual(summary.json()['trade_count'], 32128)
             self.assertEqual(summary.json()['region_codes'], ['43111', '43112', '43113', '43114'])
-            self.assertEqual(summary.json()['model']['model_version'], 'cheongju-public-20261112-v1')
+            model = summary.json()['model']
+            self.assertEqual(model['model_version'], 'cheongju-public-20261112-v1')
+            self.assertEqual((model['validation_period_start'], model['validation_period_end'], model['validation_rows']),
+                             ('2026-10-01', '2026-10-31', 773))
+            self.assertEqual(model['mae_manwon'], 1211.7)
             filters = client.get('/api/v1/rankings/filters').json()
             self.assertEqual(filters['dongs'][0]['apartment_count'], 601)
             self.assertEqual([d['label'] for d in filters['districts']], ['전체', '상당구', '서원구', '흥덕구', '청원구'])
