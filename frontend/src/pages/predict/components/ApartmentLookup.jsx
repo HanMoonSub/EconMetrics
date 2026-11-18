@@ -1,6 +1,10 @@
 import styles from '../PredictPage.module.css'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApartmentError, getHistorySupport, HISTORY_END, HISTORY_START, searchApartments } from '../../../api/apartments.js'
+import BuildingIcon from './BuildingIcon.jsx'
+
+// 단지가 많은 동 순서 (2026-11 단지 목록 기준). '오송읍'은 오송읍 전체를 검색한다.
+const QUICK_QUERIES = ['복대동', '가경동', '강서동', '봉명동', '비하동', '오송읍']
 
 const initialList = { status: 'idle', items: [], total: 0, offset: 0, query: '', error: '' }
 const initialSupport = { status: 'idle', data: null, error: '' }
@@ -76,6 +80,84 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
     } finally {
       if (supportRequest.current === controller) supportRequest.current = null
     }
+  }
+
+  const chooseApartment = (item) => {
+    clearSupport(); setSelectedId(item.apartment_id); onSelectionChange(item)
+  }
+  const runQuickSearch = (text) => {
+    listRequest.current?.abort(); listRequest.current = null
+    setQuery(text); loadPage(text, 0)
+  }
+
+  // 예측 페이지: 큰 검색창 + 동 바로가기 + 단지 카드 목록
+  if (predictionMode) {
+    return (
+      <section className={styles['lookup']} aria-labelledby="catalog-title">
+        <h2 id="catalog-title" className={styles['visually-hidden']}>단지 선택</h2>
+        <form className={styles['search-bar']} role="search" onSubmit={(event) => { event.preventDefault(); loadPage(query.trim(), 0) }}>
+          <svg className={styles['search-icon']} width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <label htmlFor="apartment-query" className={styles['visually-hidden']}>단지명 또는 법정동</label>
+          <input id="apartment-query" type="search" maxLength="80" value={query} placeholder="단지명이나 동 이름으로 검색 (예: 가경자이, 복대동)"
+            onChange={(event) => {
+              listRequest.current?.abort(); listRequest.current = null
+              clearSupport(); setSelectedId(''); onSelectionChange(null); setList(initialList); setQuery(event.target.value)
+            }} />
+          <button type="submit" className={styles['primary-button']} disabled={list.status === 'loading'}>검색</button>
+        </form>
+        <div className={styles['quick-chips']} role="group" aria-label="자주 찾는 동">
+          <span className={styles['quick-label']}>자주 찾는 동</span>
+          {['전체', ...QUICK_QUERIES].map((text) => {
+            const value = text === '전체' ? '' : text
+            const active = list.status !== 'idle' && list.query === value
+            return <button key={text} type="button" className={`${styles['quick-chip']} ${active ? styles['quick-chip-on'] : ''}`}
+              aria-pressed={active} onClick={() => runQuickSearch(value)}>{text}</button>
+          })}
+        </div>
+
+        {list.status === 'loading' && <p className={styles['request-status']} role="status">단지 목록을 불러오는 중입니다.</p>}
+        {list.status === 'error' && <div className={styles['request-error']} role="alert">
+          <p>{list.error}</p>
+          <button className={styles['secondary-button']} type="button" onClick={() => loadPage(list.query, list.offset)}>목록 다시 불러오기</button>
+        </div>}
+        {list.status === 'success' && (list.total === 0
+          ? <p className={styles['request-status']} role="status">조건에 맞는 단지가 없습니다. 다른 이름이나 동으로 검색해주세요.</p>
+          : <>
+            <div className={styles['results-head']}>
+              <p className={styles['results-count']}>{list.query ? `‘${list.query}’ 검색 결과` : '전체 단지'} <strong>{list.total}개</strong></p>
+              <div className={styles['results-pages']}>
+                <span>{list.offset + 1}–{Math.min(list.offset + list.items.length, list.total)} / {list.total}</span>
+                <button className={styles['page-button']} type="button" disabled={list.offset === 0}
+                  onClick={() => loadPage(list.query, Math.max(0, list.offset - 20))}>이전</button>
+                <button className={styles['page-button']} type="button" disabled={list.offset + list.items.length >= list.total}
+                  onClick={() => loadPage(list.query, list.offset + 20)}>다음</button>
+              </div>
+            </div>
+            <fieldset className={styles['apt-grid']}>
+              <legend className={styles['visually-hidden']}>단지 목록에서 하나를 고르세요</legend>
+              {list.items.map((item) => {
+                const on = item.apartment_id === selectedId
+                return (
+                  <label key={item.apartment_id} className={`${styles['apt-card']} ${on ? styles['apt-card-on'] : ''}`}>
+                    <input type="radio" name="apartment-choice" className={styles['choice-input']} value={item.apartment_id}
+                      checked={on} onChange={() => chooseApartment(item)} />
+                    <span className={styles['apt-icon']}><BuildingIcon /></span>
+                    <span className={styles['apt-text']}>
+                      <span className={styles['apt-name']}>{item.display_name}</span>
+                      <span className={styles['apt-meta']}>{item.dong_name} · {item.built_year}년 건축</span>
+                    </span>
+                    <span className={styles['choice-mark']} aria-hidden="true" />
+                  </label>
+                )
+              })}
+            </fieldset>
+          </>)}
+        {selected?.identity_review_status === 'selection_group_reviewed_year_unavailable'
+          && <p className={styles['field-help']}>건축연도는 신고된 값이며 추가 확인이 필요합니다.</p>}
+      </section>
+    )
   }
 
   return (

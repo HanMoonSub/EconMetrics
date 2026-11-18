@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
+import BuildingIcon from './components/BuildingIcon.jsx'
 import { PredictionError } from '../../api/predict.js'
 import { getTrialConfigurations, getTrialStatus, predictTrial, searchTrialApartments } from '../../api/trial.js'
 import { formatPriceManwon, validatePredictionInput } from '../../utils/prediction.js'
@@ -11,6 +12,31 @@ const STEPS = [
   { id: 2, label: '조건 입력' },
   { id: 3, label: '예상 가격' },
 ]
+
+// 단계마다 바뀌는 질문형 제목
+const STEP_COPY = {
+  1: ['어떤 단지가 궁금하세요?', '단지명이나 동 이름으로 찾아서 하나를 골라주세요.'],
+  2: ['어떤 집의 가격이 궁금하세요?', '거래 자료에서 확인된 면적과 층 중에서 골라주세요.'],
+  3: ['아파트 매매가격 예측', '선택한 조건으로 계산한 예상 매매가예요.'],
+}
+
+const numberFormat = new Intl.NumberFormat('ko-KR')
+const SQM_PER_PYEONG = 3.305785
+
+// 히어로 숫자용: '6억 7,079' + '만 원'처럼 숫자와 단위를 나눈다.
+function splitPrice(price) {
+  const rounded = Math.round(price)
+  if (rounded < 1) return { amount: formatPriceManwon(price), unit: '' }
+  const eok = Math.floor(rounded / 10000)
+  const man = rounded % 10000
+  if (!man) return { amount: `${numberFormat.format(eok)}억`, unit: '원' }
+  return { amount: `${eok ? `${numberFormat.format(eok)}억 ` : ''}${numberFormat.format(man)}`, unit: '만 원' }
+}
+
+// 면적은 소수 둘째 자리까지만 보여준다 (값은 원래대로 전송).
+const formatArea = (area) => numberFormat.format(Math.round(Number(area) * 100) / 100)
+
+const formatManwon = (value) => `${numberFormat.format(Math.round(value))}만 원`
 
 export default function PredictPage() {
   const [form, setForm] = useState({ area: '', floor: '', built_year: '' })
@@ -44,6 +70,9 @@ export default function PredictPage() {
     : step === 2 && !selectedApartment ? 1 : step
 
   useEffect(() => () => activeRequest.current?.abort(), [])
+
+  // 앞 단계로 되돌아간 경우 저장된 단계도 맞춰 둔다. 안 그러면 단지를 고르는 순간 예전 단계로 건너뛴다.
+  useEffect(() => { if (step !== currentStep) setStep(currentStep) }, [step, currentStep])
 
   // 단계가 바뀌면 새 단계로 포커스를 옮겨 키보드·스크린리더 사용자도 흐름을 따라가게 한다.
   useEffect(() => {
@@ -134,7 +163,10 @@ export default function PredictPage() {
     setError('')
     if (Object.keys(errors).length) {
       setStatus('idle')
-      event.currentTarget.elements.namedItem(Object.keys(errors)[0])?.focus()
+      const target = event.currentTarget.elements.namedItem(Object.keys(errors)[0])
+      // 라디오 묶음이면 첫 번째 선택지로 포커스를 옮긴다.
+      const focusable = target && typeof target.focus === 'function' ? target : target?.[0]
+      focusable?.focus?.()
       return
     }
 
@@ -146,7 +178,7 @@ export default function PredictPage() {
       // An edited form or a newer request must never show an old response.
       if (activeRequest.current !== controller) return
       setResult({ price: response.predicted_price, inputs: values,
-        apartmentName: selectedApartment.display_name, asOfDate: response.as_of_date,
+        apartmentName: selectedApartment.display_name, dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
         dataEndDate: response.data_end_date, facilitySnapshotDate: response.facility_snapshot_date })
       setStatus('success')
       setStep(3)
@@ -161,9 +193,9 @@ export default function PredictPage() {
     }
   }
 
-  const panelProps = (id) => ({
+  const panelProps = (id, extraClass) => ({
     ref: (element) => { panelRefs.current[id] = element },
-    className: styles['step-panel'],
+    className: `${styles['step-panel']} ${styles[extraClass]}`,
     hidden: currentStep !== id,
     tabIndex: -1,
     'aria-label': `${id}단계: ${STEPS[id - 1].label}`,
@@ -171,10 +203,12 @@ export default function PredictPage() {
 
   return (
     <main className={styles['app']} aria-label="EconMetrics">
-      <section className={styles['card']} aria-labelledby="prediction-title">
-        <p className={styles['eyebrow']}>청주시 흥덕구 · 아파트 매매</p>
-        <h1 id="prediction-title">아파트 매매가격 예측</h1>
-        <p className={styles['description']}>단지를 고르고 전용면적과 층수를 선택하면 예상 매매가를 알려드려요.</p>
+      <section className={styles['shell']} aria-labelledby="prediction-title">
+        <header className={styles['intro']}>
+          <p className={styles['eyebrow']}>청주시 흥덕구 · 아파트 매매</p>
+          <h1 id="prediction-title">{STEP_COPY[currentStep][0]}</h1>
+          <p className={styles['description']}>{STEP_COPY[currentStep][1]}</p>
+        </header>
         {demoError && <div className={styles['request-error']} role="alert"><p>{demoError}</p>
           <button type="button" className={styles['secondary-button']} onClick={() => setConnectionAttempt((n) => n + 1)}>다시 연결</button>
         </div>}
@@ -198,25 +232,35 @@ export default function PredictPage() {
         </nav>
 
         {/* 1단계: 단지 선택. 검색 결과를 유지하도록 숨기기만 하고 마운트는 유지한다. */}
-        <div {...panelProps(1)}>
+        <div {...panelProps(1, 'panel-plain')}>
           <ApartmentLookup key={catalogKey} predictionMode search={searchTrialApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
-          <div className={styles['step-actions']}>
-            <button type="button" className={styles['primary-button']} disabled={!selectedApartment} onClick={() => goToStep(2)}>
-              {selectedApartment ? '다음: 조건 입력' : '단지를 선택하세요'}
-            </button>
+          <div className={styles['action-bar']}>
+            <div className={styles['action-bar-inner']}>
+              <div className={styles['action-summary']}>
+                <p className={styles['action-label']}>선택한 단지</p>
+                <p className={styles['action-value']}>{selectedApartment
+                  ? `${selectedApartment.display_name} · ${selectedApartment.dong_name} · ${selectedApartment.built_year}년 건축`
+                  : '아직 고르지 않았어요'}</p>
+              </div>
+              <button type="button" className={styles['primary-button']} disabled={!selectedApartment} onClick={() => goToStep(2)}>
+                다음: 조건 입력 →
+              </button>
+            </div>
           </div>
         </div>
 
         {/* 2단계: 전용면적·층수 입력 */}
-        <div {...panelProps(2)}>
-          <h2 className={styles['prediction-heading']}>조건 입력</h2>
-          {selectedApartment && <div className={styles['selected-summary']}>
-            <p><strong>{selectedApartment.display_name}</strong><br />
-              {selectedApartment.dong_name} · {selectedApartment.built_year}년 건축</p>
-            <button type="button" className={styles['secondary-button']} onClick={() => goToStep(1)} disabled={isLoading}>단지 변경</button>
+        <div {...panelProps(2, 'panel-plain')}>
+          <h2 className={styles['visually-hidden']}>조건 입력</h2>
+          {selectedApartment && <div className={styles['apt-banner']}>
+            <span className={styles['apt-banner-icon']}><BuildingIcon size={26} /></span>
+            <div className={styles['apt-banner-text']}>
+              <p className={styles['apt-banner-name']}>{selectedApartment.display_name}</p>
+              <p className={styles['apt-banner-meta']}>청주시 흥덕구 {selectedApartment.dong_name} · {selectedApartment.built_year}년 건축</p>
+              {fieldErrors.built_year && <p className={styles['field-error']}>{fieldErrors.built_year}</p>}
+            </div>
+            <button type="button" className={`${styles['ghost-button']} ${styles['ghost-small']}`} onClick={() => goToStep(1)} disabled={isLoading}>단지 변경</button>
           </div>}
-          {demo && <p className={styles['field-help']}>학교·버스 접근성 12개 변수를 함께 반영합니다.
-            시설 자료 기준 {demo.facility_snapshot_date} · 거리는 직선거리입니다.</p>}
 
           {configurations.status === 'loading' && <p className={styles['request-status']} role="status">선택 가능한 면적과 층수를 불러오는 중입니다.</p>}
           {configurations.status === 'error' && <div className={styles['request-error']} role="alert">
@@ -225,68 +269,130 @@ export default function PredictPage() {
           </div>}
           {currentConfigurations && areas.length === 0 && <p className={styles['request-status']} role="status">거래 자료에서 확인된 면적·층이 없어 조회할 수 없습니다. 다른 단지를 선택해주세요.</p>}
 
-          <form className={styles['area-form']} onSubmit={handleSubmit} noValidate aria-busy={isLoading}>
-            <label htmlFor="area">전용면적 (㎡)</label>
-            <select id="area" name="area" value={form.area} onChange={handleChange} required disabled={!areas.length}
-              aria-invalid={Boolean(fieldErrors.area)} aria-describedby="area-help area-error">
-              <option value="">{!selectedApartment ? '단지를 먼저 선택하세요' : '전용면적을 선택하세요'}</option>
-              {areas.map(({ area }) => <option key={area} value={String(area)}>{area}㎡</option>)}
-            </select>
-            <p className={styles['field-help']} id="area-help">거래 자료에서 확인된 면적·층만 표시하며, 단지 전체 구성과 다를 수 있습니다.</p>
-            <p className={styles['field-error']} id="area-error">{fieldErrors.area}</p>
-
-            <div className={styles['field-grid']}>
-              <div>
-                <label htmlFor="floor">층수</label>
-                <select id="floor" name="floor" value={form.floor} onChange={handleChange} required disabled={!floors.length}
-                  aria-invalid={Boolean(fieldErrors.floor)} aria-describedby="floor-help floor-error">
-                  <option value="">{!form.area ? '면적을 먼저 선택하세요' : '층수를 선택하세요'}</option>
-                  {floors.map((floor) => <option key={floor} value={String(floor)}>{floor}층</option>)}
-                </select>
-                <p className={styles['field-help']} id="floor-help">선택한 면적과 함께 확인된 층수입니다.</p>
-                <p className={styles['field-error']} id="floor-error">{fieldErrors.floor}</p>
+          <form className={styles['condition-form']} onSubmit={handleSubmit} noValidate aria-busy={isLoading}>
+            <fieldset className={styles['choice-group']} disabled={!areas.length || isLoading} aria-describedby="area-error">
+              <legend className={styles['group-head']}>
+                <span className={styles['group-title']}>전용면적</span>
+                {areas.length > 0 && <span className={styles['group-note']}>거래 자료에서 확인된 {areas.length}개 면적</span>}
+              </legend>
+              <div className={styles['area-grid']}>
+                {areas.map(({ area }) => {
+                  const value = String(area)
+                  const on = form.area === value
+                  return (
+                    <label key={value} className={`${styles['area-card']} ${on ? styles['area-card-on'] : ''}`}>
+                      <input type="radio" name="area" value={value} checked={on} onChange={handleChange} className={styles['choice-input']} />
+                      <span className={styles['area-value']}>{formatArea(area)}<small>㎡</small></span>
+                      <span className={styles['area-pyeong']}>약 {(area / SQM_PER_PYEONG).toFixed(1)}평</span>
+                      <span className={styles['choice-mark']} aria-hidden="true" />
+                    </label>
+                  )
+                })}
               </div>
-              <div>
-                <label htmlFor="built_year">건축년도</label>
-                <input id="built_year" name="built_year" type="text" value={form.built_year} readOnly placeholder="단지 선택 시 표시"
-                  aria-invalid={Boolean(fieldErrors.built_year)} aria-describedby="year-help year-error" />
-                <p className={styles['field-help']} id="year-help">선택한 단지의 신고 건축연도입니다.</p>
-                <p className={styles['field-error']} id="year-error">{fieldErrors.built_year}</p>
+              <p className={styles['field-error']} id="area-error">{fieldErrors.area}</p>
+            </fieldset>
+
+            <fieldset className={styles['choice-group']} disabled={!floors.length || isLoading} aria-describedby="floor-error">
+              <legend className={styles['group-head']}>
+                <span className={styles['group-title']}>층수</span>
+                {floors.length > 0 && <span className={styles['group-note']}>{formatArea(form.area)}㎡에서 확인된 {floors.length}개 층</span>}
+              </legend>
+              {floors.length > 0
+                ? <div className={styles['floor-grid']}>
+                  {floors.map((floor) => {
+                    const value = String(floor)
+                    const on = form.floor === value
+                    return (
+                      <label key={value} className={`${styles['floor-chip']} ${on ? styles['floor-chip-on'] : ''}`}>
+                        <input type="radio" name="floor" value={value} checked={on} onChange={handleChange} className={styles['choice-input']} />
+                        <span>{floor}층</span>
+                      </label>
+                    )
+                  })}
+                </div>
+                : <p className={styles['group-empty']}>{areas.length ? '면적을 고르면 거래가 확인된 층이 나타나요.' : '단지의 면적 정보를 불러오면 층을 고를 수 있어요.'}</p>}
+              <p className={styles['field-error']} id="floor-error">{fieldErrors.floor}</p>
+            </fieldset>
+
+            <details className={styles['help']}>
+              <summary>면적·층은 실제 거래 자료 기준이에요 · 자세히</summary>
+              <p>거래 자료에서 확인된 면적·층만 표시하며, 단지 전체 구성과 다를 수 있습니다.</p>
+              {demo && <p>학교·버스 접근성 12개 변수를 함께 반영합니다. 시설 자료 기준 {demo.facility_snapshot_date} · 거리는 직선거리입니다.</p>}
+              {form.built_year && <p>건축년도는 선택한 단지의 신고 건축연도({form.built_year}년)를 사용합니다.</p>}
+            </details>
+
+            {isLoading && <p className={styles['request-status']} role="status">가격을 계산 중입니다.</p>}
+            {error && <div className={styles['request-error']} role="alert">{error}</div>}
+
+            <div className={styles['action-bar']}>
+              <div className={styles['action-bar-inner']}>
+                <div className={styles['action-summary']}>
+                  <p className={styles['action-label']}>선택한 조건</p>
+                  <p className={styles['action-value']}>
+                    {selectedApartment?.display_name} · {form.area ? `${formatArea(form.area)}㎡` : '면적 미선택'} · {form.floor ? `${form.floor}층` : '층 미선택'}
+                  </p>
+                </div>
+                <div className={styles['action-buttons']}>
+                  <button type="button" className={styles['ghost-button']} onClick={() => goToStep(1)} disabled={isLoading}>이전</button>
+                  <button type="submit" className={styles['primary-button']} disabled={isLoading || !demo || !hasSelection}>
+                    {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !form.area ? '면적을 골라주세요' : !form.floor ? '층을 골라주세요' : '예상 가격 확인 →'}
+                  </button>
+                </div>
               </div>
             </div>
-            <button type="submit" disabled={isLoading || !demo || !hasSelection}>
-              {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !form.area ? '전용면적을 선택하세요' : !form.floor ? '층수를 선택하세요' : '예상 가격 확인'}
-            </button>
-            <button type="button" className={styles['secondary-button']} onClick={() => goToStep(1)} disabled={isLoading}>이전 단계</button>
           </form>
-
-          {isLoading && <p className={styles['request-status']} role="status">가격을 계산 중입니다.</p>}
-          {error && <div className={styles['request-error']} role="alert">{error}</div>}
         </div>
 
         {/* 3단계: 결과 */}
-        <div {...panelProps(3)}>
-          <h2 className={styles['prediction-heading']}>예상 가격</h2>
-          {result && (
-            <section className={styles['result']} aria-label="예측 결과" role="status">
-              <p className={styles['result-label']}>예상 매매금액</p>
-              <p className={styles['result-price']}>{formatPriceManwon(result.price)}</p>
-              <p className={styles['result-inputs']}>
-                {result.apartmentName} · {result.inputs.area}㎡ · {result.inputs.floor}층 · {result.inputs.built_year}년 건축
-              </p>
-              <p className={styles['result-note']}>조회일 {result.asOfDate} · 금액은 반올림해 표시합니다.</p>
-              <p className={styles['result-note']}>학교·버스 접근성 반영 · 거래 자료 {result.dataEndDate}까지
-                · 시설 자료 {result.facilitySnapshotDate} 기준</p>
-            </section>
-          )}
-          <div className={`${styles['step-actions']} ${styles['step-actions-wrap']}`}>
-            <button type="button" className={styles['primary-button']} onClick={() => goToStep(2)}>조건 바꾸기</button>
-            <button type="button" className={styles['secondary-button']} onClick={() => goToStep(1)}>다른 단지 보기</button>
-            <button type="button" className={styles['secondary-button']} onClick={resetAll}>처음부터 다시</button>
+        <div {...panelProps(3, 'result-panel')}>
+          <h2 className={styles['visually-hidden']}>예상 가격</h2>
+          {result && (() => {
+            const { amount, unit } = splitPrice(result.price)
+            return (<>
+              <section className={styles['hero']} aria-label="예측 결과" role="status">
+                <span className={styles['hero-badge']}>학교·버스 접근성 12개 변수 반영</span>
+                <p className={styles['hero-name']}>{result.apartmentName}의 예상 매매가는</p>
+                <p className={styles['hero-price']}>
+                  <span className={styles['hero-amount']}>{amount}</span>
+                  {unit && <span className={styles['hero-unit']}>{unit}</span>}
+                </p>
+                <p className={styles['hero-sub']}>
+                  평당 약 {formatManwon(result.price / (result.inputs.area / SQM_PER_PYEONG))} · ㎡당 약 {formatManwon(result.price / result.inputs.area)}
+                </p>
+                <ul className={styles['hero-chips']} aria-label="조회 조건">
+                  {result.dongName && <li>{result.dongName}</li>}
+                  <li>{formatArea(result.inputs.area)}㎡</li>
+                  <li>{result.inputs.floor}층</li>
+                  <li>{result.inputs.built_year}년 건축</li>
+                </ul>
+              </section>
+              <div className={styles['info-cards']}>
+                <div className={styles['info-card']}>
+                  <p className={styles['info-label']}>조회일</p>
+                  <p className={styles['info-value']}>{result.asOfDate}</p>
+                  <p className={styles['info-desc']}>이 날짜 기준으로 계산했어요</p>
+                </div>
+                <div className={styles['info-card']}>
+                  <p className={styles['info-label']}>거래 자료 기준</p>
+                  <p className={styles['info-value']}>{result.dataEndDate}까지</p>
+                  <p className={styles['info-desc']}>금액은 반올림해 표시돼요</p>
+                </div>
+                <div className={styles['info-card']}>
+                  <p className={styles['info-label']}>시설 자료 기준</p>
+                  <p className={styles['info-value']}>{result.facilitySnapshotDate}</p>
+                  <p className={styles['info-desc']}>직선거리 기준</p>
+                </div>
+              </div>
+            </>)
+          })()}
+          <div className={styles['hero-actions']}>
+            <button type="button" className={styles['primary-button']} onClick={() => goToStep(2)}>조건 바꿔서 다시 보기</button>
+            <button type="button" className={styles['ghost-button']} onClick={() => goToStep(1)}>다른 단지 보기</button>
+            <button type="button" className={styles['ghost-button']} onClick={resetAll}>처음부터 다시</button>
           </div>
         </div>
 
-        <p className={styles['model-note']}>참고용 예상 금액이며 실제 거래와 차이가 있을 수 있습니다.</p>
+        {currentStep === 3 && <p className={styles['model-note']}>참고용 예상 금액이며 실제 거래와 차이가 있을 수 있습니다.</p>}
       </section>
     </main>
   )
