@@ -56,6 +56,21 @@ export default function PredictPage() {
   }, [clearPrediction])
 
   useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem('econmetrics_preselected_apartment')
+      if (saved) {
+        sessionStorage.removeItem('econmetrics_preselected_apartment')
+        const item = JSON.parse(saved)
+        if (item?.apartment_id) {
+          selectApartment(item)
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  }, [selectApartment])
+
+  useEffect(() => {
     if (!selectedApartment || !demo) return
     const controller = new AbortController()
     clearPrediction()

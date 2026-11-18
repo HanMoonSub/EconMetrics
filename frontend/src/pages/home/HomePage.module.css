@@ -6,11 +6,10 @@
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   position: relative;
   overflow-x: hidden;
-  padding: 40px 24px 100px;
+  padding: 40px 24p x 100px;
 }
 
 .reveal {
-  
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -21,6 +20,7 @@
   transform: translateY(0);
 }
 
+/* 1. 메인 히어로 섹션 */
 .heroSection {
   max-width: 1100px;
   margin: 40px auto 80px;
@@ -59,8 +59,198 @@
   font-size: 1.1rem;
   color: #4b5563;
   line-height: 1.6;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
   font-weight: 400;
+}
+
+/* 1-1. 빠른 검색바 */
+.quickSearchContainer {
+  position: relative;
+  margin-bottom: 28px;
+  max-width: 520px;
+  z-index: 20;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 4px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.searchBar:focus-within {
+  border-color: #174b3c;
+  box-shadow: 0 0 0 4px rgba(23, 75, 60, 0.12);
+}
+
+.searchIcon {
+  width: 22px;
+  height: 22px;
+  color: #9ca3af;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.98rem;
+  padding: 12px 0;
+  background: transparent;
+  color: #111827;
+}
+
+.searchInput::placeholder {
+  color: #9ca3af;
+  font-size: 0.92rem;
+}
+
+.searchSpinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e5e7eb;
+  border-top-color: #174b3c;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.clearSearchBtn {
+  background: #f3f4f6;
+  border: none;
+  font-size: 0.8rem;
+  color: #6b7280;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  transition: all 0.15s;
+}
+
+.clearSearchBtn:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.searchDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+  max-height: 340px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  z-index: 50;
+}
+
+.searchItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border-bottom: 1px solid #f9fafb;
+}
+
+.searchItem:last-child {
+  border-bottom: none;
+}
+
+.searchItem:hover {
+  background: #f0fdf4;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.itemName {
+  font-weight: 700;
+  color: #111827;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.availBadge {
+  font-size: 0.7rem;
+  background: rgba(23, 75, 60, 0.1);
+  color: #174b3c;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.itemMeta {
+  font-size: 0.82rem;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+.itemBadge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tradesCount {
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.itemArrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #174b3c;
+  background: #f0fdf4;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.searchItem:hover .itemArrow {
+  background: #174b3c;
+  color: #ffffff;
+}
+
+.searchDropdownEmpty {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  padding: 18px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.88rem;
+  z-index: 50;
 }
 
 .heroButtons {
@@ -111,12 +301,12 @@
   transform: translateY(-2px);
 }
 
+/* 2. 대시보드 그래픽 목업 */
 .heroImageWrapper {
-  width: 100%;
+  perspective: 1000px;
 }
 
 .mockupCard {
-  width: 100%;
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
@@ -156,7 +346,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .miniCard {
@@ -180,15 +370,37 @@
   color: #111827;
 }
 
-.chartContainer {
-  height: 120px;
+/* 2-1. 월별 시세 추이 차트 */
+.chartWrapper {
   background: #f9fafb;
   border-radius: 12px;
-  padding: 16px;
+  padding: 14px 16px;
+  border: 1px solid #f3f4f6;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.chartTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.chartSubtitle {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.chartContainer {
+  height: 125px;
   position: relative;
   display: flex;
   align-items: flex-end;
-  border: 1px solid #f3f4f6;
 }
 
 .chartBarGroup {
@@ -198,19 +410,78 @@
   justify-content: space-around;
   align-items: flex-end;
   z-index: 2;
+  position: relative;
+}
+
+.barColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  width: 18%;
+  position: relative;
+  cursor: pointer;
+}
+
+.barTooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  background: #111827;
+  color: #ffffff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.barColumn:hover .barTooltip {
+  display: flex;
+}
+
+.tooltipPrice {
+  font-weight: 700;
+}
+
+.tooltipTrades {
+  font-size: 0.65rem;
+  color: #9ca3af;
 }
 
 .bar {
-  width: 15%;
-  background: #e5e7eb;
+  width: 100%;
+  background: #e2e8f0;
   border-radius: 4px 4px 0 0;
-  transition: height 0.5s ease;
+  transition: all 0.3s ease;
+}
+
+.barColumn:hover .bar {
+  background: #cbd5e1;
 }
 
 .barHighlight {
-  width: 15%;
+  width: 100%;
   background: #174b3c;
   border-radius: 4px 4px 0 0;
+  transition: all 0.3s ease;
+}
+
+.barMonthLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.monthHighlight {
+  color: #174b3c;
+  font-weight: 700;
 }
 
 .chartGridLine {
@@ -222,9 +493,10 @@
   z-index: 1;
 }
 
+/* 3. 수치 통계 바 */
 .statsSection {
   max-width: 950px;
-  margin: 60px auto 90px;
+  margin: 60px auto 40px;
   padding: 28px 36px;
   background: #ffffff;
   border: 1px solid #e5e7eb;
@@ -259,6 +531,320 @@
   background: #e5e7eb;
 }
 
+/* 4. 데이터 투명성 & 커버리지 배너 */
+.coverageSection {
+  max-width: 950px;
+  margin: 0 auto 70px;
+}
+
+.coverageBanner {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.coverageHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.coverageIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(23, 75, 60, 0.08);
+  color: #174b3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coverageIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.coverageTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px;
+}
+
+.coverageDesc {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.coverageBadges {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #f9fafb;
+  border: 1px solid #f3f4f6;
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.coverageBadgeItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.badgeItemLabel {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.badgeItemValue {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #174b3c;
+}
+
+.badgeDivider {
+  width: 1px;
+  height: 28px;
+  background: #e5e7eb;
+}
+
+/* 5. Top 3 미니 프리뷰 섹션 */
+.topPreviewSection {
+  max-width: 1000px;
+  margin: 0 auto 90px;
+}
+
+.topPreviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.subBadge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #174b3c;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.previewTitle {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.previewSubTitle {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.tabGroup {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.tabBtn {
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tabActive {
+  background: #174b3c;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(23, 75, 60, 0.2);
+}
+
+.topCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.loadingBox {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  gap: 12px;
+}
+
+.topCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.topCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(23, 75, 60, 0.3);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.topCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.rankBadge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.rank1 {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.rank2 {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.rank3 {
+  background: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.rankDefault {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.topCardTrades {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.topCardName {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+
+.topCardMeta {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+
+.topCardPriceBox {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.priceLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.priceValue {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #174b3c;
+}
+
+.topCardActions {
+  margin-top: auto;
+}
+
+.predictBtn {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #174b3c;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.predictBtn:hover {
+  background: #174b3c;
+  color: #ffffff;
+  border-color: #174b3c;
+}
+
+.viewMoreRow {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.viewMoreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #174b3c;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.viewMoreLink:hover {
+  background: rgba(23, 75, 60, 0.08);
+}
+
+/* 6. 핵심 분석 서비스 카드 */
 .featureSection {
   max-width: 1000px;
   margin: 0 auto;
@@ -363,16 +949,17 @@
   gap: 12px;
 }
 
+/* 모바일 반응형 */
 @media (max-width: 850px) {
   .heroSection {
     grid-template-columns: 1fr;
     text-align: center;
   }
+  .quickSearchContainer {
+    max-width: 100%;
+  }
   .heroButtons {
     justify-content: center;
-  }
-  .cardGrid {
-    grid-template-columns: 1fr;
   }
   .statsSection {
     flex-direction: column;
@@ -381,5 +968,28 @@
   .statDivider {
     width: 60%;
     height: 1px;
+  }
+  .coverageHeader {
+    flex-direction: column;
+    text-align: center;
+  }
+  .coverageBadges {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .badgeDivider {
+    width: 60%;
+    height: 1px;
+  }
+  .topPreviewHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .topCardsGrid {
+    grid-template-columns: 1fr;
+  }
+  .cardGrid {
+    grid-template-columns: 1fr;
   }
 }

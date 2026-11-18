@@ -8,7 +8,8 @@ import RankingPage from './pages/ranking/RankingPage.jsx'
 const pages = { '/': HomePage, '/predict': PredictPage, '/ranking': RankingPage }
 const titles = { '/': '홈', '/predict': '가격 예측', '/ranking': '집값 랭킹' }
 const getPath = () => {
-  const path = window.location.hash.slice(1) || '/'
+  const raw = window.location.hash.slice(1) || '/'
+  const path = raw.split('?')[0] || '/'
   return Object.hasOwn(pages, path) ? path : '/'
 }
 
