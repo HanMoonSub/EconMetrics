@@ -27,7 +27,7 @@ export default function RankingPage() {
       {/* 상단 필터 바 */}
       <div className={styles.filterBar}>
         <div className={styles.filterSection}>
-          <span className={styles.filterLabel}>Region (청주시 흥덕구11111)</span>
+          <span className={styles.filterLabel}>Region (청주시 흥덕구)</span>
           <div className={styles.regionTags}>
             {['전체', '복대동', '가경동', '오송읍', '송절동'].map((dong) => (
               <button
@@ -112,7 +112,7 @@ export default function RankingPage() {
 
         {/* 우측: 가격 후행 추이 그래프 박스 */}
         <div className={styles.sideCard}>
-          <h3 className={styles.cardTitle}>가격 후행 추이1111</h3>
+          <h3 className={styles.cardTitle}>가격 후행 추이</h3>
           <div className={styles.trendGraphArea}>
             <div className={styles.waveVisual}></div>
             <p className={styles.trendDesc}>AI 모델 기반 흥덕구 실거래가 변동 추이 분석 완료</p>
