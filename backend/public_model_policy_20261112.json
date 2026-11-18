@@ -1,0 +1,39 @@
+{
+  "service_version": "ensemble-web-20261112-v1",
+  "model_module": "cheongju_public_candidate_20261112",
+  "model_version": "cheongju-public-20261112-v1",
+  "restricted_location_inputs_used": false,
+  "plan_sha256": "064e9ca0b8dbe4c97fd0615cc7a80e71f0d1d18bf69ce604e4a116ff430e7185",
+  "bundle_sha256": "338cd82e4af280121dc2480f643265e35978f760c93c3987383f6d21f93c7af6",
+  "inputs_sha256": {
+    "trades_cheongju.csv": "3b2cb9275b0a8eb58020640b7181a1e159e28c2bf37f29a0712ae6bfb71e8dc0",
+    "cheongju_kapt_facts_20261112.csv": "3d4f2e09f5b38e529788ad20ff0d6d2f059754d0c3adc8c4f517644931fd65e7"
+  },
+  "data_end_date": "2026-09-30",
+  "adoption_status": "selected_after_provisional_october",
+  "price_interval": {
+    "log_error_quantiles": {
+      "80": [
+        -0.07804,
+        0.0825
+      ],
+      "90": [
+        -0.11466,
+        0.11693
+      ]
+    },
+    "source": "development folds 2025-07..2026-06 (12,223 in-scope trades), set before September was checked",
+    "september_coverage": {
+      "80": 0.7537,
+      "90": 0.8694
+    },
+    "report": "reports/cheongju_public_20261112/ratio_study.json"
+  },
+  "source_bundle_sha256": "51c192646dc2023d5af6e5e22e9e9349bea2756e0f52706f6812b7329c1adf37",
+  "bundle_note": "runtime/models/public/model.joblib is the xz-compressed copy of the fitted bundle (source_bundle_sha256); identical fixture predictions verified",
+  "provisional_october": {
+    "report": "reports/cheongju_public_20261112/provisional_october_evaluation.json",
+    "decision": "candidate_holds",
+    "run_at": "2026-11-17"
+  }
+}

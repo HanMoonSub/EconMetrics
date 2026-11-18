@@ -1,0 +1,98 @@
+{
+  "rows": 692,
+  "in_scope_rows": 674,
+  "in_scope_share": 0.974,
+  "complexes": 264,
+  "models": {
+    "candidate": {
+      "n": 674,
+      "mae_manwon": 1307.4,
+      "rmse_manwon": 1937.8,
+      "mape": 0.05938,
+      "within10": 0.81602
+    },
+    "baseline_rf": {
+      "n": 674,
+      "mae_manwon": 1385.3,
+      "rmse_manwon": 2042.0,
+      "mape": 0.06275,
+      "within10": 0.79822
+    },
+    "naive_complex_median": {
+      "n": 674,
+      "mae_manwon": 2076.0,
+      "rmse_manwon": 3994.4,
+      "mape": 0.07616,
+      "within10": 0.72849
+    }
+  },
+  "by_district": {
+    "43111": {
+      "candidate": {
+        "n": 129,
+        "mae_manwon": 1045.8,
+        "rmse_manwon": 1600.0,
+        "mape": 0.05506,
+        "within10": 0.83721
+      },
+      "baseline_rf": {
+        "n": 129,
+        "mae_manwon": 1063.6,
+        "rmse_manwon": 1682.4,
+        "mape": 0.05638,
+        "within10": 0.81395
+      }
+    },
+    "43112": {
+      "candidate": {
+        "n": 136,
+        "mae_manwon": 1163.4,
+        "rmse_manwon": 1552.7,
+        "mape": 0.0624,
+        "within10": 0.79412
+      },
+      "baseline_rf": {
+        "n": 136,
+        "mae_manwon": 1251.1,
+        "rmse_manwon": 1673.4,
+        "mape": 0.06618,
+        "within10": 0.75
+      }
+    },
+    "43113": {
+      "candidate": {
+        "n": 265,
+        "mae_manwon": 1612.3,
+        "rmse_manwon": 2350.5,
+        "mape": 0.05575,
+        "within10": 0.86038
+      },
+      "baseline_rf": {
+        "n": 265,
+        "mae_manwon": 1712.1,
+        "rmse_manwon": 2457.2,
+        "mape": 0.05893,
+        "within10": 0.84528
+      }
+    },
+    "43114": {
+      "candidate": {
+        "n": 144,
+        "mae_manwon": 1116.8,
+        "rmse_manwon": 1684.5,
+        "mape": 0.06708,
+        "within10": 0.73611
+      },
+      "baseline_rf": {
+        "n": 144,
+        "mae_manwon": 1198.5,
+        "rmse_manwon": 1795.8,
+        "mape": 0.07222,
+        "within10": 0.74306
+      }
+    }
+  },
+  "period": "2026-09",
+  "training_end_exclusive": "2026-08-02",
+  "note": "diagnostic only; September was used by earlier project models; no reselection"
+}

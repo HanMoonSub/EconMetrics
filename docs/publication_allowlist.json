@@ -1167,11 +1167,15 @@
     "lfs": false,
     "reason": "Exact artifact selected by the owner for the private EconMetrics team clone/pull workflow on 2026-11-07. This records distribution authorization, not a source-license verification."
   },
-  "runtime/sources/navigation_202609_full.7z": {
-    "sha256": "6b13a5d72fc4a3d8b8bc7898f7f50624cf8356c855c9291199c0e4659089fc3c",
-    "size": 333752676,
-    "distribution": "private-team",
+  "docs/EconMetrics_API_명세서_v2.xlsx": {
+    "sha256": "cb03db3e28af71831d787f53b80cdb2b73fd3f96d7fb6895ec9a62baa0d74fdd",
+    "size": 34156,
+    "reason": "API spec v2 for the four-district public server (commit ca3ff3a); endpoint descriptions and public-mode example responses only, no contact, account or restricted location content. Reviewed and approved by the owner on 2026-11-18."
+  },
+  "runtime/models/public/model.joblib": {
+    "sha256": "338cd82e4af280121dc2480f643265e35978f760c93c3987383f6d21f93c7af6",
+    "size": 67907452,
     "lfs": true,
-    "reason": "Exact artifact selected by the owner for the private EconMetrics team clone/pull workflow on 2026-11-07. This records distribution authorization, not a source-license verification."
+    "reason": "Location-free public model cheongju-public-20261112-v1 (commit f9630da), trained without restricted location data; inspected without loading. Reviewed and approved by the owner on 2026-11-18. Any other model bytes require separate review."
   }
 }

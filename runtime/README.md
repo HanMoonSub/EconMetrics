@@ -5,7 +5,8 @@
 
 - `models/spatial/model.joblib`: 현재 학교·버스 모델. 기존 고정 SHA-256과 같은 파일이며 재학습하지 않았다.
 - `spatial/trades_with_spatial_features.csv`: 기존 모델 실험에 사용한 접근성 파생 CSV의 같은 바이트.
-- `sources/navigation_202609_full.7z`: 사용자가 받은 2026년9월 내비게이션DB 원본 압축파일의 같은 바이트. 웹 추론은 이 전국 원본을 풀거나 읽지 않는다.
+- `sources/navigation_202609_full.7z`: 2026-11-12부터 저장소에서 제외(소유자 PC에만 보관). 웹 추론과 공개용 모델은 사용하지 않는다.
+- `models/public/model.joblib`, `data/trades_cheongju.csv`: 위치 제한 자료를 쓰지 않은 공개용 모델(cheongju-public-20261112-v1)과 청주 4개 구 실거래 자료.
 - 고정 검증 계약이 원래 경로를 요구하는 공개 거래 스냅샷·검토 자료·기존 모델은 `.work/`와 `outputs/`의 **허용 목록에 있는 파일만** Git으로 추적한다. 나머지 개인 작업 폴더는 계속 제외한다.
 
 큰 모델과 원본 압축파일은 Git LFS로 저장한다. 팀원도 Git LFS를 한 번 설치한 뒤

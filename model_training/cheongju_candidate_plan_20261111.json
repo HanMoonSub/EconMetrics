@@ -1,0 +1,140 @@
+{
+  "artifact_version": "cheongju-ensemble-20261111-v1",
+  "recorded_at": "2026-11-11T21:54:53+09:00",
+  "region_codes": [
+    "43111",
+    "43112",
+    "43113",
+    "43114"
+  ],
+  "training": {
+    "contract_date_end_exclusive": "2026-09-01",
+    "reference_gap_days": 30,
+    "lookback_days": 365,
+    "long_lookback_days": 730
+  },
+  "scope": "own complex has >= 3 trades in [date-365, date-30)",
+  "components": {
+    "rf_ratio_geo": {
+      "anchor": "anchor_cur",
+      "features": [
+        "floor",
+        "area",
+        "age",
+        "dong",
+        "sgg",
+        "c_n365",
+        "c_med365",
+        "c_n730",
+        "c_last_days",
+        "d_med",
+        "g_med",
+        "g_mom",
+        "loc_elem_nearest_straight_m",
+        "loc_elem_count_500m",
+        "loc_elem_count_1000m",
+        "loc_middle_nearest_straight_m",
+        "loc_middle_count_500m",
+        "loc_middle_count_1000m",
+        "loc_high_nearest_straight_m",
+        "loc_high_count_500m",
+        "loc_high_count_1000m",
+        "loc_bus_nearest_straight_m",
+        "loc_bus_count_500m",
+        "loc_bus_count_1000m",
+        "longitude",
+        "latitude"
+      ],
+      "learner": "rf",
+      "target": "ratio"
+    },
+    "gb_log_typeanchor": {
+      "anchor": "anchor_new",
+      "features": [
+        "floor",
+        "area",
+        "age",
+        "dong",
+        "sgg",
+        "c_n365",
+        "c_med365",
+        "c_n730",
+        "c_last_days",
+        "d_med",
+        "g_med",
+        "g_mom",
+        "c_adj_med",
+        "c_adj_wmean",
+        "t_n",
+        "t_adj_med",
+        "t_last_adj",
+        "rel_floor",
+        "floor_vs_c",
+        "area_vs_c",
+        "idx_slope3",
+        "idx_lag",
+        "kapt_households",
+        "kapt_top_floor",
+        "kapt_buildings",
+        "c_floor_max",
+        "c_types",
+        "rel_floor_obs"
+      ],
+      "learner": "gb",
+      "target": "log"
+    }
+  },
+  "ensemble": "arithmetic mean of component prices",
+  "baseline": {
+    "anchor": "anchor_cur",
+    "features": [
+      "floor",
+      "area",
+      "age",
+      "dong",
+      "sgg",
+      "c_n365",
+      "c_med365",
+      "c_n730",
+      "c_last_days",
+      "d_med",
+      "g_med",
+      "g_mom"
+    ],
+    "learner": "rf",
+    "target": "ratio"
+  },
+  "selection_evidence": "development folds 2025-07..2026-06, 12,223 in-scope trades",
+  "september_diagnostic": "model trained < 2026-08-02, scored on 2026-09; reported only, no reselection",
+  "october_evaluation": {
+    "opens": "2026-11-30",
+    "month": "2026-10",
+    "compare": [
+      "candidate",
+      "baseline_rf",
+      "naive_complex_median"
+    ],
+    "note": "first access recorded; no re-scoring after reselection"
+  },
+  "inputs_sha256": {
+    "trades_cheongju.csv": "3b2cb9275b0a8eb58020640b7181a1e159e28c2bf37f29a0712ae6bfb71e8dc0",
+    "complex_spatial.csv": "dfc66d0c788586a3034592b06c2dfbc2ebf4b8441a8d7e7f643228425e13c44f",
+    "complex_kapt_new.csv": "969f02834073baf4f2a2b2ec999d97d7fc4aaa7525fa8f63293fbe233359f36b",
+    "runtime_spatial_csv": "6a426fbee6ff4d7fce9559c1905767cb13ddf57875ed69e5ea99c60644279085",
+    "feature_cache": "effb7b6edef2414270bb6b35e3ec775d761a385e3ca1c33f90ddc63003a42dbc"
+  },
+  "code_sha256": {
+    "cheongju_candidate_20261111.py": "38f08c5003ed8d377af5b37eb6cb9fca8966ccd8c815b33ce8675b1c90c82efb",
+    "improvement_experiment_20261109.py": "82f20ee4e07155be87e463dc5a4de8d3b033b3743401590f265c6873513d7de3",
+    "cheongju_expansion_20261109.py": "70f14b86c7378b740efe43955ff56c646cd527bfec313d44b100b36d5fa3a568",
+    "kapt_cheongju_match_20261109.py": "f2be178b3b6ff03f42b3f596274fc42b10a89834a86ba78fb0cc48a45af53364"
+  },
+  "runtime": {
+    "python": "3.13.6",
+    "sklearn": "1.6.1",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  },
+  "serving_changed": false,
+  "october_targets_read": false
+}

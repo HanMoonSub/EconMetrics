@@ -339,3 +339,10 @@
   .area-card { width: 100%; }
   .action-bar { padding: 12px 14px; }
 }
+
+/* 청주시 앙상블 모델 반영: 거래 부족 단지, 가격 범위 */
+.apt-card-limited .apt-name { color: #5b6b63; }
+.apt-tag { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #fdf4e1; color: #8a5a00; font-size: .75rem; font-weight: 700; }
+.action-summary .action-warning { margin-top: 4px; color: #8d3028; font-size: .8125rem; font-weight: 600; white-space: normal; }
+.hero .hero-range { margin-top: 14px; display: inline-block; padding: 10px 16px; border-radius: 12px; background: rgba(255, 255, 255, .1); font-size: 1rem; opacity: .95; }
+.hero-range strong { font-weight: 800; }

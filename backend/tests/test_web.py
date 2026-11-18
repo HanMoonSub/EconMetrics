@@ -25,6 +25,19 @@ class WebTests(unittest.TestCase):
             self.assertEqual(client.post('/predict',json={'area':84.5,'floor':10,'built_year':2015}).status_code,200)
             self.assertEqual(client.get('/apartments').json()['total'],189)
 
+    def test_public_mode_serves_only_location_free_routes(self):
+        from unittest.mock import patch
+        sentinel = object()
+        with patch.dict('os.environ', {'ECONMETRICS_PUBLIC': '1'}):
+            app = create_web_app(self.folder, ensemble_loader=lambda: sentinel)
+            paths = {route.path for route in app.routes}
+            self.assertIn('/api/v1/ensemble/predictions', paths)
+            self.assertIn('/api/v1/rankings', paths)
+            self.assertNotIn('/api/v1/predictions', paths)  # school/bus spatial trial
+            self.assertNotIn('/demo/predict', paths)
+            with self.assertRaisesRegex(RuntimeError, 'restricted location'):
+                create_web_app(self.folder, enable_trial=True)
+
     def test_unbuilt_site_has_clear_startup_failure(self):
         (self.folder/'index.html').unlink()
         with self.assertRaisesRegex(RuntimeError,'npm run build'): create_web_app(self.folder)

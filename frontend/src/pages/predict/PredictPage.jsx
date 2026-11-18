@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
 import BuildingIcon from './components/BuildingIcon.jsx'
 import { PredictionError } from '../../api/predict.js'
-import { getTrialConfigurations, getTrialStatus, predictTrial, searchTrialApartments } from '../../api/trial.js'
+import { getEnsembleConfigurations, getEnsembleStatus, predictEnsemble, searchEnsembleApartments } from '../../api/ensemble.js'
 import { formatPriceManwon, validatePredictionInput } from '../../utils/prediction.js'
 import styles from './PredictPage.module.css'
 
@@ -58,14 +58,16 @@ export default function PredictPage() {
   const currentYear = new Date().getFullYear()
   const isLoading = status === 'loading'
   const currentConfigurations = configurations.data?.apartment_id === selectedApartment?.apartment_id
-    && configurations.data?.as_of_date === demo?.as_of_date ? configurations.data : null
+    ? configurations.data : null
+  // 최근 1년 거래가 3건 미만인 단지는 예측하지 않는다.
+  const unavailable = selectedApartment?.prediction_available === false
   const areas = currentConfigurations?.areas ?? []
   const floors = areas.find((item) => String(item.area) === form.area)?.floors ?? []
   const hasSelection = floors.includes(Number(form.floor))
 
   // 앞 단계 조건이 사라지면(단지 해제, 결과 초기화) 갈 수 있는 단계로 되돌린다.
-  const reachable = { 1: true, 2: Boolean(selectedApartment), 3: Boolean(result) }
-  const completed = { 1: Boolean(selectedApartment), 2: Boolean(result), 3: false }
+  const reachable = { 1: true, 2: Boolean(selectedApartment) && selectedApartment.prediction_available !== false, 3: Boolean(result) }
+  const completed = { 1: reachable[2], 2: Boolean(result), 3: false }
   const currentStep = step === 3 && !result ? (selectedApartment ? 2 : 1)
     : step === 2 && !selectedApartment ? 1 : step
 
@@ -83,7 +85,7 @@ export default function PredictPage() {
   useEffect(() => {
     const controller = new AbortController()
     setDemo(null); setDemoError('')
-    getTrialStatus({ signal: controller.signal }).then(setDemo).catch((cause) => {
+    getEnsembleStatus({ signal: controller.signal }).then(setDemo).catch((cause) => {
       if (!controller.signal.aborted) setDemoError(cause.message)
     })
     return () => controller.abort()
@@ -111,7 +113,7 @@ export default function PredictPage() {
     clearPrediction()
     setForm({ area: '', floor: '', built_year: String(selectedApartment.built_year) })
     setConfigurations({ status: 'loading', data: null, error: '' })
-    getTrialConfigurations(selectedApartment, { signal: controller.signal, context: demo }).then((data) => {
+    getEnsembleConfigurations(selectedApartment.apartment_id, { signal: controller.signal }).then((data) => {
       if (!controller.signal.aborted) setConfigurations({ status: 'success', data, error: '' })
     }).catch((cause) => {
       if (!controller.signal.aborted) {
@@ -153,11 +155,6 @@ export default function PredictPage() {
     const { values, errors } = validatePredictionInput(form, currentYear)
     if (!areas.some((item) => item.area === values.area)) errors.area = '거래 자료에서 확인된 전용면적을 선택해주세요.'
     if (!hasSelection) errors.floor = '선택한 면적에서 확인된 층수를 선택해주세요.'
-    for (const name of ['area', 'floor', 'built_year']) {
-      if (values && !errors[name] && (values[name] < demo.feature_bounds[name].min || values[name] > demo.feature_bounds[name].max)) {
-        errors[name] = `${demo.feature_bounds[name].min}~${demo.feature_bounds[name].max} 범위로 입력해주세요.`
-      }
-    }
     setFieldErrors(errors)
     setResult(null)
     setError('')
@@ -174,12 +171,14 @@ export default function PredictPage() {
     activeRequest.current = controller
     setStatus('loading')
     try {
-      const response = await predictTrial({ region_code: '43113', apartment_id: selectedApartment.apartment_id, ...values }, { signal: controller.signal, context: demo })
+      const response = await predictEnsemble({ apartment_id: selectedApartment.apartment_id, area: values.area, floor: values.floor }, { signal: controller.signal })
       // An edited form or a newer request must never show an old response.
       if (activeRequest.current !== controller) return
       setResult({ price: response.predicted_price, inputs: values,
-        apartmentName: selectedApartment.display_name, dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
-        dataEndDate: response.data_end_date, facilitySnapshotDate: response.facility_snapshot_date })
+        apartmentName: selectedApartment.display_name, districtName: selectedApartment.district_name,
+        dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
+        dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
+        range: response.price_ranges.find((r) => r.level === '80') ?? null })
       setStatus('success')
       setStep(3)
     } catch (cause) {
@@ -187,7 +186,6 @@ export default function PredictPage() {
       setError(cause instanceof PredictionError
         ? cause.message : '예측 결과를 불러오지 못했습니다. 다시 시도해주세요.')
       setStatus('error')
-      if (cause.code === 'stale_context') setConnectionAttempt((n) => n + 1)
     } finally {
       if (activeRequest.current === controller) activeRequest.current = null
     }
@@ -205,7 +203,7 @@ export default function PredictPage() {
     <main className={styles['app']} aria-label="EconMetrics">
       <section className={styles['shell']} aria-labelledby="prediction-title">
         <header className={styles['intro']}>
-          <p className={styles['eyebrow']}>청주시 흥덕구 · 아파트 매매</p>
+          <p className={styles['eyebrow']}>청주시 상당·서원·흥덕·청원구 · 아파트 매매</p>
           <h1 id="prediction-title">{STEP_COPY[currentStep][0]}</h1>
           <p className={styles['description']}>{STEP_COPY[currentStep][1]}</p>
         </header>
@@ -233,16 +231,17 @@ export default function PredictPage() {
 
         {/* 1단계: 단지 선택. 검색 결과를 유지하도록 숨기기만 하고 마운트는 유지한다. */}
         <div {...panelProps(1, 'panel-plain')}>
-          <ApartmentLookup key={catalogKey} predictionMode search={searchTrialApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
+          <ApartmentLookup key={catalogKey} predictionMode search={searchEnsembleApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
           <div className={styles['action-bar']}>
             <div className={styles['action-bar-inner']}>
               <div className={styles['action-summary']}>
                 <p className={styles['action-label']}>선택한 단지</p>
                 <p className={styles['action-value']}>{selectedApartment
-                  ? `${selectedApartment.display_name} · ${selectedApartment.dong_name} · ${selectedApartment.built_year}년 건축`
+                  ? `${selectedApartment.display_name} · ${selectedApartment.district_name} ${selectedApartment.dong_name} · ${selectedApartment.built_year}년 건축`
                   : '아직 고르지 않았어요'}</p>
+                {unavailable && <p className={styles['action-warning']} role="status">최근 1년 거래가 3건 미만이라 예측하지 않는 단지예요. 다른 단지를 골라주세요.</p>}
               </div>
-              <button type="button" className={styles['primary-button']} disabled={!selectedApartment} onClick={() => goToStep(2)}>
+              <button type="button" className={styles['primary-button']} disabled={!selectedApartment || unavailable} onClick={() => goToStep(2)}>
                 다음: 조건 입력 →
               </button>
             </div>
@@ -256,7 +255,7 @@ export default function PredictPage() {
             <span className={styles['apt-banner-icon']}><BuildingIcon size={26} /></span>
             <div className={styles['apt-banner-text']}>
               <p className={styles['apt-banner-name']}>{selectedApartment.display_name}</p>
-              <p className={styles['apt-banner-meta']}>청주시 흥덕구 {selectedApartment.dong_name} · {selectedApartment.built_year}년 건축</p>
+              <p className={styles['apt-banner-meta']}>청주시 {selectedApartment.district_name} {selectedApartment.dong_name} · {selectedApartment.built_year}년 건축</p>
               {fieldErrors.built_year && <p className={styles['field-error']}>{fieldErrors.built_year}</p>}
             </div>
             <button type="button" className={`${styles['ghost-button']} ${styles['ghost-small']}`} onClick={() => goToStep(1)} disabled={isLoading}>단지 변경</button>
@@ -317,7 +316,7 @@ export default function PredictPage() {
             <details className={styles['help']}>
               <summary>면적·층은 실제 거래 자료 기준이에요 · 자세히</summary>
               <p>거래 자료에서 확인된 면적·층만 표시하며, 단지 전체 구성과 다를 수 있습니다.</p>
-              {demo && <p>학교·버스 접근성 12개 변수를 함께 반영합니다. 시설 자료 기준 {demo.facility_snapshot_date} · 거리는 직선거리입니다.</p>}
+              {demo && <p>같은 단지·평형의 과거 거래와 단지 정보(세대수·최고층 등)를 쓰는 두 모델의 평균입니다. 거래 자료 {demo.data_end_date}까지 · 조회일 30일 전 거래까지 참고합니다.</p>}
               {form.built_year && <p>건축년도는 선택한 단지의 신고 건축연도({form.built_year}년)를 사용합니다.</p>}
             </details>
 
@@ -334,7 +333,7 @@ export default function PredictPage() {
                 </div>
                 <div className={styles['action-buttons']}>
                   <button type="button" className={styles['ghost-button']} onClick={() => goToStep(1)} disabled={isLoading}>이전</button>
-                  <button type="submit" className={styles['primary-button']} disabled={isLoading || !demo || !hasSelection}>
+                  <button type="submit" className={styles['primary-button']} disabled={isLoading || !demo || !hasSelection || unavailable}>
                     {isLoading ? '계산 중…' : !demo ? (demoError ? '모델 연결 필요' : '모델 연결 중') : !form.area ? '면적을 골라주세요' : !form.floor ? '층을 골라주세요' : '예상 가격 확인 →'}
                   </button>
                 </div>
@@ -350,7 +349,7 @@ export default function PredictPage() {
             const { amount, unit } = splitPrice(result.price)
             return (<>
               <section className={styles['hero']} aria-label="예측 결과" role="status">
-                <span className={styles['hero-badge']}>학교·버스 접근성 12개 변수 반영</span>
+                <span className={styles['hero-badge']}>최근 1년 같은 단지 거래 {result.referenceRows}건 참고</span>
                 <p className={styles['hero-name']}>{result.apartmentName}의 예상 매매가는</p>
                 <p className={styles['hero-price']}>
                   <span className={styles['hero-amount']}>{amount}</span>
@@ -359,8 +358,11 @@ export default function PredictPage() {
                 <p className={styles['hero-sub']}>
                   평당 약 {formatManwon(result.price / (result.inputs.area / SQM_PER_PYEONG))} · ㎡당 약 {formatManwon(result.price / result.inputs.area)}
                 </p>
+                {result.range && <p className={styles['hero-range']}>
+                  과거 오차 기준 범위 <strong>{formatPriceManwon(result.range.low)} ~ {formatPriceManwon(result.range.high)}</strong>
+                </p>}
                 <ul className={styles['hero-chips']} aria-label="조회 조건">
-                  {result.dongName && <li>{result.dongName}</li>}
+                  {(result.districtName || result.dongName) && <li>{[result.districtName, result.dongName].filter(Boolean).join(' ')}</li>}
                   <li>{formatArea(result.inputs.area)}㎡</li>
                   <li>{result.inputs.floor}층</li>
                   <li>{result.inputs.built_year}년 건축</li>
@@ -378,9 +380,11 @@ export default function PredictPage() {
                   <p className={styles['info-desc']}>금액은 반올림해 표시돼요</p>
                 </div>
                 <div className={styles['info-card']}>
-                  <p className={styles['info-label']}>시설 자료 기준</p>
-                  <p className={styles['info-value']}>{result.facilitySnapshotDate}</p>
-                  <p className={styles['info-desc']}>직선거리 기준</p>
+                  <p className={styles['info-label']}>가격 범위 기준</p>
+                  <p className={styles['info-value']}>{result.range ? `과거 거래 ${result.range.level}%` : '범위 정보 없음'}</p>
+                  <p className={styles['info-desc']}>{result.range
+                    ? `개발 기간 거래의 80%가 이 오차 안에 들었어요 (2026년 9월 실제 거래는 ${Math.round(result.range.september_coverage * 100)}%). 보장 범위는 아니에요.`
+                    : '이 조건은 가격 범위를 계산하지 않았어요.'}</p>
                 </div>
               </div>
             </>)

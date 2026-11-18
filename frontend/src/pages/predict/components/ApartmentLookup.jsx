@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApartmentError, getHistorySupport, HISTORY_END, HISTORY_START, searchApartments } from '../../../api/apartments.js'
 import BuildingIcon from './BuildingIcon.jsx'
 
-// 단지가 많은 동 순서 (2026-11 단지 목록 기준). '오송읍'은 오송읍 전체를 검색한다.
-const QUICK_QUERIES = ['복대동', '가경동', '강서동', '봉명동', '비하동', '오송읍']
+// 청주시 4개 구 바로가기 (검색어가 구 이름에도 맞춰진다)
+const QUICK_QUERIES = ['상당구', '서원구', '흥덕구', '청원구']
 
 const initialList = { status: 'idle', items: [], total: 0, offset: 0, query: '', error: '' }
 const initialSupport = { status: 'idle', data: null, error: '' }
@@ -100,15 +100,15 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
             <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" /><path d="m20 20-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
           <label htmlFor="apartment-query" className={styles['visually-hidden']}>단지명 또는 법정동</label>
-          <input id="apartment-query" type="search" maxLength="80" value={query} placeholder="단지명이나 동 이름으로 검색 (예: 가경자이, 복대동)"
+          <input id="apartment-query" type="search" maxLength="80" value={query} placeholder="단지명, 동, 구 이름으로 검색 (예: 가경자이, 복대동, 상당구)"
             onChange={(event) => {
               listRequest.current?.abort(); listRequest.current = null
               clearSupport(); setSelectedId(''); onSelectionChange(null); setList(initialList); setQuery(event.target.value)
             }} />
           <button type="submit" className={styles['primary-button']} disabled={list.status === 'loading'}>검색</button>
         </form>
-        <div className={styles['quick-chips']} role="group" aria-label="자주 찾는 동">
-          <span className={styles['quick-label']}>자주 찾는 동</span>
+        <div className={styles['quick-chips']} role="group" aria-label="구별 바로가기">
+          <span className={styles['quick-label']}>구별로 보기</span>
           {['전체', ...QUICK_QUERIES].map((text) => {
             const value = text === '전체' ? '' : text
             const active = list.status !== 'idle' && list.query === value
@@ -139,14 +139,16 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
               <legend className={styles['visually-hidden']}>단지 목록에서 하나를 고르세요</legend>
               {list.items.map((item) => {
                 const on = item.apartment_id === selectedId
+                const limited = item.prediction_available === false
                 return (
-                  <label key={item.apartment_id} className={`${styles['apt-card']} ${on ? styles['apt-card-on'] : ''}`}>
+                  <label key={item.apartment_id} className={`${styles['apt-card']} ${on ? styles['apt-card-on'] : ''} ${limited ? styles['apt-card-limited'] : ''}`}>
                     <input type="radio" name="apartment-choice" className={styles['choice-input']} value={item.apartment_id}
                       checked={on} onChange={() => chooseApartment(item)} />
                     <span className={styles['apt-icon']}><BuildingIcon /></span>
                     <span className={styles['apt-text']}>
                       <span className={styles['apt-name']}>{item.display_name}</span>
-                      <span className={styles['apt-meta']}>{item.dong_name} · {item.built_year}년 건축</span>
+                      <span className={styles['apt-meta']}>{item.district_name ? `${item.district_name} ` : ''}{item.dong_name} · {item.built_year}년 건축</span>
+                      {limited && <span className={styles['apt-tag']}>최근 거래 부족 · 예측 불가</span>}
                     </span>
                     <span className={styles['choice-mark']} aria-hidden="true" />
                   </label>
@@ -190,7 +192,8 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
           }}>
             <option value="">단지를 선택해주세요</option>
             {list.items.map((item) => <option key={item.apartment_id} value={item.apartment_id}>
-              {item.dong_name} · {item.display_name} · {item.built_year}년
+              {item.district_name ? `${item.district_name} ` : ''}{item.dong_name} · {item.display_name} · {item.built_year}년
+              {item.prediction_available === false ? ' · 최근 거래 부족' : ''}
             </option>)}
           </select>
           <div className={styles['catalog-pagination']}>

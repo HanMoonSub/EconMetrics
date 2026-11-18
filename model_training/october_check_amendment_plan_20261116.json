@@ -1,0 +1,28 @@
+{
+  "amendment": "provisional October check opens 2026-11-17 instead of 2026-11-23",
+  "recorded_at": "2026-11-16T21:21:40+09:00",
+  "reason": "model decision needed earlier to finish the web before the 2026-11-30 presentation",
+  "applies_to": {
+    "cheongju-public-20261112-v1": {
+      "plan_sha256": "064e9ca0b8dbe4c97fd0615cc7a80e71f0d1d18bf69ce604e4a116ff430e7185",
+      "decision_rule": "unchanged (see its plan)"
+    },
+    "cheongju-ensemble-20261111-v1-provisional-oct-20261123": {
+      "plan_sha256": "9ad6afdb6ff92131f3a76d16773da3e232329afb0c900a94e96668f3ed56edf7",
+      "decision_rule": "unchanged (see its plan)"
+    }
+  },
+  "unchanged": [
+    "models and bundles",
+    "decision rules and minimum rows",
+    "one access per version",
+    "final October evaluations on/after 2026-11-30"
+  ],
+  "completeness_report": {
+    "october_rows_vs_september_rows": 694,
+    "note": "reported with the results; not part of the decision rule"
+  },
+  "trades_dir": ".work/cheongju_october_provisional_20261117",
+  "october_trades_collected_before_amendment": false,
+  "code_sha256": "4804f7ffa60b3bd07cc9a205292df5ef672df159af7889bbe4ecf2421e650a7d"
+}
