@@ -10,7 +10,7 @@
     "cheongju_kapt_facts_20261112.csv": "3d4f2e09f5b38e529788ad20ff0d6d2f059754d0c3adc8c4f517644931fd65e7"
   },
   "data_end_date": "2026-09-30",
-  "adoption_status": "pending_provisional_evaluation",
+  "adoption_status": "selected_after_provisional_october",
   "price_interval": {
     "log_error_quantiles": {
       "80": [
@@ -30,5 +30,10 @@
     "report": "reports/cheongju_public_20261112/ratio_study.json"
   },
   "source_bundle_sha256": "51c192646dc2023d5af6e5e22e9e9349bea2756e0f52706f6812b7329c1adf37",
-  "bundle_note": "runtime/models/public/model.joblib is the xz-compressed copy of the fitted bundle (source_bundle_sha256); identical fixture predictions verified"
+  "bundle_note": "runtime/models/public/model.joblib is the xz-compressed copy of the fitted bundle (source_bundle_sha256); identical fixture predictions verified",
+  "provisional_october": {
+    "report": "reports/cheongju_public_20261112/provisional_october_evaluation.json",
+    "decision": "candidate_holds",
+    "run_at": "2026-11-17"
+  }
 }

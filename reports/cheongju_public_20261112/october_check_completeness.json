@@ -1,0 +1,11 @@
+{
+  "run_at": "2026-11-17T09:49:49+09:00",
+  "october_rows_non_cancelled": 792,
+  "september_rows_reference": 694,
+  "ratio_to_september": 1.141,
+  "october_rows_by_contract_half": {
+    "day_1_15": 362,
+    "day_16_31": 430
+  },
+  "note": "late reports for late-October contracts are expected to be missing on this date"
+}

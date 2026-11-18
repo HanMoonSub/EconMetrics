@@ -20,7 +20,7 @@ from backend.apartment_catalog import ROOT
 LOGGER = logging.getLogger(__name__)
 TRADES_FILE = ROOT / 'runtime/data/trades_cheongju.csv'
 CATALOG_FILE = ROOT / 'data/processed/cheongju_catalog_20261112.json'
-VALIDATION_FILE = ROOT / 'reports/cheongju_public_20261112/september_diagnostic.json'
+VALIDATION_FILE = ROOT / 'reports/cheongju_public_20261112/provisional_october_evaluation.json'
 PUBLIC_MODEL_VERSION = 'cheongju-public-20261112-v1'
 LEGACY_MODEL_VERSION = 'school-bus-residual-20261106-v1'
 DISTRICTS = {'43111': '상당구', '43112': '서원구', '43113': '흥덕구', '43114': '청원구'}
@@ -191,14 +191,18 @@ class MarketData:
     def _load_validation(path):
         try:
             report = json.loads(Path(path).read_text(encoding='utf-8'))
-            if 'models' in report:  # public model September diagnostic
+            if 'models' in report:  # public model evaluation (October provisional or September diagnostic)
                 scores = report['models']['candidate']
+                month = pd.Period(report.get('period', '2026-09'), 'M')
+                label = f'{month.year}년 {month.month}월'
+                note = (f'학습에 쓰지 않은 {label} 거래(2026-11-17까지 신고분)에 대한 평가이며 미래 정확도를 보장하지 않습니다.'
+                        if report.get('provisional') else
+                        f'{label} 거래에 대한 회고 진단이며 미래 정확도를 보장하지 않습니다.')
                 return ModelValidation(
-                    model_version=PUBLIC_MODEL_VERSION, validation_period_start='2026-09-01',
-                    validation_period_end='2026-09-30', validation_rows=int(scores['n']),
+                    model_version=PUBLIC_MODEL_VERSION, validation_period_start=month.start_time.date().isoformat(),
+                    validation_period_end=month.end_time.date().isoformat(), validation_rows=int(scores['n']),
                     mae_manwon=round(float(scores['mae_manwon']), 1),
-                    within_10_percent_rate=round(float(scores['within10']), 4),
-                    note='2026년 9월 거래에 대한 회고 진단이며 미래 정확도를 보장하지 않습니다.')
+                    within_10_percent_rate=round(float(scores['within10']), 4), note=note)
             scores = report['pooled']['contract_lag']['school_bus']
             folds = report['folds']
             last_day = (pd.Timestamp(folds[-1]['end_exclusive']) - pd.Timedelta(days=1)).date().isoformat()
