@@ -30,6 +30,12 @@ import improvement_experiment_20261109 as ex
 
 VERSION = 'cheongju-ensemble-20261111-v1'
 ROOT = ex.ROOT
+
+def recorded_dir(path):
+    """Repo-relative path for access records, so no home-directory path is committed."""
+    path = Path(path).resolve()
+    return str(path.relative_to(ROOT.resolve())) if path.is_relative_to(ROOT.resolve()) else path.name
+
 BUNDLE = ex.PRIVATE / 'candidate-20261111'
 REPORT = ROOT / 'reports/cheongju_candidate_20261111'
 PLAN = ROOT / 'model_training/cheongju_candidate_plan_20261111.json'
@@ -272,7 +278,7 @@ def cmd_october(args):
     access = REPORT / 'october_access.json'
     if access.exists():
         raise SystemExit('October was already accessed for this version; make a new version to re-evaluate.')
-    access.write_text(json.dumps({'first_access_at': now(), 'trades_dir': str(args.trades_dir)}, indent=2) + '\n')
+    access.write_text(json.dumps({'first_access_at': now(), 'trades_dir': recorded_dir(args.trades_dir)}, indent=2) + '\n')
     rows = query_rows(args.trades_dir, 2026, 10)
     bundle = joblib.load(BUNDLE / 'model.joblib')
     res = score(rows, predict(bundle['models'], rows))

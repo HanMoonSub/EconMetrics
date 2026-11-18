@@ -37,6 +37,12 @@ MIN_IN_SCOPE = 150
 REGIONS = ['43111', '43112', '43113', '43114']
 KST = ZoneInfo('Asia/Seoul')
 ROOT = base.ROOT
+
+def recorded_dir(path):
+    """Repo-relative path for access records, so no home-directory path is committed."""
+    path = Path(path).resolve()
+    return str(path.relative_to(ROOT.resolve())) if path.is_relative_to(ROOT.resolve()) else path.name
+
 PLAN = ROOT / 'model_training/cheongju_provisional_october_plan_20261112.json'
 REPORT = base.REPORT
 LOCK = REPORT / 'provisional_october_plan_lock.json'
@@ -144,7 +150,7 @@ def cmd_run(args):
     missing = [c for c in REGIONS if not (Path(args.trades_dir) / c / 'apt_trade_heungdeok_raw.csv').exists()]
     if missing:
         raise SystemExit(f'Missing collected regions: {missing}')
-    ACCESS.write_text(json.dumps({'first_access_at': now(), 'trades_dir': str(args.trades_dir)}, indent=2) + '\n')
+    ACCESS.write_text(json.dumps({'first_access_at': now(), 'trades_dir': recorded_dir(args.trades_dir)}, indent=2) + '\n')
     rows = base.query_rows(args.trades_dir, 2026, 10)
     bundle = base.joblib.load(base.BUNDLE / 'model.joblib')
     res = base.score(rows, base.predict(bundle['models'], rows))
