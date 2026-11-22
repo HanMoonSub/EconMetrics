@@ -1,1181 +1,677 @@
-/* ==========================================================================
-   EconMetrics 메인 홈 페이지 (HomePage.module.css)
-   - 전체 테마: 깔끔하고 신뢰감을 주는 라이트 베이지 & 딥 그린(#174b3c) 톤
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   [전체 레이아웃 및 공통 스크롤 효과]
-   -------------------------------------------------------------------------- */
-
-/* 페이지 전체를 감싸는 최상위 컨테이너 (<div className={styles.pageContainer}>) */
-.pageContainer {
-  min-height: 100vh;
-  background-color: #F8F6F0; /* 따뜻하고 깔끔한 베이지 배경 */
-  color: #1f2937;
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-  position: relative;
-  overflow-x: hidden;
-  padding: 40px 24px 100px;
+.pageWrapper {
+  background-color: #f7f5ef;
+  color: #111827;
+  padding-bottom: 80px;
 }
 
-/* 스크롤 시 화면 아래에서 위로 스르륵 나타나는 리빌 애니메이션 기본 상태 */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* 화면에 들어왔을 때 활성화되는 클래스 (IntersectionObserver로 active 추가) */
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-
-/* ==========================================================================
-   1. 메인 히어로 섹션 (Hero Section)
-   - 좌측: 타이틀 + 빠른 단지 검색바 + 바로가기 버튼
-   - 우측: 실시간 AI 대시보드 목업 그래픽
-   ========================================================================== */
-
-/* 히어로 영역 2열 그리드 컨테이너 (좌측 텍스트/검색 : 우측 그래픽 = 1.05 : 0.95) */
+/* Hero Section */
 .heroSection {
-  max-width: 1100px;
-  margin: 40px auto 80px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 48px;
   align-items: center;
 }
 
-/* 메인 타이틀 상단의 타원형 배지 ("Data-Driven Real Estate AI") */
-.badge {
+.heroBadge {
   display: inline-block;
-  padding: 6px 14px;
-  background: rgba(23, 75, 60, 0.08);
-  border: 1px solid rgba(23, 75, 60, 0.2);
+  background-color: #e9efe9;
   color: #174b3c;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  margin-bottom: 24px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #d5e2db;
+  margin-bottom: 20px;
 }
 
-/* 히어로 대형 메인 타이틀 ("부동산 시장의 미래를 데이터로 예측하다") */
-.mainTitle {
-  font-size: 3.2rem;
+.heroTitle {
+  font-size: 2.65rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.24;
   color: #111827;
-  letter-spacing: -0.03em;
-  margin-bottom: 24px;
+  margin: 0 0 18px 0;
 }
 
-/* 메인 타이틀 내 딥그린 강조 텍스트 (<span className={styles.highlight}>데이터로 예측하다</span>) */
-.highlight {
-  color: #174b3c;
-}
-
-/* 타이틀 아래 서브 설명 문구 ("국토교통부 실거래가 데이터와 머신러닝 알고리즘을...") */
-.subTitle {
-  font-size: 1.1rem;
+.heroSubtitle {
+  font-size: 1rem;
+  line-height: 1.65;
   color: #4b5563;
-  line-height: 1.6;
-  margin-bottom: 28px;
-  font-weight: 400;
+  margin: 0 0 28px 0;
 }
 
-
-/* --------------------------------------------------------------------------
-   1-1. 아파트 단지 빠른 검색바 (Quick Search)
-   - 타이틀 바로 아래 위치하며 실시간 자동완성 후 예측 페이지로 바로 이동
-   -------------------------------------------------------------------------- */
-
-/* 검색바와 자동완성 드롭다운을 감싸는 전체 래퍼 */
-.quickSearchContainer {
+/* Quick Search */
+.searchContainer {
   position: relative;
-  margin-bottom: 28px;
-  max-width: 520px;
-  z-index: 20;
+  max-width: 440px;
+  margin-bottom: 22px;
 }
 
-/* 실제 검색창 테두리 상자 (돋보기 아이콘 + input + 스피너 + ✕ 버튼) */
-.searchBar {
+.searchInputBox {
   display: flex;
   align-items: center;
+  gap: 10px;
   background: #ffffff;
-  border: 2px solid #e5e7eb;
-  border-radius: 14px;
-  padding: 4px 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
+  border: 1px solid #e2dfd5;
+  border-radius: 12px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-/* 검색창을 클릭해 포커스했을 때의 녹색 테두리 및 링 효과 */
-.searchBar:focus-within {
-  border-color: #174b3c;
-  box-shadow: 0 0 0 4px rgba(23, 75, 60, 0.12);
-}
-
-/* 검색창 왼쪽의 돋보기 SVG 아이콘 */
-.searchIcon {
-  width: 22px;
-  height: 22px;
-  color: #9ca3af;
-  margin-right: 12px;
-  flex-shrink: 0;
-}
-
-/* 사용자가 글자를 타이핑하는 텍스트 입력창 (<input>) */
 .searchInput {
   border: none;
   outline: none;
   width: 100%;
-  font-size: 0.98rem;
-  padding: 12px 0;
+  font-size: 0.9rem;
+  color: #111827;
   background: transparent;
-  color: #111827;
 }
 
-/* 검색창 플레이스홀더 텍스트 안내 ("단지명이나 동 이름을 입력하세요...") */
-.searchInput::placeholder {
-  color: #9ca3af;
-  font-size: 0.92rem;
-}
-
-/* 검색 API 호출 중일 때 우측에 도는 로딩 원형 스피너 */
-.searchSpinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #e5e7eb;
-  border-top-color: #174b3c;
-  border-radius: 50%;
-  animation: spin 0.7s linear infinite;
-  margin-left: 8px;
-  flex-shrink: 0;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* 입력한 검색어를 한 번에 지우는 ✕ 원형 버튼 */
-.clearSearchBtn {
-  background: #f3f4f6;
-  border: none;
-  font-size: 0.8rem;
-  color: #6b7280;
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 8px;
-  transition: all 0.15s;
-}
-
-.clearSearchBtn:hover {
-  background: #e5e7eb;
-  color: #111827;
-}
-
-/* 검색어 입력 시 아래로 펼쳐지는 자동완성 단지 결과 목록 상자 (<ul>) */
 .searchDropdown {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
   left: 0;
   right: 0;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
-  max-height: 340px;
-  overflow-y: auto;
+  border: 1px solid #e2dfd5;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
   list-style: none;
   margin: 0;
-  padding: 8px;
-  z-index: 50;
+  padding: 6px;
+  z-index: 20;
 }
 
-/* 자동완성 목록의 개별 단지 한 행 (<li>) */
-.searchItem {
+.searchResultItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 14px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.15s;
-  border-bottom: 1px solid #f9fafb;
-}
-
-.searchItem:last-child {
-  border-bottom: none;
-}
-
-/* 단지 항목에 마우스를 올렸을 때의 연녹색 배경 하이라이트 */
-.searchItem:hover {
-  background: #f0fdf4;
-}
-
-/* 단지명과 주소/준공연도를 묶는 좌측 정보 영역 */
-.itemInfo {
-  display: flex;
-  flex-direction: column;
-}
-
-/* 아파트 단지 이름 (예: "신영지웰시티1차") */
-.itemName {
-  font-weight: 700;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
   color: #111827;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
-/* 모델 예측 지원 여부를 나타내는 작은 녹색 뱃지 ("예측 가능") */
-.availBadge {
-  font-size: 0.7rem;
-  background: rgba(23, 75, 60, 0.1);
-  color: #174b3c;
-  padding: 2px 6px;
-  border-radius: 4px;
+.searchResultItem:hover {
+  background-color: #f3f6f4;
+}
+
+.resultName {
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
-/* 구/동 및 준공연도 서브 정보 (예: "흥덕구 복대동 · 2010년 준공") */
-.itemMeta {
-  font-size: 0.82rem;
+.resultMeta {
+  font-size: 0.8rem;
   color: #6b7280;
-  margin-top: 3px;
 }
 
-/* 단지 행 우측의 [거래건수 + 바로가기 버튼] 묶음 */
-.itemBadge {
+.heroActions {
   display: flex;
-  align-items: center;
   gap: 12px;
 }
 
-/* 최근 거래 건수 텍스트 (예: "최근 14건") */
-.tradesCount {
-  font-size: 0.82rem;
-  color: #9ca3af;
-}
-
-/* 클릭 시 예측 페이지로 이동한다는 안내 뱃지 ("예측 →") */
-.itemArrow {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #174b3c;
-  background: #f0fdf4;
-  padding: 4px 10px;
-  border-radius: 6px;
-  transition: all 0.15s;
-}
-
-.searchItem:hover .itemArrow {
-  background: #174b3c;
-  color: #ffffff;
-}
-
-/* 검색 결과가 없을 때 표시되는 빈 결과 안내 상자 */
-.searchDropdownEmpty {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-  padding: 18px;
-  text-align: center;
-  color: #6b7280;
-  font-size: 0.88rem;
-  z-index: 50;
-}
-
-
-/* --------------------------------------------------------------------------
-   1-2. 히어로 CTA 바로가기 버튼 (Hero Buttons)
-   -------------------------------------------------------------------------- */
-
-/* 버튼 2개(실시간 가격 예측, 전국 집값 랭킹) 가로 배치 컨테이너 */
-.heroButtons {
-  display: flex;
-  gap: 16px;
-}
-
-/* 메인 강조 버튼 ("실시간 가격 예측") - 딥그린 배경 */
 .primaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 32px;
-  border-radius: 12px;
-  background: #174b3c;
+  background-color: #174b3c;
   color: #ffffff;
+  font-size: 0.95rem;
   font-weight: 700;
-  font-size: 1rem;
+  padding: 13px 26px;
+  border-radius: 10px;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(23, 75, 60, 0.25);
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease;
 }
 
 .primaryBtn:hover {
-  transform: translateY(-2px);
-  background: #103b2e;
-  box-shadow: 0 12px 24px rgba(23, 75, 60, 0.35);
+  background-color: #11392d;
 }
 
-/* 보조 아웃라인 버튼 ("전국 집값 랭킹") - 흰색 배경 */
 .secondaryBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 32px;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #1f2937;
-  font-weight: 600;
-  font-size: 1rem;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 13px 26px;
+  border-radius: 10px;
+  border: 1px solid #e2dfd5;
   text-decoration: none;
-  border: 1px solid #d1d5db;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease;
 }
 
 .secondaryBtn:hover {
-  background: #f9fafb;
-  border-color: #9ca3af;
-  transform: translateY(-2px);
+  background-color: #f3f1ea;
 }
 
-
-/* ==========================================================================
-   2. 히어로 우측 대시보드 그래픽 목업 (Mockup Dashboard)
-   - 앱/엔진 느낌을 주는 입체 카드: 미니 통계 2개 + 5개월 실거래 추이 차트
-   ========================================================================== */
-
-/* 목업 카드의 3D 원근감 래퍼 */
-.heroImageWrapper {
-  perspective: 1000px;
-}
-
-/* 대시보드 윈도우 형태의 흰색 카드 본체 */
-.mockupCard {
+/* Hero Mockup Window */
+.mockupWindow {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #eae7de;
   border-radius: 16px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(23, 75, 60, 0.06);
 }
 
-/* 대시보드 상단 헤더바 (3색 동그라미 버튼 + 엔진 타이틀) */
-.mockupHeader {
-  background: #f3f4f6;
-  padding: 12px 16px;
+.mockupTopBar {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #e5e7eb;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
-/* 상단바 좌측 빨/노/초 원형 버튼 3개 묶음 */
-.dots {
+.windowDots {
   display: flex;
-  gap: 6px;
-  margin-right: 16px;
+  gap: 5px;
 }
 
-.dotRed { width: 10px; height: 10px; border-radius: 50%; background: #ef4444; }
-.dotYellow { width: 10px; height: 10px; border-radius: 50%; background: #f59e0b; }
-.dotGreen { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+.dotRed,
+.dotYellow,
+.dotGreen {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
 
-/* 상단바 엔진 이름 라벨 ("EconMetrics AI Engine v2.4") */
-.mockupTitle {
-  font-size: 0.8rem;
-  color: #6b7280;
+.dotRed {
+  background-color: #f87171;
+}
+
+.dotYellow {
+  background-color: #fbbf24;
+}
+
+.dotGreen {
+  background-color: #34d399;
+}
+
+.mockupHeaderTitle {
+  font-size: 0.78rem;
   font-weight: 600;
+  color: #6b7280;
 }
 
-/* 목업 카드 내부 실제 콘텐츠 패딩 영역 */
-.mockupBody {
-  padding: 24px;
-}
-
-/* 목업 내부 상단 2열 미니 카드 그리드 (중앙시세 & 평균오차) */
-.mockupStatRow {
+.mockupMetricRow {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-/* 미니 통계 개별 상자 (회색 배경) */
-.miniCard {
-  background: #f9fafb;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid #f3f4f6;
-  display: flex;
-  flex-direction: column;
-}
-
-/* 미니 카드 제목 라벨 ("최근 청주시 중앙 시세", "예측 평균 오차") */
-.miniCardLabel {
-  font-size: 0.85rem;
-  color: #6b7280;
-  margin-bottom: 6px;
-}
-
-/* 미니 카드 실제 수치 (예: "2억 3,300만 원", "±1,330만 원") */
-.miniCardValue {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #111827;
-}
-
-
-/* --------------------------------------------------------------------------
-   2-1. 목업 내부 월별 실거래가 추이 차트 (Interactive Bar Chart)
-   - 최근 5~6개월 실제 실거래 중앙값 비율 기반 인터랙티브 막대 차트
-   -------------------------------------------------------------------------- */
-
-/* 차트 전체를 감싸는 회색 배경 박스 */
-.chartWrapper {
-  background: #f9fafb;
-  border-radius: 12px;
-  padding: 14px 16px;
-  border: 1px solid #f3f4f6;
-}
-
-/* 차트 제목줄 ("최근 5개월 실거래 추이" / "월별 실거래 중앙값") */
-.chartHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-/* 차트 좌측 소제목 */
-.chartTitle {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #374151;
-}
-
-/* 차트 우측 부제목 */
-.chartSubtitle {
-  font-size: 0.75rem;
-  color: #9ca3af;
-}
-
-/* 실제 막대들이 서 있는 차트 높이 기준 컨테이너 */
-.chartContainer {
-  height: 125px;
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-}
-
-/* 5개 월 막대들이 가로 균등 정렬되는 그룹 */
-.chartBarGroup {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-end;
-  z-index: 2;
-  position: relative;
-}
-
-/* 개별 월 한 열: [호버 툴팁 + 세로 막대 바 + 하단 월 라벨] */
-.barColumn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: 100%;
-  width: 18%;
-  position: relative;
-  cursor: pointer;
-}
-
-/* 마우스를 막대에 올렸을 때 머리 위에 뜨는 말풍선 툴팁 (검정 배경) */
-.barTooltip {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  background: #111827;
-  color: #ffffff;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  display: none; /* 평소에는 숨김 */
-  flex-direction: column;
-  align-items: center;
-  white-space: nowrap;
-  pointer-events: none;
-  z-index: 10;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-/* 마우스 호버 시 툴팁 표시 */
-.barColumn:hover .barTooltip {
-  display: flex;
-}
-
-/* 툴팁 내부 해당 월 실거래가 금액 (예: "2억 3,300만 원") */
-.tooltipPrice {
-  font-weight: 700;
-}
-
-/* 툴팁 내부 해당 월 실거래 건수 (예: "692건 거래") */
-.tooltipTrades {
-  font-size: 0.65rem;
-  color: #9ca3af;
-}
-
-/* 일반 월(과거 월)의 회색 막대 바 */
-.bar {
-  width: 100%;
-  background: #e2e8f0;
-  border-radius: 4px 4px 0 0;
-  transition: all 0.3s ease;
-}
-
-.barColumn:hover .bar {
-  background: #cbd5e1;
-}
-
-/* 가장 최근 월(9월)을 강조하는 진한 녹색 막대 바 */
-.barHighlight {
-  width: 100%;
-  background: #174b3c;
-  border-radius: 4px 4px 0 0;
-  transition: all 0.3s ease;
-}
-
-/* 막대 하단의 월 라벨 텍스트 (예: "5월", "6월", "7월"...) */
-.barMonthLabel {
-  font-size: 0.75rem;
-  color: #6b7280;
-  margin-top: 6px;
-  font-weight: 500;
-}
-
-/* 최신 월 라벨 굵은 녹색 강조 */
-.monthHighlight {
-  color: #174b3c;
-  font-weight: 700;
-}
-
-/* 차트 중앙에 위치한 가로 점선 보조선 */
-.chartGridLine {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  border-top: 1px dashed #e5e7eb;
-  z-index: 1;
-}
-
-
-/* ==========================================================================
-   3. 메인 통계 카운터 바 (Stats Counter Bar)
-   - 3대 핵심 수치: 누적 실거래가 / 최근 청주시 거래횟수 / 예측 모델 평균 오차
-   ========================================================================== */
-
-/* 3개 통계를 담고 있는 가로형 흰색 카드 바 */
-.statsSection {
-  max-width: 950px;
-  margin: 60px auto 40px;
-  padding: 28px 36px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-}
-
-/* 개별 통계 항목 상자 */
-.statBox {
-  text-align: center;
-  min-width: 150px;
-}
-
-/* 큰 수치 텍스트 (예: "32,128건", "692건", "±1,330만 원") */
-.statBox h3 {
-  font-size: 2.2rem;
-  font-weight: 800;
-  color: #174b3c;
-  margin: 0 0 4px;
-}
-
-/* 통계 항목명 텍스트 ("누적 학습 실거래가 데이터", "최근 청주시 아파트 거래 횟수", "예측 모델 평균 오차") */
-.statBox p {
-  color: #6b7280;
-  font-size: 0.9rem;
-  margin: 0;
-}
-
-/* 통계 항목들 사이의 세로 얇은 회색 구분선 ( | ) */
-.statDivider {
-  width: 1px;
-  height: 36px;
-  background: #e5e7eb;
-}
-
-
-/* ==========================================================================
-   4. 데이터 기준일 및 분석 커버리지 배너 (Transparency & Coverage)
-   - 데이터 투명성 강화를 위한 기준일/대상단지수/검증오차 안내 카드
-   ========================================================================== */
-
-/* 커버리지 배너 섹션 래퍼 */
-.coverageSection {
-  max-width: 950px;
-  margin: 0 auto 70px;
-}
-
-/* 배너 흰색 카드 상자 */
-.coverageBanner {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 24px 28px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-}
-
-/* 상단 [방패 아이콘 + 설명문구] 헤더 */
-.coverageHeader {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-/* 좌측 방패 체크 아이콘 배경 박스 */
-.coverageIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(23, 75, 60, 0.08);
-  color: #174b3c;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.coverageIcon svg {
-  width: 24px;
-  height: 24px;
-}
-
-/* 배너 제목 ("국토교통부 실거래가 기반 투명한 검증 데이터") */
-.coverageTitle {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #111827;
-  margin: 0 0 4px;
-}
-
-/* 배너 서브 설명문 ("EconMetrics는 비현실적인 추정이 아닌...") */
-.coverageDesc {
-  font-size: 0.88rem;
-  color: #6b7280;
-  margin: 0;
-  line-height: 1.5;
-}
-
-/* 하단 3개 뱃지 정보(수집기준, 커버리지, 검증오차) 가로 칩 컨테이너 */
-.coverageBadges {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: #f9fafb;
-  border: 1px solid #f3f4f6;
-  border-radius: 12px;
-  padding: 16px 20px;
-}
-
-/* 개별 뱃지 아이템 (상단 라벨 + 하단 값) */
-.coverageBadgeItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-/* 뱃지 상단 연회색 라벨 ("데이터 수집 기준", "분석 커버리지", "예측 검증 오차") */
-.badgeItemLabel {
-  font-size: 0.78rem;
-  color: #9ca3af;
-  margin-bottom: 4px;
-}
-
-/* 뱃지 하단 굵은 녹색 값 (예: "2024.01 ~ 2026.09 (32,128건)", "청주시 4개 구 전역 601개 단지") */
-.badgeItemValue {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #174b3c;
-}
-
-/* 뱃지들 사이의 세로 구분선 */
-.badgeDivider {
-  width: 1px;
-  height: 28px;
-  background: #e5e7eb;
-}
-
-
-/* ==========================================================================
-   5. 최근 청주시 실거래 Top 3 대표 단지 프리뷰 (Top 3 Preview)
-   - 3열 카드: 1~3위 단지명, 최근 실거래 중앙가, 필터 탭(최고가순 / 거래활발순)
-   ========================================================================== */
-
-/* Top 3 섹션 전체 감싸는 래퍼 */
-.topPreviewSection {
-  max-width: 1000px;
-  margin: 0 auto 90px;
-}
-
-/* Top 3 섹션 상단 헤더 (좌측 제목 + 우측 탭 버튼 그룹) */
-.topPreviewHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 24px;
-}
-
-/* 섹션 소제목 위 작은 뱃지 텍스트 ("Market Insights") */
-.subBadge {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #174b3c;
-  letter-spacing: 0.05em;
-  display: inline-block;
-  margin-bottom: 6px;
-}
-
-/* 섹션 대제목 ("최근 청주시 실거래 대표 단지 Top 3") */
-.previewTitle {
-  font-size: 1.85rem;
-  font-weight: 800;
-  color: #111827;
-  margin: 0 0 6px;
-}
-
-/* 섹션 부제목 설명 ("최근 3개월 국토교통부 실거래 중앙값 기준...") */
-.previewSubTitle {
-  font-size: 0.95rem;
-  color: #6b7280;
-  margin: 0;
-}
-
-/* 정렬 탭 버튼 2개 묶음 ("최고가 순" | "거래 활발 순") */
-.tabGroup {
-  display: flex;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 4px;
-  gap: 4px;
-}
-
-/* 탭 개별 버튼 */
-.tabBtn {
-  border: none;
-  background: transparent;
-  padding: 8px 16px;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #6b7280;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* 현재 선택된 활성 탭 (진한 녹색 배경 + 흰 글자) */
-.tabActive {
-  background: #174b3c;
-  color: #ffffff;
-  box-shadow: 0 2px 6px rgba(23, 75, 60, 0.2);
-}
-
-/* 3개 단지 카드를 가로 3열로 나열하는 그리드 컨테이너 */
-.topCardsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-/* 랭킹 데이터 불러오는 중일 때 표시되는 로딩 상자 */
-.loadingBox {
-  grid-column: 1 / -1;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 48px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #6b7280;
-  font-size: 0.95rem;
   gap: 12px;
+  margin-bottom: 14px;
 }
 
-/* 개별 아파트 단지 카드 (1위, 2위, 3위 카드) */
-.topCard {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 24px;
+.mockupMetricBox {
+  background-color: #f9fafb;
+  border: 1px solid #f1f3f5;
+  border-radius: 10px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  gap: 6px;
 }
 
-/* 카드에 마우스 올렸을 때 살짝 위로 뜨는 호버 효과 */
-.topCard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(23, 75, 60, 0.3);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+.mockupMetricLabel {
+  font-size: 0.75rem;
+  color: #6b7280;
 }
 
-/* 카드 상단 [순위 뱃지 + 최근 거래건수] 가로 행 */
-.topCardHeader {
+.mockupMetricValue {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.mockupChartBox {
+  background-color: #f9fafb;
+  border: 1px solid #f1f3f5;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.chartHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 14px;
 }
 
-/* 순위 뱃지 공통 스타일 */
-.rankBadge {
-  font-size: 0.78rem;
+.chartTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.chartSub {
+  font-size: 0.72rem;
+  color: #9ca3af;
+}
+
+.barGroup {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  height: 132px;
+}
+
+.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.barCount {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6b7280;
+  line-height: 1;
+}
+
+.barCountActive {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #174b3c;
+  line-height: 1;
+}
+
+.barTrack {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.barFill {
+  width: 100%;
+  background-color: #e2e8f0;
+  border-radius: 6px;
+  transition: height 0.3s ease;
+}
+
+.barFillActive {
+  width: 100%;
+  background-color: #174b3c;
+  border-radius: 6px;
+  transition: height 0.3s ease;
+}
+
+.barLabel {
+  font-size: 0.74rem;
+  color: #6b7280;
+}
+
+.barLabelActive {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #174b3c;
+}
+
+/* Unified Stats & Data Trust Card */
+.statsSection {
+  max-width: 1120px;
+  margin: 0 auto 64px;
+  padding: 0 24px;
+}
+
+.unifiedStatsCard {
+  background: #ffffff;
+  border: 1px solid #e9e6dc;
+  border-radius: 18px;
+  padding: 28px 36px 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.025);
+}
+
+.trustHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trustIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background-color: #f2f6f4;
+  border: 1px solid #e1ebe6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trustTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.trustDesc {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.horizontalDivider {
+  height: 1px;
+  background-color: #f0eee6;
+  margin: 22px 0 26px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  text-align: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statValue {
+  font-size: 2rem;
   font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 12px;
+  color: #174b3c;
 }
 
-/* 1위 골드 뱃지 (노란색/금빛) */
-.rank1 {
-  background: #fef3c7;
+.statLabel {
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+.statDivider {
+  width: 1px;
+  height: 44px;
+  background-color: #eceae2;
+}
+
+/* Market Insights Top 3 */
+.insightsSection {
+  max-width: 1120px;
+  margin: 0 auto 72px;
+  padding: 0 24px;
+}
+
+.insightsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.sectionEyebrow {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #174b3c;
+  margin-bottom: 6px;
+}
+
+.sectionTitle {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 6px 0;
+}
+
+.sectionDesc {
+  font-size: 0.92rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.sortToggleGroup {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid #e2dfd5;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.sortBtn {
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.sortBtnActive {
+  border: none;
+  background-color: #174b3c;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.topCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.topCard {
+  background: #ffffff;
+  border: 1px solid #e9e6dc;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.rankBadge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.rankBadge1 {
+  background-color: #fef3c7;
   color: #b45309;
-  border: 1px solid #fde68a;
 }
 
-/* 2위 실버 뱃지 (은색/회색) */
-.rank2 {
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #e2e8f0;
-}
-
-/* 3위 브론즈 뱃지 (구리색/주황빛) */
-.rank3 {
-  background: #ffedd5;
-  color: #c2410c;
-  border: 1px solid #fed7aa;
-}
-
-/* 기타 기본 순위 뱃지 */
-.rankDefault {
-  background: #f3f4f6;
+.rankBadge2 {
+  background-color: #f3f4f6;
   color: #4b5563;
 }
 
-/* 최근 거래 건수 라벨 (예: "최근 14건 거래") */
-.topCardTrades {
+.rankBadge3 {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.tradeCountText {
   font-size: 0.8rem;
   color: #9ca3af;
 }
 
-/* 아파트 단지명 (예: "신영지웰시티1차") */
-.topCardName {
+.aptName {
   font-size: 1.25rem;
   font-weight: 800;
   color: #111827;
-  margin: 0 0 6px;
-  line-height: 1.35;
+  margin: 0 0 6px 0;
 }
 
-/* 단지 위치 및 준공연도 (예: "흥덕구 복대동 · 2010년 준공") */
-.topCardMeta {
+.aptMeta {
   font-size: 0.85rem;
   color: #6b7280;
-  margin: 0 0 16px;
+  margin: 0 0 18px 0;
 }
 
-/* 실거래 중앙값을 담고 있는 회색 박스 */
-.topCardPriceBox {
-  background: #f9fafb;
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 20px;
+.priceBox {
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
 
-/* 가격 상단 라벨 (예: "대표면적 99㎡ 중앙가") */
-.priceLabel {
-  font-size: 0.75rem;
+.priceBoxLabel {
+  font-size: 0.78rem;
   color: #6b7280;
-  margin-bottom: 4px;
 }
 
-/* 큰 실거래 중앙가 텍스트 (예: "11억 5,250만 원") */
-.priceValue {
-  font-size: 1.35rem;
+.priceBoxValue {
+  font-size: 1.4rem;
   font-weight: 800;
   color: #174b3c;
 }
 
-/* 카드 하단 버튼 영역 */
-.topCardActions {
+.cardPredictBtn {
   margin-top: auto;
-}
-
-/* "시세 예측하기 →" 버튼 (클릭 시 해당 단지를 선택한 채 /predict로 이동) */
-.predictBtn {
-  width: 100%;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
-  color: #174b3c;
-  font-weight: 700;
-  font-size: 0.88rem;
-  padding: 10px;
-  border-radius: 8px;
-  cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 6px;
-  transition: all 0.2s ease;
-}
-
-.predictBtn:hover {
-  background: #174b3c;
-  color: #ffffff;
-  border-color: #174b3c;
-}
-
-/* Top 3 하단 "전체보기" 링크 감싸는 중앙 정렬 영역 */
-.viewMoreRow {
-  text-align: center;
-  margin-top: 28px;
-}
-
-/* "전국 집값 랭킹 전체보기 →" 링크 */
-.viewMoreLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  padding: 12px;
+  border: 1px solid #e2dfd5;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: #174b3c;
-  font-weight: 700;
-  font-size: 0.95rem;
   text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
-.viewMoreLink:hover {
-  background: rgba(23, 75, 60, 0.08);
+.cardPredictBtn:hover {
+  background-color: #f2f6f4;
 }
 
-
-/* ==========================================================================
-   6. 하단 핵심 분석 서비스 카드 2열 그리드 (Feature Services)
-   - [아파트 가격 예측] 카드 & [전국 집값 랭킹] 카드
-   ========================================================================== */
-
-/* 서비스 안내 섹션 전체 래퍼 */
-.featureSection {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-/* 섹션 중앙 정렬 헤더 (제목 + 설명) */
-.sectionHeader {
+.moreLinkWrapper {
   text-align: center;
-  margin-bottom: 48px;
+  margin-top: 24px;
 }
 
-/* 섹션 제목 ("핵심 분석 서비스") */
-.sectionHeader h2 {
-  font-size: 2rem;
+.moreRankingLink {
+  font-size: 0.92rem;
   font-weight: 700;
+  color: #174b3c;
+  text-decoration: none;
+}
+
+/* Core Services */
+.servicesSection {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.servicesHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.servicesTitle {
+  font-size: 1.85rem;
+  font-weight: 800;
   color: #111827;
-  margin-bottom: 8px;
+  margin: 0 0 8px 0;
 }
 
-/* 섹션 부제목 설명 ("원하는 부동산 정보를 한눈에 파악하세요") */
-.sectionHeader p {
+.servicesSubtitle {
+  font-size: 0.95rem;
   color: #6b7280;
-  font-size: 1rem;
+  margin: 0;
 }
 
-/* 2개 카드를 1:1로 나란히 배치하는 그리드 */
-.cardGrid {
+.servicesGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
 }
 
-/* 개별 서비스 링크 카드 (<a> 태그) */
-.featureCard {
+.serviceCard {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e9e6dc;
   border-radius: 18px;
   padding: 32px;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.3s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 }
 
-.featureCard:hover {
-  transform: translateY(-6px);
-  border-color: rgba(23, 75, 60, 0.3);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06);
-}
-
-/* 카드 상단 [원형 아이콘 + 서비스 태그] 가로 배치 상자 */
-.cardHeaderBox {
+.serviceCardTop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-/* 원형 아이콘 배경 상자 (연녹색 배경 + 녹색 SVG 아이콘) */
-.iconCircle {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: rgba(23, 75, 60, 0.06);
+.serviceIconBox {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background-color: #f2f6f4;
+  border: 1px solid #e1ebe6;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #174b3c;
 }
 
-.iconCircle svg {
-  width: 26px;
-  height: 26px;
-}
-
-/* 서비스 영문 태그 라벨 ("AI Prediction", "Ranking & Insights") */
-.cardTag {
+.serviceTag {
   font-size: 0.8rem;
   font-weight: 700;
   color: #174b3c;
-  letter-spacing: 0.05em;
 }
 
-/* 카드 제목 ("아파트 가격 예측", "전국 집값 랭킹") */
-.cardBody h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
+.serviceCardTitle {
+  font-size: 1.4rem;
+  font-weight: 800;
   color: #111827;
-  margin: 0 0 10px;
+  margin: 0 0 12px 0;
 }
 
-/* 서비스 세부 설명 문구 */
-.cardBody p {
-  color: #6b7280;
-  font-size: 0.95rem;
+.serviceCardDesc {
+  font-size: 0.94rem;
   line-height: 1.6;
-  margin: 0 0 24px;
+  color: #6b7280;
+  margin: 0 0 24px 0;
 }
 
-/* 카드 하단 화살표 링크 ("예측 시작하기 →", "랭킹 조회하기 →") */
-.cardArrow {
+.serviceCardLink {
+  margin-top: auto;
+  font-size: 0.95rem;
   font-weight: 700;
   color: #174b3c;
-  display: flex;
+  text-decoration: none;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  transition: gap 0.3s ease;
+  gap: 6px;
 }
 
-.featureCard:hover .cardArrow {
-  gap: 12px;
-}
-
-
-/* ==========================================================================
-   7. 모바일 및 태블릿 반응형 미디어 쿼리 (Screen width <= 850px)
-   ========================================================================== */
-@media (max-width: 850px) {
-  /* 히어로 섹션 1열 배치 및 텍스트 중앙 정렬 */
+@media (max-width: 900px) {
   .heroSection {
     grid-template-columns: 1fr;
-    text-align: center;
   }
 
-  /* 모바일에서 빠른 검색바 전체 너비 차지 */
-  .quickSearchContainer {
-    max-width: 100%;
-  }
-
-  /* 모바일 버튼 중앙 정렬 */
-  .heroButtons {
-    justify-content: center;
-  }
-
-  /* 3개 통계 카운터 바를 세로로 나열 */
-  .statsSection {
-    flex-direction: column;
+  .statsGrid {
+    grid-template-columns: 1fr;
     gap: 20px;
   }
 
   .statDivider {
-    width: 60%;
-    height: 1px;
+    display: none;
   }
 
-  /* 투명성 배너 헤더 및 뱃지 세로 나열 */
-  .coverageHeader {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .coverageBadges {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .badgeDivider {
-    width: 60%;
-    height: 1px;
-  }
-
-  /* Top 3 섹션 헤더 및 카드를 1열로 세로 나열 */
-  .topPreviewHeader {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .topCardsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  /* 서비스 카드 그리드 1열로 변경 */
-  .cardGrid {
+  .topCardsGrid,
+  .servicesGrid {
     grid-template-columns: 1fr;
   }
 }
