@@ -17,7 +17,7 @@ const STEPS = [
 const STEP_COPY = {
   1: ['어떤 단지가 궁금하세요?', '단지명이나 동 이름으로 찾아서 하나를 골라주세요.'],
   2: ['어떤 집의 가격이 궁금하세요?', '거래 자료에서 확인된 면적과 층 중에서 골라주세요.'],
-  3: ['아파트 매매가격 예측', '선택한 조건으로 계산한 예상 매매가예요.'],
+  3: ['아파트 매매가격 예측', '최근 실거래가와 오늘 기준 예상가를 비교해 보세요.'],
 }
 
 const numberFormat = new Intl.NumberFormat('ko-KR')
@@ -35,6 +35,22 @@ function splitPrice(price) {
 
 // 면적은 소수 둘째 자리까지만 보여준다 (값은 원래대로 전송).
 const formatArea = (area) => numberFormat.format(Math.round(Number(area) * 100) / 100)
+
+// 층대: 최근 실거래가를 같은 층대끼리 비교할 때 쓴다.
+const floorBand = (floor) => (floor <= 5 ? '저층' : floor <= 15 ? '중층' : '고층')
+const FLOOR_BAND_RANGE = { 저층: '1~5층', 중층: '6~15층', 고층: '16층 이상' }
+
+// 최근 실거래가 대비 오늘 기준 예상가의 차이 (만원). 상승은 빨강, 하락은 파랑.
+function compareRecent(price, recent) {
+  if (!recent || !Number.isFinite(recent.median) || recent.median <= 0) return null
+  const diff = Math.round(price - recent.median)
+  const rate = (diff / recent.median) * 100
+  const sign = diff > 0 ? '+' : diff < 0 ? '−' : '±'
+  return {
+    trend: diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat',
+    text: `최근 실거래보다 ${sign}${numberFormat.format(Math.abs(diff))}만 원 (${Math.abs(rate).toFixed(1)}% ${diff > 0 ? '높음' : diff < 0 ? '낮음' : '같음'})`,
+  }
+}
 
 const formatManwon = (value) => `${numberFormat.format(Math.round(value))}만 원`
 
@@ -178,7 +194,9 @@ export default function PredictPage() {
         apartmentName: selectedApartment.display_name, districtName: selectedApartment.district_name,
         dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
         dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
-        range: response.price_ranges.find((r) => r.level === '80') ?? null })
+        range: response.price_ranges.find((r) => r.level === '80') ?? null,
+        // TODO(API): 같은 면적·같은 층대 최근 6개월 실거래 중앙값 { median, count, start, end, scope }
+        recent: response.recent_trades_summary ?? null })
       setStatus('success')
       setStep(3)
     } catch (cause) {
@@ -269,6 +287,8 @@ export default function PredictPage() {
           {currentConfigurations && areas.length === 0 && <p className={styles['request-status']} role="status">거래 자료에서 확인된 면적·층이 없어 조회할 수 없습니다. 다른 단지를 선택해주세요.</p>}
 
           <form className={styles['condition-form']} onSubmit={handleSubmit} noValidate aria-busy={isLoading}>
+            <div className={styles['condition-layout']}>
+            <div className={styles['condition-choices']}>
             <fieldset className={styles['choice-group']} disabled={!areas.length || isLoading} aria-describedby="area-error">
               <legend className={styles['group-head']}>
                 <span className={styles['group-title']}>전용면적</span>
@@ -294,7 +314,7 @@ export default function PredictPage() {
             <fieldset className={styles['choice-group']} disabled={!floors.length || isLoading} aria-describedby="floor-error">
               <legend className={styles['group-head']}>
                 <span className={styles['group-title']}>층수</span>
-                {floors.length > 0 && <span className={styles['group-note']}>{formatArea(form.area)}㎡에서 확인된 {floors.length}개 층</span>}
+                {floors.length > 0 && <span className={styles['group-note']}>{formatArea(form.area)}㎡에서 확인된 {floors.length}개 층{form.floor ? ` · 선택: ${form.floor}층 (${floorBand(Number(form.floor))})` : ''}</span>}
               </legend>
               {floors.length > 0
                 ? <div className={styles['floor-grid']}>
@@ -319,6 +339,25 @@ export default function PredictPage() {
               {demo && <p>같은 단지·평형의 과거 거래와 단지 정보(세대수·최고층 등)를 쓰는 두 모델의 평균입니다. 거래 자료 {demo.data_end_date}까지 · 조회일 30일 전 거래까지 참고합니다.</p>}
               {form.built_year && <p>건축년도는 선택한 단지의 신고 건축연도({form.built_year}년)를 사용합니다.</p>}
             </details>
+            </div>
+            <aside className={styles['plan-panel']} aria-label="평면도">
+              <div className={styles['plan-head']}>
+                <span className={styles['plan-title']}>평면도</span>
+                {form.area && <span className={styles['plan-chip']}>{formatArea(form.area)}㎡ · 약 {(Number(form.area) / SQM_PER_PYEONG).toFixed(1)}평</span>}
+              </div>
+              {/* TODO(데이터): 3D 평면도 이미지 → 없으면 2D 평면도 → 둘 다 없으면 아래 안내 */}
+              <div className={styles['plan-slot']}>
+                <svg width="64" height="64" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+                  <path d="M24 6 42 15v18L24 42 6 33V15L24 6Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+                  <path d="M6 15l18 9 18-9M24 24v18" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                  <path d="M15 19.5v13.5M33 19.5v13.5M15 26.25l9 4.5 9-4.5" stroke="currentColor" strokeWidth="1.6" strokeDasharray="3 3" />
+                </svg>
+                <span className={styles['plan-slot-title']}>{form.area ? '3D 평면도 준비 중' : '면적을 고르면 평면도가 표시돼요'}</span>
+                <span className={styles['plan-slot-desc']}>데이터가 연결되면 선택한 면적의 평면도가 이곳에 나와요</span>
+              </div>
+              <p className={styles['plan-note']}>면적을 바꾸면 평면도도 바뀌어요. 3D가 없으면 2D 평면도를, 둘 다 없으면 이 안내를 보여줘요.</p>
+            </aside>
+            </div>
 
             {isLoading && <p className={styles['request-status']} role="status">가격을 계산 중입니다.</p>}
             {error && <div className={styles['request-error']} role="alert">{error}</div>}
@@ -347,14 +386,32 @@ export default function PredictPage() {
           <h2 className={styles['visually-hidden']}>예상 가격</h2>
           {result && (() => {
             const { amount, unit } = splitPrice(result.price)
+            const band = floorBand(result.inputs.floor)
+            const compare = compareRecent(result.price, result.recent)
             return (<>
               <section className={styles['hero']} aria-label="예측 결과" role="status">
                 <span className={styles['hero-badge']}>최근 1년 같은 단지 거래 {result.referenceRows}건 참고</span>
-                <p className={styles['hero-name']}>{result.apartmentName}의 예상 매매가는</p>
-                <p className={styles['hero-price']}>
-                  <span className={styles['hero-amount']}>{amount}</span>
-                  {unit && <span className={styles['hero-unit']}>{unit}</span>}
-                </p>
+                <p className={styles['hero-name']}>{result.apartmentName} {formatArea(result.inputs.area)}㎡ · {result.inputs.floor}층</p>
+                <div className={styles['hero-compare']}>
+                  <div className={styles['hero-recent']}>
+                    <span className={styles['hero-label']}>최근 실거래가</span>
+                    {result.recent
+                      ? <span className={styles['hero-recent-price']}>{formatPriceManwon(result.recent.median)}</span>
+                      : <span className={styles['hero-recent-empty']}>연결 준비 중</span>}
+                    <span className={styles['hero-caption']}>{result.recent
+                      ? `${result.recent.start}~${result.recent.end} 실거래 중앙값 · ${result.recent.scope ?? `같은 면적·${band}`} ${result.recent.count}건`
+                      : `최근 6개월 · 같은 면적·${band} 실거래 중앙값`}</span>
+                  </div>
+                  <div className={styles['hero-divider']} aria-hidden="true" />
+                  <div className={styles['hero-predicted']}>
+                    <span className={styles['hero-label']}>오늘 기준 예상가 <span className={styles['hero-date']}>({result.asOfDate})</span></span>
+                    <p className={styles['hero-price']}>
+                      <span className={styles['hero-amount']}>{amount}</span>
+                      {unit && <span className={styles['hero-unit']}>{unit}</span>}
+                    </p>
+                    {compare && <span className={`${styles['hero-change']} ${styles[`hero-change-${compare.trend}`]}`}>{compare.text}</span>}
+                  </div>
+                </div>
                 <p className={styles['hero-sub']}>
                   평당 약 {formatManwon(result.price / (result.inputs.area / SQM_PER_PYEONG))} · ㎡당 약 {formatManwon(result.price / result.inputs.area)}
                 </p>
@@ -364,7 +421,7 @@ export default function PredictPage() {
                 <ul className={styles['hero-chips']} aria-label="조회 조건">
                   {(result.districtName || result.dongName) && <li>{[result.districtName, result.dongName].filter(Boolean).join(' ')}</li>}
                   <li>{formatArea(result.inputs.area)}㎡</li>
-                  <li>{result.inputs.floor}층</li>
+                  <li>{result.inputs.floor}층 ({band})</li>
                   <li>{result.inputs.built_year}년 건축</li>
                 </ul>
               </section>
@@ -372,7 +429,12 @@ export default function PredictPage() {
                 <div className={styles['info-card']}>
                   <p className={styles['info-label']}>조회일</p>
                   <p className={styles['info-value']}>{result.asOfDate}</p>
-                  <p className={styles['info-desc']}>이 날짜 기준으로 계산했어요</p>
+                  <p className={styles['info-desc']}>예상가는 이 날짜에 거래된다고 보고 계산했어요</p>
+                </div>
+                <div className={styles['info-card']}>
+                  <p className={styles['info-label']}>최근 실거래가 기준</p>
+                  <p className={styles['info-value']}>최근 6개월 중앙값</p>
+                  <p className={styles['info-desc']}>같은 면적·같은 층대({band} {FLOOR_BAND_RANGE[band]}) 거래예요. 없으면 같은 면적 전체 층으로 넓혀요.</p>
                 </div>
                 <div className={styles['info-card']}>
                   <p className={styles['info-label']}>거래 자료 기준</p>

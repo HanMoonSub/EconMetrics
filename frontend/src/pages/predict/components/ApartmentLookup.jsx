@@ -6,7 +6,8 @@ import BuildingIcon from './BuildingIcon.jsx'
 // 청주시 4개 구 바로가기 (검색어가 구 이름에도 맞춰진다)
 const QUICK_QUERIES = ['상당구', '서원구', '흥덕구', '청원구']
 
-const initialList = { status: 'idle', items: [], total: 0, offset: 0, query: '', error: '' }
+const initialList = { status: 'idle', items: [], total: 0, hidden: 0, offset: 0, query: '', error: '' }
+const PAGE_SIZE = 20
 const initialSupport = { status: 'idle', data: null, error: '' }
 const supportLabels = {
   no_recent_history: '이 기간에 참고할 거래 기록이 없습니다.',
@@ -22,6 +23,8 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
   const [support, setSupport] = useState(initialSupport)
   const listRequest = useRef(null)
   const supportRequest = useRef(null)
+  // 예측 모드: 검색어별 전체 결과를 한 번 받아 두고, 거래 부족 단지를 뺀 뒤 화면에서 20개씩 나눈다.
+  const fullResults = useRef(new Map())
   const selected = list.items.find((item) => item.apartment_id === selectedId)
 
   const clearSupport = useCallback(() => {
@@ -40,9 +43,26 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
     listRequest.current = controller
     setList({ ...initialList, status: 'loading', query: searchText, offset })
     try {
+      if (predictionMode) {
+        let all = fullResults.current.get(searchText)
+        if (!all) {
+          const first = await search(searchText, { offset: 0, signal: controller.signal })
+          const rest = []
+          for (let next = PAGE_SIZE; next < first.total; next += PAGE_SIZE) rest.push(next)
+          const pages = await Promise.all(rest.map((next) => search(searchText, { offset: next, signal: controller.signal })))
+          all = [first, ...pages].flatMap((page) => page.items)
+          if (listRequest.current !== controller) return
+          fullResults.current.set(searchText, all)
+        }
+        if (listRequest.current !== controller) return
+        const visible = all.filter((item) => item.prediction_available !== false)
+        setList({ status: 'success', items: visible.slice(offset, offset + PAGE_SIZE), total: visible.length,
+          hidden: all.length - visible.length, query: searchText, offset, error: '' })
+        return
+      }
       const result = await search(searchText, { offset, signal: controller.signal })
       if (listRequest.current !== controller) return
-      setList({ status: 'success', items: result.items, total: result.total, query: searchText, offset, error: '' })
+      setList({ status: 'success', items: result.items, total: result.total, hidden: 0, query: searchText, offset, error: '' })
     } catch (error) {
       if (listRequest.current !== controller) return
       setList({ ...initialList, status: 'error', query: searchText, offset,
@@ -50,7 +70,7 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
     } finally {
       if (listRequest.current === controller) listRequest.current = null
     }
-  }, [clearSupport, onSelectionChange, search])
+  }, [clearSupport, onSelectionChange, search, predictionMode])
 
   useEffect(() => {
     loadPage('', 0)
@@ -122,8 +142,14 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
           <p>{list.error}</p>
           <button className={styles['secondary-button']} type="button" onClick={() => loadPage(list.query, list.offset)}>목록 다시 불러오기</button>
         </div>}
+        {list.status === 'success' && list.hidden > 0 && <p className={styles['hidden-note']} role="status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" /><path d="M12 11v5M12 8h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          <span>최근 거래가 부족한 <strong>{list.hidden}개 단지</strong>는 예측할 수 없어 표시하지 않았어요.</span>
+        </p>}
         {list.status === 'success' && (list.total === 0
-          ? <p className={styles['request-status']} role="status">조건에 맞는 단지가 없습니다. 다른 이름이나 동으로 검색해주세요.</p>
+          ? <p className={styles['request-status']} role="status">{list.hidden > 0
+            ? '검색한 단지는 최근 거래가 부족해 예측할 수 없어요. 다른 이름이나 동으로 검색해주세요.'
+            : '조건에 맞는 단지가 없습니다. 다른 이름이나 동으로 검색해주세요.'}</p>
           : <>
             <div className={styles['results-head']}>
               <p className={styles['results-count']}>{list.query ? `‘${list.query}’ 검색 결과` : '전체 단지'} <strong>{list.total}개</strong></p>
@@ -139,16 +165,14 @@ export default function ApartmentLookup({ onContextChange, onSelectionChange, pr
               <legend className={styles['visually-hidden']}>단지 목록에서 하나를 고르세요</legend>
               {list.items.map((item) => {
                 const on = item.apartment_id === selectedId
-                const limited = item.prediction_available === false
                 return (
-                  <label key={item.apartment_id} className={`${styles['apt-card']} ${on ? styles['apt-card-on'] : ''} ${limited ? styles['apt-card-limited'] : ''}`}>
+                  <label key={item.apartment_id} className={`${styles['apt-card']} ${on ? styles['apt-card-on'] : ''}`}>
                     <input type="radio" name="apartment-choice" className={styles['choice-input']} value={item.apartment_id}
                       checked={on} onChange={() => chooseApartment(item)} />
                     <span className={styles['apt-icon']}><BuildingIcon /></span>
                     <span className={styles['apt-text']}>
                       <span className={styles['apt-name']}>{item.display_name}</span>
                       <span className={styles['apt-meta']}>{item.district_name ? `${item.district_name} ` : ''}{item.dong_name} · {item.built_year}년 건축</span>
-                      {limited && <span className={styles['apt-tag']}>최근 거래 부족 · 예측 불가</span>}
                     </span>
                     <span className={styles['choice-mark']} aria-hidden="true" />
                   </label>
