@@ -11,5 +11,5 @@ elif [ -x .venv/bin/python ]; then
 else
   audit_python=python3
 fi
-"$audit_python" model_training/publication_audit.py --push-check < "$updates_file"
+"$audit_python" model_training/publication_audit.py --push-check --remote "$1" < "$updates_file"
 git lfs pre-push "$@" < "$updates_file"
