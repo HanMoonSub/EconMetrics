@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import ApartmentLookup from './components/ApartmentLookup.jsx'
 import BuildingIcon from './components/BuildingIcon.jsx'
+import PriceTrendChart from './components/PriceTrendChart.jsx'
 import { PredictionError } from '../../api/predict.js'
 import { getEnsembleConfigurations, getEnsembleStatus, predictEnsemble, searchEnsembleApartments } from '../../api/ensemble.js'
 import { formatPriceManwon, validatePredictionInput } from '../../utils/prediction.js'
@@ -205,7 +206,7 @@ export default function PredictPage() {
       const response = await predictEnsemble({ apartment_id: selectedApartment.apartment_id, area: values.area, floor: values.floor }, { signal: controller.signal })
       // An edited form or a newer request must never show an old response.
       if (activeRequest.current !== controller) return
-      setResult({ price: response.predicted_price, inputs: values,
+      setResult({ price: response.predicted_price, inputs: values, apartmentId: selectedApartment.apartment_id,
         apartmentName: selectedApartment.display_name, districtName: selectedApartment.district_name,
         dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
         dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
@@ -440,6 +441,7 @@ export default function PredictPage() {
                   <li>{result.inputs.built_year}년 건축</li>
                 </ul>
               </section>
+              <PriceTrendChart apartmentId={result.apartmentId} area={result.inputs.area} prediction={result} />
               <div className={styles['info-cards']}>
                 <div className={styles['info-card']}>
                   <p className={styles['info-label']}>조회일</p>
