@@ -136,10 +136,6 @@ export default function PriceTrendChart({ apartmentId, area, prediction }) {
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <p className={styles['trend-note']}>
-          점은 거래가 있었던 달이에요. 거래가 없는 달은 옅은 점선으로 건너뛰었고,
-          실거래 자료가 끝난 뒤부터 오늘까지는 노란 점선으로 이었어요.
-        </p>
       </>}
     </section>
   )

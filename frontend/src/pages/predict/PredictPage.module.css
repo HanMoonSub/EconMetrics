@@ -419,7 +419,6 @@
 .trend-chart { height: 300px; margin-top: 18px; }
 .trend-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; height: 220px; margin-top: 18px; border-radius: 16px; background: #f5f8f6; color: #5b6b63; font-size: .9375rem; text-align: center; }
 .trend-placeholder p { margin: 0; }
-.trend-note { margin: 10px 0 0; color: #8a9a92; font-size: .8125rem; line-height: 1.5; }
 .trend-tooltip { padding: 10px 14px; background: #fff; border: 1px solid #dbe5df; border-radius: 12px; box-shadow: 0 8px 24px rgba(16, 59, 46, .12); font-size: .8125rem; color: #3d4d45; }
 .trend-tooltip p { margin: 0; }
 .trend-tooltip p + p { margin-top: 4px; }
