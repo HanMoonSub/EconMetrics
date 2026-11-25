@@ -2,7 +2,7 @@
 .app {
   flex: 1;
   padding: 40px 24px 72px;
-  background-color: #f3f6f4;
+  background-color: #f7f5ef; /* 홈·랭킹과 같은 베이지 */
   overflow-x: clip;
 }
 
@@ -353,23 +353,6 @@
 .hidden-note svg { flex: 0 0 auto; }
 .results-head + .hidden-note { margin-top: -2px; }
 
-/* 2단계: 선택 + 평면도 */
-.condition-layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
-.condition-choices { flex: 999 1 420px; min-width: 0; }
-.plan-panel {
-  flex: 1 1 300px; max-width: 360px; margin-top: 36px; display: flex; flex-direction: column; gap: 14px; padding: 20px;
-  background: #fff; border: 1px solid #e1e9e4; border-radius: 20px; box-shadow: 0 8px 24px rgba(16, 59, 46, .06);
-}
-.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.plan-title { font-size: 1.0625rem; font-weight: 800; color: #1f2937; }
-.plan-chip { padding: 4px 10px; border-radius: 999px; background: #eaf3ee; color: #174b3c; font-size: .75rem; font-weight: 700; white-space: nowrap; }
-.plan-slot {
-  aspect-ratio: 5 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px;
-  background: #f3f6f4; border: 1.5px dashed #c9d6ce; border-radius: 12px; color: #7d8d85; text-align: center;
-}
-.plan-slot-title { color: #5b6b63; font-size: .9375rem; font-weight: 700; }
-.plan-slot-desc { color: #6f7f77; font-size: .75rem; }
-.plan-note { margin: 0; color: #6f7f77; font-size: .75rem; line-height: 1.6; }
 .floor-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 
 /* 3단계: 최근 실거래가 vs 오늘 기준 예상가 */
@@ -391,21 +374,12 @@
 @media (max-width: 900px) { .info-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) {
   .hero-divider { display: none; }
-  .plan-panel { max-width: none; margin-top: 0; }
 }
 @media (max-width: 420px) { .info-cards { grid-template-columns: 1fr; } }
 /* 비교 영역에서는 두 가격이 한 줄에 나란히 오도록 숫자 크기를 조금 줄인다 */
 .hero-compare { gap: 20px 32px; }
 .hero-compare .hero-amount { font-size: clamp(2.75rem, 6.5vw, 4.5rem); }
 .hero-compare .hero-unit { font-size: clamp(1.125rem, 2.4vw, 1.625rem); }
-/* 평면도 패널을 시안 크기(폭 360px)로 고정하고, 면적 카드는 2열로 나란히 */
-.plan-panel { flex: 0 0 360px; max-width: 360px; box-sizing: border-box; }
-.condition-choices .area-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.condition-choices .area-card { width: auto; }
-@media (max-width: 900px) {
-  .plan-panel { flex: 1 1 100%; max-width: none; margin-top: 0; }
-}
-
 /* 결과: 단지 실거래가 추이 차트 */
 .trend-card { margin-top: 24px; padding: 28px 32px 22px; background: #fff; border: 1px solid #e1e9e4; border-radius: 24px; }
 .trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
@@ -427,4 +401,40 @@
 @media (max-width: 720px) {
   .trend-card { padding: 22px 16px 18px; border-radius: 20px; }
   .trend-chart { height: 240px; }
+}
+
+/* ── 3단계 간소화 (11/25): 왼쪽 결과 카드 + 오른쪽 추이 그래프 ── */
+.shell-wide { max-width: 1120px; }
+.result-row { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.result-row .hero { display: flex; flex-direction: column; padding: 32px 30px; border-radius: 24px; }
+.result-row .hero::before { width: 260px; height: 260px; border-width: 40px; right: -100px; bottom: -120px; }
+.result-row .hero::after { display: none; }
+.result-row .hero .hero-badge { align-self: flex-start; font-weight: 700; }
+.result-row .hero .hero-name { margin-top: 14px; font-size: 1.125rem; }
+.result-row .hero-recent { margin-top: 22px; padding: 0; opacity: .9; gap: 2px; }
+.result-row .hero-recent-price, .result-row .hero-recent-empty { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.result-row .hero-recent-empty { opacity: .65; }
+.result-row .hero-predicted { margin-top: 18px; gap: 4px; }
+.result-row .hero .hero-price { margin-top: 0; }
+.result-row .hero-amount { font-size: clamp(2.75rem, 5vw, 3.75rem); }
+.result-row .hero-unit { font-size: 1.375rem; }
+.result-row .hero .hero-range { margin-top: auto; padding-top: 22px; background: none; padding-left: 0; padding-right: 0; font-size: .9375rem; }
+.result-row .hero .hero-sub { margin-top: 6px; font-size: .9375rem; }
+.hero-label { display: inline-flex; align-items: center; gap: 8px; }
+/* 그래프의 예상가 점과 같은 색 */
+.hero-dot { width: 12px; height: 12px; flex: 0 0 12px; border-radius: 50%; background: #d99a1e; box-shadow: 0 0 0 3px rgba(217, 154, 30, .25); }
+.result-row .trend-card { margin-top: 0; display: flex; flex-direction: column; }
+.result-row .trend-chart, .result-row .trend-placeholder { flex: 1; min-height: 280px; }
+.result-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid #edf1ee; color: #6f7f77; font-size: .8125rem; line-height: 1.6; }
+.result-note summary { cursor: pointer; list-style: none; }
+.result-note summary::-webkit-details-marker { display: none; }
+.result-note-more { margin-left: 4px; color: #174b3c; font-weight: 700; white-space: nowrap; }
+.result-note-more::after { content: ' ▾'; }
+.result-note[open] .result-note-more::after { content: ' ▴'; }
+.result-note summary:focus-visible { outline: 3px solid #90baaa; outline-offset: 2px; border-radius: 4px; }
+.result-note ul { margin: 8px 0 0; padding-left: 18px; }
+.result-note li + li { margin-top: 4px; }
+.shell-wide .hero-actions { max-width: 880px; margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) {
+  .result-row { grid-template-columns: minmax(0, 1fr); }
 }
