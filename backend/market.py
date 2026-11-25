@@ -37,6 +37,7 @@ SortKey = Literal['price', 'price_per_m2', 'change_rate', 'trade_count']
 AreaBand = Literal['all', 'up_to_60', '60_85', 'over_85']
 Period = Literal['3m', '6m', '12m']
 TAGS = ['시세·랭킹']
+AREA_TOLERANCE = 0.5
 
 
 class MonthlyPoint(BaseModel):
@@ -340,11 +341,13 @@ class MarketData:
         return Trend(district=district, dong=dong, area_band=area_band,
                      points=self._monthly(frame, self._months(months)))
 
-    def apartment_trend(self, identifier, area_band='all', months=12):
+    def apartment_trend(self, identifier, area_band='all', months=12, area=None):
         if identifier not in self.items:
             raise HTTPException(404, detail={'code': 'apartment_not_found', 'message': '단지를 찾을 수 없습니다.'})
         frame = self._filter('', area_band)
         frame = frame[frame.apartment_id.eq(identifier)]
+        if area is not None:  # 같은 평형만: 신고 면적의 소수점 차이(±0.5㎡)는 같은 면적으로 본다
+            frame = frame[(frame.area - area).abs() <= AREA_TOLERANCE]
         return Trend(apartment_id=identifier, dong='', area_band=area_band,
             points=self._monthly(frame, self._months(months)))
 
@@ -396,5 +399,6 @@ def register_market(application, trades_path=None, catalog_path=None, validation
 
     @application.get('/api/v1/apartments/{apartment_id}/trend', response_model=Trend, tags=TAGS)
     def apartment_trend(apartment_id: str = PathParameter(pattern=r'^431(11|12|13|14)-\d+$', max_length=40),
-                        area_band: AreaBand = 'all', months: int = Query(default=12, ge=1, le=36)):
-        return market().apartment_trend(apartment_id, area_band, months)
+                        area_band: AreaBand = 'all', months: int = Query(default=12, ge=1, le=36),
+                        area: float | None = Query(default=None, gt=0, le=400)):
+        return market().apartment_trend(apartment_id, area_band, months, area)

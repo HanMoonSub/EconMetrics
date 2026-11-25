@@ -115,6 +115,11 @@ class MarketApiTests(unittest.TestCase):
             self.assertEqual(prices, sorted(prices, reverse=True))
             self.assertEqual(client.get('/api/v1/market/trend', params={'months': 3}).status_code, 200)
             self.assertEqual(client.get('/api/v1/apartments/43113-1/trend').status_code, 200)
+            whole = client.get('/api/v1/apartments/43113-426/trend', params={'months': 36}).json()['points']
+            same_area = client.get('/api/v1/apartments/43113-426/trend', params={'months': 36, 'area': 84.9}).json()['points']
+            self.assertEqual(len(whole), len(same_area))
+            self.assertLessEqual(sum(p['trade_count'] for p in same_area), sum(p['trade_count'] for p in whole))
+            self.assertEqual(client.get('/api/v1/apartments/43113-426/trend', params={'area': 0}).status_code, 422)
 
     def test_invalid_queries_return_field_names_only(self):
         with TestClient(create_app()) as client:
