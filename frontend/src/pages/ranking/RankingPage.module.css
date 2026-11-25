@@ -1,12 +1,310 @@
-.page { flex: 1; display: grid; place-items: center; padding: 32px 24px; background: #f3f6f4; }
-.content { width: 100%; max-width: 520px; padding: 32px; border: 1px solid #e1e9e4; border-radius: 16px; background: #fff; }
-.content h1 { margin: 0; color: #174b3c; font-size: 1.65rem; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.actions a { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 16px; border-radius: 8px; color: #fff; background: #174b3c; font-weight: 600; text-decoration: none; }
-.actions a:hover { background: #103b2e; }
-.actions a:focus-visible { outline: 3px solid #90baaa; outline-offset: 3px; }
-@media (max-width: 420px) {
-  .page { padding: 20px 14px; }
-  .content { padding: 24px 20px; }
-  .actions a { width: 100%; justify-content: center; }
+
+.rankingContainer {
+  min-height: 100vh;
+  padding: 24px;
+  background: #f3f6f4;
+  box-sizing: border-box;
+  color: #263b33;
+}
+
+.rankingContainer * {
+  box-sizing: border-box;
+}
+
+/* 상단 필터 */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #fff;
+  border: 1px solid #e1e9e4;
+  border-radius: 14px;
+}
+
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filterLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64756c;
+}
+
+.regionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tagBtn {
+  border: 1px solid #d8e3dc;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: #fff;
+  color: #365247;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tagBtn:hover {
+  background: #edf5f0;
+}
+
+.activeTag {
+  background: #174b3c;
+  color: #fff;
+  border-color: #174b3c;
+}
+
+.selectBox {
+  min-width: 160px;
+  padding: 9px 12px;
+  border: 1px solid #d8e3dc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.buildingTag {
+  padding: 9px 14px;
+  background: #e8f3ed;
+  border-radius: 8px;
+  color: #174b3c;
+  font-weight: 600;
+}
+
+/* 3단 대시보드 */
+.mainLayout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 2fr) minmax(220px, 0.8fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sideCard,
+.centerCard {
+  min-width: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e1e9e4;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(20, 60, 40, 0.04);
+}
+
+.cardTitle {
+  margin: 0 0 20px;
+  font-size: 17px;
+  color: #174b3c;
+}
+
+/* 좌측 막대 그래프 */
+.barGraphArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barRank {
+  width: 24px;
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #6d7d74;
+}
+
+.barTrack {
+  flex: 1;
+  height: 12px;
+  overflow: hidden;
+  background: #edf2ee;
+  border-radius: 20px;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(90deg, #76ad92, #174b3c);
+  border-radius: 20px;
+}
+
+/* 중앙 랭킹 테이블 */
+.centerCard {
+  overflow-x: auto;
+}
+
+.rankTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rankTable th {
+  padding: 12px 10px;
+  text-align: left;
+  color: #64756c;
+  background: #f7faf8;
+  border-bottom: 1px solid #e5ece7;
+  white-space: nowrap;
+}
+
+.rankTable td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #edf1ee;
+  white-space: nowrap;
+}
+
+.rankTable tbody tr:hover {
+  background: #f8fbf9;
+}
+
+.rankBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #edf2ee;
+  color: #52665a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gold {
+  background: #fff1cc;
+  color: #986b10;
+}
+
+.silver {
+  background: #e8edf2;
+  color: #617386;
+}
+
+.bronze {
+  background: #f5e5d9;
+  color: #9a6844;
+}
+
+.aptName {
+  font-weight: 600;
+  color: #2c4236;
+}
+
+.locText {
+  color: #738078;
+}
+
+.priceText {
+  font-weight: 600;
+  color: #263f33;
+}
+
+.up {
+  color: #d14e53;
+  font-weight: 600;
+}
+
+.down {
+  color: #367dc1;
+  font-weight: 600;
+}
+
+.miniWave {
+  font-size: 16px;
+}
+
+/* 우측 가격 추이 */
+.trendGraphArea {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.waveVisual {
+  height: 160px;
+  border-radius: 10px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(118, 173, 146, 0.08),
+      rgba(118, 173, 146, 0.01)
+    );
+  position: relative;
+  overflow: hidden;
+}
+
+.waveVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    #76ad92 41%,
+    #76ad92 42%,
+    transparent 43%,
+    transparent 55%,
+    #174b3c 56%,
+    #174b3c 57%,
+    transparent 58%
+  );
+  opacity: 0.6;
+}
+
+.trendDesc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #748078;
+}
+
+/* 반응형 */
+@media (max-width: 1200px) {
+  .mainLayout {
+    grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  }
+
+  .mainLayout > .sideCard:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .rankingContainer {
+    padding: 14px;
+  }
+
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .mainLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .mainLayout > .sideCard:last-child {
+    grid-column: auto;
+  }
+
+  .sideCard,
+  .centerCard {
+    padding: 16px;
+  }
+
+  .rankTable {
+    min-width: 700px;
+  }
 }
