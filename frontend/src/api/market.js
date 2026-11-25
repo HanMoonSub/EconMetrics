@@ -68,7 +68,7 @@ export function getMarketTrend({ district = '', dong = '', area_band = 'all', mo
   return getJson('/api/v1/market/trend', { district, dong, area_band, months }, options)
 }
 
-/** 단지별 월별 중앙값 추이 */
-export function getApartmentTrend(apartmentId, { area_band = 'all', months = 12 } = {}, options) {
-  return getJson(`/api/v1/apartments/${encodeURIComponent(apartmentId)}/trend`, { area_band, months }, options)
+/** 단지별 월별 중앙값 추이. area를 주면 그 면적(±0.5㎡) 거래만 집계한다. */
+export function getApartmentTrend(apartmentId, { area_band = 'all', months = 12, area } = {}, options) {
+  return getJson(`/api/v1/apartments/${encodeURIComponent(apartmentId)}/trend`, { area_band, months, area }, options)
 }
