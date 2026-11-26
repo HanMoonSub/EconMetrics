@@ -120,6 +120,19 @@ class PriceRange(BaseModel):
     september_coverage: float = Field(description='9월 실제 거래가 이 범위에 든 비율(진단)')
 
 
+class RecentTrades(BaseModel):
+    median: float = Field(gt=0, description='만원, 최근 6개월 같은 면적(±0.5㎡) 실거래 중앙값')
+    count: int = Field(ge=1)
+    start: str = Field(description='집계 시작일(자료 마지막 날 기준 6개월)')
+    end: str = Field(description='집계 마지막 날 = 자료 마지막 날')
+    scope: str = Field(description="'같은 면적·중층' 같은 층대, 그 층대 거래가 없으면 '같은 면적·전체 층'")
+
+
+def floor_band(floor):
+    # Same bands as the predict page (1~5 저층, 6~15 중층, 16+ 고층).
+    return '저층' if floor <= 5 else '중층' if floor <= 15 else '고층'
+
+
 class Prediction(Context):
     apartment_id: str
     region_code: str
@@ -132,6 +145,8 @@ class Prediction(Context):
     comparison: Comparison
     reference_rows_365d: int = Field(ge=3)
     price_ranges: list[PriceRange] = Field(description='개발 구간 오차 분포로 만든 범위. 보장 구간이 아님')
+    recent_trades_summary: Optional[RecentTrades] = Field(
+        default=None, description='화면 비교용 최근 실거래 요약. 모델 입력이 아니며 해당 거래가 없으면 null')
 
 
 class ApartmentItem(BaseModel):
@@ -211,6 +226,7 @@ class EnsembleEstimator:
         self.cache = {}
         self.lock = RLock()
         self.trade_dates = {a: g.date.to_numpy() for a, g in grouped}
+        self.trade_rows = {a: g[['date', 'area', 'floor', 'price_manwon']] for a, g in grouped}
         self.observed = {a: g.groupby(g.area.round(2)).floor.agg(lambda v: sorted({int(x) for x in v if x >= 1}))
                          for a, g in grouped}
         if catalog is None:
@@ -309,7 +325,21 @@ class EnsembleEstimator:
             comparison=Comparison(baseline_rf=clean(out.baseline_rf),
                                   naive_complex_median=clean(out.naive_complex_median)),
             reference_rows_365d=int(rows.c_n365.iloc[0]),
-            price_ranges=self.ranges(price)).model_dump()
+            price_ranges=self.ranges(price),
+            recent_trades_summary=self.recent_summary(identifier, values.area, values.floor)).model_dump()
+
+    def recent_summary(self, identifier, area, floor):
+        """Median of the last six months of data (same area ±0.5㎡), same floor band first."""
+        start = self.data_end + pd.Timedelta(days=1) - pd.DateOffset(months=6)
+        rows = self.trade_rows[identifier]
+        rows = rows[rows.date.between(start, self.data_end) & rows.area.sub(area).abs().le(0.5)]
+        band = floor_band(floor)
+        for subset, scope in ((rows[rows.floor.map(floor_band) == band], f'같은 면적·{band}'),
+                              (rows, '같은 면적·전체 층')):
+            if len(subset):
+                return RecentTrades(median=round(float(subset.price_manwon.median()), 1), count=len(subset),
+                                    start=str(start.date()), end=str(self.data_end.date()), scope=scope)
+        return None
 
     def ranges(self, price):
         interval = self.policy.get('price_interval')

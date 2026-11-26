@@ -86,3 +86,6 @@ reports/figures/
 
 # Navigation DB source archive: owner's local copy only (removed from the repository 2026-11-12).
 runtime/sources/
+
+.claude/
+CLAUDE.md

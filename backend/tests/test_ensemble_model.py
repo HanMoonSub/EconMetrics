@@ -90,6 +90,16 @@ class EnsembleTests(unittest.TestCase):
         self.assertEqual(policy['price_interval']['log_error_quantiles'],
                          study['interval_log_error_quantiles_from_development'])
 
+    def test_recent_trades_summary(self):
+        e = estimator()
+        # Fixture trades are on floor 5 (저층) monthly; data end 2026-09-30 → Apr..Sep = 6 trades.
+        low = e.predict(em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=3))['recent_trades_summary']
+        self.assertEqual(low, {'median': 42000.0, 'count': 6, 'start': '2026-04-01', 'end': '2026-09-30',
+                               'scope': '같은 면적·저층'})
+        mid = e.predict(em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=7))['recent_trades_summary']
+        self.assertEqual((mid['scope'], mid['count']), ('같은 면적·전체 층', 6))
+        self.assertIsNone(e.recent_summary('43111-1', 86.0, 3))
+
     def test_reference_window_respects_thirty_day_gap(self):
         self.assertEqual(estimator('2026-10-15').context()['reference_end_exclusive'], '2026-09-15')
 

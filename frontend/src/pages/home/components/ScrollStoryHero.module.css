@@ -1,0 +1,438 @@
+.story {
+  --gold: #e3b873;
+  --ink: #f4f1ea;
+  --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+  background: #0b0f14;
+  color: var(--ink);
+}
+
+/* The tall track gives the sticky stage room to play its scenes while scrolling. */
+.track {
+  --progress: 0;
+  --intro-out: 0;
+  --zoom: 0;
+  --interior: 0;
+  --agent: 0;
+  --ui: 0;
+  --sky: 0;
+  position: relative;
+  height: 520vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.videoLayer,
+.skyLayer,
+.interiorLayer,
+.exteriorLayer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+}
+
+.interiorLayer {
+  opacity: calc(var(--interior) * (1 - var(--sky)));
+  transform: scale(calc(1.35 - var(--interior) * 0.35 + var(--sky) * 0.06));
+}
+
+.exteriorLayer {
+  opacity: calc(1 - var(--interior));
+  transform: scale(calc(1 + var(--zoom) * 2.6));
+  transform-origin: 50% 66%;
+}
+
+.skyLayer {
+  transform: scale(calc(1.08 - var(--sky) * 0.08));
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 14, 0.82) 0%, rgba(8, 10, 14, 0.25) 42%, rgba(8, 10, 14, 0.15) 62%, rgba(8, 10, 14, 0.7) 100%),
+    linear-gradient(0deg, rgba(8, 10, 14, 0.75) 0%, rgba(8, 10, 14, 0) 40%);
+  opacity: calc(0.35 + var(--ui) * 0.65);
+}
+
+/* Intro */
+.intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14vh;
+  text-align: center;
+  padding: 0 16px;
+  opacity: calc(1 - var(--intro-out));
+  transform: translateY(calc(var(--intro-out) * -48px));
+}
+
+.eyebrow,
+.agency {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.introTitle {
+  margin: 14px 0 0;
+  font-family: var(--serif) !important;
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.18;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.scrollHint {
+  display: inline-block;
+  margin-top: 26px;
+  font-size: 0.82rem;
+  color: rgba(244, 241, 234, 0.75);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+/* Agent */
+.agentLayer {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(46vh, 380px);
+  transform: translate(-50%, calc((1 - var(--agent)) * 35%));
+  opacity: var(--agent);
+}
+
+.agent {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: 240px;
+  margin-left: -120px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(244, 241, 234, 0.94);
+  color: #1b1d22;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: var(--ui);
+  transform: translateY(calc((1 - var(--ui)) * 12px));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Film mode: the agent stands right of centre in the last frame. */
+.bubbleFilm {
+  top: 13vh;
+  bottom: auto;
+  left: 60%;
+  margin-left: 0;
+}
+
+.videoLayer video {
+  object-position: 62% 50%;
+}
+
+.bubble strong {
+  color: #7a5214;
+}
+
+/* Listing card */
+.card {
+  position: absolute;
+  left: max(24px, 5vw);
+  bottom: 9vh;
+  width: min(380px, 32vw);
+  opacity: var(--ui);
+  transform: translateX(calc((1 - var(--ui)) * -70px));
+  pointer-events: none;
+}
+
+.cardBody {
+  animation: rise 0.5s ease both;
+}
+
+.notice {
+  color: rgba(244, 241, 234, 0.75);
+}
+
+.rank {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 3px 11px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.74rem;
+}
+
+.name {
+  margin: 12px 0 6px;
+  font-family: var(--serif) !important;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  word-break: keep-all;
+}
+
+.meta {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: rgba(244, 241, 234, 0.7);
+}
+
+.facts {
+  display: flex;
+  gap: 18px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.facts span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: rgba(244, 241, 234, 0.55);
+}
+
+.price {
+  margin: 0 0 18px;
+  font-family: var(--serif) !important;
+  font-size: 1.7rem;
+  color: var(--gold);
+}
+
+.cta {
+  display: inline-flex;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #11151b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+}
+
+/* Gallery */
+.gallery {
+  position: absolute;
+  right: max(24px, 4vw);
+  top: 50%;
+  width: min(300px, 26vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: var(--ui);
+  transform: translate(calc((1 - var(--ui)) * 70px), -50%);
+  pointer-events: none;
+}
+
+.track[data-ui='on'] .card,
+.track[data-ui='on'] .gallery {
+  pointer-events: auto;
+}
+
+.tile {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid rgba(244, 241, 234, 0.14);
+  border-radius: 12px;
+  background: rgba(11, 15, 20, 0.55);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  border-color: rgba(244, 241, 234, 0.4);
+  transform: translateX(-4px);
+  outline: none;
+}
+
+.tileOn {
+  border-color: var(--gold);
+  background: rgba(227, 184, 115, 0.16);
+}
+
+.tileRank {
+  font-family: var(--serif) !important;
+  color: rgba(244, 241, 234, 0.5);
+}
+
+.tileOn .tileRank {
+  color: var(--gold);
+}
+
+.tileText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tileName {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tileMeta {
+  font-size: 0.74rem;
+  color: rgba(244, 241, 234, 0.6);
+}
+
+/* After the story */
+.after {
+  background: #0b0f14;
+  border-top: 1px solid rgba(244, 241, 234, 0.08);
+}
+
+.afterInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 24px 32px;
+}
+
+.footnote {
+  margin: 14px 0 0;
+  font-size: 0.72rem;
+  color: rgba(244, 241, 234, 0.45);
+}
+
+/* Reduced motion: show the final scene without the scroll sequence. */
+.still .track {
+  height: auto;
+}
+
+.still .stage {
+  position: relative;
+}
+
+.still .card,
+.still .gallery {
+  pointer-events: auto;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@media (max-width: 760px) {
+  .agentLayer {
+    width: min(60vw, 260px);
+    bottom: 34vh;
+  }
+
+  .bubble {
+    display: none;
+  }
+
+  .card {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(11, 15, 20, 0.82);
+    backdrop-filter: blur(12px);
+    transform: translateY(calc((1 - var(--ui)) * 40px));
+  }
+
+  .name {
+    font-size: 1.7rem;
+  }
+
+  .price {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+  }
+
+  .gallery {
+    top: 72px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    transform: translateY(calc((1 - var(--ui)) * -20px));
+    scrollbar-width: none;
+  }
+
+  .tile {
+    width: max-content;
+    max-width: 200px;
+  }
+
+  .tileMeta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHint,
+  .cardBody {
+    animation: none;
+  }
+}
