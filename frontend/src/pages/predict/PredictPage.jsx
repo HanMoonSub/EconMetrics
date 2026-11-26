@@ -55,6 +55,14 @@ function compareRecent(price, recent) {
 
 const formatManwon = (value) => `${numberFormat.format(Math.round(value))}만 원`
 
+// 홈 등에서 온 링크(#/predict?id=…&name=…&area=…)의 단지·면적을 읽는다.
+function readLinkTarget() {
+  const params = new URLSearchParams(window.location.hash.split('?')[1] || '')
+  const id = params.get('id')
+  if (!id) return null
+  return { id, name: (params.get('name') || '').trim().slice(0, 80), area: Number(params.get('area')) || null }
+}
+
 export default function PredictPage() {
   const [form, setForm] = useState({ area: '', floor: '', built_year: '' })
   const [fieldErrors, setFieldErrors] = useState({})
@@ -69,6 +77,8 @@ export default function PredictPage() {
   const [configurations, setConfigurations] = useState({ status: 'idle', data: null, error: '' })
   const [configurationAttempt, setConfigurationAttempt] = useState(0)
   const [step, setStep] = useState(1)
+  const [linkTarget] = useState(readLinkTarget)
+  const linkArea = useRef(null)
   const activeRequest = useRef(null)
   const panelRefs = useRef([])
   const isFirstRender = useRef(true)
@@ -138,6 +148,38 @@ export default function PredictPage() {
       /* ignore */
     }
   }, [selectApartment])
+
+  // 링크로 들어오면 같은 단지를 검색해 미리 고르고 조건 입력 단계로 넘긴다. 못 찾으면 평소처럼 1단계에 둔다.
+  useEffect(() => {
+    if (!linkTarget) return undefined
+    const controller = new AbortController()
+    ;(async () => {
+      for (let offset = 0; ; offset += 20) {
+        const page = await searchEnsembleApartments(linkTarget.name, { offset, signal: controller.signal })
+        const item = page.items.find((candidate) => candidate.apartment_id === linkTarget.id)
+        if (item) {
+          window.history.replaceState(null, '', '#/predict')
+          linkArea.current = item.prediction_available ? linkTarget.area : null
+          selectApartment(item)
+          if (item.prediction_available) setStep(2)
+          return
+        }
+        if (offset + 20 >= page.total) return
+      }
+    })().catch(() => {})
+    return () => controller.abort()
+  }, [linkTarget, selectApartment])
+
+  // 링크에 면적이 있으면 거래로 확인된 면적 중 0.5㎡ 안에서 가장 가까운 것을 고른다.
+  useEffect(() => {
+    const target = linkArea.current
+    if (!target || !currentConfigurations) return
+    linkArea.current = null
+    const match = currentConfigurations.areas
+      .filter((item) => Math.abs(item.area - target) <= 0.5)
+      .sort((a, b) => Math.abs(a.area - target) - Math.abs(b.area - target))[0]
+    if (match) setForm((previous) => ({ ...previous, area: String(match.area), floor: '' }))
+  }, [currentConfigurations])
 
   useEffect(() => {
     if (!selectedApartment || !demo) return
@@ -211,7 +253,7 @@ export default function PredictPage() {
         dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
         dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
         range: response.price_ranges.find((r) => r.level === '80') ?? null,
-        // TODO(API): 같은 면적·같은 층대 최근 6개월 실거래 중앙값 { median, count, start, end, scope }
+        // 자료 마지막 6개월, 같은 면적·같은 층대(없으면 전체 층) 실거래 중앙값. 거래가 없으면 null.
         recent: response.recent_trades_summary ?? null })
       setStatus('success')
       setStep(3)
@@ -413,7 +455,7 @@ export default function PredictPage() {
                     <span className={styles['hero-label']}>최근 실거래가</span>
                     {result.recent
                       ? <span className={styles['hero-recent-price']}>{formatPriceManwon(result.recent.median)}</span>
-                      : <span className={styles['hero-recent-empty']}>연결 준비 중</span>}
+                      : <span className={styles['hero-recent-empty']}>최근 거래 없음</span>}
                     <span className={styles['hero-caption']}>{result.recent
                       ? `${result.recent.start}~${result.recent.end} 실거래 중앙값 · ${result.recent.scope ?? `같은 면적·${band}`} ${result.recent.count}건`
                       : `최근 6개월 · 같은 면적·${band} 실거래 중앙값`}</span>

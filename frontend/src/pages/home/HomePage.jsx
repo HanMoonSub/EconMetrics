@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ScrollStoryHero from './components/ScrollStoryHero.jsx'
 import styles from './HomePage.module.css'
 
 // Format Korean Won values into 억/만 원 units.
@@ -79,53 +80,30 @@ export default function HomePage() {
     const area = apt.representative_area || apt.area
     if (id) params.set('id', id)
     if (name) params.set('name', name)
-    if (area) params.set('area', Math.round(Number(area)))
+    if (area) params.set('area', String(area))
     return `#/predict?${params.toString()}`
   }
 
-  const totalTrades = summary?.total_trades ?? summary?.total_count ?? 32128
-  const recentTrades = summary?.recent_trades ?? summary?.recent_count ?? 692
-  const maeValue = modelInfo?.mae ?? summary?.mae ?? 1212
-  const medianPrice = summary?.median_price ?? summary?.recent_median_price ?? 23300
-
-  const monthlyTrend =
-    summary?.monthly_trend?.slice(-5) || [
-      { month: '5월', value: 25800, count: 745 },
-      { month: '6월', value: 24900, count: 718 },
-      { month: '7월', value: 23800, count: 684 },
-      { month: '8월', value: 23500, count: 661 },
-      { month: '9월', value: 23300, count: recentTrades },
-    ]
-  const maxTrendValue = Math.max(...monthlyTrend.map((d) => Number(d.value || d.median_price || 1)), 1)
+  const totalTrades = summary?.trade_count
+  const recentTrades = summary?.monthly_median_prices?.at(-1)?.trade_count
+  const maeValue = summary?.model?.mae_manwon ?? modelInfo?.mae_manwon
+  const formatCount = (value) => (value === null || value === undefined ? '-' : Number(value).toLocaleString())
 
   return (
     <div className={styles.pageWrapper}>
-      {/* Hero Section */}
-      <section className={styles.heroSection}>
-        <div className={styles.heroLeft}>
-          <span className={styles.heroBadge}>Data-Driven Real Estate AI</span>
-          <h1 className={styles.heroTitle}>
-            부동산 시장의 미래를
-            <br />
-            데이터로 예측하다
-          </h1>
-          <p className={styles.heroSubtitle}>
-            국토교통부 실거래가 데이터와 머신러닝 알고리즘을 결합하여
-            <br />
-            가장 정밀한 아파트 시세 예측 및 전국 랭킹 분석을 제공합니다.
-          </p>
-
-          {/* Quick Search Bar */}
+      <ScrollStoryHero
+        search={
           <div className={styles.searchContainer}>
             <div className={styles.searchInputBox}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
               <input
                 type="text"
                 className={styles.searchInput}
-                placeholder="단지명이나 동 이름을 입력하세요 (예: 지웰시티, 복대동)..."
+                aria-label="단지 검색"
+                placeholder="다른 단지 찾기 (예: 지웰시티, 복대동)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => searchResults.length > 0 && setShowDropdown(true)}
@@ -136,11 +114,11 @@ export default function HomePage() {
             {showDropdown && searchResults.length > 0 && (
               <ul className={styles.searchDropdown}>
                 {searchResults.map((item) => (
-                  <li key={item.id || item.name}>
+                  <li key={item.apartment_id || item.name}>
                     <a href={buildPredictUrl(item)} className={styles.searchResultItem}>
-                      <span className={styles.resultName}>{item.name}</span>
+                      <span className={styles.resultName}>{item.display_name || item.name}</span>
                       <span className={styles.resultMeta}>
-                        {item.district} {item.dong}
+                        {item.district_name} {item.dong_name}
                       </span>
                     </a>
                   </li>
@@ -148,75 +126,8 @@ export default function HomePage() {
               </ul>
             )}
           </div>
-
-          <div className={styles.heroActions}>
-            <a href="#/predict" className={styles.primaryBtn}>
-              실시간 가격 예측
-            </a>
-            <a href="#/ranking" className={styles.secondaryBtn}>
-              전국 집값 랭킹
-            </a>
-          </div>
-        </div>
-
-        {/* Hero Right Mockup Card */}
-        <div className={styles.heroRight}>
-          <div className={styles.mockupWindow}>
-            <div className={styles.mockupTopBar}>
-              <div className={styles.windowDots}>
-                <span className={styles.dotRed} />
-                <span className={styles.dotYellow} />
-                <span className={styles.dotGreen} />
-              </div>
-              <span className={styles.mockupHeaderTitle}>EconMetrics AI Engine v2.4</span>
-            </div>
-
-            <div className={styles.mockupMetricRow}>
-              <div className={styles.mockupMetricBox}>
-                <span className={styles.mockupMetricLabel}>최근 청주시 중앙 시세</span>
-                <strong className={styles.mockupMetricValue}>{formatKoreanPrice(medianPrice)}</strong>
-              </div>
-              <div className={styles.mockupMetricBox}>
-                <span className={styles.mockupMetricLabel}>예측 평균 오차</span>
-                <strong className={styles.mockupMetricValue}>±{Number(maeValue).toLocaleString()}만 원</strong>
-              </div>
-            </div>
-
-            <div className={styles.mockupChartBox}>
-              <div className={styles.chartHeader}>
-                <span className={styles.chartTitle}>최근 5개월 실거래 추이</span>
-                <span className={styles.chartSub}>월별 거래 건수 · 중앙가</span>
-              </div>
-              <div className={styles.barGroup}>
-                {monthlyTrend.map((item, idx) => {
-                  const val = Number(item.value || item.median_price || 0)
-                  const count = item.count ?? item.trade_count ?? item.trades
-                  const heightPercent = Math.max(26, Math.round((val / maxTrendValue) * 100))
-                  const isLatest = idx === monthlyTrend.length - 1
-                  return (
-                    <div key={item.month || idx} className={styles.barCol}>
-                      {count !== undefined && count !== null && (
-                        <span className={isLatest ? styles.barCountActive : styles.barCount}>
-                          {Number(count).toLocaleString()}건
-                        </span>
-                      )}
-                      <div className={styles.barTrack}>
-                        <div
-                          className={isLatest ? styles.barFillActive : styles.barFill}
-                          style={{ height: `${heightPercent}%` }}
-                        />
-                      </div>
-                      <span className={isLatest ? styles.barLabelActive : styles.barLabel}>
-                        {item.month}
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Unified Stats & Data Trust Section */}
       <section className={styles.statsSection}>
@@ -240,17 +151,17 @@ export default function HomePage() {
 
           <div className={styles.statsGrid}>
             <div className={styles.statItem}>
-              <strong className={styles.statValue}>{Number(totalTrades).toLocaleString()}건</strong>
+              <strong className={styles.statValue}>{formatCount(totalTrades)}건</strong>
               <span className={styles.statLabel}>누적 학습 실거래가 데이터</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.statItem}>
-              <strong className={styles.statValue}>{Number(recentTrades).toLocaleString()}건</strong>
-              <span className={styles.statLabel}>최근 청주시 아파트 거래 횟수</span>
+              <strong className={styles.statValue}>{formatCount(recentTrades)}건</strong>
+              <span className={styles.statLabel}>최근 한 달 청주시 아파트 거래</span>
             </div>
             <div className={styles.statDivider} />
             <div className={styles.statItem}>
-              <strong className={styles.statValue}>±{Number(maeValue).toLocaleString()}만 원</strong>
+              <strong className={styles.statValue}>±{maeValue === undefined || maeValue === null ? '-' : Math.round(maeValue).toLocaleString()}만 원</strong>
               <span className={styles.statLabel}>예측 모델 평균 오차</span>
             </div>
           </div>
@@ -289,10 +200,10 @@ export default function HomePage() {
         <div className={styles.topCardsGrid}>
           {topApartments.map((apt, idx) => {
             const rank = idx + 1
-            const name = apt.apartment_name || apt.name || '-'
-            const district = apt.district || ''
-            const dong = apt.dong || ''
-            const buildYear = apt.build_year ? `${apt.build_year}년 준공` : ''
+            const name = apt.name || '-'
+            const district = apt.district_name || ''
+            const dong = apt.dong_name || ''
+            const buildYear = apt.built_year ? `${apt.built_year}년 준공` : ''
             const area = apt.representative_area || apt.area || 84
             const price = apt.median_price ?? apt.price ?? 0
             const tradeCount = apt.trade_count ?? 0
@@ -326,7 +237,7 @@ export default function HomePage() {
 
         <div className={styles.moreLinkWrapper}>
           <a href="#/ranking" className={styles.moreRankingLink}>
-            전국 집값 랭킹 전체보기 <span>→</span>
+            청주시 집값 랭킹 전체보기 <span>→</span>
           </a>
         </div>
       </section>
@@ -371,9 +282,9 @@ export default function HomePage() {
               <span className={styles.serviceTag}>Ranking & Insights</span>
             </div>
 
-            <h3 className={styles.serviceCardTitle}>전국 집값 랭킹</h3>
+            <h3 className={styles.serviceCardTitle}>청주시 집값 랭킹</h3>
             <p className={styles.serviceCardDesc}>
-              전국 주요 지역별 최고가 아파트 순위부터 상승률 top 단지까지 한눈에 파악할 수 있는 대시보드를 제공합니다.
+              청주시 구·동별 최고가 아파트 순위부터 상승률 top 단지까지 한눈에 파악할 수 있는 대시보드를 제공합니다.
             </p>
             <a href="#/ranking" className={styles.serviceCardLink}>
               랭킹 조회하기 <span>→</span>

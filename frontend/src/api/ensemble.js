@@ -94,6 +94,13 @@ export async function predictEnsemble(input, options = {}) {
       || !Number.isFinite(data.predicted_price) || data.predicted_price <= 0
       || !Number.isSafeInteger(data.reference_rows_365d) || data.reference_rows_365d < 3
       || !Array.isArray(data.price_ranges)
-      || data.price_ranges.some((r) => !(r.low > 0 && r.low <= data.predicted_price && data.predicted_price <= r.high))) throw invalid()
+      || data.price_ranges.some((r) => !(r.low > 0 && r.low <= data.predicted_price && data.predicted_price <= r.high))
+      || !validRecent(data.recent_trades_summary)) throw invalid()
   return data
+}
+
+// 최근 실거래 요약은 없을 수 있다(null). 있으면 형식을 확인한다.
+function validRecent(r) {
+  return r == null || (Number.isFinite(r.median) && r.median > 0 && Number.isSafeInteger(r.count) && r.count >= 1
+    && validDate(r.start) && validDate(r.end) && r.start <= r.end && typeof r.scope === 'string' && r.scope.trim() !== '')
 }
