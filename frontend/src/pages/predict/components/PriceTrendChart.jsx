@@ -60,7 +60,7 @@ function ChartTooltip({ active, payload }) {
   )
 }
 
-export default function PriceTrendChart({ apartmentId, area, prediction }) {
+export default function PriceTrendChart({ apartmentId, area, prediction, children }) {
   const [state, setState] = useState({ status: 'loading', points: [], error: '' })
   const [attempt, setAttempt] = useState(0)
 
@@ -94,7 +94,7 @@ export default function PriceTrendChart({ apartmentId, area, prediction }) {
       <div className={styles['trend-head']}>
         <div>
           <h3 id="trend-title" className={styles['trend-title']}>이 단지 실거래가 추이</h3>
-          <p className={styles['trend-sub']}>같은 면적({area}㎡) · 최근 {MONTHS}개월 월별 실거래 중앙값
+          <p className={styles['trend-sub']}>같은 면적({Math.round(Number(area) * 100) / 100}㎡) · 최근 {MONTHS}개월 월별 실거래 중앙값
             {state.status === 'success' && ` · 총 ${tradeCount}건`}</p>
         </div>
         <ul className={styles['trend-legend']} aria-hidden="true">
@@ -137,6 +137,7 @@ export default function PriceTrendChart({ apartmentId, area, prediction }) {
           </ResponsiveContainer>
         </div>
       </>}
+      {children}
     </section>
   )
 }
