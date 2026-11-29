@@ -93,20 +93,9 @@ npm --prefix frontend test
 
 ## 🏛 시스템 아키텍처
 
-```mermaid
-flowchart LR
-    subgraph Training[수집 · 학습]
-        A[공공데이터 API] --> B[수집 · 버전 저장]
-        B --> C[정제 · 단지 연결]
-        C --> D[RF + GB 학습<br/>시점 검증]
-        D --> M[(model.joblib<br/>Git LFS)]
-    end
-    subgraph Service[웹 서비스 :8012]
-        F[React SPA] -->|/api/v1/*| G[FastAPI]
-        G --> H[기준가 계산<br/>앙상블 추론]
-    end
-    M -->|서버 시작 시 로드| H
-```
+<p align="center">
+  <img src="docs/images/demo/architecture.png" alt="EconMetrics 서비스 아키텍처" width="900">
+</p>
 
 | **React** | **FastAPI** | **scikit-learn** | **Git LFS** |
 | --- | --- | --- | --- |
