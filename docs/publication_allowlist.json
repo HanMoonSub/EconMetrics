@@ -1177,5 +1177,29 @@
     "size": 67907452,
     "lfs": true,
     "reason": "Location-free public model cheongju-public-20261112-v1 (commit f9630da), trained without restricted location data; inspected without loading. Reviewed and approved by the owner on 2026-11-18. Any other model bytes require separate review."
+  },
+  "docs/images/demo/home_hero.jpg": {
+    "sha256": "d5657cbcf604bf8468a831b70b7a481472c4db4a9b69eb996161be329e3eafd4",
+    "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/home_story.jpg": {
+    "sha256": "70db0e65ae8005ff46863c0df1b5cc972a450859955b2997ff31a4da4ba95967",
+    "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/predict_demo.gif": {
+    "sha256": "f067b8fac916e24010cebedf048bb91178446946cef69851121b3ebeae6ba745",
+    "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/predict_result.png": {
+    "sha256": "52c0cf977c13937c45440bac79a5d827ff4d0a077fc804c4635ca1f5f15551e6",
+    "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/predict_select.png": {
+    "sha256": "85cae356ee0995087b933a3c9344cecf3f592653a8d1c3bef5d7a0d49e5c8c82",
+    "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/ranking.png": {
+    "sha256": "d41763fdfd5f1af30ac9e28875dbe077d119b51c79c614821835118312cae554",
+    "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
   }
 }
