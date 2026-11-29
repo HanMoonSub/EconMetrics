@@ -1201,5 +1201,9 @@
   "docs/images/demo/ranking.png": {
     "sha256": "d41763fdfd5f1af30ac9e28875dbe077d119b51c79c614821835118312cae554",
     "reason": "README screenshot of the local web app (2026-11-29): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/architecture.png": {
+    "sha256": "11b3af9f7be6060645b5b5ead2fef2ff2e6850b1a635ea647e3f295e651e17cc",
+    "reason": "README service architecture diagram (2026-11-29): component names and aggregate counts only; no account, contact or restricted location content."
   }
 }
