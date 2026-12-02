@@ -1203,8 +1203,8 @@
     "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
   },
   "docs/images/demo/architecture.png": {
-    "sha256": "11b3af9f7be6060645b5b5ead2fef2ff2e6850b1a635ea647e3f295e651e17cc",
-    "reason": "README service architecture diagram (2026-11-29): component names and aggregate counts only; no account, contact or restricted location content."
+    "sha256": "7b9d6078ff5010b07e399236266fd629ff049d1466c7cd847acdbad36b3d5ec2",
+    "reason": "README service architecture diagram (2026-12-02, redrawn in the site theme): component names and aggregate counts only; no account, contact or restricted location content."
   },
   "docs/images/demo/home_data.jpg": {
     "sha256": "89863c1f32a94674dfe713a16373fa1de6fd2a52ef024e8c3cd568fc840b3609",
