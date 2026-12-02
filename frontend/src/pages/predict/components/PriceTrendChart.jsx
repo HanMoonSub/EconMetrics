@@ -7,9 +7,9 @@ import { formatPriceManwon } from '../../../utils/prediction.js'
 import styles from '../PredictPage.module.css'
 
 const MONTHS = 24
-const ACTUAL = '#174b3c'
-const PREDICTED = '#d99a1e'
-const MUTED = '#9fb3a9'
+const ACTUAL = '#2a2520'
+const PREDICTED = '#c99a57'
+const MUTED = '#b3a796'
 
 // '2026-09' → 다음 달 '2026-10'
 function nextMonth(month) {
@@ -116,12 +116,12 @@ export default function PriceTrendChart({ apartmentId, area, prediction, childre
           aria-label={`최근 ${MONTHS}개월 같은 면적 실거래 ${tradeCount}건의 월별 중앙값과 오늘 기준 예상가 ${formatPriceManwon(prediction.price)}`}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data} margin={{ top: 16, right: 16, bottom: 4, left: 4 }}>
-              <CartesianGrid vertical={false} stroke="#e7eee9" />
-              <XAxis dataKey="month" tickFormatter={shortMonth} tick={{ fill: '#8a9a92', fontSize: 12 }}
-                tickLine={false} axisLine={{ stroke: '#d5e0d9' }} interval="preserveStartEnd" minTickGap={24} />
-              <YAxis domain={domain} tickFormatter={axisPrice} tick={{ fill: '#8a9a92', fontSize: 12 }}
+              <CartesianGrid vertical={false} stroke="#ece4d8" />
+              <XAxis dataKey="month" tickFormatter={shortMonth} tick={{ fill: '#8f8577', fontSize: 12 }}
+                tickLine={false} axisLine={{ stroke: '#dccfbd' }} interval="preserveStartEnd" minTickGap={24} />
+              <YAxis domain={domain} tickFormatter={axisPrice} tick={{ fill: '#8f8577', fontSize: 12 }}
                 tickLine={false} axisLine={false} width={56} />
-              <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#cfdcd4', strokeDasharray: '3 3' }} />
+              <Tooltip content={<ChartTooltip />} cursor={{ stroke: '#dccfbd', strokeDasharray: '3 3' }} />
               {/* 거래 없는 달을 건너뛴 흐름(옅은 점선)과 실제 연속 구간(실선)을 겹쳐 그린다 */}
               <Line dataKey="actual" connectNulls stroke={MUTED} strokeWidth={1.5} strokeDasharray="4 4"
                 dot={false} activeDot={false} isAnimationActive={false} />
