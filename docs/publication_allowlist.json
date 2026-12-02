@@ -1209,5 +1209,13 @@
   "docs/images/demo/home_data.jpg": {
     "sha256": "89863c1f32a94674dfe713a16373fa1de6fd2a52ef024e8c3cd568fc840b3609",
     "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "frontend/public/showcase/story.mp4": {
+    "sha256": "d2e9ba0477f2cf5859abf88ab9a992cc221e329dee3b738176eee48f62002660",
+    "reason": "Home scroll film and poster for the web app (owner-approved 2026-12-02): staged illustrative footage; the site footnote states the house, interior and person are not a real complex or agent. No account, contact or restricted location content."
+  },
+  "frontend/public/showcase/story-poster.jpg": {
+    "sha256": "98ea34754ce4f5033ff7e3fab152087cdf21613f25eb433505885f09dc79d5db",
+    "reason": "Home scroll film and poster for the web app (owner-approved 2026-12-02): staged illustrative footage; the site footnote states the house, interior and person are not a real complex or agent. No account, contact or restricted location content."
   }
 }

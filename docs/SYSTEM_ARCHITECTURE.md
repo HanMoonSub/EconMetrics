@@ -4,13 +4,13 @@
 > **기준 일자**: 2026-11-25  
 > **프로젝트**: EconMetrics (머신러닝 기반 부동산 실거래가 분석 및 시세 예측 플랫폼)  
 > **분석 커버리지**: 충청북도 청주시 4개 구 전역 (상당구·서원구·흥덕구·청원구) 601개 단지, 32,128건 실거래  
-> **아키텍처 다이어그램**: [시스템 아키텍처 벡터 이미지 바로보기](file:///c:/Users/kimse/Desktop/EconMetrics/docs/images/system_architecture.svg)
+> **아키텍처 다이어그램**: [시스템 아키텍처 벡터 이미지 바로보기](images/system_architecture.svg)
 
 ---
 
 ## 🖼️ 시스템 아키텍처 다이어그램 (System Architecture Diagram)
 
-![EconMetrics System Architecture Diagram](file:///c:/Users/kimse/Desktop/EconMetrics/docs/images/system_architecture.svg)
+![EconMetrics System Architecture Diagram](images/system_architecture.svg)
 
 ---
 

@@ -5,8 +5,6 @@ ROOT = Path(__file__).resolve().parents[1]
 IMG_DIR = ROOT / 'docs/images'
 IMG_DIR.mkdir(parents=True, exist_ok=True)
 SVG_PATH = IMG_DIR / 'system_architecture.svg'
-ARTIFACT_DIR = Path(r"C:\Users\kimse\.gemini\antigravity\brain\359ca405-31bb-49bf-820b-fbccc8d343f3")
-ARTIFACT_SVG = ARTIFACT_DIR / 'system_architecture.svg'
 
 svg_content = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 980" width="1360" height="980" style="background:#0b130e; font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
   <defs>
@@ -321,9 +319,3 @@ svg_content = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 980" 
 
 SVG_PATH.write_text(svg_content, encoding='utf-8')
 print(f"Saved SVG to {SVG_PATH}")
-
-try:
-    ARTIFACT_SVG.write_text(svg_content, encoding='utf-8')
-    print(f"Saved SVG to {ARTIFACT_SVG}")
-except Exception as e:
-    print(f"Artifact directory write error: {e}")
