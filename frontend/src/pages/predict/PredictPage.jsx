@@ -55,12 +55,20 @@ function compareRecent(price, recent) {
 
 const formatManwon = (value) => `${numberFormat.format(Math.round(value))}만 원`
 
-// 홈 등에서 온 링크(#/predict?id=…&name=…&area=…)의 단지·면적을 읽는다.
-function readLinkTarget() {
-  const params = new URLSearchParams(window.location.hash.split('?')[1] || '')
-  const id = params.get('id')
-  if (!id) return null
-  return { id, name: (params.get('name') || '').trim().slice(0, 80), area: Number(params.get('area')) || null }
+// API 응답 또는 URL 파라미터에서 전달된 단지 객체의 필드명을 통일한다.
+function normalizeApartment(raw) {
+  if (!raw) return null
+  const apartment_id = raw.apartment_id ?? raw.id
+  if (!apartment_id) return null
+  return {
+    ...raw,
+    apartment_id,
+    display_name: raw.display_name ?? raw.apartment_name ?? raw.name ?? '',
+    district_name: raw.district_name ?? raw.district ?? '',
+    dong_name: raw.dong_name ?? raw.dong ?? '',
+    built_year: raw.built_year ?? raw.build_year ?? '',
+    prediction_available: raw.prediction_available !== false,
+  }
 }
 
 export default function PredictPage() {
@@ -74,11 +82,10 @@ export default function PredictPage() {
   const [demoError, setDemoError] = useState('')
   const [connectionAttempt, setConnectionAttempt] = useState(0)
   const [catalogKey, setCatalogKey] = useState(0)
+  const [areaFilterQuery, setAreaFilterQuery] = useState('')
   const [configurations, setConfigurations] = useState({ status: 'idle', data: null, error: '' })
   const [configurationAttempt, setConfigurationAttempt] = useState(0)
   const [step, setStep] = useState(1)
-  const [linkTarget] = useState(readLinkTarget)
-  const linkArea = useRef(null)
   const activeRequest = useRef(null)
   const panelRefs = useRef([])
   const isFirstRender = useRef(true)
@@ -134,52 +141,153 @@ export default function PredictPage() {
     setFieldErrors({})
   }, [clearPrediction])
 
+  // 메인페이지 또는 랭킹페이지에서 전달된 파라미터를 처리한다.
   useEffect(() => {
+    let cancelled = false
+
+    const applyPreselected = (rawItem) => {
+      const normalized = normalizeApartment(rawItem)
+      if (!normalized || cancelled) return
+      selectApartment(normalized)
+      if (normalized.prediction_available !== false) {
+        setStep(2)
+      }
+    }
+
+    // 1) sessionStorage 전달 처리 (집값 랭킹 페이지 등)
     try {
       const saved = sessionStorage.getItem('econmetrics_preselected_apartment')
       if (saved) {
         sessionStorage.removeItem('econmetrics_preselected_apartment')
-        const item = JSON.parse(saved)
-        if (item?.apartment_id) {
-          selectApartment(item)
-        }
+        applyPreselected(JSON.parse(saved))
+        return
       }
     } catch {
       /* ignore */
     }
+
+    // 2) URL 해시 쿼리 파라미터 처리
+    const hashQuery = window.location.hash.split('?')[1] || ''
+    if (!hashQuery) return
+
+    const params = new URLSearchParams(hashQuery)
+    const id = params.get('id')
+    const name = params.get('name')
+    const q = params.get('q')
+    const requestedStep = params.get('step')
+    const keyword = name || q
+
+    // URL 파라미터 정리 (뒤로가기·단지 변경 시 재실행 방지)
+    window.history.replaceState(null, '', '#/predict')
+
+    // 동/지역 검색(step=1 또는 id 없이 q만 전달된 경우): 1단계 단지 선택 페이지에서 해당 동만 표시
+    if (!id && q && (requestedStep === '1' || !name)) {
+      setAreaFilterQuery(q.trim())
+      setCatalogKey((n) => n + 1)
+      setStep(1)
+      return
+    }
+
+    if (!id && !keyword) return
+
+    if (keyword) {
+      fetch(`/api/v1/ensemble/apartments?q=${encodeURIComponent(keyword)}&limit=20&offset=0`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (cancelled) return
+          const items = data?.items || (Array.isArray(data) ? data : [])
+          const matched = (id && items.find((apt) => String(apt.apartment_id ?? apt.id) === String(id))) || items[0]
+          if (matched) {
+            applyPreselected(matched)
+          } else if (id) {
+            applyPreselected({
+              apartment_id: id,
+              display_name: name || '',
+              district_name: params.get('district') || '',
+              dong_name: params.get('dong') || '',
+              built_year: params.get('build_year') || '',
+            })
+          }
+        })
+        .catch(() => {
+          if (id) {
+            applyPreselected({
+              apartment_id: id,
+              display_name: name || '',
+              district_name: params.get('district') || '',
+              dong_name: params.get('dong') || '',
+              built_year: params.get('build_year') || '',
+            })
+          }
+        })
+    } else if (id) {
+      applyPreselected({
+        apartment_id: id,
+        display_name: name || '',
+        district_name: params.get('district') || '',
+        dong_name: params.get('dong') || '',
+        built_year: params.get('build_year') || '',
+      })
+    }
+
+    return () => {
+      cancelled = true
+    }
   }, [selectApartment])
 
-  // 링크로 들어오면 같은 단지를 검색해 미리 고르고 조건 입력 단계로 넘긴다. 못 찾으면 평소처럼 1단계에 둔다.
-  useEffect(() => {
-    if (!linkTarget) return undefined
-    const controller = new AbortController()
-    ;(async () => {
-      for (let offset = 0; ; offset += 20) {
-        const page = await searchEnsembleApartments(linkTarget.name, { offset, signal: controller.signal })
-        const item = page.items.find((candidate) => candidate.apartment_id === linkTarget.id)
-        if (item) {
-          window.history.replaceState(null, '', '#/predict')
-          linkArea.current = item.prediction_available ? linkTarget.area : null
-          selectApartment(item)
-          if (item.prediction_available) setStep(2)
-          return
-        }
-        if (offset + 20 >= page.total) return
-      }
-    })().catch(() => {})
-    return () => controller.abort()
-  }, [linkTarget, selectApartment])
+  // 메인페이지에서 동 이름(예: 복대동)으로 진입했을 때 해당 동의 단지만 조회되도록 검색 함수를 감싼다.
+  // 메인페이지에서 동 이름(예: 복대동)으로 진입했을 때 해당 동의 단지만 조회되도록 검색 함수를 감싼다.
+  const searchApartmentsWithAreaFilter = useCallback(async (firstArg, secondArg) => {
+    const activeArea = areaFilterQuery.trim()
+    if (!activeArea) {
+      return searchEnsembleApartments(firstArg, secondArg)
+    }
 
-  // 링크에 면적이 있으면 거래로 확인된 면적 중 0.5㎡ 안에서 가장 가까운 것을 고른다.
-  useEffect(() => {
-    const target = linkArea.current
-    if (!target || !currentConfigurations) return
-    linkArea.current = null
-    const match = currentConfigurations.areas
-      .filter((item) => Math.abs(item.area - target) <= 0.5)
-      .sort((a, b) => Math.abs(a.area - target) - Math.abs(b.area - target))[0]
-    if (match) setForm((previous) => ({ ...previous, area: String(match.area), floor: '' }))
-  }, [currentConfigurations])
+    const isStringArg = typeof firstArg === 'string'
+    const userTypedQuery = isStringArg
+      ? firstArg.trim()
+      : String(firstArg?.q ?? firstArg?.query ?? '').trim()
+
+    const mergedQuery = userTypedQuery
+      ? (userTypedQuery.includes(activeArea) ? userTypedQuery : `${activeArea} ${userTypedQuery}`)
+      : activeArea
+
+    const response = isStringArg
+      ? await searchEnsembleApartments(mergedQuery, secondArg)
+      : await searchEnsembleApartments({ ...(firstArg || {}), q: mergedQuery }, secondArg)
+
+    const filterByExactArea = (list) => {
+      if (!Array.isArray(list)) return list
+      if (activeArea.endsWith('구')) {
+        const matched = list.filter((apt) => (apt.district_name ?? apt.district ?? '') === activeArea)
+        return matched.length > 0 ? matched : list
+      }
+      const matched = list.filter((apt) => (apt.dong_name ?? apt.dong ?? '') === activeArea)
+      return matched.length > 0 ? matched : list
+    }
+
+    if (Array.isArray(response)) {
+      return filterByExactArea(response)
+    }
+    if (response && Array.isArray(response.items)) {
+      const filteredItems = filterByExactArea(response.items)
+      // 현재 페이지의 모든 항목이 해당 지역과 일치하면 백엔드 전체 개수(total)를 그대로 유지
+      const isAllMatched = filteredItems.length === response.items.length
+      return {
+        ...response,
+        items: filteredItems,
+        total: isAllMatched
+          ? response.total
+          : filteredItems.length,
+      }
+    }
+    return response
+  }, [areaFilterQuery])
+
+  const clearAreaFilter = useCallback(() => {
+    setAreaFilterQuery('')
+    setCatalogKey((n) => n + 1)
+  }, [])
 
   useEffect(() => {
     if (!selectedApartment || !demo) return
@@ -204,7 +312,8 @@ export default function PredictPage() {
 
   function resetAll() {
     clearPrediction(); setForm({ area: '', floor: '', built_year: '' }); setFieldErrors({})
-    setSelectedApartment(null); setConfigurations({ status: 'idle', data: null, error: '' }); setCatalogKey((n) => n + 1)
+    setSelectedApartment(null); setConfigurations({ status: 'idle', data: null, error: '' })
+    setAreaFilterQuery(''); setCatalogKey((n) => n + 1)
     setStep(1)
   }
 
@@ -307,7 +416,18 @@ export default function PredictPage() {
 
         {/* 1단계: 단지 선택. 검색 결과를 유지하도록 숨기기만 하고 마운트는 유지한다. */}
         <div {...panelProps(1, 'panel-plain')}>
-          <ApartmentLookup key={catalogKey} predictionMode search={searchEnsembleApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
+          {areaFilterQuery && (
+            <div className={styles['apt-banner']} role="status">
+              <div className={styles['apt-banner-text']}>
+                <p className={styles['apt-banner-name']}>‘{areaFilterQuery}’ 지역 단지 목록</p>
+                <p className={styles['apt-banner-meta']}>메인페이지에서 선택한 {areaFilterQuery} 소재 아파트만 표시하고 있어요.</p>
+              </div>
+              <button type="button" className={`${styles['ghost-button']} ${styles['ghost-small']}`} onClick={clearAreaFilter}>
+                전체 단지 보기
+              </button>
+            </div>
+          )}
+          <ApartmentLookup key={catalogKey} predictionMode search={searchApartmentsWithAreaFilter} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
           <div className={styles['action-bar']}>
             <div className={styles['action-bar-inner']}>
               <div className={styles['action-summary']}>
