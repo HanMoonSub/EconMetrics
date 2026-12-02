@@ -1,0 +1,122 @@
+{
+  "rows": 801,
+  "in_scope_rows": 782,
+  "in_scope_share": 0.9763,
+  "complexes": 310,
+  "models": {
+    "candidate": {
+      "n": 782,
+      "mae_manwon": 1219.0,
+      "mape": 0.05739,
+      "mdape": 0.04024,
+      "within5": 0.59719,
+      "within10": 0.82992,
+      "within20": 0.97315
+    },
+    "baseline_rf": {
+      "n": 782,
+      "mae_manwon": 1317.2,
+      "mape": 0.06133,
+      "mdape": 0.04057,
+      "within5": 0.5665,
+      "within10": 0.8133,
+      "within20": 0.96164
+    },
+    "naive_complex_median": {
+      "n": 782,
+      "mae_manwon": 1920.9,
+      "mape": 0.07484,
+      "mdape": 0.05068,
+      "within5": 0.49744,
+      "within10": 0.75831,
+      "within20": 0.92455
+    }
+  },
+  "by_district": {
+    "43111": {
+      "candidate": {
+        "n": 167,
+        "mae_manwon": 1056.0,
+        "mape": 0.05276,
+        "mdape": 0.03312,
+        "within5": 0.62275,
+        "within10": 0.83832,
+        "within20": 0.97605
+      },
+      "baseline_rf": {
+        "n": 167,
+        "mae_manwon": 1197.7,
+        "mape": 0.0576,
+        "mdape": 0.0339,
+        "within5": 0.58084,
+        "within10": 0.79042,
+        "within20": 0.97605
+      }
+    },
+    "43112": {
+      "candidate": {
+        "n": 181,
+        "mae_manwon": 1144.8,
+        "mape": 0.0641,
+        "mdape": 0.04626,
+        "within5": 0.53039,
+        "within10": 0.79006,
+        "within20": 0.97238
+      },
+      "baseline_rf": {
+        "n": 181,
+        "mae_manwon": 1146.2,
+        "mape": 0.06335,
+        "mdape": 0.04886,
+        "within5": 0.50829,
+        "within10": 0.78453,
+        "within20": 0.9779
+      }
+    },
+    "43113": {
+      "candidate": {
+        "n": 265,
+        "mae_manwon": 1530.4,
+        "mape": 0.05393,
+        "mdape": 0.03916,
+        "within5": 0.62642,
+        "within10": 0.86792,
+        "within20": 0.96981
+      },
+      "baseline_rf": {
+        "n": 265,
+        "mae_manwon": 1637.9,
+        "mape": 0.05649,
+        "mdape": 0.03762,
+        "within5": 0.60377,
+        "within10": 0.84906,
+        "within20": 0.96226
+      }
+    },
+    "43114": {
+      "candidate": {
+        "n": 169,
+        "mae_manwon": 971.3,
+        "mape": 0.06023,
+        "mdape": 0.03961,
+        "within5": 0.59763,
+        "within10": 0.80473,
+        "within20": 0.97633
+      },
+      "baseline_rf": {
+        "n": 169,
+        "mae_manwon": 1115.4,
+        "mape": 0.07042,
+        "mdape": 0.04208,
+        "within5": 0.55621,
+        "within10": 0.81065,
+        "within20": 0.92899
+      }
+    }
+  },
+  "period": "2026-10",
+  "provisional": false,
+  "evaluated_at": "2026-12-01T10:22:38+09:00",
+  "plan_sha256": "064e9ca0b8dbe4c97fd0615cc7a80e71f0d1d18bf69ce604e4a116ff430e7185",
+  "decision": "candidate_holds"
+}

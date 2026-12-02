@@ -13,6 +13,13 @@ function formatKoreanPrice(manWon) {
   return `${man.toLocaleString()}만 원`
 }
 
+// Check whether the user typed an administrative area name (동, 읍, 면, 리, 구) rather than a specific apartment name.
+function isAreaKeyword(text) {
+  const trimmed = text.trim()
+  if (!trimmed) return false
+  return /^[가-힣0-9]+(동|읍|면|리|구|가)$/.test(trimmed)
+}
+
 export default function HomePage() {
   const [summary, setSummary] = useState(null)
   const [modelInfo, setModelInfo] = useState(null)
@@ -67,27 +74,77 @@ export default function HomePage() {
           setShowDropdown(true)
         })
         .catch(() => setSearchResults([]))
-    }, 200)
+    }, 150)
 
     return () => clearTimeout(timer)
   }, [searchQuery])
 
-  // Build predict page hash URL with query parameters.
+  // Build predict page hash URL pointing directly to step 2 (condition input) for a specific apartment.
   const buildPredictUrl = (apt) => {
     const params = new URLSearchParams()
     const id = apt.apartment_id || apt.id
-    const name = apt.apartment_name || apt.name
+    const name = apt.display_name || apt.apartment_name || apt.name
+    const district = apt.district_name || apt.district
+    const dong = apt.dong_name || apt.dong
+    const buildYear = apt.built_year || apt.build_year
     const area = apt.representative_area || apt.area
     if (id) params.set('id', id)
     if (name) params.set('name', name)
-    if (area) params.set('area', String(area))
+    if (district) params.set('district', district)
+    if (dong) params.set('dong', dong)
+    if (buildYear) params.set('build_year', buildYear)
+    if (area) params.set('area', Math.round(Number(area)))
+    params.set('step', '2')
     return `#/predict?${params.toString()}`
+  }
+
+  // Navigate to step 1 (filtered by dong/area) if an area keyword was entered, or step 2 for a specific apartment.
+  const handleQuickPredict = async (e) => {
+    const trimmed = searchQuery.trim()
+    if (!trimmed) return
+
+    e.preventDefault()
+
+    // 동/읍/면/리/구 입력 시 특정 단지로 바로 들어가지 않고 1단계 단지 선택 목록으로 이동
+    if (isAreaKeyword(trimmed)) {
+      window.location.hash = `/predict?q=${encodeURIComponent(trimmed)}&step=1`
+      return
+    }
+
+    if (searchResults.length > 0) {
+      window.location.hash = buildPredictUrl(searchResults[0]).slice(1)
+      return
+    }
+
+    try {
+      const res = await fetch(`/api/v1/ensemble/apartments?q=${encodeURIComponent(trimmed)}&limit=1&offset=0`)
+      const data = res.ok ? await res.json() : null
+      const items = data?.items || (Array.isArray(data) ? data : [])
+      if (items.length > 0) {
+        window.location.hash = buildPredictUrl(items[0]).slice(1)
+        return
+      }
+    } catch {
+      // Fallback to query string if API lookup fails.
+    }
+
+    window.location.hash = `/predict?q=${encodeURIComponent(trimmed)}&step=1`
   }
 
   const totalTrades = summary?.trade_count
   const recentTrades = summary?.monthly_median_prices?.at(-1)?.trade_count
   const maeValue = summary?.model?.mae_manwon ?? modelInfo?.mae_manwon
   const formatCount = (value) => (value === null || value === undefined ? '-' : Number(value).toLocaleString())
+
+  const trimmedQuery = searchQuery.trim()
+  const areaMode = isAreaKeyword(trimmedQuery)
+  const primaryPredictHref = !trimmedQuery
+    ? '#/predict'
+    : areaMode
+      ? `#/predict?q=${encodeURIComponent(trimmedQuery)}&step=1`
+      : searchResults.length > 0
+        ? buildPredictUrl(searchResults[0])
+        : `#/predict?q=${encodeURIComponent(trimmedQuery)}&step=1`
 
   return (
     <div className={styles.pageWrapper}>
@@ -106,23 +163,42 @@ export default function HomePage() {
                 placeholder="다른 단지 찾기 (예: 지웰시티, 복대동)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => searchResults.length > 0 && setShowDropdown(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleQuickPredict(e)
+                }}
+                onFocus={() => (searchResults.length > 0 || areaMode) && setShowDropdown(true)}
                 onBlur={() => setTimeout(() => setShowDropdown(false), 180)}
               />
             </div>
 
-            {showDropdown && searchResults.length > 0 && (
+            {showDropdown && (searchResults.length > 0 || areaMode) && (
               <ul className={styles.searchDropdown}>
-                {searchResults.map((item) => (
-                  <li key={item.apartment_id || item.name}>
-                    <a href={buildPredictUrl(item)} className={styles.searchResultItem}>
-                      <span className={styles.resultName}>{item.display_name || item.name}</span>
-                      <span className={styles.resultMeta}>
-                        {item.district_name} {item.dong_name}
-                      </span>
+                {areaMode && (
+                  <li>
+                    <a
+                      href={`#/predict?q=${encodeURIComponent(trimmedQuery)}&step=1`}
+                      className={styles.searchResultItem}
+                    >
+                      <span className={styles.resultName}>‘{trimmedQuery}’ 전체 단지 목록 보기</span>
+                      <span className={styles.resultMeta}>단지 선택 →</span>
                     </a>
                   </li>
-                ))}
+                )}
+                {searchResults.map((item) => {
+                  const itemName = item.display_name || item.apartment_name || item.name
+                  const itemDistrict = item.district_name || item.district || ''
+                  const itemDong = item.dong_name || item.dong || ''
+                  return (
+                    <li key={item.apartment_id || item.id || itemName}>
+                      <a href={buildPredictUrl(item)} className={styles.searchResultItem}>
+                        <span className={styles.resultName}>{itemName}</span>
+                        <span className={styles.resultMeta}>
+                          {itemDistrict} {itemDong}
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             )}
           </div>
