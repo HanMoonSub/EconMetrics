@@ -76,6 +76,7 @@ export default function PredictPage() {
   const [fieldErrors, setFieldErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const [result, setResult] = useState(null)
+  const [horizon, setHorizon] = useState(null)
   const [error, setError] = useState('')
   const [selectedApartment, setSelectedApartment] = useState(null)
   const [demo, setDemo] = useState(null)
@@ -365,6 +366,7 @@ export default function PredictPage() {
         // 자료 마지막 6개월, 같은 면적·같은 층대(없으면 전체 층) 실거래 중앙값. 거래가 없으면 null.
         recent: response.recent_trades_summary ?? null,
         future: response.future_ranges })
+      setHorizon(null)
       setStatus('success')
       setStep(3)
     } catch (cause) {
@@ -574,7 +576,8 @@ export default function PredictPage() {
                   </p>}
                   <p className={styles['hero-sub']}>평당 약 {formatManwon(result.price / (result.inputs.area / SQM_PER_PYEONG))}</p>
                 </section>
-                <PriceTrendChart apartmentId={result.apartmentId} area={result.inputs.area} prediction={result}>
+                <PriceTrendChart apartmentId={result.apartmentId} area={result.inputs.area} prediction={result}
+                  horizon={horizon} onHorizon={setHorizon}>
                   <details className={styles['result-note']}>
                     <summary>
                       조회일 {result.asOfDate} · 거래 자료 {result.dataEndDate}까지 · 참고용 예상 금액이며 실제 거래와 차이가 있을 수 있어요 <span className={styles['result-note-more']}>자세히</span>
@@ -588,7 +591,7 @@ export default function PredictPage() {
                   </details>
                 </PriceTrendChart>
               </div>
-              {result.future.length > 0 && <FutureRanges price={result.price} ranges={result.future} />}
+              {result.future.length > 0 && <FutureRanges price={result.price} ranges={result.future} selected={horizon} onSelect={setHorizon} />}
             </>)
           })()}
           <div className={styles['hero-actions']}>
@@ -607,7 +610,7 @@ const pct = (v) => `${Math.round(v * 100)}%`
 const signedPct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`
 
 // 1년·3년 뒤 참고 범위: 오늘 예상가에 과거 청주 시세 변동 폭을 적용한 범위. 예측값이 아니다.
-function FutureRanges({ price, ranges }) {
+function FutureRanges({ price, ranges, selected, onSelect }) {
   return (
     <section className={styles['future']} aria-labelledby="future-title">
       <div className={styles['future-head']}>
@@ -616,13 +619,18 @@ function FutureRanges({ price, ranges }) {
       </div>
       <ul className={styles['future-list']}>
         {ranges.map((r) => (
-          <li key={r.horizon_months} className={styles['future-item']}>
-            <span className={styles['future-label']}>{r.horizon_months / 12}년 뒤</span>
+          <li key={r.horizon_months}>
+           <button type="button" aria-pressed={selected === r.horizon_months}
+            className={`${styles['future-item']} ${selected === r.horizon_months ? styles['future-selected'] : ''}`}
+            onClick={() => onSelect(selected === r.horizon_months ? null : r.horizon_months)}>
+            <span className={styles['future-label']}>{r.horizon_months / 12}년 뒤
+              <span className={styles['future-show']}>{selected === r.horizon_months ? '그래프에 표시 중' : '그래프에 보기'}</span></span>
             <strong className={styles['future-range']}>{formatPriceManwon(r.low)} ~ {formatPriceManwon(r.high)}</strong>
             <span className={styles['future-change']}>오늘 예상가 대비 {signedPct(r.low / price - 1)} ~ {signedPct(r.high / price - 1)}</span>
             <span className={styles['future-coverage']}>
               과거 검증에서 실제 거래의 {pct(r.backtest_coverage)}가 이 범위에 들었어요. 가장 나빴던 {r.worst_year}년에는 {pct(r.worst_year_coverage)}였어요.
             </span>
+           </button>
           </li>
         ))}
       </ul>

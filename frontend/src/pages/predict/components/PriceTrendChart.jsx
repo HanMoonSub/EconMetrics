@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  CartesianGrid, ComposedChart, ErrorBar, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Area, CartesianGrid, ComposedChart, ErrorBar, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { getApartmentTrend } from '../../../api/market.js'
 import { formatPriceManwon } from '../../../utils/prediction.js'
@@ -10,6 +10,7 @@ const MONTHS = 24
 const ACTUAL = '#2a2520'
 const PREDICTED = '#c99a57'
 const MUTED = '#b3a796'
+const HORIZONS = [[null, '오늘'], [12, '1년 뒤'], [36, '3년 뒤']]
 
 // '2026-09' → 다음 달 '2026-10'
 function nextMonth(month) {
@@ -26,7 +27,9 @@ function axisPrice(value) {
 }
 
 // 실거래 월별 중앙값 + (자료 끝 ~ 조회 월) 빈 달 + 조회 월 예상가 한 점
-export function buildChartData(points, prediction) {
+// future(선택한 1년·3년 뒤 참고 범위)가 있으면 조회 월부터 그 달까지 범위가 벌어지는 띠를 붙인다.
+// 중간 달의 띠는 그림용 보간이며, 검증한 범위는 마지막 달(futureEnd)뿐이다.
+export function buildChartData(points, prediction, future = null) {
   const rows = points.map((p) => ({ month: p.month, actual: p.median_price, count: p.trade_count }))
   const lastActual = [...rows].reverse().find((r) => r.actual != null)
   const target = prediction.asOfDate.slice(0, 7)
@@ -44,23 +47,37 @@ export function buildChartData(points, prediction) {
     lastActual.bridge = lastActual.actual
     predicted.bridge = prediction.price
   }
+  if (future) {
+    const lo = Math.log(future.low / prediction.price), hi = Math.log(future.high / prediction.price)
+    let row = predicted
+    for (let k = 0; ; k += 1) {
+      row.cone = [prediction.price * Math.exp(lo * k / future.horizon_months),
+        prediction.price * Math.exp(hi * k / future.horizon_months)]
+      if (k === future.horizon_months) break
+      row = { month: nextMonth(row.month), actual: null, count: 0 }
+      rows.push(row)
+    }
+    Object.assign(row, { futureEnd: true, futureLow: future.low, futureHigh: future.high,
+      futureLabel: `${future.horizon_months / 12}년 뒤` })
+  }
   return rows
 }
 
 function ChartTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   const row = payload[0].payload
-  if (row.actual == null && row.predicted == null) return null
+  if (row.actual == null && row.predicted == null && !row.futureEnd) return null
   return (
     <div className={styles['trend-tooltip']}>
       <p className={styles['trend-tooltip-month']}>{row.month.replace('-', '년 ')}월</p>
       {row.actual != null && <p>실거래 중앙값 <strong>{formatPriceManwon(row.actual)}</strong> · {row.count}건</p>}
       {row.predicted != null && <p>오늘 기준 예상가 <strong>{formatPriceManwon(row.predicted)}</strong></p>}
+      {row.futureEnd && <p>{row.futureLabel} 참고 범위 <strong>{formatPriceManwon(row.futureLow)} ~ {formatPriceManwon(row.futureHigh)}</strong></p>}
     </div>
   )
 }
 
-export default function PriceTrendChart({ apartmentId, area, prediction, children }) {
+export default function PriceTrendChart({ apartmentId, area, prediction, horizon = null, onHorizon, children }) {
   const [state, setState] = useState({ status: 'loading', points: [], error: '' })
   const [attempt, setAttempt] = useState(0)
 
@@ -75,12 +92,13 @@ export default function PriceTrendChart({ apartmentId, area, prediction, childre
     return () => controller.abort()
   }, [apartmentId, area, attempt])
 
-  const data = useMemo(() => (state.status === 'success' ? buildChartData(state.points, prediction) : []),
-    [state, prediction])
+  const future = (prediction.future ?? []).find((r) => r.horizon_months === horizon) ?? null
+  const data = useMemo(() => (state.status === 'success' ? buildChartData(state.points, prediction, future) : []),
+    [state, prediction, future])
   const tradeCount = state.points.reduce((sum, p) => sum + p.trade_count, 0)
   const domain = useMemo(() => {
     const values = data.flatMap((r) => [r.actual, r.predicted,
-      r.range && r.predicted - r.range[0], r.range && r.predicted + r.range[1]]).filter((v) => v != null)
+      r.range && r.predicted - r.range[0], r.range && r.predicted + r.range[1], ...(r.cone ?? [])]).filter((v) => v != null)
     if (!values.length) return ['auto', 'auto']
     const low = Math.min(...values), high = Math.max(...values)
     const pad = Math.max((high - low) * 0.12, high * 0.03)
@@ -100,8 +118,18 @@ export default function PriceTrendChart({ apartmentId, area, prediction, childre
         <ul className={styles['trend-legend']} aria-hidden="true">
           <li><span className={styles['legend-actual']} />실거래 중앙값</li>
           <li><span className={styles['legend-predicted']} />오늘 기준 예상가{prediction.range && ' · 오차 범위'}</li>
+          {future && <li><span className={styles['legend-future']} />{future.horizon_months / 12}년 뒤 참고 범위</li>}
         </ul>
       </div>
+      {prediction.future?.length > 0 && onHorizon && (
+        <div className={styles['horizon-toggle']} role="group" aria-label="그래프 기간">
+          {HORIZONS.filter(([h]) => h == null || prediction.future.some((r) => r.horizon_months === h)).map(([h, label]) => (
+            <button key={label} type="button" aria-pressed={horizon === h}
+              className={`${styles['horizon-button']} ${horizon === h ? styles['horizon-active'] : ''}`}
+              onClick={() => onHorizon(h)}>{label}</button>
+          ))}
+        </div>
+      )}
 
       {state.status === 'loading' && <div className={styles['trend-placeholder']}>거래 자료를 불러오는 중…</div>}
       {state.status === 'error' && <div className={styles['trend-placeholder']} role="alert">
@@ -127,6 +155,8 @@ export default function PriceTrendChart({ apartmentId, area, prediction, childre
                 dot={false} activeDot={false} isAnimationActive={false} />
               <Line dataKey="actual" stroke={ACTUAL} strokeWidth={2.5} connectNulls={false}
                 dot={{ r: 4, fill: ACTUAL, strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
+              {future && <Area dataKey="cone" stroke={PREDICTED} strokeOpacity={0.5} strokeDasharray="4 4"
+                fill={PREDICTED} fillOpacity={0.14} isAnimationActive={false} activeDot={false} />}
               <Line dataKey="bridge" connectNulls stroke={PREDICTED} strokeWidth={2} strokeDasharray="6 5"
                 dot={false} activeDot={false} isAnimationActive={false} />
               <Line dataKey="predicted" stroke="none" isAnimationActive={false}

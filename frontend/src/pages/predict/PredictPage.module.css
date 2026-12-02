@@ -650,10 +650,20 @@
 .future-head h3 { margin: 0; color: #3b2a1e; font-size: 1.0625rem; }
 .future-head p { margin: 6px 0 0; color: #5f554a; font-size: .875rem; line-height: 1.6; }
 .future-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0; padding: 0; list-style: none; }
-.future-item { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 14px; background: #faf6ef; }
+.future-item { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; padding: 18px 20px; border: 1px solid transparent; border-radius: 14px; background: #faf6ef; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background .15s; }
+.future-item:hover { border-color: #dccfbd; }
+.future-item:focus-visible { outline: 2px solid #b5823f; outline-offset: 2px; }
+.future-selected { border-color: #b5823f; background: #f6ecdc; }
+.future-label { display: flex; justify-content: space-between; gap: 8px; }
+.future-show { color: #b5823f; font-weight: 700; }
 .future-label { color: #8f8577; font-size: .8125rem; font-weight: 700; }
 .future-range { color: #3b2a1e; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
 .future-change { color: #6b4a32; font-size: .875rem; font-weight: 600; }
 .future-coverage { color: #5f554a; font-size: .8125rem; line-height: 1.55; }
 .future-warning { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: #f3e7d3; color: #6b4a32; font-size: .8125rem; line-height: 1.6; }
 @media (max-width: 720px) { .future { padding: 20px; } .future-list { grid-template-columns: 1fr; } }
+.legend-future { display: inline-block; width: 14px; height: 10px; border: 1px dashed #b5823f; border-radius: 2px; background: rgba(201, 154, 87, .2); }
+.horizon-toggle { display: inline-flex; align-self: flex-start; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: #f3ece1; }
+.horizon-button { padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: #5f554a; font: inherit; font-size: .8125rem; font-weight: 700; cursor: pointer; }
+.horizon-button:focus-visible { outline: 2px solid #b5823f; outline-offset: 1px; }
+.horizon-active { background: #3b2a1e; color: #fff; }
