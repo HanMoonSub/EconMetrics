@@ -29,9 +29,11 @@ const PHASES = {
 }
 
 // With the film, the agent is in the footage: only the headline and the listing UI are timed.
+// push: once the agent has stopped, the camera moves in on them.
 const FILM_PHASES = {
   intro: [0, 0.1],
-  ui: [0.72, 0.86],
+  push: [0.6, 0.82],
+  ui: [0.76, 0.9],
 }
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value))
@@ -114,7 +116,7 @@ export default function ScrollStoryHero({ search }) {
     const track = trackRef.current
     if (!track) return undefined
     if (reduceMotion) {
-      ['intro-out', 'zoom', 'interior', 'agent', 'ui', 'sky'].forEach((name) => track.style.setProperty(`--${name}`, '1'))
+      ['intro-out', 'zoom', 'interior', 'agent', 'push', 'ui', 'sky'].forEach((name) => track.style.setProperty(`--${name}`, '1'))
       return undefined
     }
     let frame = 0
@@ -192,8 +194,8 @@ export default function ScrollStoryHero({ search }) {
           {/* Intro headline over the house */}
           <div className={styles.intro}>
             <span className={styles.eyebrow}>EconMetrics Residences · 청주</span>
-            <h1 id="story-title" className={styles.introTitle}>좋은 집의 가격,<br />데이터로 들어가 보세요</h1>
-            <span className={styles.scrollHint} aria-hidden="true">스크롤해서 들어가기 ↓</span>
+            <h1 id="story-title" className={styles.introTitle}>내 집 마련의 첫걸음,<br />적정가부터 확인하세요</h1>
+            <span className={styles.scrollHint} aria-hidden="true">스크롤해서 둘러보기 ↓</span>
           </div>
 
           {/* Agent: drawn or photographed, unless the film already shows one */}

@@ -27,7 +27,7 @@ mkdir -p "$output_dir"
 ffmpeg -hide_banner -loglevel warning -y -i "$source_video" \
   -an \
   -vf "scale='min($width,iw)':-2:flags=lanczos,format=yuv420p" \
-  -c:v libx264 -preset slow -crf "$crf" -g 1 -keyint_min 1 -sc_threshold 0 \
+  -c:v libx264 -preset slow -tune film -crf "$crf" -g 1 -keyint_min 1 -sc_threshold 0 \
   -movflags +faststart \
   "$output"
 

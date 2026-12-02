@@ -1,7 +1,7 @@
 .story {
   --gold: #e3b873;
   --ink: #f4f1ea;
-  --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+  --serif: 'Hahmlet', 'Noto Serif KR', 'AppleMyungjo', serif;
   background: #0b0f14;
   color: var(--ink);
 }
@@ -15,6 +15,7 @@
   --agent: 0;
   --ui: 0;
   --sky: 0;
+  --push: 0;
   position: relative;
   height: 520vh;
 }
@@ -93,9 +94,10 @@
 .introTitle {
   margin: 14px 0 0;
   font-family: var(--serif) !important;
-  font-size: clamp(2.1rem, 5vw, 4rem);
-  font-weight: 500;
-  line-height: 1.18;
+  font-size: clamp(2.2rem, 5.2vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
 }
 
@@ -145,16 +147,22 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* Film mode: the agent stands right of centre in the last frame. */
+/* Film mode: in the last frame the agent stands at the centre, head at ~46% height.
+   The push-in scales the film 1.6x around (51.5%, 62%), which lifts the head to ~36%. */
+.videoLayer {
+  transform: scale(calc(1 + var(--push) * 0.6));
+  transform-origin: 51.5% 62%;
+}
+
 .bubbleFilm {
-  top: 13vh;
-  bottom: auto;
-  left: 60%;
-  margin-left: 0;
+  bottom: calc(56% + var(--push) * 9.6%);
+  left: 51.5%;
+  margin-left: -120px;
+  border-radius: 14px;
 }
 
 .videoLayer video {
-  object-position: 62% 50%;
+  object-position: 51.5% 50%;
 }
 
 .bubble strong {
