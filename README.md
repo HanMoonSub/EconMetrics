@@ -127,6 +127,7 @@ npm --prefix frontend test
 
 - **대상**: 충청북도 청주시 4개 구(상당·서원·흥덕·청원), 601개 단지 중 최근 1년 거래 3건 이상인 **453개 단지**
 - **가격 단위**: 만 원. 가격 범위는 보장 구간이 아니라 **과거 오차를 기준으로 한 범위**입니다.
+- **1년·3년 뒤 참고 범위**: 2006년 이후 청주 시세 변동 폭을 오늘 예상가에 적용한 범위입니다. 과거 시점 검증에서 1년 뒤 82.9%, 3년 뒤 87.9%가 범위에 들었지만, 급등락기에는 절반 정도로 떨어졌습니다. 예측이 아닌 참고용입니다. [근거](docs/LONG_HORIZON_RANGES.md)
 
 ## 📚 데이터
 
@@ -224,7 +225,7 @@ curl -X POST http://127.0.0.1:8012/api/v1/ensemble/predictions \
   -d '{"apartment_id": "<단지 ID>", "area": 84.9, "floor": 10}'
 ```
 
-응답에는 `predicted_price`(만 원), `price_ranges`(80%·90% 범위와 9월 실제 포함률), 같은 면적 최근 실거래 중앙값이 들어 있습니다. 거래 이력이 부족한 단지는 `409`, 모델을 불러오지 못하면 `503`을 반환합니다. 전체 명세: [API_SPEC](docs/API_SPEC.md) · [OpenAPI](docs/redesign_handoff/openapi.json)
+응답에는 `predicted_price`(만 원), `price_ranges`(80%·90% 범위와 9월 실제 포함률), 같은 면적 최근 실거래 중앙값, `future_ranges`(1년·3년 뒤 참고 범위와 과거 검증 포함률)가 들어 있습니다. 거래 이력이 부족한 단지는 `409`, 모델을 불러오지 못하면 `503`을 반환합니다. 전체 명세: [API_SPEC](docs/API_SPEC.md) · [OpenAPI](docs/redesign_handoff/openapi.json)
 
 ## 📁 프로젝트 구조
 

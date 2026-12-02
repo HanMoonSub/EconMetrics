@@ -38,6 +38,7 @@ import cheongju_public_candidate_20261112 as public  # noqa: E402
 SERVICE = 'ensemble-web-20261112-v1'
 MODEL = candidate.VERSION
 POLICY = ROOT / 'backend/public_model_policy_20261112.json'
+LONG_HORIZON = ROOT / 'backend/long_horizon_ranges_20261202.json'
 
 
 # Public assets shipped with the repository (Git LFS); the owner's private copies are the fallback.
@@ -120,6 +121,15 @@ class PriceRange(BaseModel):
     september_coverage: float = Field(description='9월 실제 거래가 이 범위에 든 비율(진단)')
 
 
+class FutureRange(BaseModel):
+    horizon_months: Literal[12, 36]
+    low: float = Field(gt=0)
+    high: float = Field(gt=0)
+    backtest_coverage: float = Field(description='2009~2025 과거 시점 검증에서 실제 거래가 범위에 든 비율')
+    worst_year_coverage: float = Field(description='검증 연도 중 가장 낮았던 포함률(급등락기)')
+    worst_year: int
+
+
 class RecentTrades(BaseModel):
     median: float = Field(gt=0, description='만원, 최근 6개월 같은 면적(±0.5㎡) 실거래 중앙값')
     count: int = Field(ge=1)
@@ -147,6 +157,8 @@ class Prediction(Context):
     price_ranges: list[PriceRange] = Field(description='개발 구간 오차 분포로 만든 범위. 보장 구간이 아님')
     recent_trades_summary: Optional[RecentTrades] = Field(
         default=None, description='화면 비교용 최근 실거래 요약. 모델 입력이 아니며 해당 거래가 없으면 null')
+    future_ranges: list[FutureRange] = Field(
+        default_factory=list, description='1년·3년 뒤 참고 범위(오늘 예상가 × 과거 시세 변동). 예측이나 보장이 아님')
 
 
 class ApartmentItem(BaseModel):
@@ -200,7 +212,7 @@ def clean(value):
 
 
 class EnsembleEstimator:
-    def __init__(self, bundle, trades, policy, today=today_kst, catalog=None):
+    def __init__(self, bundle, trades, policy, today=today_kst, catalog=None, long_horizon=None):
         self.spec = SPECS[policy.get('model_module', 'cheongju_candidate_20261111')]['module']
         names = list(self.spec.COMPONENTS) + ['baseline_rf']
         if (bundle.get('version') != self.spec.VERSION or policy['model_version'] != self.spec.VERSION
@@ -210,6 +222,7 @@ class EnsembleEstimator:
         self.models = bundle['models']
         self.policy = policy
         self.today = today
+        self.long_horizon = long_horizon
         # Stable sort: same-day order must match training (t_last_adj takes the last same-type trade).
         self.pool = trades.sort_values('date', kind='mergesort').reset_index(drop=True)
         self.data_end = pd.Timestamp(policy['data_end_date'])
@@ -326,7 +339,18 @@ class EnsembleEstimator:
                                   naive_complex_median=clean(out.naive_complex_median)),
             reference_rows_365d=int(rows.c_n365.iloc[0]),
             price_ranges=self.ranges(price),
-            recent_trades_summary=self.recent_summary(identifier, values.area, values.floor)).model_dump()
+            recent_trades_summary=self.recent_summary(identifier, values.area, values.floor),
+            future_ranges=self.future_ranges(price)).model_dump()
+
+    def future_ranges(self, price):
+        if not self.long_horizon:
+            return []
+        return [FutureRange(horizon_months=h['horizon_months'], low=round(price * math.exp(h['log_low']), 1),
+                            high=round(price * math.exp(h['log_high']), 1),
+                            backtest_coverage=h['backtest']['coverage'],
+                            worst_year_coverage=h['backtest']['worst_year_coverage'],
+                            worst_year=h['backtest']['worst_year'])
+                for h in self.long_horizon['horizons']]
 
     def recent_summary(self, identifier, area, floor):
         """Median of the last six months of data (same area ±0.5㎡), same floor band first."""
@@ -350,6 +374,20 @@ class EnsembleEstimator:
                 for level, (lo, hi) in sorted(interval['log_error_quantiles'].items())]
 
 
+def load_long_horizon(trades_path, path=LONG_HORIZON):
+    """Optional 1-year/3-year reference ranges; skipped unless built from the same service trades."""
+    path = Path(path)
+    if not path.exists() or trades_path is None:
+        return None
+    ranges = json.loads(path.read_text())
+    if ranges['data']['service_trades_sha256'] != sha256(trades_path):
+        LOGGER.warning('Long-horizon ranges were built from other trades; not served')
+        return None
+    if any(not h['log_low'] < 0 < h['log_high'] for h in ranges['horizons']):
+        raise ValueError('Invalid long-horizon range')
+    return ranges
+
+
 def load_ensemble(bundle_path=None, policy_path=POLICY):
     policy = json.loads(Path(os.environ.get('ECONMETRICS_MODEL_POLICY') or policy_path).read_text())
     spec = SPECS[policy.get('model_module', 'cheongju_candidate_20261111')]
@@ -360,7 +398,8 @@ def load_ensemble(bundle_path=None, policy_path=POLICY):
     if {k: sha256(v) for k, v in spec['inputs']().items()} != policy['inputs_sha256']:
         raise ValueError('Ensemble input digest mismatch')
     trades = spec['load']()
-    estimator = EnsembleEstimator(joblib.load(path), trades, policy, catalog=json.loads(CATALOG.read_text()))
+    estimator = EnsembleEstimator(joblib.load(path), trades, policy, catalog=json.loads(CATALOG.read_text()),
+                                  long_horizon=load_long_horizon(spec['inputs']().get('trades_cheongju.csv')))
     estimator.warm()
     return estimator
 

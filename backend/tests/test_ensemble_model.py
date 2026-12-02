@@ -100,6 +100,35 @@ class EnsembleTests(unittest.TestCase):
         self.assertEqual((mid['scope'], mid['count']), ('같은 면적·전체 층', 6))
         self.assertIsNone(e.recent_summary('43111-1', 86.0, 3))
 
+    def test_future_ranges(self):
+        values = em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=3)
+        self.assertEqual(estimator().predict(values)['future_ranges'], [])
+        ranges = {'horizons': [{'horizon_months': 12, 'log_low': -0.2, 'log_high': 0.25,
+                                'backtest': {'coverage': 0.83, 'worst_year_coverage': 0.48, 'worst_year': 2010}}]}
+        e = em.EnsembleEstimator(bundle(), trades(), POLICY, today=lambda: pd.Timestamp('2026-11-12'),
+                                 long_horizon=ranges)
+        out = e.predict(values)
+        (r,) = out['future_ranges']
+        price = out['predicted_price']
+        self.assertEqual((r['low'], r['high']), (round(price * np.exp(-0.2), 1), round(price * np.exp(0.25), 1)))
+        self.assertEqual((r['horizon_months'], r['backtest_coverage'], r['worst_year']), (12, 0.83, 2010))
+
+    def test_long_horizon_file_binds_to_service_trades(self):
+        with tempfile.TemporaryDirectory() as folder:
+            trades_path, ranges_path = Path(folder, 't.csv'), Path(folder, 'r.json')
+            trades_path.write_text('a\n1\n')
+            body = {'data': {'service_trades_sha256': em.sha256(trades_path)},
+                    'horizons': [{'log_low': -0.1, 'log_high': 0.1}]}
+            ranges_path.write_text(json.dumps(body))
+            self.assertIsNotNone(em.load_long_horizon(trades_path, ranges_path))
+            self.assertIsNone(em.load_long_horizon(trades_path, Path(folder, 'missing.json')))
+            trades_path.write_text('a\n2\n')
+            self.assertIsNone(em.load_long_horizon(trades_path, ranges_path))
+
+    def test_committed_long_horizon_ranges_match_service_trades(self):
+        ranges = em.load_long_horizon(em.PUBLIC_TRADES)
+        self.assertEqual([h['horizon_months'] for h in ranges['horizons']], [12, 36])
+
     def test_reference_window_respects_thirty_day_gap(self):
         self.assertEqual(estimator('2026-10-15').context()['reference_end_exclusive'], '2026-09-15')
 
