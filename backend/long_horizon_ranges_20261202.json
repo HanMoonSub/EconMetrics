@@ -1,0 +1,55 @@
+{
+  "version": "long-horizon-ranges-20261202-v1",
+  "built_at": "2026-12-02T18:15:36+09:00",
+  "applies_to": "ensemble predicted_price (오늘 기준 예상가)",
+  "data": {
+    "first_month": "2006-01",
+    "last_month": "2026-09",
+    "trades": 224074,
+    "bulk_trades_dropped": 20234,
+    "service_trades_sha256": "3b2cb9275b0a8eb58020640b7181a1e159e28c2bf37f29a0712ae6bfb71e8dc0"
+  },
+  "horizons": [
+    {
+      "horizon_months": 12,
+      "quantiles": [
+        0.05,
+        0.95
+      ],
+      "log_low": -0.25968,
+      "log_high": 0.24248,
+      "backtest": {
+        "coverage": 0.829,
+        "worst_year_coverage": 0.484,
+        "worst_year": 2010,
+        "calm_years_coverage": 0.938,
+        "origins": 197,
+        "trades": 176650,
+        "first_origin": "2009-05",
+        "last_origin": "2025-09"
+      },
+      "market_windows": 235
+    },
+    {
+      "horizon_months": 36,
+      "quantiles": [
+        0.1,
+        0.9
+      ],
+      "log_low": -0.32416,
+      "log_high": 0.30744,
+      "backtest": {
+        "coverage": 0.879,
+        "worst_year_coverage": 0.55,
+        "worst_year": 2011,
+        "calm_years_coverage": 0.945,
+        "origins": 150,
+        "trades": 123766,
+        "first_origin": "2011-04",
+        "last_origin": "2023-09"
+      },
+      "market_windows": 211
+    }
+  ],
+  "caveat": "과거 시세 변동을 바탕으로 한 참고 범위. 급등락기에는 실제 가격이 범위를 크게 벗어났음."
+}

@@ -363,7 +363,8 @@ export default function PredictPage() {
         dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
         range: response.price_ranges.find((r) => r.level === '80') ?? null,
         // 자료 마지막 6개월, 같은 면적·같은 층대(없으면 전체 층) 실거래 중앙값. 거래가 없으면 null.
-        recent: response.recent_trades_summary ?? null })
+        recent: response.recent_trades_summary ?? null,
+        future: response.future_ranges })
       setStatus('success')
       setStep(3)
     } catch (cause) {
@@ -587,6 +588,7 @@ export default function PredictPage() {
                   </details>
                 </PriceTrendChart>
               </div>
+              {result.future.length > 0 && <FutureRanges price={result.price} ranges={result.future} />}
             </>)
           })()}
           <div className={styles['hero-actions']}>
@@ -598,5 +600,35 @@ export default function PredictPage() {
 
       </section>
     </main>
+  )
+}
+
+const pct = (v) => `${Math.round(v * 100)}%`
+const signedPct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`
+
+// 1년·3년 뒤 참고 범위: 오늘 예상가에 과거 청주 시세 변동 폭을 적용한 범위. 예측값이 아니다.
+function FutureRanges({ price, ranges }) {
+  return (
+    <section className={styles['future']} aria-labelledby="future-title">
+      <div className={styles['future-head']}>
+        <h3 id="future-title">1년·3년 뒤 참고 범위</h3>
+        <p>앞으로의 가격을 맞히는 예측이 아니라, 2006년 이후 청주 아파트 시세가 실제로 움직인 폭을 오늘 예상가에 적용한 범위예요.</p>
+      </div>
+      <ul className={styles['future-list']}>
+        {ranges.map((r) => (
+          <li key={r.horizon_months} className={styles['future-item']}>
+            <span className={styles['future-label']}>{r.horizon_months / 12}년 뒤</span>
+            <strong className={styles['future-range']}>{formatPriceManwon(r.low)} ~ {formatPriceManwon(r.high)}</strong>
+            <span className={styles['future-change']}>오늘 예상가 대비 {signedPct(r.low / price - 1)} ~ {signedPct(r.high / price - 1)}</span>
+            <span className={styles['future-coverage']}>
+              과거 검증에서 실제 거래의 {pct(r.backtest_coverage)}가 이 범위에 들었어요. 가장 나빴던 {r.worst_year}년에는 {pct(r.worst_year_coverage)}였어요.
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className={styles['future-warning']} role="note">
+        시세가 빠르게 오르거나 내리는 시기에는 실제 가격이 이 범위를 크게 벗어났어요. 금리·정책 변화는 반영하지 않으며, 투자 판단의 근거로 쓰지 마세요.
+      </p>
+    </section>
   )
 }

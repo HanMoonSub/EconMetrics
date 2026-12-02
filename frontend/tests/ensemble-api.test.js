@@ -31,6 +31,18 @@ test('wrong model, mismatched inputs or inconsistent ranges never become prices'
   }
 })
 
+test('future ranges default to empty and must contain today\'s price', async () => {
+  mock.method(globalThis, 'fetch', async () => Response.json(result))
+  assert.deepEqual((await predictEnsemble(input)).future_ranges, [])
+  const good = { horizon_months: 12, low: 23000, high: 38000, backtest_coverage: 0.83, worst_year_coverage: 0.48, worst_year: 2010 }
+  mock.restoreAll(); mock.method(globalThis, 'fetch', async () => Response.json({ ...result, future_ranges: [good] }))
+  assert.deepEqual((await predictEnsemble(input)).future_ranges, [good])
+  for (const bad of [{ low: 31000 }, { horizon_months: 24 }, { backtest_coverage: 83 }, { worst_year: undefined }]) {
+    mock.restoreAll(); mock.method(globalThis, 'fetch', async () => Response.json({ ...result, future_ranges: [{ ...good, ...bad }] }))
+    await assert.rejects(predictEnsemble(input), (error) => error.code === 'invalid_response')
+  }
+})
+
 test('history shortage maps to a clear message', async () => {
   mock.method(globalThis, 'fetch', async () => Response.json({ detail: { code: 'insufficient_own_history' } }, { status: 409 }))
   await assert.rejects(predictEnsemble(input), (error) => error.code === 'unsupported' && /3건 미만/.test(error.message))

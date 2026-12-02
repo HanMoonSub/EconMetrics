@@ -95,8 +95,18 @@ export async function predictEnsemble(input, options = {}) {
       || !Number.isSafeInteger(data.reference_rows_365d) || data.reference_rows_365d < 3
       || !Array.isArray(data.price_ranges)
       || data.price_ranges.some((r) => !(r.low > 0 && r.low <= data.predicted_price && data.predicted_price <= r.high))
-      || !validRecent(data.recent_trades_summary)) throw invalid()
-  return data
+      || !validRecent(data.recent_trades_summary)
+      || !validFuture(data.future_ranges, data.predicted_price)) throw invalid()
+  return { ...data, future_ranges: data.future_ranges ?? [] }
+}
+
+// 1년·3년 뒤 참고 범위는 없을 수 있다(구버전 서버). 있으면 형식과 오늘 예상가 포함 여부를 확인한다.
+function validFuture(list, price) {
+  if (list == null) return true
+  const fraction = (v) => Number.isFinite(v) && v >= 0 && v <= 1
+  return Array.isArray(list) && list.every((r) => [12, 36].includes(r?.horizon_months)
+    && r.low > 0 && r.low <= price && price <= r.high
+    && fraction(r.backtest_coverage) && fraction(r.worst_year_coverage) && Number.isInteger(r.worst_year))
 }
 
 // 최근 실거래 요약은 없을 수 있다(null). 있으면 형식을 확인한다.
