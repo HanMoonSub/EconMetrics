@@ -105,7 +105,8 @@ function validFuture(list, price) {
   if (list == null) return true
   const fraction = (v) => Number.isFinite(v) && v >= 0 && v <= 1
   return Array.isArray(list) && list.every((r) => [12, 36].includes(r?.horizon_months)
-    && r.low > 0 && r.low <= price && price <= r.high
+    && r.low > 0 && r.low <= r.point && r.point <= r.high && r.low <= price && price <= r.high
+    && fraction(r.point_mape) && fraction(r.point_within10)
     && fraction(r.backtest_coverage) && fraction(r.worst_year_coverage) && Number.isInteger(r.worst_year))
 }
 

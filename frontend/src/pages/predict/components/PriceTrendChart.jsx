@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Area, CartesianGrid, ComposedChart, ErrorBar, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  CartesianGrid, ComposedChart, ErrorBar, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { getApartmentTrend } from '../../../api/market.js'
 import { formatPriceManwon } from '../../../utils/prediction.js'
@@ -10,6 +10,7 @@ const MONTHS = 24
 const ACTUAL = '#2a2520'
 const PREDICTED = '#c99a57'
 const MUTED = '#b3a796'
+const FUTURE = '#8a6a45'
 const HORIZONS = [[null, '오늘'], [12, '1년 뒤'], [36, '3년 뒤']]
 
 // '2026-09' → 다음 달 '2026-10'
@@ -27,8 +28,7 @@ function axisPrice(value) {
 }
 
 // 실거래 월별 중앙값 + (자료 끝 ~ 조회 월) 빈 달 + 조회 월 예상가 한 점
-// future(선택한 1년·3년 뒤 참고 범위)가 있으면 조회 월부터 그 달까지 범위가 벌어지는 띠를 붙인다.
-// 중간 달의 띠는 그림용 보간이며, 검증한 범위는 마지막 달(futureEnd)뿐이다.
+// future(선택한 1년·3년 뒤)가 있으면 그 달에 기준점(오늘 예상가 유지) 한 점과 참고 범위 막대를 찍는다.
 export function buildChartData(points, prediction, future = null) {
   const rows = points.map((p) => ({ month: p.month, actual: p.median_price, count: p.trade_count }))
   const lastActual = [...rows].reverse().find((r) => r.actual != null)
@@ -48,16 +48,15 @@ export function buildChartData(points, prediction, future = null) {
     predicted.bridge = prediction.price
   }
   if (future) {
-    const lo = Math.log(future.low / prediction.price), hi = Math.log(future.high / prediction.price)
     let row = predicted
-    for (let k = 0; ; k += 1) {
-      row.cone = [prediction.price * Math.exp(lo * k / future.horizon_months),
-        prediction.price * Math.exp(hi * k / future.horizon_months)]
-      if (k === future.horizon_months) break
+    for (let k = 0; k < future.horizon_months; k += 1) {
       row = { month: nextMonth(row.month), actual: null, count: 0 }
       rows.push(row)
     }
-    Object.assign(row, { futureEnd: true, futureLow: future.low, futureHigh: future.high,
+    predicted.futureBridge = prediction.price
+    Object.assign(row, { futurePoint: future.point, futureBridge: future.point,
+      futureRange: [future.point - future.low, future.high - future.point],
+      futureLow: future.low, futureHigh: future.high, futureMape: future.point_mape,
       futureLabel: `${future.horizon_months / 12}년 뒤` })
   }
   return rows
@@ -66,13 +65,17 @@ export function buildChartData(points, prediction, future = null) {
 function ChartTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   const row = payload[0].payload
-  if (row.actual == null && row.predicted == null && !row.futureEnd) return null
+  if (row.actual == null && row.predicted == null && row.futurePoint == null) return null
   return (
     <div className={styles['trend-tooltip']}>
       <p className={styles['trend-tooltip-month']}>{row.month.replace('-', '년 ')}월</p>
       {row.actual != null && <p>실거래 중앙값 <strong>{formatPriceManwon(row.actual)}</strong> · {row.count}건</p>}
       {row.predicted != null && <p>오늘 기준 예상가 <strong>{formatPriceManwon(row.predicted)}</strong></p>}
-      {row.futureEnd && <p>{row.futureLabel} 참고 범위 <strong>{formatPriceManwon(row.futureLow)} ~ {formatPriceManwon(row.futureHigh)}</strong></p>}
+      {row.futurePoint != null && <>
+        <p>{row.futureLabel} 기준점 <strong>{formatPriceManwon(row.futurePoint)}</strong></p>
+        <p>참고 범위 {formatPriceManwon(row.futureLow)} ~ {formatPriceManwon(row.futureHigh)}</p>
+        <p>오늘 예상가가 유지된다고 본 값이에요. 과거 검증 평균 오차 {Math.round(row.futureMape * 1000) / 10}%</p>
+      </>}
     </div>
   )
 }
@@ -98,7 +101,7 @@ export default function PriceTrendChart({ apartmentId, area, prediction, horizon
   const tradeCount = state.points.reduce((sum, p) => sum + p.trade_count, 0)
   const domain = useMemo(() => {
     const values = data.flatMap((r) => [r.actual, r.predicted,
-      r.range && r.predicted - r.range[0], r.range && r.predicted + r.range[1], ...(r.cone ?? [])]).filter((v) => v != null)
+      r.range && r.predicted - r.range[0], r.range && r.predicted + r.range[1], r.futureLow, r.futureHigh]).filter((v) => v != null)
     if (!values.length) return ['auto', 'auto']
     const low = Math.min(...values), high = Math.max(...values)
     const pad = Math.max((high - low) * 0.12, high * 0.03)
@@ -118,7 +121,7 @@ export default function PriceTrendChart({ apartmentId, area, prediction, horizon
         <ul className={styles['trend-legend']} aria-hidden="true">
           <li><span className={styles['legend-actual']} />실거래 중앙값</li>
           <li><span className={styles['legend-predicted']} />오늘 기준 예상가{prediction.range && ' · 오차 범위'}</li>
-          {future && <li><span className={styles['legend-future']} />{future.horizon_months / 12}년 뒤 참고 범위</li>}
+          {future && <li><span className={styles['legend-future']} />{future.horizon_months / 12}년 뒤 기준점 · 참고 범위</li>}
         </ul>
       </div>
       {prediction.future?.length > 0 && onHorizon && (
@@ -155,14 +158,18 @@ export default function PriceTrendChart({ apartmentId, area, prediction, horizon
                 dot={false} activeDot={false} isAnimationActive={false} />
               <Line dataKey="actual" stroke={ACTUAL} strokeWidth={2.5} connectNulls={false}
                 dot={{ r: 4, fill: ACTUAL, strokeWidth: 0 }} activeDot={{ r: 6 }} isAnimationActive={false} />
-              {future && <Area dataKey="cone" stroke={PREDICTED} strokeOpacity={0.5} strokeDasharray="4 4"
-                fill={PREDICTED} fillOpacity={0.14} isAnimationActive={false} activeDot={false} />}
               <Line dataKey="bridge" connectNulls stroke={PREDICTED} strokeWidth={2} strokeDasharray="6 5"
                 dot={false} activeDot={false} isAnimationActive={false} />
               <Line dataKey="predicted" stroke="none" isAnimationActive={false}
                 dot={{ r: 7, fill: PREDICTED, stroke: '#fff', strokeWidth: 2 }} activeDot={{ r: 8, fill: PREDICTED }}>
                 {prediction.range && <ErrorBar dataKey="range" width={10} strokeWidth={2} stroke={PREDICTED} direction="y" />}
               </Line>
+              {future && <Line dataKey="futureBridge" connectNulls stroke={FUTURE} strokeWidth={1.5} strokeDasharray="2 5"
+                dot={false} activeDot={false} isAnimationActive={false} />}
+              {future && <Line dataKey="futurePoint" stroke="none" isAnimationActive={false}
+                dot={{ r: 7, fill: '#fff', stroke: FUTURE, strokeWidth: 3 }} activeDot={{ r: 8, fill: '#fff', stroke: FUTURE }}>
+                <ErrorBar dataKey="futureRange" width={12} strokeWidth={2} stroke={FUTURE} direction="y" />
+              </Line>}
             </ComposedChart>
           </ResponsiveContainer>
         </div>

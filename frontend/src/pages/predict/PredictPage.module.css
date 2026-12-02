@@ -662,7 +662,7 @@
 .future-coverage { color: #5f554a; font-size: .8125rem; line-height: 1.55; }
 .future-warning { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: #f3e7d3; color: #6b4a32; font-size: .8125rem; line-height: 1.6; }
 @media (max-width: 720px) { .future { padding: 20px; } .future-list { grid-template-columns: 1fr; } }
-.legend-future { display: inline-block; width: 14px; height: 10px; border: 1px dashed #b5823f; border-radius: 2px; background: rgba(201, 154, 87, .2); }
+.legend-future { display: inline-block; width: 10px; height: 10px; border: 3px solid #8a6a45; border-radius: 50%; background: #fff; box-sizing: border-box; }
 .horizon-toggle { display: inline-flex; align-self: flex-start; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: #f3ece1; }
 .horizon-button { padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: #5f554a; font: inherit; font-size: .8125rem; font-weight: 700; cursor: pointer; }
 .horizon-button:focus-visible { outline: 2px solid #b5823f; outline-offset: 1px; }

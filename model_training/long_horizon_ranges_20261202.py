@@ -153,6 +153,9 @@ def main():
                          'origins': int(len(bt)), 'trades': int(bt['n'].sum()),
                          'first_origin': ym_label(int(bt['origin'].min())),
                          'last_origin': ym_label(int(bt['origin'].max()))},
+            # The dot on the chart is the flat forecast (= today's estimate); its own backtest error.
+            'point_backtest': {'mape': round(float(np.abs(np.expm1(-eh['e'])).mean()), 4),
+                               'within10': round(float((np.abs(np.expm1(-eh['e'])) <= .10).mean()), 3)},
             'market_windows': int(windows)})
         WORK.mkdir(parents=True, exist_ok=True)
         bt.to_csv(WORK / f'backtest_h{h}.csv', index=False)

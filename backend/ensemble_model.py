@@ -123,6 +123,9 @@ class PriceRange(BaseModel):
 
 class FutureRange(BaseModel):
     horizon_months: Literal[12, 36]
+    point: float = Field(gt=0, description='기준점 = 오늘 예상가(보합 가정). 과거 검증에서 가장 덜 틀린 단순 방법')
+    point_mape: float = Field(description='기준점의 과거 검증 평균 오차율')
+    point_within10: float = Field(description='기준점이 실제 가격 ±10% 안에 든 비율')
     low: float = Field(gt=0)
     high: float = Field(gt=0)
     backtest_coverage: float = Field(description='2009~2025 과거 시점 검증에서 실제 거래가 범위에 든 비율')
@@ -345,7 +348,9 @@ class EnsembleEstimator:
     def future_ranges(self, price):
         if not self.long_horizon:
             return []
-        return [FutureRange(horizon_months=h['horizon_months'], low=round(price * math.exp(h['log_low']), 1),
+        return [FutureRange(horizon_months=h['horizon_months'], point=round(price, 1),
+                            point_mape=h['point_backtest']['mape'], point_within10=h['point_backtest']['within10'],
+                            low=round(price * math.exp(h['log_low']), 1),
                             high=round(price * math.exp(h['log_high']), 1),
                             backtest_coverage=h['backtest']['coverage'],
                             worst_year_coverage=h['backtest']['worst_year_coverage'],

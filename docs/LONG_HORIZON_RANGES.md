@@ -54,4 +54,5 @@
 ## 서비스 연결
 
 - `backend/long_horizon_ranges_20261202.json`: 분위수와 검증 결과. 만든 서비스 거래 파일의 SHA-256을 담고 있어, 서비스 거래 파일이 바뀌면 API가 범위를 내보내지 않습니다(다시 만들어야 함).
-- `POST /api/v1/ensemble/predictions` 응답의 `future_ranges`: `horizon_months`(12·36), `low`, `high`(만원), `backtest_coverage`, `worst_year_coverage`, `worst_year`.
+- `POST /api/v1/ensemble/predictions` 응답의 `future_ranges`: `horizon_months`(12·36), `point`(기준점 = 오늘 예상가), `point_mape`·`point_within10`(기준점의 과거 검증 오차), `low`, `high`(만원), `backtest_coverage`, `worst_year_coverage`, `worst_year`.
+- 그래프에서는 1년·3년 뒤 달에 기준점 한 점과 참고 범위 막대를 찍습니다. 기준점은 "오늘 예상가가 유지된다"는 보합 가정이며, 비교한 단순 방법 중 가장 덜 틀렸습니다(1년 뒤 평균 오차 11.5%, ±10% 55%; 3년 뒤 17.9%, 33%).

@@ -104,6 +104,7 @@ class EnsembleTests(unittest.TestCase):
         values = em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=3)
         self.assertEqual(estimator().predict(values)['future_ranges'], [])
         ranges = {'horizons': [{'horizon_months': 12, 'log_low': -0.2, 'log_high': 0.25,
+                                'point_backtest': {'mape': 0.1145, 'within10': 0.554},
                                 'backtest': {'coverage': 0.83, 'worst_year_coverage': 0.48, 'worst_year': 2010}}]}
         e = em.EnsembleEstimator(bundle(), trades(), POLICY, today=lambda: pd.Timestamp('2026-11-12'),
                                  long_horizon=ranges)
@@ -112,6 +113,7 @@ class EnsembleTests(unittest.TestCase):
         price = out['predicted_price']
         self.assertEqual((r['low'], r['high']), (round(price * np.exp(-0.2), 1), round(price * np.exp(0.25), 1)))
         self.assertEqual((r['horizon_months'], r['backtest_coverage'], r['worst_year']), (12, 0.83, 2010))
+        self.assertEqual((r['point'], r['point_mape']), (round(price, 1), 0.1145))
 
     def test_long_horizon_file_binds_to_service_trades(self):
         with tempfile.TemporaryDirectory() as folder:

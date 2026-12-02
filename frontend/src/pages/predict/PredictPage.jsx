@@ -628,6 +628,9 @@ function FutureRanges({ price, ranges, selected, onSelect }) {
             <strong className={styles['future-range']}>{formatPriceManwon(r.low)} ~ {formatPriceManwon(r.high)}</strong>
             <span className={styles['future-change']}>오늘 예상가 대비 {signedPct(r.low / price - 1)} ~ {signedPct(r.high / price - 1)}</span>
             <span className={styles['future-coverage']}>
+              그래프의 점은 오늘 예상가가 유지된다고 본 기준점이에요(과거 검증 평균 오차 {Math.round(r.point_mape * 1000) / 10}%).
+            </span>
+            <span className={styles['future-coverage']}>
               과거 검증에서 실제 거래의 {pct(r.backtest_coverage)}가 이 범위에 들었어요. 가장 나빴던 {r.worst_year}년에는 {pct(r.worst_year_coverage)}였어요.
             </span>
            </button>

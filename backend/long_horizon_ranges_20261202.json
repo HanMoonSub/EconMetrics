@@ -1,6 +1,6 @@
 {
   "version": "long-horizon-ranges-20261202-v1",
-  "built_at": "2026-12-02T18:15:36+09:00",
+  "built_at": "2026-12-02T18:37:22+09:00",
   "applies_to": "ensemble predicted_price (오늘 기준 예상가)",
   "data": {
     "first_month": "2006-01",
@@ -28,6 +28,10 @@
         "first_origin": "2009-05",
         "last_origin": "2025-09"
       },
+      "point_backtest": {
+        "mape": 0.1145,
+        "within10": 0.554
+      },
       "market_windows": 235
     },
     {
@@ -47,6 +51,10 @@
         "trades": 123766,
         "first_origin": "2011-04",
         "last_origin": "2023-09"
+      },
+      "point_backtest": {
+        "mape": 0.1793,
+        "within10": 0.327
       },
       "market_windows": 211
     }
