@@ -2,9 +2,9 @@
 .rankingContainer {
   min-height: 100vh;
   padding: 24px;
-  background: #f3f6f4;
+  background: #f5efe6;
   box-sizing: border-box;
-  color: #263b33;
+  color: #4a3526;
 }
 
 .rankingContainer * {
@@ -20,7 +20,7 @@
   padding: 20px;
   margin-bottom: 24px;
   background: #fff;
-  border: 1px solid #e1e9e4;
+  border: 1px solid #e6ddd0;
   border-radius: 14px;
 }
 
@@ -33,7 +33,7 @@
 .filterLabel {
   font-size: 13px;
   font-weight: 600;
-  color: #64756c;
+  color: #6e645a;
 }
 
 .regionTags {
@@ -43,38 +43,38 @@
 }
 
 .tagBtn {
-  border: 1px solid #d8e3dc;
+  border: 1px solid #e6ddd0;
   border-radius: 8px;
   padding: 8px 14px;
   background: #fff;
-  color: #365247;
+  color: #6b4a32;
   cursor: pointer;
   transition: 0.2s;
 }
 
 .tagBtn:hover {
-  background: #edf5f0;
+  background: #f5ecde;
 }
 
 .activeTag {
-  background: #174b3c;
+  background: #3b2a1e;
   color: #fff;
-  border-color: #174b3c;
+  border-color: #3b2a1e;
 }
 
 .selectBox {
   min-width: 160px;
   padding: 9px 12px;
-  border: 1px solid #d8e3dc;
+  border: 1px solid #e6ddd0;
   border-radius: 8px;
   background: #fff;
 }
 
 .buildingTag {
   padding: 9px 14px;
-  background: #e8f3ed;
+  background: #f3e7d3;
   border-radius: 8px;
-  color: #174b3c;
+  color: #3b2a1e;
   font-weight: 600;
 }
 
@@ -91,15 +91,15 @@
   min-width: 0;
   padding: 20px;
   background: #fff;
-  border: 1px solid #e1e9e4;
+  border: 1px solid #e6ddd0;
   border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(20, 60, 40, 0.04);
+  box-shadow: 0 3px 12px rgba(59, 42, 30, 0.04);
 }
 
 .cardTitle {
   margin: 0 0 20px;
   font-size: 17px;
-  color: #174b3c;
+  color: #3b2a1e;
 }
 
 /* 좌측 막대 그래프 */
@@ -119,20 +119,20 @@
   width: 24px;
   flex-shrink: 0;
   font-size: 12px;
-  color: #6d7d74;
+  color: #8f8577;
 }
 
 .barTrack {
   flex: 1;
   height: 12px;
   overflow: hidden;
-  background: #edf2ee;
+  background: #efe7da;
   border-radius: 20px;
 }
 
 .barFill {
   height: 100%;
-  background: linear-gradient(90deg, #76ad92, #174b3c);
+  background: linear-gradient(90deg, #c99a5c, #3b2a1e);
   border-radius: 20px;
 }
 
@@ -150,20 +150,20 @@
 .rankTable th {
   padding: 12px 10px;
   text-align: left;
-  color: #64756c;
-  background: #f7faf8;
-  border-bottom: 1px solid #e5ece7;
+  color: #6e645a;
+  background: #faf6f0;
+  border-bottom: 1px solid #ece4d8;
   white-space: nowrap;
 }
 
 .rankTable td {
   padding: 14px 10px;
-  border-bottom: 1px solid #edf1ee;
+  border-bottom: 1px solid #efe7da;
   white-space: nowrap;
 }
 
 .rankTable tbody tr:hover {
-  background: #f8fbf9;
+  background: #faf6f0;
 }
 
 .rankBadge {
@@ -173,8 +173,8 @@
   min-width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #edf2ee;
-  color: #52665a;
+  background: #efe7da;
+  color: #5f554a;
   font-size: 12px;
   font-weight: 700;
 }
@@ -196,16 +196,16 @@
 
 .aptName {
   font-weight: 600;
-  color: #2c4236;
+  color: #4a3526;
 }
 
 .locText {
-  color: #738078;
+  color: #8f8577;
 }
 
 .priceText {
   font-weight: 600;
-  color: #263f33;
+  color: #4a3526;
 }
 
 .up {
@@ -237,8 +237,8 @@
   background:
     linear-gradient(
       180deg,
-      rgba(118, 173, 146, 0.08),
-      rgba(118, 173, 146, 0.01)
+      rgba(181, 130, 63, 0.08),
+      rgba(181, 130, 63, 0.01)
     );
   position: relative;
   overflow: hidden;
@@ -251,12 +251,12 @@
   background: linear-gradient(
     135deg,
     transparent 40%,
-    #76ad92 41%,
-    #76ad92 42%,
+    #c99a5c 41%,
+    #c99a5c 42%,
     transparent 43%,
     transparent 55%,
-    #174b3c 56%,
-    #174b3c 57%,
+    #3b2a1e 56%,
+    #3b2a1e 57%,
     transparent 58%
   );
   opacity: 0.6;
@@ -266,7 +266,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #748078;
+  color: #8f8577;
 }
 
 /* 반응형 */
@@ -307,4 +307,59 @@
   .rankTable {
     min-width: 700px;
   }
+}
+
+/* ════════════════════════════════════════════════════════════
+   Evening Residence theme (12/02). Overrides above.
+   ════════════════════════════════════════════════════════════ */
+.rankingContainer { background: transparent; color: var(--ink); min-height: 0; }
+
+.pageHead { margin-bottom: 44px; }
+.pageEyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: .72rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--bronze);
+}
+.pageEyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+.pageTitle { margin: 14px 0 0; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300; line-height: 1.25; color: var(--ink); }
+.pageDesc { margin: 12px 0 0; font-size: .92rem; color: var(--ink-3); }
+
+.filterLabel { font-size: .7rem !important; font-weight: 500 !important; letter-spacing: .16em; color: var(--ink-3) !important; }
+.tagBtn { border-color: var(--line); color: var(--ink-2); }
+.tagBtn:hover { background: var(--paper) !important; border-color: var(--ink-3) !important; }
+.tagBtn:focus-visible { outline: 1px solid var(--gold-2); outline-offset: 3px; }
+
+.rankTable thead tr { border-bottom: 1px solid var(--line) !important; }
+.rankTable tbody tr { border-bottom: 1px solid var(--stone-2) !important; }
+.rankBadge {
+  min-width: 34px; height: auto; border-radius: 0; background: none;
+  font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--ink-3);
+}
+.gold { background: none; color: var(--gold-2); font-size: 1.2rem; }
+.silver { background: none; color: #8d939b; font-size: 1.2rem; }
+.bronze { background: none; color: #a8774f; font-size: 1.2rem; }
+.aptName { color: var(--ink); }
+.cardTitle { font-family: var(--serif); }
+
+@media (max-width: 768px) {
+  .rankingContainer { padding: 48px 16px 80px !important; }
+  .pageHead { margin-bottom: 32px; }
+}
+
+/* ── Night title band (12/02) ── */
+.rankingContainer { position: relative; isolation: isolate; }
+.pageHead { position: relative; margin-bottom: 104px; }
+.pageHead::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; width: 100vw; transform: translateX(-50%);
+  top: -72px; bottom: -64px;
+  background:
+    radial-gradient(50% 140% at 82% 0%, rgba(227, 184, 115, .13), transparent 62%),
+    var(--night);
+  border-bottom: 1px solid rgba(227, 184, 115, .28);
+}
+.pageEyebrow { color: var(--gold); }
+.pageTitle { color: var(--on-night); }
+.pageDesc { color: var(--on-night-2); }
+@media (max-width: 768px) {
+  .pageHead { margin-bottom: 84px; }
+  .pageHead::before { top: -48px; bottom: -48px; }
 }

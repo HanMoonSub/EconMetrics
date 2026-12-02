@@ -152,7 +152,7 @@ export default function HomePage() {
         search={
           <div className={styles.searchContainer}>
             <div className={styles.searchInputBox}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={styles.searchIcon} aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
@@ -205,67 +205,59 @@ export default function HomePage() {
         }
       />
 
-      {/* Unified Stats & Data Trust Section */}
-      <section className={styles.statsSection}>
-        <div className={styles.unifiedStatsCard}>
-          <div className={styles.trustHeader}>
-            <div className={styles.trustIconBox}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#174b3c" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </div>
-            <div>
-              <h3 className={styles.trustTitle}>국토교통부 실거래가 기반 투명한 검증 데이터</h3>
-              <p className={styles.trustDesc}>
-                EconMetrics는 비현실적인 추정이 아닌, 공식 검증된 실거래 데이터와 머신러닝 예측 오차 범위를 투명하게 공개합니다.
-              </p>
-            </div>
+      {/* Data trust band: continues the night of the hero film */}
+      <section className={styles.trustBand} aria-labelledby="trust-title">
+        <div className={styles.trustInner}>
+          <div className={styles.trustCopy}>
+            <span className={styles.eyebrowGold}>Verified Data</span>
+            <h2 id="trust-title" className={styles.trustTitle}>
+              추정이 아닌 <em>실거래</em>로,<br />오차까지 숨기지 않습니다
+            </h2>
+            <p className={styles.trustDesc}>
+              국토교통부 실거래가 공개 자료로 학습하고, 실제 거래와 비교한 평균 오차를 그대로 공개합니다.
+            </p>
           </div>
-
-          <div className={styles.horizontalDivider} />
-
-          <div className={styles.statsGrid}>
-            <div className={styles.statItem}>
-              <strong className={styles.statValue}>{formatCount(totalTrades)}건</strong>
-              <span className={styles.statLabel}>누적 학습 실거래가 데이터</span>
+          <dl className={styles.figures}>
+            <div className={styles.figure}>
+              <dt className={styles.figureLabel}>누적 학습 실거래</dt>
+              <dd className={styles.figureValue}>{formatCount(totalTrades)}<small>건</small></dd>
             </div>
-            <div className={styles.statDivider} />
-            <div className={styles.statItem}>
-              <strong className={styles.statValue}>{formatCount(recentTrades)}건</strong>
-              <span className={styles.statLabel}>최근 한 달 청주시 아파트 거래</span>
+            <div className={styles.figure}>
+              <dt className={styles.figureLabel}>최근 한 달 청주시 거래</dt>
+              <dd className={styles.figureValue}>{formatCount(recentTrades)}<small>건</small></dd>
             </div>
-            <div className={styles.statDivider} />
-            <div className={styles.statItem}>
-              <strong className={styles.statValue}>±{maeValue === undefined || maeValue === null ? '-' : Math.round(maeValue).toLocaleString()}만 원</strong>
-              <span className={styles.statLabel}>예측 모델 평균 오차</span>
+            <div className={styles.figure}>
+              <dt className={styles.figureLabel}>예측 모델 평균 오차</dt>
+              <dd className={styles.figureValue}>
+                ±{maeValue === undefined || maeValue === null ? '-' : Math.round(maeValue).toLocaleString()}<small>만 원</small>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Market Insights Top 3 Section */}
-      <section className={styles.insightsSection}>
+      {/* Market Insights Top 3 */}
+      <section className={styles.insightsSection} aria-labelledby="insights-title">
         <div className={styles.insightsHeader}>
           <div>
-            <span className={styles.sectionEyebrow}>Market Insights</span>
-            <h2 className={styles.sectionTitle}>최근 청주시 실거래 대표 단지 Top 3</h2>
-            <p className={styles.sectionDesc}>
-              최근 3개월 국토교통부 실거래 중앙값 기준 대표 단지 현황입니다.
-            </p>
+            <span className={styles.eyebrow}>Market Insights</span>
+            <h2 id="insights-title" className={styles.sectionTitle}>청주시 대표 단지 Top 3</h2>
+            <p className={styles.sectionDesc}>최근 3개월 국토교통부 실거래 중앙값 기준입니다.</p>
           </div>
 
-          <div className={styles.sortToggleGroup}>
+          <div className={styles.sortTabs} role="group" aria-label="정렬 기준">
             <button
               type="button"
-              className={rankSort === 'price' ? styles.sortBtnActive : styles.sortBtn}
+              aria-pressed={rankSort === 'price'}
+              className={rankSort === 'price' ? styles.sortTabActive : styles.sortTab}
               onClick={() => setRankSort('price')}
             >
               최고가 순
             </button>
             <button
               type="button"
-              className={rankSort === 'trade_count' ? styles.sortBtnActive : styles.sortBtn}
+              aria-pressed={rankSort === 'trade_count'}
+              className={rankSort === 'trade_count' ? styles.sortTabActive : styles.sortTab}
               onClick={() => setRankSort('trade_count')}
             >
               거래 활발 순
@@ -285,11 +277,9 @@ export default function HomePage() {
             const tradeCount = apt.trade_count ?? 0
 
             return (
-              <div key={apt.apartment_id || name} className={styles.topCard}>
+              <article key={apt.apartment_id || name} className={styles.topCard}>
                 <div className={styles.topCardHeader}>
-                  <span className={`${styles.rankBadge} ${styles[`rankBadge${rank}`]}`}>
-                    {rank}위
-                  </span>
+                  <span className={styles.rankNumber}>{String(rank).padStart(2, '0')}</span>
                   <span className={styles.tradeCountText}>최근 {tradeCount}건 거래</span>
                 </div>
 
@@ -304,68 +294,45 @@ export default function HomePage() {
                 </div>
 
                 <a href={buildPredictUrl(apt)} className={styles.cardPredictBtn}>
-                  시세 예측하기 <span>→</span>
+                  시세 예측하기 <span aria-hidden="true">→</span>
                 </a>
-              </div>
+              </article>
             )
           })}
         </div>
 
         <div className={styles.moreLinkWrapper}>
           <a href="#/ranking" className={styles.moreRankingLink}>
-            청주시 집값 랭킹 전체보기 <span>→</span>
+            청주시 집값 랭킹 전체보기 <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
 
-      {/* Core Analysis Services Section */}
-      <section className={styles.servicesSection}>
+      {/* Services */}
+      <section className={styles.servicesSection} aria-labelledby="services-title">
         <div className={styles.servicesHeader}>
-          <h2 className={styles.servicesTitle}>핵심 분석 서비스</h2>
-          <p className={styles.servicesSubtitle}>원하는 부동산 정보를 한눈에 파악하세요</p>
+          <span className={styles.eyebrow}>Services</span>
+          <h2 id="services-title" className={styles.sectionTitle}>핵심 분석 서비스</h2>
         </div>
 
         <div className={styles.servicesGrid}>
-          <div className={styles.serviceCard}>
-            <div className={styles.serviceCardTop}>
-              <div className={styles.serviceIconBox}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#174b3c" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
-                  <polyline points="16 7 22 7 22 13" />
-                </svg>
-              </div>
-              <span className={styles.serviceTag}>AI Prediction</span>
-            </div>
-
+          <a href="#/predict" className={`${styles.serviceCard} ${styles.serviceCardPhoto}`}>
+            <span className={styles.serviceIndex}>01 · AI Prediction</span>
             <h3 className={styles.serviceCardTitle}>아파트 가격 예측</h3>
             <p className={styles.serviceCardDesc}>
-              지역, 전용면적, 세대수, 준공연도 등 세부 조건에 따른 향후 실거래 예상 가격을 분석합니다.
+              단지와 전용면적, 층을 고르면 같은 단지의 최근 거래를 바탕으로 오늘 기준 예상가와 오차 범위를 보여 드립니다.
             </p>
-            <a href="#/predict" className={styles.serviceCardLink}>
-              예측 시작하기 <span>→</span>
-            </a>
-          </div>
+            <span className={styles.serviceCardLink}>예측 시작하기 <span aria-hidden="true">→</span></span>
+          </a>
 
-          <div className={styles.serviceCard}>
-            <div className={styles.serviceCardTop}>
-              <div className={styles.serviceIconBox}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#174b3c" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="20" x2="18" y2="10" />
-                  <line x1="12" y1="20" x2="12" y2="4" />
-                  <line x1="6" y1="20" x2="6" y2="14" />
-                </svg>
-              </div>
-              <span className={styles.serviceTag}>Ranking & Insights</span>
-            </div>
-
+          <a href="#/ranking" className={styles.serviceCard}>
+            <span className={styles.serviceIndex}>02 · Ranking &amp; Insights</span>
             <h3 className={styles.serviceCardTitle}>청주시 집값 랭킹</h3>
             <p className={styles.serviceCardDesc}>
-              청주시 구·동별 최고가 아파트 순위부터 상승률 top 단지까지 한눈에 파악할 수 있는 대시보드를 제공합니다.
+              동별 최고가 단지부터 가격 변동률, 거래가 활발한 단지까지 순위와 월별 추이를 한눈에 비교합니다.
             </p>
-            <a href="#/ranking" className={styles.serviceCardLink}>
-              랭킹 조회하기 <span>→</span>
-            </a>
-          </div>
+            <span className={styles.serviceCardLink}>랭킹 조회하기 <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </section>
     </div>

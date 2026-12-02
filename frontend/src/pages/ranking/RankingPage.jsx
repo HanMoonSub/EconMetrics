@@ -14,9 +14,9 @@ function getChartMetricConfig(sortBy) {
   if (sortBy === 'trade_count') {
     return {
       titleSuffix: '월별 거래량 추이',
-      strokeColor: '#15803d',
-      fillColor: '#16a34a',
-      labelColor: '#166534',
+      strokeColor: '#a8732f',
+      fillColor: '#b5823f',
+      labelColor: '#7a5214',
       allowZero: true,
       formatValue: (val) => {
         const num = Number(val);
@@ -42,9 +42,9 @@ function getChartMetricConfig(sortBy) {
   }
   return {
     titleSuffix: '시간별 가격 추이',
-    strokeColor: '#2563eb',
-    fillColor: '#2563eb',
-    labelColor: '#1e40af',
+    strokeColor: '#2d3a56',
+    fillColor: '#3d4d70',
+    labelColor: '#1f2a3d',
     allowZero: false,
     formatValue: (val) => formatToEok(val),
   };
@@ -454,15 +454,15 @@ export default function RankingPage() {
 
   const fixedPillBtnStyle = (active, activeBg, activeBorder, activeColor) => ({
     boxSizing: 'border-box',
-    height: '34px',
+    height: '36px',
     padding: '0 15px',
-    lineHeight: '32px',
-    borderRadius: '999px',
-    border: `1px solid ${active ? activeBorder : '#e2e8f0'}`,
-    background: active ? activeBg : '#f8fafc',
-    color: active ? activeColor : '#334155',
+    lineHeight: '34px',
+    borderRadius: '2px',
+    border: `1px solid ${active ? activeBorder : '#e6ddd0'}`,
+    background: active ? activeBg : 'transparent',
+    color: active ? activeColor : '#4a4238',
     fontSize: '13px',
-    fontWeight: 600,
+    fontWeight: 500,
     cursor: 'pointer',
     whiteSpace: 'nowrap',
     flexShrink: 0,
@@ -478,11 +478,17 @@ export default function RankingPage() {
       style={{
         boxSizing: 'border-box',
         width: '100%',
-        maxWidth: '1440px',
+        maxWidth: '1280px',
         margin: '0 auto',
-        padding: '24px 28px',
+        padding: '72px 40px 112px',
       }}
     >
+      <header className={styles.pageHead}>
+        <span className={styles.pageEyebrow}>Market Ranking</span>
+        <h1 className={styles.pageTitle}>청주시 집값 랭킹</h1>
+        <p className={styles.pageDesc}>실거래 중앙값으로 매긴 단지 순위입니다. 단지를 누르면 월별 추이를 볼 수 있어요.</p>
+      </header>
+
       {/* 상단 필터 및 정렬 바 */}
       <div
         className={styles.filterBar}
@@ -494,19 +500,19 @@ export default function RankingPage() {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '16px',
-          background: '#ffffff',
-          border: '1px solid #e5e7eb',
-          borderRadius: '14px',
+          background: '#fbf9f5',
+          border: '1px solid #e6ddd0',
+          borderRadius: '4px',
           padding: '18px 24px',
           marginBottom: '20px',
-          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
+          boxShadow: 'var(--shadow)',
         }}
       >
         {/* 좌측: 지역(동) 필터 */}
         <div className={styles.filterSection} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <span
             className={styles.filterLabel}
-            style={{ fontSize: '12px', fontWeight: 600, color: '#64748b' }}
+            style={{ fontSize: '12px', fontWeight: 600, color: '#7a7064' }}
           >
             지역 (청주시 흥덕구)
           </span>
@@ -519,7 +525,7 @@ export default function RankingPage() {
                   type="button"
                   className={`${styles.tagBtn} ${active ? styles.activeTag : ''}`}
                   onClick={() => setSelectedDong(dong)}
-                  style={fixedPillBtnStyle(active, '#14532d', '#14532d', '#ffffff')}
+                  style={fixedPillBtnStyle(active, '#0b0f14', '#0b0f14', '#e3b873')}
                 >
                   {dong}
                 </button>
@@ -532,7 +538,7 @@ export default function RankingPage() {
         <div className={styles.filterSection} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <span
             className={styles.filterLabel}
-            style={{ fontSize: '12px', fontWeight: 600, color: '#64748b' }}
+            style={{ fontSize: '12px', fontWeight: 600, color: '#7a7064' }}
           >
             정렬 기준
           </span>
@@ -545,7 +551,7 @@ export default function RankingPage() {
                   type="button"
                   className={`${styles.tagBtn} ${active ? styles.activeTag : ''}`}
                   onClick={() => setSortBy(opt.key)}
-                  style={fixedPillBtnStyle(active, '#eff6ff', '#1e40af', '#1d4ed8')}
+                  style={fixedPillBtnStyle(active, '#f3e8d6', '#c99a57', '#17140f')}
                 >
                   {opt.label}
                 </button>
@@ -575,17 +581,17 @@ export default function RankingPage() {
             boxSizing: 'border-box',
             flex: '1 1 0%',
             minWidth: 0,
-            background: '#ffffff',
-            border: '1px solid #e5e7eb',
-            borderRadius: '14px',
+            background: '#fbf9f5',
+            border: '1px solid #e6ddd0',
+            borderRadius: '4px',
             padding: '8px 0',
-            boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
+            boxShadow: 'var(--shadow)',
             overflowX: 'auto',
             transition: `all 0.42s ${smoothCurve}`,
           }}
         >
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '56px 20px', color: '#64748b', fontSize: '14px' }}>
+            <div style={{ textAlign: 'center', padding: '56px 20px', color: '#7a7064', fontSize: '14px' }}>
               실거래 랭킹 데이터를 불러오는 중입니다...
             </div>
           ) : error ? (
@@ -593,7 +599,7 @@ export default function RankingPage() {
               에러 발생: {error}
             </div>
           ) : filteredData.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '56px 20px', color: '#64748b', fontSize: '14px' }}>
+            <div style={{ textAlign: 'center', padding: '56px 20px', color: '#7a7064', fontSize: '14px' }}>
               선택한 조건에 해당하는 아파트 데이터가 없습니다.
             </div>
           ) : (
@@ -608,10 +614,11 @@ export default function RankingPage() {
               <thead>
                 <tr
                   style={{
-                    borderBottom: '1px solid #e2e8f0',
-                    color: '#64748b',
-                    fontSize: '12px',
-                    fontWeight: 600,
+                    borderBottom: '1px solid #e6ddd0',
+                    color: '#8b8379',
+                    fontSize: '11px',
+                    fontWeight: 500,
+                    letterSpacing: '0.12em',
                     textAlign: 'left',
                   }}
                 >
@@ -648,15 +655,16 @@ export default function RankingPage() {
                       onClick={(e) => handleSelectApartment(item, e.currentTarget)}
                       style={{
                         cursor: 'pointer',
-                        borderBottom: '1px solid #f1f5f9',
-                        backgroundColor: isSelected ? '#eff6ff' : '#ffffff',
+                        borderBottom: '1px solid #f3ede4',
+                        backgroundColor: isSelected ? '#f3e8d6' : 'transparent',
+                        boxShadow: isSelected ? 'inset 2px 0 0 #c99a57' : 'none',
                         transition: 'background-color 0.2s ease',
                       }}
                       onMouseEnter={(e) => {
-                        if (!isSelected) e.currentTarget.style.backgroundColor = '#f8fafc';
+                        if (!isSelected) e.currentTarget.style.backgroundColor = '#f6f1e9';
                       }}
                       onMouseLeave={(e) => {
-                        if (!isSelected) e.currentTarget.style.backgroundColor = '#ffffff';
+                        if (!isSelected) e.currentTarget.style.backgroundColor = 'transparent';
                       }}
                     >
                       <td style={{ padding: '15px 20px' }}>
@@ -671,7 +679,7 @@ export default function RankingPage() {
                               : ''
                           }`}
                         >
-                          #{item.rank || index + 1}
+                          {String(item.rank || index + 1).padStart(2, '0')}
                         </span>
                       </td>
 
@@ -680,7 +688,7 @@ export default function RankingPage() {
                         style={{
                           padding: '15px 16px',
                           fontWeight: 600,
-                          color: isSelected ? '#1d4ed8' : '#0f172a',
+                          color: isSelected ? '#3b2a1e' : '#1f1a15',
                           fontSize: '14px',
                           transition: 'color 0.2s ease',
                         }}
@@ -690,7 +698,7 @@ export default function RankingPage() {
 
                       <td
                         className={styles.locText}
-                        style={{ padding: '15px 16px', color: '#475569', fontSize: '13px' }}
+                        style={{ padding: '15px 16px', color: '#5f554a', fontSize: '13px' }}
                       >
                         {location || '흥덕구'}
                       </td>
@@ -700,9 +708,10 @@ export default function RankingPage() {
                         style={{
                           padding: '15px 16px',
                           textAlign: 'right',
-                          fontWeight: 700,
-                          color: '#0f172a',
-                          fontSize: '14px',
+                          fontFamily: 'var(--serif)',
+                          fontWeight: 500,
+                          color: '#17140f',
+                          fontSize: '16px',
                         }}
                       >
                         {formatToEok(price)}
@@ -715,7 +724,7 @@ export default function RankingPage() {
                           textAlign: 'right',
                           fontWeight: 600,
                           fontSize: '13px',
-                          color: isUp ? '#dc2626' : isDown ? '#2563eb' : '#64748b',
+                          color: isUp ? '#b3392f' : isDown ? '#2f5fa8' : '#8b8379',
                         }}
                       >
                         {formattedChange}
@@ -753,11 +762,11 @@ export default function RankingPage() {
                 left: 0,
                 boxSizing: 'border-box',
                 width: '600px',
-                background: '#ffffff',
-                border: '1px solid #e5e7eb',
-                borderRadius: '14px',
+                background: '#fbf9f5',
+                border: '1px solid #e6ddd0',
+                borderRadius: '4px',
                 padding: '24px',
-                boxShadow: '0 4px 16px rgba(15, 23, 42, 0.06)',
+                boxShadow: 'var(--shadow)',
                 willChange: 'transform',
                 transform: isPanelOpen
                   ? `translate3d(0px, ${currentTopRef.current}px, 0) scale(1)`
@@ -773,34 +782,34 @@ export default function RankingPage() {
                   gap: '12px',
                   marginBottom: '18px',
                   paddingBottom: '14px',
-                  borderBottom: '1px solid #f1f5f9',
+                  borderBottom: '1px solid #f3ede4',
                 }}
               >
                 <div>
                   <h3
                     className={styles.cardTitle}
-                    style={{ margin: 0, fontSize: '19px', fontWeight: 700, color: '#0f172a' }}
+                    style={{ margin: 0, fontSize: '22px', fontWeight: 400, color: '#17140f' }}
                   >
                     {activeApt.name || '선택 단지'} {metricConfig.titleSuffix}
                   </h3>
-                  <div style={{ marginTop: '6px', fontSize: '13px', color: '#64748b' }}>
+                  <div style={{ marginTop: '6px', fontSize: '13px', color: '#7a7064' }}>
                     {activeApt.dong_name || '흥덕구'} · 현재{' '}
-                    <strong style={{ color: '#0f172a' }}>{formatToEok(activeApt.median_price)}</strong> · 변동률{' '}
-                    <strong style={{ color: '#0f172a' }}>
+                    <strong style={{ color: '#1f1a15' }}>{formatToEok(activeApt.median_price)}</strong> · 변동률{' '}
+                    <strong style={{ color: '#1f1a15' }}>
                       {activeApt.change_rate !== undefined && activeApt.change_rate !== null
                         ? `${activeApt.change_rate > 0 ? '+' : ''}${activeApt.change_rate}%`
                         : '-'}
                     </strong>{' '}
-                    · 거래량 <strong style={{ color: '#0f172a' }}>{activeApt.trade_count ?? '-'}</strong>건
+                    · 거래량 <strong style={{ color: '#1f1a15' }}>{activeApt.trade_count ?? '-'}</strong>건
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={closeTrendPanel}
                   style={{
-                    border: '1px solid #e2e8f0',
-                    background: '#f8fafc',
-                    color: '#475569',
+                    border: '1px solid #e6ddd0',
+                    background: '#faf6f0',
+                    color: '#5f554a',
                     borderRadius: '8px',
                     padding: '6px 12px',
                     cursor: 'pointer',
@@ -814,7 +823,7 @@ export default function RankingPage() {
               </div>
 
               {trendLoading ? (
-                <div style={{ padding: '72px 0', textAlign: 'center', fontSize: '14px', color: '#64748b' }}>
+                <div style={{ padding: '72px 0', textAlign: 'center', fontSize: '14px', color: '#7a7064' }}>
                   추이 데이터를 불러오는 중...
                 </div>
               ) : chartCoords.length > 0 ? (
@@ -835,10 +844,10 @@ export default function RankingPage() {
                       y1={padTop}
                       x2={svgWidth - padRight}
                       y2={padTop}
-                      stroke="#e2e8f0"
+                      stroke="#e6ddd0"
                       strokeDasharray="4 4"
                     />
-                    <text x={padLeft - 10} y={padTop + 4} textAnchor="end" fontSize="13" fill="#64748b">
+                    <text x={padLeft - 10} y={padTop + 4} textAnchor="end" fontSize="13" fill="#7a7064">
                       {metricConfig.formatValue(maxVal)}
                     </text>
 
@@ -847,14 +856,14 @@ export default function RankingPage() {
                       y1={padTop + plotHeight}
                       x2={svgWidth - padRight}
                       y2={padTop + plotHeight}
-                      stroke="#cbd5e1"
+                      stroke="#d8cab6"
                     />
                     <text
                       x={padLeft - 10}
                       y={padTop + plotHeight + 4}
                       textAnchor="end"
                       fontSize="13"
-                      fill="#64748b"
+                      fill="#7a7064"
                     >
                       {metricConfig.formatValue(minVal)}
                     </text>
@@ -895,7 +904,7 @@ export default function RankingPage() {
                           y={svgHeight - 16}
                           textAnchor="middle"
                           fontSize="12"
-                          fill="#475569"
+                          fill="#5f554a"
                         >
                           {pt.month}
                         </text>
@@ -904,10 +913,10 @@ export default function RankingPage() {
                   </svg>
                 </div>
               ) : (
-                <div style={{ padding: '56px 0', textAlign: 'center', color: '#64748b', fontSize: '14px' }}>
+                <div style={{ padding: '56px 0', textAlign: 'center', color: '#7a7064', fontSize: '14px' }}>
                   <div>
-                    현재 가격: <strong style={{ color: '#0f172a' }}>{formatToEok(activeApt.median_price)}</strong> · 거래량:{' '}
-                    <strong style={{ color: '#0f172a' }}>{activeApt.trade_count ?? '-'}건</strong>
+                    현재 가격: <strong style={{ color: '#1f1a15' }}>{formatToEok(activeApt.median_price)}</strong> · 거래량:{' '}
+                    <strong style={{ color: '#1f1a15' }}>{activeApt.trade_count ?? '-'}건</strong>
                   </div>
                   <div style={{ marginTop: '8px' }}>표시할 {metricConfig.titleSuffix} 데이터가 없습니다.</div>
                 </div>

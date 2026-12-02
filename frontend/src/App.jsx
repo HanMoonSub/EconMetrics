@@ -26,31 +26,6 @@ export default function App() {
     document.title = `${titles[path]} | EconMetrics`
   }, [path])
 
-  // Load Pretendard font and apply consistent typography across all elements.
-  useEffect(() => {
-    const fontId = 'pretendard-font-cdn'
-    if (!document.getElementById(fontId)) {
-      const link = document.createElement('link')
-      link.id = fontId
-      link.rel = 'stylesheet'
-      link.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css'
-      document.head.appendChild(link)
-    }
-
-    const styleId = 'global-unified-font'
-    if (!document.getElementById(styleId)) {
-      const style = document.createElement('style')
-      style.id = styleId
-      style.textContent = `
-        body, h1, h2, h3, h4, p, span, a, button, input, select, textarea {
-          font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
-          letter-spacing: -0.015em;
-        }
-      `
-      document.head.appendChild(style)
-    }
-  }, [])
-
   const Page = pages[path]
   return <SiteLayout currentPath={path}><Page /></SiteLayout>
 }
