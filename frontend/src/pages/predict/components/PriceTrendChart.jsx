@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  CartesianGrid, ComposedChart, ErrorBar, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  CartesianGrid, ComposedChart, ErrorBar, LabelList, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
 import { getApartmentTrend } from '../../../api/market.js'
 import { formatPriceManwon } from '../../../utils/prediction.js'
@@ -11,7 +11,7 @@ const ACTUAL = '#2a2520'
 const PREDICTED = '#c99a57'
 const MUTED = '#b3a796'
 const FUTURE = '#8a6a45'
-const HORIZONS = [[null, '오늘'], [12, '1년 뒤'], [36, '3년 뒤']]
+const HORIZONS = [[null, '오늘'], [36, '3년 뒤']]
 
 // '2026-09' → 다음 달 '2026-10'
 function nextMonth(month) {
@@ -28,7 +28,7 @@ function axisPrice(value) {
 }
 
 // 실거래 월별 중앙값 + (자료 끝 ~ 조회 월) 빈 달 + 조회 월 예상가 한 점
-// future(선택한 1년·3년 뒤)가 있으면 그 달에 기준점(오늘 예상가 유지) 한 점과 참고 범위 막대를 찍는다.
+// future(선택한 3년 뒤)가 있으면 그 달에 예측 한 점과 참고 범위 막대를 찍는다.
 export function buildChartData(points, prediction, future = null) {
   const rows = points.map((p) => ({ month: p.month, actual: p.median_price, count: p.trade_count }))
   const lastActual = [...rows].reverse().find((r) => r.actual != null)
@@ -57,9 +57,28 @@ export function buildChartData(points, prediction, future = null) {
     Object.assign(row, { futurePoint: future.point, futureBridge: future.point,
       futureRange: [future.point - future.low, future.high - future.point],
       futureLow: future.low, futureHigh: future.high, futureMape: future.point_mape,
+      futureLowPt: future.low, futureHighPt: future.high,
+      futurePointName: future.point_method === 'supply_model' ? '예측' : '중앙값',
       futureLabel: `${future.horizon_months / 12}년 뒤` })
   }
   return rows
+}
+
+// 1억 이상 '10.34억', 아래 '9,800만'
+function shortPrice(value) {
+  return value >= 10000 ? `${(value / 10000).toFixed(2)}억` : `${new Intl.NumberFormat('ko-KR').format(Math.round(value))}만`
+}
+
+// 막대 왼쪽에 붙는 값 라벨(그래프 오른쪽 끝이라 왼쪽에 둔다)
+function PointLabel({ x, y, value, title, strong }) {
+  if (value == null || x == null || y == null) return null
+  return (
+    <text x={x - 14} y={y} dy={4} textAnchor="end" fontSize={strong ? 13 : 11.5}
+      fontWeight={strong ? 800 : 600} fill={strong ? '#2a1d14' : '#8f8577'}
+      stroke="#fdfbf7" strokeWidth={4} paintOrder="stroke">
+      {title} {shortPrice(value)}
+    </text>
+  )
 }
 
 function ChartTooltip({ active, payload }) {
@@ -72,9 +91,9 @@ function ChartTooltip({ active, payload }) {
       {row.actual != null && <p>실거래 중앙값 <strong>{formatPriceManwon(row.actual)}</strong> · {row.count}건</p>}
       {row.predicted != null && <p>오늘 기준 예상가 <strong>{formatPriceManwon(row.predicted)}</strong></p>}
       {row.futurePoint != null && <>
-        <p>{row.futureLabel} 기준점 <strong>{formatPriceManwon(row.futurePoint)}</strong></p>
+        <p>{row.futureLabel} {row.futurePointName} <strong>{formatPriceManwon(row.futurePoint)}</strong></p>
         <p>참고 범위 {formatPriceManwon(row.futureLow)} ~ {formatPriceManwon(row.futureHigh)}</p>
-        <p>오늘 예상가가 유지된다고 본 값이에요. 과거 검증 평균 오차 {Math.round(row.futureMape * 1000) / 10}%</p>
+        <p>과거 검증 평균 오차 {Math.round(row.futureMape * 1000) / 10}%</p>
       </>}
     </div>
   )
@@ -121,7 +140,7 @@ export default function PriceTrendChart({ apartmentId, area, prediction, horizon
         <ul className={styles['trend-legend']} aria-hidden="true">
           <li><span className={styles['legend-actual']} />실거래 중앙값</li>
           <li><span className={styles['legend-predicted']} />오늘 기준 예상가{prediction.range && ' · 오차 범위'}</li>
-          {future && <li><span className={styles['legend-future']} />{future.horizon_months / 12}년 뒤 기준점 · 참고 범위</li>}
+          {future && <li><span className={styles['legend-future']} />{future.horizon_months / 12}년 뒤 {future.point_method === 'supply_model' ? '예측(실험적)' : '중앙값'} · 참고 범위</li>}
         </ul>
       </div>
       {prediction.future?.length > 0 && onHorizon && (
@@ -169,6 +188,13 @@ export default function PriceTrendChart({ apartmentId, area, prediction, horizon
               {future && <Line dataKey="futurePoint" stroke="none" isAnimationActive={false}
                 dot={{ r: 7, fill: '#fff', stroke: FUTURE, strokeWidth: 3 }} activeDot={{ r: 8, fill: '#fff', stroke: FUTURE }}>
                 <ErrorBar dataKey="futureRange" width={12} strokeWidth={2} stroke={FUTURE} direction="y" />
+                <LabelList dataKey="futurePoint" content={<PointLabel title={future.point_method === 'supply_model' ? '예측' : '중앙값'} strong />} />
+              </Line>}
+              {future && <Line dataKey="futureHighPt" stroke="none" dot={false} activeDot={false} isAnimationActive={false}>
+                <LabelList dataKey="futureHighPt" content={<PointLabel title="상단" />} />
+              </Line>}
+              {future && <Line dataKey="futureLowPt" stroke="none" dot={false} activeDot={false} isAnimationActive={false}>
+                <LabelList dataKey="futureLowPt" content={<PointLabel title="하단" />} />
               </Line>}
             </ComposedChart>
           </ResponsiveContainer>

@@ -100,7 +100,7 @@ def range_quantiles(iv, past, first, h, rng):
     u = past['e'].to_numpy() - (iv[past['tgt'].to_numpy() - first] - iv[past['origin'].to_numpy() - LAG - first])
     u = rng.choice(u, size=min(len(u), U_SAMPLE), replace=False)
     lo_q, hi_q = QUANTILES[h]
-    return np.quantile((m[:, None] + u[None, :]).ravel(), [lo_q, hi_q]), len(m) // 2
+    return np.quantile((m[:, None] + u[None, :]).ravel(), [lo_q, 0.5, hi_q]), len(m) // 2
 
 
 def main():
@@ -135,17 +135,20 @@ def main():
             past = eh[eh['tgt'] <= T - LAG]
             if len(past) < 2000:
                 continue
-            (lo, hi), _ = range_quantiles(indexes[T], past, first, h, rng)
+            (lo, mid, hi), _ = range_quantiles(indexes[T], past, first, h, rng)
+            # median point = flat × exp(mid); its error vs. the actual price
+            ape = np.abs(np.expm1(mid - cur['e']))
             rows.append({'h': h, 'origin': T, 'n': len(cur),
                          'hit': int(((cur['e'] >= lo) & (cur['e'] <= hi)).sum()),
+                         'ape_sum': float(ape.sum()), 'w10': int((ape <= .10).sum()),
                          'lo': float(np.expm1(lo)), 'hi': float(np.expm1(hi))})
         bt = pd.DataFrame([r for r in rows if r['h'] == h])
         bt['year'] = bt['origin'] // 12
         yearly = bt.groupby('year').apply(lambda g: g['hit'].sum() / g['n'].sum(), include_groups=False)
-        (lo, hi), windows = range_quantiles(indexes[now], eh[eh['tgt'] <= last], first, h, rng)
+        (lo, mid, hi), windows = range_quantiles(indexes[now], eh[eh['tgt'] <= last], first, h, rng)
         horizons.append({
             'horizon_months': h, 'quantiles': list(QUANTILES[h]),
-            'log_low': round(float(lo), 5), 'log_high': round(float(hi), 5),
+            'log_low': round(float(lo), 5), 'log_mid': round(float(mid), 5), 'log_high': round(float(hi), 5),
             'backtest': {'coverage': round(float(bt['hit'].sum() / bt['n'].sum()), 3),
                          'worst_year_coverage': round(float(yearly.min()), 3),
                          'worst_year': int(yearly.idxmin()),
@@ -153,9 +156,10 @@ def main():
                          'origins': int(len(bt)), 'trades': int(bt['n'].sum()),
                          'first_origin': ym_label(int(bt['origin'].min())),
                          'last_origin': ym_label(int(bt['origin'].max()))},
-            # The dot on the chart is the flat forecast (= today's estimate); its own backtest error.
-            'point_backtest': {'mape': round(float(np.abs(np.expm1(-eh['e'])).mean()), 4),
-                               'within10': round(float((np.abs(np.expm1(-eh['e'])) <= .10).mean()), 3)},
+            # The dot on the chart is the range median; its own backtest error (same origins as coverage).
+            'point_backtest': {'mape': round(float(bt['ape_sum'].sum() / bt['n'].sum()), 4),
+                               'within10': round(float(bt['w10'].sum() / bt['n'].sum()), 3),
+                               'flat_mape': round(float(np.abs(np.expm1(-eh['e'])).mean()), 4)},
             'market_windows': int(windows)})
         WORK.mkdir(parents=True, exist_ok=True)
         bt.to_csv(WORK / f'backtest_h{h}.csv', index=False)

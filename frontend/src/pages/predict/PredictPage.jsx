@@ -365,7 +365,8 @@ export default function PredictPage() {
         range: response.price_ranges.find((r) => r.level === '80') ?? null,
         // 자료 마지막 6개월, 같은 면적·같은 층대(없으면 전체 층) 실거래 중앙값. 거래가 없으면 null.
         recent: response.recent_trades_summary ?? null,
-        future: response.future_ranges })
+        // 예측 신호가 있는 3년 뒤만 보여 준다(1년 뒤는 보합보다 나은 예측이 없어 화면에서 뺐다).
+        future: response.future_ranges.filter((r) => r.horizon_months === 36 && r.signal) })
       setHorizon(null)
       setStatus('success')
       setStep(3)
@@ -606,39 +607,70 @@ export default function PredictPage() {
   )
 }
 
+const SIGNAL_TEXT = { up: '상승 쪽 신호', down: '하락 쪽 신호', flat: '보합 신호' }
 const pct = (v) => `${Math.round(v * 100)}%`
 const signedPct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`
 
-// 1년·3년 뒤 참고 범위: 오늘 예상가에 과거 청주 시세 변동 폭을 적용한 범위. 예측값이 아니다.
+// 3년 뒤 예측(실험적): 착공·미분양 모델 예측과 과거 시세 변동 폭 범위.
 function FutureRanges({ price, ranges, selected, onSelect }) {
   return (
     <section className={styles['future']} aria-labelledby="future-title">
       <div className={styles['future-head']}>
-        <h3 id="future-title">1년·3년 뒤 참고 범위</h3>
-        <p>앞으로의 가격을 맞히는 예측이 아니라, 2006년 이후 청주 아파트 시세가 실제로 움직인 폭을 오늘 예상가에 적용한 범위예요.</p>
+        <h3 id="future-title">3년 뒤 예측</h3>
+        <p>착공·미분양 통계로 3년 뒤 방향을 판단하고, 2006년 이후 청주 시세가 움직인 폭을 범위로 보여 줘요. 카드를 누르면 그래프에 표시돼요.</p>
       </div>
       <ul className={styles['future-list']}>
-        {ranges.map((r) => (
-          <li key={r.horizon_months}>
-           <button type="button" aria-pressed={selected === r.horizon_months}
-            className={`${styles['future-item']} ${selected === r.horizon_months ? styles['future-selected'] : ''}`}
-            onClick={() => onSelect(selected === r.horizon_months ? null : r.horizon_months)}>
-            <span className={styles['future-label']}>{r.horizon_months / 12}년 뒤
-              <span className={styles['future-show']}>{selected === r.horizon_months ? '그래프에 표시 중' : '그래프에 보기'}</span></span>
-            <strong className={styles['future-range']}>{formatPriceManwon(r.low)} ~ {formatPriceManwon(r.high)}</strong>
-            <span className={styles['future-change']}>오늘 예상가 대비 {signedPct(r.low / price - 1)} ~ {signedPct(r.high / price - 1)}</span>
-            <span className={styles['future-coverage']}>
-              그래프의 점은 오늘 예상가가 유지된다고 본 기준점이에요(과거 검증 평균 오차 {Math.round(r.point_mape * 1000) / 10}%).
-            </span>
-            <span className={styles['future-coverage']}>
-              과거 검증에서 실제 거래의 {pct(r.backtest_coverage)}가 이 범위에 들었어요. 가장 나빴던 {r.worst_year}년에는 {pct(r.worst_year_coverage)}였어요.
-            </span>
-           </button>
-          </li>
-        ))}
+        {ranges.map((r) => {
+          const on = selected === r.horizon_months
+          // 범위 막대 위 중앙값 위치(%)
+          const mid = ((r.point - r.low) / (r.high - r.low)) * 100
+          return (
+            <li key={r.horizon_months}>
+              <button type="button" aria-pressed={on}
+                className={`${styles['future-item']} ${on ? styles['future-selected'] : ''}`}
+                onClick={() => onSelect(on ? null : r.horizon_months)}>
+                <span className={styles['future-label']}>
+                  {r.horizon_months / 12}년 뒤
+                  <span className={styles['future-show']}>{on ? '그래프에 표시 중' : '그래프에 보기'}</span>
+                </span>
+                {r.signal && <span className={`${styles['future-signal']} ${styles[`future-signal-${r.signal.direction}`]}`}>
+                  실험적 판단 · {SIGNAL_TEXT[r.signal.direction]} {signedPct(r.signal.change)}
+                </span>}
+                <span className={styles['future-mid-label']}>{r.signal ? '착공·미분양 모델 예측' : '중앙값'}</span>
+                <strong className={styles['future-mid']}>{formatPriceManwon(r.point)}</strong>
+                <span className={styles['future-bar']} aria-hidden="true">
+                  <span className={styles['future-bar-dot']} style={{ left: `${mid}%` }} />
+                </span>
+                <span className={styles['future-ends']}>
+                  <span>{formatPriceManwon(r.low)}<em>{signedPct(r.low / price - 1)}</em></span>
+                  <span>{formatPriceManwon(r.high)}<em>{signedPct(r.high / price - 1)}</em></span>
+                </span>
+                {r.signal && <span className={styles['future-drivers']}>
+                  {r.signal.drivers.slice(0, 3).map((d) => (
+                    <span key={d.label} className={styles['future-driver']}>
+                      <span className={d.effect >= 0 ? styles['driver-up'] : styles['driver-down']} aria-hidden="true">{d.effect >= 0 ? '▲' : '▼'}</span>
+                      <span>{d.label} <b>{d.detail}</b></span>
+                      <em>{signedPct(d.effect)}</em>
+                    </span>
+                  ))}
+                </span>}
+                <span className={styles['future-stats']}>
+                  {r.signal ? <>
+                    과거 검증 평균 오차 <b>{Math.round(r.point_mape * 1000) / 10}%</b>(지금 가격 유지 {Math.round(r.signal.flat_mape * 1000) / 10}%)
+                    · {r.signal.years}년 중 {r.signal.years_better}년 더 정확
+                    <br />방향 적중 {pct(r.signal.direction_accuracy)}(항상 상승 가정 {pct(r.signal.always_up_accuracy)}) · 범위 적중 {pct(r.backtest_coverage)}
+                  </> : <>
+                    과거 검증 범위 적중 <b>{pct(r.backtest_coverage)}</b> · 중앙값 평균 오차 <b>{Math.round(r.point_mape * 1000) / 10}%</b>
+                    <br />급등락기({r.worst_year}년) 적중 {pct(r.worst_year_coverage)}
+                  </>}
+                </span>
+              </button>
+            </li>
+          )
+        })}
       </ul>
       <p className={styles['future-warning']} role="note">
-        시세가 빠르게 오르거나 내리는 시기에는 실제 가격이 이 범위를 크게 벗어났어요. 금리·정책 변화는 반영하지 않으며, 투자 판단의 근거로 쓰지 마세요.
+        범위는 과거 시세 변동 폭이에요. 3년 뒤 판단은 착공·미분양 통계로 만든 실험적 모델로, 과거 검증에서 해마다 결과 차이가 컸어요. 금리·정책 변화는 반영하지 않아요.
       </p>
     </section>
   )
