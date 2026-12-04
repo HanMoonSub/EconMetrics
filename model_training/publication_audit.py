@@ -239,8 +239,13 @@ def published_revisions(root, revision='HEAD'):
     return list(dict.fromkeys([revision, *refs]))
 
 
-def push_findings(root, lines):
-    """Inspect exactly the pushed histories; never upload tool-owned internal refs."""
+def push_findings(root, lines, remote=None):
+    """Inspect the commits this push would newly publish; never upload internal refs.
+
+    History already reachable from the remote's tracking refs is published there
+    and is left to --published-history; re-checking it would block every branch
+    cut from that history. With no matching tracking refs the full history is checked.
+    """
     updates = []
     for line in lines:
         parts = line.split()
@@ -264,9 +269,10 @@ def push_findings(root, lines):
             policy = json.loads(probe.stdout)
             break
     findings = []
+    published = ['--not', f'--remotes={remote}' if remote else '--remotes']
     for oid in dict.fromkeys(updates):
         _, issues, identities = audit(root, revision=oid, history=True,
-                                     history_revisions=[oid], fallback_allowlist=policy)
+                                     history_revisions=[oid, *published], fallback_allowlist=policy)
         findings.extend(issues)
         if identities:
             findings.append(('push', 'historical-personal-email'))
@@ -279,13 +285,14 @@ def main():
     group.add_argument('--staged', action='store_true', help='Check the entire index, including force-added files')
     group.add_argument('--worktree', action='store_true', help='Include local untracked, non-ignored candidates')
     group.add_argument('--tree', default='HEAD', help='Git tree to inspect; default HEAD')
-    group.add_argument('--push-check', action='store_true', help='Read pre-push updates from stdin and check their complete histories')
+    group.add_argument('--push-check', action='store_true', help='Read pre-push updates from stdin and check commits not yet on the remote')
+    parser.add_argument('--remote', help='With --push-check: remote name whose tracking refs count as already published')
     histories = parser.add_mutually_exclusive_group()
     histories.add_argument('--history', action='store_true', help='Check all local refs, including private recovery snapshots')
     histories.add_argument('--published-history', action='store_true', help='Check branch/remote/tag histories; local tool snapshots remain separate')
     args = parser.parse_args()
     if args.push_check:
-        findings = push_findings(ROOT, sys.stdin)
+        findings = push_findings(ROOT, sys.stdin, args.remote)
         for path, kind in findings:
             print(f'{kind}: {path}')
         print(f'Push audit: {len(findings)} findings. Matched values are never printed.')

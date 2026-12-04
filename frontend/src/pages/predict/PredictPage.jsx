@@ -55,17 +55,35 @@ function compareRecent(price, recent) {
 
 const formatManwon = (value) => `${numberFormat.format(Math.round(value))}만 원`
 
+// API 응답 또는 URL 파라미터에서 전달된 단지 객체의 필드명을 통일한다.
+function normalizeApartment(raw) {
+  if (!raw) return null
+  const apartment_id = raw.apartment_id ?? raw.id
+  if (!apartment_id) return null
+  return {
+    ...raw,
+    apartment_id,
+    display_name: raw.display_name ?? raw.apartment_name ?? raw.name ?? '',
+    district_name: raw.district_name ?? raw.district ?? '',
+    dong_name: raw.dong_name ?? raw.dong ?? '',
+    built_year: raw.built_year ?? raw.build_year ?? '',
+    prediction_available: raw.prediction_available !== false,
+  }
+}
+
 export default function PredictPage() {
   const [form, setForm] = useState({ area: '', floor: '', built_year: '' })
   const [fieldErrors, setFieldErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const [result, setResult] = useState(null)
+  const [horizon, setHorizon] = useState(null)
   const [error, setError] = useState('')
   const [selectedApartment, setSelectedApartment] = useState(null)
   const [demo, setDemo] = useState(null)
   const [demoError, setDemoError] = useState('')
   const [connectionAttempt, setConnectionAttempt] = useState(0)
   const [catalogKey, setCatalogKey] = useState(0)
+  const [areaFilterQuery, setAreaFilterQuery] = useState('')
   const [configurations, setConfigurations] = useState({ status: 'idle', data: null, error: '' })
   const [configurationAttempt, setConfigurationAttempt] = useState(0)
   const [step, setStep] = useState(1)
@@ -124,20 +142,153 @@ export default function PredictPage() {
     setFieldErrors({})
   }, [clearPrediction])
 
+  // 메인페이지 또는 랭킹페이지에서 전달된 파라미터를 처리한다.
   useEffect(() => {
+    let cancelled = false
+
+    const applyPreselected = (rawItem) => {
+      const normalized = normalizeApartment(rawItem)
+      if (!normalized || cancelled) return
+      selectApartment(normalized)
+      if (normalized.prediction_available !== false) {
+        setStep(2)
+      }
+    }
+
+    // 1) sessionStorage 전달 처리 (집값 랭킹 페이지 등)
     try {
       const saved = sessionStorage.getItem('econmetrics_preselected_apartment')
       if (saved) {
         sessionStorage.removeItem('econmetrics_preselected_apartment')
-        const item = JSON.parse(saved)
-        if (item?.apartment_id) {
-          selectApartment(item)
-        }
+        applyPreselected(JSON.parse(saved))
+        return
       }
     } catch {
       /* ignore */
     }
+
+    // 2) URL 해시 쿼리 파라미터 처리
+    const hashQuery = window.location.hash.split('?')[1] || ''
+    if (!hashQuery) return
+
+    const params = new URLSearchParams(hashQuery)
+    const id = params.get('id')
+    const name = params.get('name')
+    const q = params.get('q')
+    const requestedStep = params.get('step')
+    const keyword = name || q
+
+    // URL 파라미터 정리 (뒤로가기·단지 변경 시 재실행 방지)
+    window.history.replaceState(null, '', '#/predict')
+
+    // 동/지역 검색(step=1 또는 id 없이 q만 전달된 경우): 1단계 단지 선택 페이지에서 해당 동만 표시
+    if (!id && q && (requestedStep === '1' || !name)) {
+      setAreaFilterQuery(q.trim())
+      setCatalogKey((n) => n + 1)
+      setStep(1)
+      return
+    }
+
+    if (!id && !keyword) return
+
+    if (keyword) {
+      fetch(`/api/v1/ensemble/apartments?q=${encodeURIComponent(keyword)}&limit=20&offset=0`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (cancelled) return
+          const items = data?.items || (Array.isArray(data) ? data : [])
+          const matched = (id && items.find((apt) => String(apt.apartment_id ?? apt.id) === String(id))) || items[0]
+          if (matched) {
+            applyPreselected(matched)
+          } else if (id) {
+            applyPreselected({
+              apartment_id: id,
+              display_name: name || '',
+              district_name: params.get('district') || '',
+              dong_name: params.get('dong') || '',
+              built_year: params.get('build_year') || '',
+            })
+          }
+        })
+        .catch(() => {
+          if (id) {
+            applyPreselected({
+              apartment_id: id,
+              display_name: name || '',
+              district_name: params.get('district') || '',
+              dong_name: params.get('dong') || '',
+              built_year: params.get('build_year') || '',
+            })
+          }
+        })
+    } else if (id) {
+      applyPreselected({
+        apartment_id: id,
+        display_name: name || '',
+        district_name: params.get('district') || '',
+        dong_name: params.get('dong') || '',
+        built_year: params.get('build_year') || '',
+      })
+    }
+
+    return () => {
+      cancelled = true
+    }
   }, [selectApartment])
+
+  // 메인페이지에서 동 이름(예: 복대동)으로 진입했을 때 해당 동의 단지만 조회되도록 검색 함수를 감싼다.
+  // 메인페이지에서 동 이름(예: 복대동)으로 진입했을 때 해당 동의 단지만 조회되도록 검색 함수를 감싼다.
+  const searchApartmentsWithAreaFilter = useCallback(async (firstArg, secondArg) => {
+    const activeArea = areaFilterQuery.trim()
+    if (!activeArea) {
+      return searchEnsembleApartments(firstArg, secondArg)
+    }
+
+    const isStringArg = typeof firstArg === 'string'
+    const userTypedQuery = isStringArg
+      ? firstArg.trim()
+      : String(firstArg?.q ?? firstArg?.query ?? '').trim()
+
+    const mergedQuery = userTypedQuery
+      ? (userTypedQuery.includes(activeArea) ? userTypedQuery : `${activeArea} ${userTypedQuery}`)
+      : activeArea
+
+    const response = isStringArg
+      ? await searchEnsembleApartments(mergedQuery, secondArg)
+      : await searchEnsembleApartments({ ...(firstArg || {}), q: mergedQuery }, secondArg)
+
+    const filterByExactArea = (list) => {
+      if (!Array.isArray(list)) return list
+      if (activeArea.endsWith('구')) {
+        const matched = list.filter((apt) => (apt.district_name ?? apt.district ?? '') === activeArea)
+        return matched.length > 0 ? matched : list
+      }
+      const matched = list.filter((apt) => (apt.dong_name ?? apt.dong ?? '') === activeArea)
+      return matched.length > 0 ? matched : list
+    }
+
+    if (Array.isArray(response)) {
+      return filterByExactArea(response)
+    }
+    if (response && Array.isArray(response.items)) {
+      const filteredItems = filterByExactArea(response.items)
+      // 현재 페이지의 모든 항목이 해당 지역과 일치하면 백엔드 전체 개수(total)를 그대로 유지
+      const isAllMatched = filteredItems.length === response.items.length
+      return {
+        ...response,
+        items: filteredItems,
+        total: isAllMatched
+          ? response.total
+          : filteredItems.length,
+      }
+    }
+    return response
+  }, [areaFilterQuery])
+
+  const clearAreaFilter = useCallback(() => {
+    setAreaFilterQuery('')
+    setCatalogKey((n) => n + 1)
+  }, [])
 
   useEffect(() => {
     if (!selectedApartment || !demo) return
@@ -162,7 +313,8 @@ export default function PredictPage() {
 
   function resetAll() {
     clearPrediction(); setForm({ area: '', floor: '', built_year: '' }); setFieldErrors({})
-    setSelectedApartment(null); setConfigurations({ status: 'idle', data: null, error: '' }); setCatalogKey((n) => n + 1)
+    setSelectedApartment(null); setConfigurations({ status: 'idle', data: null, error: '' })
+    setAreaFilterQuery(''); setCatalogKey((n) => n + 1)
     setStep(1)
   }
 
@@ -211,8 +363,11 @@ export default function PredictPage() {
         dongName: selectedApartment.dong_name, asOfDate: response.as_of_date,
         dataEndDate: response.data_end_date, referenceRows: response.reference_rows_365d,
         range: response.price_ranges.find((r) => r.level === '80') ?? null,
-        // TODO(API): 같은 면적·같은 층대 최근 6개월 실거래 중앙값 { median, count, start, end, scope }
-        recent: response.recent_trades_summary ?? null })
+        // 자료 마지막 6개월, 같은 면적·같은 층대(없으면 전체 층) 실거래 중앙값. 거래가 없으면 null.
+        recent: response.recent_trades_summary ?? null,
+        // 예측 신호가 있는 3년 뒤만 보여 준다(1년 뒤는 보합보다 나은 예측이 없어 화면에서 뺐다).
+        future: response.future_ranges.filter((r) => r.horizon_months === 36 && r.signal) })
+      setHorizon(null)
       setStatus('success')
       setStep(3)
     } catch (cause) {
@@ -265,7 +420,18 @@ export default function PredictPage() {
 
         {/* 1단계: 단지 선택. 검색 결과를 유지하도록 숨기기만 하고 마운트는 유지한다. */}
         <div {...panelProps(1, 'panel-plain')}>
-          <ApartmentLookup key={catalogKey} predictionMode search={searchEnsembleApartments} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
+          {areaFilterQuery && (
+            <div className={styles['apt-banner']} role="status">
+              <div className={styles['apt-banner-text']}>
+                <p className={styles['apt-banner-name']}>‘{areaFilterQuery}’ 지역 단지 목록</p>
+                <p className={styles['apt-banner-meta']}>메인페이지에서 선택한 {areaFilterQuery} 소재 아파트만 표시하고 있어요.</p>
+              </div>
+              <button type="button" className={`${styles['ghost-button']} ${styles['ghost-small']}`} onClick={clearAreaFilter}>
+                전체 단지 보기
+              </button>
+            </div>
+          )}
+          <ApartmentLookup key={catalogKey} predictionMode search={searchApartmentsWithAreaFilter} onContextChange={clearPrediction} onSelectionChange={selectApartment} />
           <div className={styles['action-bar']}>
             <div className={styles['action-bar-inner']}>
               <div className={styles['action-summary']}>
@@ -411,7 +577,8 @@ export default function PredictPage() {
                   </p>}
                   <p className={styles['hero-sub']}>평당 약 {formatManwon(result.price / (result.inputs.area / SQM_PER_PYEONG))}</p>
                 </section>
-                <PriceTrendChart apartmentId={result.apartmentId} area={result.inputs.area} prediction={result}>
+                <PriceTrendChart apartmentId={result.apartmentId} area={result.inputs.area} prediction={result}
+                  horizon={horizon} onHorizon={setHorizon}>
                   <details className={styles['result-note']}>
                     <summary>
                       조회일 {result.asOfDate} · 거래 자료 {result.dataEndDate}까지 · 참고용 예상 금액이며 실제 거래와 차이가 있을 수 있어요 <span className={styles['result-note-more']}>자세히</span>
@@ -425,6 +592,7 @@ export default function PredictPage() {
                   </details>
                 </PriceTrendChart>
               </div>
+              {result.future.length > 0 && <FutureRanges price={result.price} ranges={result.future} selected={horizon} onSelect={setHorizon} />}
             </>)
           })()}
           <div className={styles['hero-actions']}>
@@ -436,5 +604,74 @@ export default function PredictPage() {
 
       </section>
     </main>
+  )
+}
+
+const SIGNAL_TEXT = { up: '상승 쪽 신호', down: '하락 쪽 신호', flat: '보합 신호' }
+const pct = (v) => `${Math.round(v * 100)}%`
+const signedPct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`
+
+// 3년 뒤 예측(실험적): 착공·미분양 모델 예측과 과거 시세 변동 폭 범위.
+function FutureRanges({ price, ranges, selected, onSelect }) {
+  return (
+    <section className={styles['future']} aria-labelledby="future-title">
+      <div className={styles['future-head']}>
+        <h3 id="future-title">3년 뒤 예측</h3>
+        <p>착공·미분양 통계로 3년 뒤 방향을 판단하고, 2006년 이후 청주 시세가 움직인 폭을 범위로 보여 줘요. 카드를 누르면 그래프에 표시돼요.</p>
+      </div>
+      <ul className={styles['future-list']}>
+        {ranges.map((r) => {
+          const on = selected === r.horizon_months
+          // 범위 막대 위 중앙값 위치(%)
+          const mid = ((r.point - r.low) / (r.high - r.low)) * 100
+          return (
+            <li key={r.horizon_months}>
+              <button type="button" aria-pressed={on}
+                className={`${styles['future-item']} ${on ? styles['future-selected'] : ''}`}
+                onClick={() => onSelect(on ? null : r.horizon_months)}>
+                <span className={styles['future-label']}>
+                  {r.horizon_months / 12}년 뒤
+                  <span className={styles['future-show']}>{on ? '그래프에 표시 중' : '그래프에 보기'}</span>
+                </span>
+                {r.signal && <span className={`${styles['future-signal']} ${styles[`future-signal-${r.signal.direction}`]}`}>
+                  실험적 판단 · {SIGNAL_TEXT[r.signal.direction]} {signedPct(r.signal.change)}
+                </span>}
+                <span className={styles['future-mid-label']}>{r.signal ? '착공·미분양 모델 예측' : '중앙값'}</span>
+                <strong className={styles['future-mid']}>{formatPriceManwon(r.point)}</strong>
+                <span className={styles['future-bar']} aria-hidden="true">
+                  <span className={styles['future-bar-dot']} style={{ left: `${mid}%` }} />
+                </span>
+                <span className={styles['future-ends']}>
+                  <span>{formatPriceManwon(r.low)}<em>{signedPct(r.low / price - 1)}</em></span>
+                  <span>{formatPriceManwon(r.high)}<em>{signedPct(r.high / price - 1)}</em></span>
+                </span>
+                {r.signal && <span className={styles['future-drivers']}>
+                  {r.signal.drivers.slice(0, 3).map((d) => (
+                    <span key={d.label} className={styles['future-driver']}>
+                      <span className={d.effect >= 0 ? styles['driver-up'] : styles['driver-down']} aria-hidden="true">{d.effect >= 0 ? '▲' : '▼'}</span>
+                      <span>{d.label} <b>{d.detail}</b></span>
+                      <em>{signedPct(d.effect)}</em>
+                    </span>
+                  ))}
+                </span>}
+                <span className={styles['future-stats']}>
+                  {r.signal ? <>
+                    과거 검증 평균 오차 <b>{Math.round(r.point_mape * 1000) / 10}%</b>(지금 가격 유지 {Math.round(r.signal.flat_mape * 1000) / 10}%)
+                    · {r.signal.years}년 중 {r.signal.years_better}년 더 정확
+                    <br />방향 적중 {pct(r.signal.direction_accuracy)}(항상 상승 가정 {pct(r.signal.always_up_accuracy)}) · 범위 적중 {pct(r.backtest_coverage)}
+                  </> : <>
+                    과거 검증 범위 적중 <b>{pct(r.backtest_coverage)}</b> · 중앙값 평균 오차 <b>{Math.round(r.point_mape * 1000) / 10}%</b>
+                    <br />급등락기({r.worst_year}년) 적중 {pct(r.worst_year_coverage)}
+                  </>}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <p className={styles['future-warning']} role="note">
+        범위는 과거 시세 변동 폭이에요. 3년 뒤 판단은 착공·미분양 통계로 만든 실험적 모델로, 과거 검증에서 해마다 결과 차이가 컸어요. 금리·정책 변화는 반영하지 않아요.
+      </p>
+    </section>
   )
 }

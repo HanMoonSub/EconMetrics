@@ -1,0 +1,97 @@
+{
+  "rows": 801,
+  "in_scope_rows": 782,
+  "in_scope_share": 0.9763,
+  "complexes": 310,
+  "models": {
+    "candidate": {
+      "n": 782,
+      "mae_manwon": 1218.3,
+      "rmse_manwon": 2111.2,
+      "mape": 0.05702,
+      "within10": 0.81841
+    },
+    "baseline_rf": {
+      "n": 782,
+      "mae_manwon": 1317.2,
+      "rmse_manwon": 2198.6,
+      "mape": 0.06133,
+      "within10": 0.8133
+    },
+    "naive_complex_median": {
+      "n": 782,
+      "mae_manwon": 1920.9,
+      "rmse_manwon": 4445.4,
+      "mape": 0.07484,
+      "within10": 0.75831
+    }
+  },
+  "by_district": {
+    "43111": {
+      "candidate": {
+        "n": 167,
+        "mae_manwon": 1052.5,
+        "rmse_manwon": 1522.8,
+        "mape": 0.05271,
+        "within10": 0.82036
+      },
+      "baseline_rf": {
+        "n": 167,
+        "mae_manwon": 1197.7,
+        "rmse_manwon": 1769.8,
+        "mape": 0.0576,
+        "within10": 0.79042
+      }
+    },
+    "43112": {
+      "candidate": {
+        "n": 181,
+        "mae_manwon": 1128.9,
+        "rmse_manwon": 1593.9,
+        "mape": 0.06293,
+        "within10": 0.78453
+      },
+      "baseline_rf": {
+        "n": 181,
+        "mae_manwon": 1146.2,
+        "rmse_manwon": 1664.3,
+        "mape": 0.06335,
+        "within10": 0.78453
+      }
+    },
+    "43113": {
+      "candidate": {
+        "n": 265,
+        "mae_manwon": 1535.7,
+        "rmse_manwon": 2948.5,
+        "mape": 0.05318,
+        "within10": 0.84528
+      },
+      "baseline_rf": {
+        "n": 265,
+        "mae_manwon": 1637.9,
+        "rmse_manwon": 2959.6,
+        "mape": 0.05649,
+        "within10": 0.84906
+      }
+    },
+    "43114": {
+      "candidate": {
+        "n": 169,
+        "mae_manwon": 980.2,
+        "rmse_manwon": 1407.4,
+        "mape": 0.06096,
+        "within10": 0.81065
+      },
+      "baseline_rf": {
+        "n": 169,
+        "mae_manwon": 1115.4,
+        "rmse_manwon": 1603.7,
+        "mape": 0.07042,
+        "within10": 0.81065
+      }
+    }
+  },
+  "period": "2026-10",
+  "evaluated_at": "2026-12-01T10:29:50+09:00"
+}

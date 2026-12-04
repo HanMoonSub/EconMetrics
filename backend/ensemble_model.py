@@ -38,6 +38,8 @@ import cheongju_public_candidate_20261112 as public  # noqa: E402
 SERVICE = 'ensemble-web-20261112-v1'
 MODEL = candidate.VERSION
 POLICY = ROOT / 'backend/public_model_policy_20261112.json'
+LONG_HORIZON = ROOT / 'backend/long_horizon_ranges_20261202.json'
+LONG_DIRECTION = ROOT / 'backend/long_horizon_direction_20261202.json'
 
 
 # Public assets shipped with the repository (Git LFS); the owner's private copies are the fallback.
@@ -120,6 +122,54 @@ class PriceRange(BaseModel):
     september_coverage: float = Field(description='9월 실제 거래가 이 범위에 든 비율(진단)')
 
 
+class SignalDriver(BaseModel):
+    label: str
+    detail: str
+    effect: float = Field(description='예측 변화율에 대한 기여(비율, +는 상승 쪽)')
+
+
+class DirectionSignal(BaseModel):
+    status: Literal['experimental'] = 'experimental'
+    direction: Literal['up', 'down', 'flat']
+    change: float = Field(description='오늘 예상가 대비 3년 뒤 예측 변화율(모델 예측의 절반만 반영)')
+    base_effect: float = Field(description='26개 지역 평균 3년 흐름 몫')
+    drivers: list[SignalDriver]
+    information_month: str = Field(description='쓴 통계·거래의 마지막 달')
+    flat_mape: float = Field(description='같은 검증의 보합(지금 그대로) 평균 오차율')
+    flat_within10: float
+    years_better: int
+    years: int
+    direction_accuracy: float = Field(description='청주 4개 구 방향 정확도(과거 검증)')
+    always_up_accuracy: float
+
+
+class FutureRange(BaseModel):
+    horizon_months: Literal[12, 36]
+    point: float = Field(gt=0, description='그래프의 점: 범위 중앙값, 또는 3년 뒤는 착공·미분양 모델 예측')
+    point_method: Literal['range_median', 'supply_model'] = 'range_median'
+    point_mape: float = Field(description='점의 과거 검증 평균 오차율')
+    point_within10: float = Field(description='점이 실제 가격 ±10% 안에 든 비율')
+    signal: Optional[DirectionSignal] = None
+    low: float = Field(gt=0)
+    high: float = Field(gt=0)
+    backtest_coverage: float = Field(description='2009~2025 과거 시점 검증에서 실제 거래가 범위에 든 비율')
+    worst_year_coverage: float = Field(description='검증 연도 중 가장 낮았던 포함률(급등락기)')
+    worst_year: int
+
+
+class RecentTrades(BaseModel):
+    median: float = Field(gt=0, description='만원, 최근 6개월 같은 면적(±0.5㎡) 실거래 중앙값')
+    count: int = Field(ge=1)
+    start: str = Field(description='집계 시작일(자료 마지막 날 기준 6개월)')
+    end: str = Field(description='집계 마지막 날 = 자료 마지막 날')
+    scope: str = Field(description="'같은 면적·중층' 같은 층대, 그 층대 거래가 없으면 '같은 면적·전체 층'")
+
+
+def floor_band(floor):
+    # Same bands as the predict page (1~5 저층, 6~15 중층, 16+ 고층).
+    return '저층' if floor <= 5 else '중층' if floor <= 15 else '고층'
+
+
 class Prediction(Context):
     apartment_id: str
     region_code: str
@@ -132,6 +182,10 @@ class Prediction(Context):
     comparison: Comparison
     reference_rows_365d: int = Field(ge=3)
     price_ranges: list[PriceRange] = Field(description='개발 구간 오차 분포로 만든 범위. 보장 구간이 아님')
+    recent_trades_summary: Optional[RecentTrades] = Field(
+        default=None, description='화면 비교용 최근 실거래 요약. 모델 입력이 아니며 해당 거래가 없으면 null')
+    future_ranges: list[FutureRange] = Field(
+        default_factory=list, description='1년·3년 뒤 참고 범위(오늘 예상가 × 과거 시세 변동). 예측이나 보장이 아님')
 
 
 class ApartmentItem(BaseModel):
@@ -185,7 +239,7 @@ def clean(value):
 
 
 class EnsembleEstimator:
-    def __init__(self, bundle, trades, policy, today=today_kst, catalog=None):
+    def __init__(self, bundle, trades, policy, today=today_kst, catalog=None, long_horizon=None, long_direction=None):
         self.spec = SPECS[policy.get('model_module', 'cheongju_candidate_20261111')]['module']
         names = list(self.spec.COMPONENTS) + ['baseline_rf']
         if (bundle.get('version') != self.spec.VERSION or policy['model_version'] != self.spec.VERSION
@@ -195,6 +249,8 @@ class EnsembleEstimator:
         self.models = bundle['models']
         self.policy = policy
         self.today = today
+        self.long_horizon = long_horizon
+        self.long_direction = long_direction
         # Stable sort: same-day order must match training (t_last_adj takes the last same-type trade).
         self.pool = trades.sort_values('date', kind='mergesort').reset_index(drop=True)
         self.data_end = pd.Timestamp(policy['data_end_date'])
@@ -211,6 +267,7 @@ class EnsembleEstimator:
         self.cache = {}
         self.lock = RLock()
         self.trade_dates = {a: g.date.to_numpy() for a, g in grouped}
+        self.trade_rows = {a: g[['date', 'area', 'floor', 'price_manwon']] for a, g in grouped}
         self.observed = {a: g.groupby(g.area.round(2)).floor.agg(lambda v: sorted({int(x) for x in v if x >= 1}))
                          for a, g in grouped}
         if catalog is None:
@@ -309,7 +366,42 @@ class EnsembleEstimator:
             comparison=Comparison(baseline_rf=clean(out.baseline_rf),
                                   naive_complex_median=clean(out.naive_complex_median)),
             reference_rows_365d=int(rows.c_n365.iloc[0]),
-            price_ranges=self.ranges(price)).model_dump()
+            price_ranges=self.ranges(price),
+            recent_trades_summary=self.recent_summary(identifier, values.area, values.floor),
+            future_ranges=self.future_ranges(price, str(rows.sggCd.iloc[0]))).model_dump()
+
+    def future_ranges(self, price, region=None):
+        if not self.long_horizon:
+            return []
+        out = []
+        for h in self.long_horizon['horizons']:
+            low, high = round(price * math.exp(h['log_low']), 1), round(price * math.exp(h['log_high']), 1)
+            item = dict(horizon_months=h['horizon_months'], point=round(price * math.exp(h['log_mid']), 1),
+                        point_mape=h['point_backtest']['mape'], point_within10=h['point_backtest']['within10'],
+                        low=low, high=high, backtest_coverage=h['backtest']['coverage'],
+                        worst_year_coverage=h['backtest']['worst_year_coverage'], worst_year=h['backtest']['worst_year'])
+            signal = direction_signal(self.long_direction, region, h['horizon_months'])
+            if signal is not None:
+                point = round(price * math.exp(signal['log_shift']), 1)
+                if low <= point <= high:
+                    bt = self.long_direction['backtest']
+                    item.update(point=point, point_method='supply_model', point_mape=bt['cheongju_mape'],
+                                point_within10=bt['cheongju_within10'], signal=signal['signal'])
+            out.append(FutureRange(**item))
+        return out
+
+    def recent_summary(self, identifier, area, floor):
+        """Median of the last six months of data (same area ±0.5㎡), same floor band first."""
+        start = self.data_end + pd.Timedelta(days=1) - pd.DateOffset(months=6)
+        rows = self.trade_rows[identifier]
+        rows = rows[rows.date.between(start, self.data_end) & rows.area.sub(area).abs().le(0.5)]
+        band = floor_band(floor)
+        for subset, scope in ((rows[rows.floor.map(floor_band) == band], f'같은 면적·{band}'),
+                              (rows, '같은 면적·전체 층')):
+            if len(subset):
+                return RecentTrades(median=round(float(subset.price_manwon.median()), 1), count=len(subset),
+                                    start=str(start.date()), end=str(self.data_end.date()), scope=scope)
+        return None
 
     def ranges(self, price):
         interval = self.policy.get('price_interval')
@@ -318,6 +410,68 @@ class EnsembleEstimator:
         return [PriceRange(level=level, low=round(price * math.exp(lo), 1), high=round(price * math.exp(hi), 1),
                            september_coverage=interval['september_coverage'][level])
                 for level, (lo, hi) in sorted(interval['log_error_quantiles'].items())]
+
+
+def _pct(v):
+    return f'{v * 100:+.1f}%'
+
+
+def direction_signal(data, region, horizon):
+    """Experimental 3-year supply/unsold signal for a district, with plain-language drivers."""
+    if not data or horizon != data['horizon_months'] or region not in data['districts']:
+        return None
+    d = data['districts'][region]
+    f, c = d['features'], d['contributions']
+    sido, city = data['region_names']['sido'], data['region_names']['city']
+    texts = {
+        'start_chg': (f'{sido} 착공 물량(최근 1년)', lambda v: f'과거 평균의 {math.exp(v) * 100:.0f}%'),
+        'start_rel': (f'{sido} 착공 물량(최근 2년)', lambda v: f'과거 평균의 {math.exp(v) * 100:.0f}%'),
+        'permit_rel': (f'{sido} 인허가 물량(최근 2년)', lambda v: f'과거 평균의 {math.exp(v) * 100:.0f}%'),
+        'unsold_chg12': (f'{city} 미분양(1년 변화)',
+                         lambda v: f"{d['unsold']['unsold_12m_ago']:,.0f}호 → {d['unsold']['unsold']:,.0f}호"),
+        'unsold_lvl': (f'{city} 미분양 수준', lambda v: f'최근 5년 평균의 {math.exp(v):.1f}배'),
+    }
+    drivers = [SignalDriver(label=texts[k][0], detail=texts[k][1](f[k]), effect=round(math.expm1(c[k]), 4))
+               for k in sorted(c, key=lambda k: -abs(c[k])) if f.get(k) is not None]
+    shift = d['log_shift']
+    change = math.expm1(shift)
+    bt = data['backtest']
+    signal = DirectionSignal(
+        direction='flat' if abs(change) < 0.01 else 'up' if change > 0 else 'down', change=round(change, 4),
+        base_effect=round(math.expm1(shift - sum(c.values())), 4), drivers=drivers,
+        information_month=data['information_month'], flat_mape=bt['cheongju_flat_mape'],
+        flat_within10=bt['cheongju_flat_within10'], years_better=bt['years_better'], years=bt['years'],
+        direction_accuracy=bt['cheongju_direction_accuracy'], always_up_accuracy=bt['cheongju_always_up_accuracy'])
+    return {'log_shift': shift, 'signal': signal}
+
+
+def load_long_direction(trades_path, path=LONG_DIRECTION):
+    """Optional experimental 3-year signal; skipped unless built from the same service trades."""
+    path = Path(path)
+    if not path.exists() or trades_path is None:
+        return None
+    data = json.loads(path.read_text())
+    if data['service_trades_sha256'] != sha256(trades_path):
+        LOGGER.warning('Long-horizon direction was built from other trades; not served')
+        return None
+    if any(abs(d['log_shift']) > 0.5 for d in data['districts'].values()):
+        raise ValueError('Invalid long-horizon direction')
+    return data
+
+
+def load_long_horizon(trades_path, path=LONG_HORIZON):
+    """Optional 1-year/3-year reference ranges; skipped unless built from the same service trades."""
+    path = Path(path)
+    if not path.exists() or trades_path is None:
+        return None
+    ranges = json.loads(path.read_text())
+    if ranges['data']['service_trades_sha256'] != sha256(trades_path):
+        LOGGER.warning('Long-horizon ranges were built from other trades; not served')
+        return None
+    if any(not (h['log_low'] < 0 < h['log_high'] and h['log_low'] < h['log_mid'] < h['log_high'])
+           for h in ranges['horizons']):
+        raise ValueError('Invalid long-horizon range')
+    return ranges
 
 
 def load_ensemble(bundle_path=None, policy_path=POLICY):
@@ -330,7 +484,9 @@ def load_ensemble(bundle_path=None, policy_path=POLICY):
     if {k: sha256(v) for k, v in spec['inputs']().items()} != policy['inputs_sha256']:
         raise ValueError('Ensemble input digest mismatch')
     trades = spec['load']()
-    estimator = EnsembleEstimator(joblib.load(path), trades, policy, catalog=json.loads(CATALOG.read_text()))
+    estimator = EnsembleEstimator(joblib.load(path), trades, policy, catalog=json.loads(CATALOG.read_text()),
+                                  long_horizon=load_long_horizon(spec['inputs']().get('trades_cheongju.csv')),
+                                  long_direction=load_long_direction(spec['inputs']().get('trades_cheongju.csv')))
     estimator.warm()
     return estimator
 

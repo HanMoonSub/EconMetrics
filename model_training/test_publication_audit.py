@@ -145,6 +145,23 @@ class PushAuditTests(unittest.TestCase):
         self.assertEqual(push_findings(self.root, [clean]), [])
         self.assertIn(('push', 'historical-personal-email'), push_findings(self.root, [private]))
 
+    def test_push_skips_history_already_on_the_remote(self):
+        zero = '0'*40
+        tree = self.git('rev-parse', 'HEAD^{tree}').decode().strip()
+        child = self.git('commit-tree', tree, '-p', self.private,
+                         '-m', 'Synthetic clean child').decode().strip()
+        line = f'refs/heads/feature {child} refs/heads/feature {zero}\n'
+        self.assertIn(('push', 'historical-personal-email'), push_findings(self.root, [line], 'origin'))
+        self.git('update-ref', 'refs/remotes/origin/main', self.private)
+        self.assertEqual(push_findings(self.root, [line], 'origin'), [])
+        self.assertEqual(push_findings(self.root, [line]), [])
+        # Another remote's tracking refs do not count as published on this one.
+        self.assertIn(('push', 'historical-personal-email'), push_findings(self.root, [line], 'mirror'))
+        own = self.git('-c', 'user.email=synthetic'+'@'+'private.invalid', 'commit-tree', tree,
+                       '-p', self.private, '-m', 'Synthetic new private').decode().strip()
+        line = f'refs/heads/feature {own} refs/heads/feature {zero}\n'
+        self.assertIn(('push', 'historical-personal-email'), push_findings(self.root, [line], 'origin'))
+
     def test_push_rejects_internal_refs_and_malformed_updates(self):
         zero = '0'*40
         internal = f'refs/codex/synthetic-recovery {self.private} refs/codex/synthetic-recovery {zero}\n'

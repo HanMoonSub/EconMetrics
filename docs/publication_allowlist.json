@@ -1177,5 +1177,45 @@
     "size": 67907452,
     "lfs": true,
     "reason": "Location-free public model cheongju-public-20261112-v1 (commit f9630da), trained without restricted location data; inspected without loading. Reviewed and approved by the owner on 2026-11-18. Any other model bytes require separate review."
+  },
+  "docs/images/demo/home_hero.jpg": {
+    "sha256": "a0c4b24f293c1a36b6359846c86166e40d7f8b5f3705f47fcf7ab95140fbea96",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/home_story.jpg": {
+    "sha256": "e7a5916656ca41019b8be7297db9751869d5ebb9ccefbb50b0d24a50f83c9ef4",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/predict_demo.gif": {
+    "sha256": "19348606e773a83077c3b0773c96fa3720ebac580009d0e7201b1454592ddee5",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/predict_result.png": {
+    "sha256": "a14d4f0629fcb8509d993d4b8d11f65de5297d5cae53b4c32ac8c16d45cfb451",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/predict_select.png": {
+    "sha256": "9f4f8b3c634c22a7f5ef96d57930240bc53780fcf87471761f5026ff2072c805",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/ranking.png": {
+    "sha256": "2d005e8999198bcc32c12bf4b56b3493d14008b55e9236a5d9ac41d25bd92789",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/architecture.png": {
+    "sha256": "7b9d6078ff5010b07e399236266fd629ff049d1466c7cd847acdbad36b3d5ec2",
+    "reason": "README service architecture diagram (2026-12-02, redrawn in the site theme): component names and aggregate counts only; no account, contact or restricted location content."
+  },
+  "docs/images/demo/home_data.jpg": {
+    "sha256": "89863c1f32a94674dfe713a16373fa1de6fd2a52ef024e8c3cd568fc840b3609",
+    "reason": "README screenshot of the local web app (2026-12-02): public trade prices and model output only; no account, contact or restricted location content."
+  },
+  "frontend/public/showcase/story.mp4": {
+    "sha256": "d2e9ba0477f2cf5859abf88ab9a992cc221e329dee3b738176eee48f62002660",
+    "reason": "Home scroll film and poster for the web app (owner-approved 2026-12-02): staged illustrative footage; the site footnote states the house, interior and person are not a real complex or agent. No account, contact or restricted location content."
+  },
+  "frontend/public/showcase/story-poster.jpg": {
+    "sha256": "98ea34754ce4f5033ff7e3fab152087cdf21613f25eb433505885f09dc79d5db",
+    "reason": "Home scroll film and poster for the web app (owner-approved 2026-12-02): staged illustrative footage; the site footnote states the house, interior and person are not a real complex or agent. No account, contact or restricted location content."
   }
 }

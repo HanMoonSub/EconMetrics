@@ -90,6 +90,76 @@ class EnsembleTests(unittest.TestCase):
         self.assertEqual(policy['price_interval']['log_error_quantiles'],
                          study['interval_log_error_quantiles_from_development'])
 
+    def test_recent_trades_summary(self):
+        e = estimator()
+        # Fixture trades are on floor 5 (저층) monthly; data end 2026-09-30 → Apr..Sep = 6 trades.
+        low = e.predict(em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=3))['recent_trades_summary']
+        self.assertEqual(low, {'median': 42000.0, 'count': 6, 'start': '2026-04-01', 'end': '2026-09-30',
+                               'scope': '같은 면적·저층'})
+        mid = e.predict(em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=7))['recent_trades_summary']
+        self.assertEqual((mid['scope'], mid['count']), ('같은 면적·전체 층', 6))
+        self.assertIsNone(e.recent_summary('43111-1', 86.0, 3))
+
+    def test_future_ranges(self):
+        values = em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=3)
+        self.assertEqual(estimator().predict(values)['future_ranges'], [])
+        ranges = {'horizons': [{'horizon_months': 12, 'log_low': -0.2, 'log_mid': -0.01, 'log_high': 0.25,
+                                'point_backtest': {'mape': 0.1145, 'within10': 0.554},
+                                'backtest': {'coverage': 0.83, 'worst_year_coverage': 0.48, 'worst_year': 2010}}]}
+        e = em.EnsembleEstimator(bundle(), trades(), POLICY, today=lambda: pd.Timestamp('2026-11-12'),
+                                 long_horizon=ranges)
+        out = e.predict(values)
+        (r,) = out['future_ranges']
+        price = out['predicted_price']
+        self.assertEqual((r['low'], r['high']), (round(price * np.exp(-0.2), 1), round(price * np.exp(0.25), 1)))
+        self.assertEqual((r['horizon_months'], r['backtest_coverage'], r['worst_year']), (12, 0.83, 2010))
+        self.assertEqual((r['point'], r['point_mape']), (round(price * np.exp(-0.01), 1), 0.1145))
+
+    def test_long_horizon_file_binds_to_service_trades(self):
+        with tempfile.TemporaryDirectory() as folder:
+            trades_path, ranges_path = Path(folder, 't.csv'), Path(folder, 'r.json')
+            trades_path.write_text('a\n1\n')
+            body = {'data': {'service_trades_sha256': em.sha256(trades_path)},
+                    'horizons': [{'log_low': -0.1, 'log_mid': 0.0, 'log_high': 0.1}]}
+            ranges_path.write_text(json.dumps(body))
+            self.assertIsNotNone(em.load_long_horizon(trades_path, ranges_path))
+            self.assertIsNone(em.load_long_horizon(trades_path, Path(folder, 'missing.json')))
+            trades_path.write_text('a\n2\n')
+            self.assertIsNone(em.load_long_horizon(trades_path, ranges_path))
+
+    def test_three_year_point_uses_supply_signal(self):
+        ranges = {'horizons': [{'horizon_months': 36, 'log_low': -0.3, 'log_mid': -0.01, 'log_high': 0.3,
+                                'point_backtest': {'mape': 0.16, 'within10': 0.38},
+                                'backtest': {'coverage': 0.88, 'worst_year_coverage': 0.55, 'worst_year': 2011}}]}
+        feats = {'start_rel': -0.4, 'start_chg': -0.9, 'permit_rel': -0.5, 'unsold_chg12': 1.4, 'unsold_lvl': 0.7}
+        direction = {'horizon_months': 36, 'information_month': '2026-09', 'region_names': {'sido': '충북', 'city': '청주'},
+                     'districts': {'43111': {'log_shift': 0.08, 'features': feats,
+                                             'contributions': {'start_rel': 0.02, 'start_chg': 0.04, 'permit_rel': 0.0,
+                                                               'unsold_chg12': -0.02, 'unsold_lvl': 0.01},
+                                             'unsold': {'unsold': 359.0, 'unsold_12m_ago': 86.0}}},
+                     'backtest': {'cheongju_mape': 0.152, 'cheongju_within10': 0.418, 'cheongju_flat_mape': 0.162,
+                                  'cheongju_flat_within10': 0.375, 'years_better': 3, 'years': 6,
+                                  'cheongju_direction_accuracy': 0.786, 'cheongju_always_up_accuracy': 0.75}}
+        e = em.EnsembleEstimator(bundle(), trades(), POLICY, today=lambda: pd.Timestamp('2026-11-12'),
+                                 long_horizon=ranges, long_direction=direction)
+        out = e.predict(em.EnsembleInput(apartment_id='43111-1', area=84.0, floor=3))
+        (r,) = out['future_ranges']
+        self.assertEqual(r['point_method'], 'supply_model')
+        self.assertEqual(r['point'], round(out['predicted_price'] * np.exp(0.08), 1))
+        self.assertEqual((r['signal']['direction'], r['point_mape']), ('up', 0.152))
+        self.assertEqual(r['signal']['drivers'][0]['detail'], '과거 평균의 41%')
+        # another district without a signal keeps the range median
+        self.assertIsNone(em.direction_signal(direction, '43114', 36))
+        self.assertIsNone(em.direction_signal(direction, '43111', 12))
+
+    def test_committed_direction_matches_service_trades(self):
+        data = em.load_long_direction(em.PUBLIC_TRADES)
+        self.assertEqual(sorted(data['districts']), ['43111', '43112', '43113', '43114'])
+
+    def test_committed_long_horizon_ranges_match_service_trades(self):
+        ranges = em.load_long_horizon(em.PUBLIC_TRADES)
+        self.assertEqual([h['horizon_months'] for h in ranges['horizons']], [12, 36])
+
     def test_reference_window_respects_thirty_day_gap(self):
         self.assertEqual(estimator('2026-10-15').context()['reference_end_exclusive'], '2026-09-15')
 

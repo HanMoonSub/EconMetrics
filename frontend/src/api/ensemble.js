@@ -94,6 +94,33 @@ export async function predictEnsemble(input, options = {}) {
       || !Number.isFinite(data.predicted_price) || data.predicted_price <= 0
       || !Number.isSafeInteger(data.reference_rows_365d) || data.reference_rows_365d < 3
       || !Array.isArray(data.price_ranges)
-      || data.price_ranges.some((r) => !(r.low > 0 && r.low <= data.predicted_price && data.predicted_price <= r.high))) throw invalid()
-  return data
+      || data.price_ranges.some((r) => !(r.low > 0 && r.low <= data.predicted_price && data.predicted_price <= r.high))
+      || !validRecent(data.recent_trades_summary)
+      || !validFuture(data.future_ranges, data.predicted_price)) throw invalid()
+  return { ...data, future_ranges: data.future_ranges ?? [] }
+}
+
+// 3년 뒤 착공·미분양 신호(실험적)는 없을 수 있다.
+function validSignal(g) {
+  if (g == null) return true
+  return ['up', 'down', 'flat'].includes(g.direction) && Number.isFinite(g.change) && Math.abs(g.change) < 1
+    && Array.isArray(g.drivers) && g.drivers.every((d) => typeof d?.label === 'string' && typeof d.detail === 'string'
+      && Number.isFinite(d.effect))
+    && Number.isFinite(g.flat_mape) && Number.isInteger(g.years_better) && Number.isInteger(g.years)
+}
+
+// 1년·3년 뒤 참고 범위는 없을 수 있다(구버전 서버). 있으면 형식과 오늘 예상가 포함 여부를 확인한다.
+function validFuture(list, price) {
+  if (list == null) return true
+  const fraction = (v) => Number.isFinite(v) && v >= 0 && v <= 1
+  return Array.isArray(list) && list.every((r) => [12, 36].includes(r?.horizon_months)
+    && r.low > 0 && r.low <= r.point && r.point <= r.high && r.low <= price && price <= r.high
+    && fraction(r.point_mape) && fraction(r.point_within10) && validSignal(r.signal)
+    && fraction(r.backtest_coverage) && fraction(r.worst_year_coverage) && Number.isInteger(r.worst_year))
+}
+
+// 최근 실거래 요약은 없을 수 있다(null). 있으면 형식을 확인한다.
+function validRecent(r) {
+  return r == null || (Number.isFinite(r.median) && r.median > 0 && Number.isSafeInteger(r.count) && r.count >= 1
+    && validDate(r.start) && validDate(r.end) && r.start <= r.end && typeof r.scope === 'string' && r.scope.trim() !== '')
 }

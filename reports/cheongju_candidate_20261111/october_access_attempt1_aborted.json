@@ -1,0 +1,9 @@
+{
+  "first_access_at": "2026-12-01T10:24:15+09:00",
+  "trades_dir": "../.work/cheongju_october_final_20261130",
+  "outcome": "aborted before scoring",
+  "reason": "run without EXP_DATA=cheongju; table() exited after the October CSVs were loaded and before any prediction or score",
+  "scores_seen": false,
+  "model_changed": false,
+  "action": "record moved here on user instruction (2026-12-01) so the locked original code can be run once more with EXP_DATA=cheongju"
+}

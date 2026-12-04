@@ -1,0 +1,157 @@
+{
+  "version": "long-horizon-direction-20261202-v1",
+  "built_at": "2026-12-02T22:20:47+09:00",
+  "horizon_months": 36,
+  "shrink": 0.5,
+  "status": "experimental",
+  "information_month": "2026-09",
+  "origin_month": "2026-11",
+  "service_trades_sha256": "3b2cb9275b0a8eb58020640b7181a1e159e28c2bf37f29a0712ae6bfb71e8dc0",
+  "feature_labels": {
+    "start_rel": "시도 착공 물량(최근 2년, 과거 평균 대비)",
+    "start_chg": "시도 착공 물량(최근 1년, 과거 평균 대비)",
+    "permit_rel": "시도 인허가 물량(최근 2년, 과거 평균 대비)",
+    "unsold_chg12": "미분양 1년 변화",
+    "unsold_lvl": "미분양 수준(최근 5년 평균 대비)"
+  },
+  "region_names": {
+    "sido": "충북",
+    "city": "청주"
+  },
+  "coefficients_per_sd": {
+    "start_rel": -0.03006,
+    "start_chg": -0.03674,
+    "permit_rel": 0.00468,
+    "unsold_chg12": -0.04332,
+    "unsold_lvl": 0.03731
+  },
+  "districts": {
+    "43111": {
+      "log_shift": 0.07777,
+      "features": {
+        "start_rel": -0.4404,
+        "start_chg": -0.8912,
+        "permit_rel": -0.5529,
+        "unsold_chg12": 1.4202,
+        "unsold_lvl": 0.6755
+      },
+      "contributions": {
+        "start_rel": 0.01936,
+        "start_chg": 0.04007,
+        "permit_rel": -0.00366,
+        "unsold_chg12": -0.01781,
+        "unsold_lvl": 0.01264
+      },
+      "unsold": {
+        "unsold": 359.0,
+        "unsold_12m_ago": 86.0
+      }
+    },
+    "43112": {
+      "log_shift": 0.07777,
+      "features": {
+        "start_rel": -0.4404,
+        "start_chg": -0.8912,
+        "permit_rel": -0.5529,
+        "unsold_chg12": 1.4202,
+        "unsold_lvl": 0.6755
+      },
+      "contributions": {
+        "start_rel": 0.01936,
+        "start_chg": 0.04007,
+        "permit_rel": -0.00366,
+        "unsold_chg12": -0.01781,
+        "unsold_lvl": 0.01264
+      },
+      "unsold": {
+        "unsold": 359.0,
+        "unsold_12m_ago": 86.0
+      }
+    },
+    "43113": {
+      "log_shift": 0.07777,
+      "features": {
+        "start_rel": -0.4404,
+        "start_chg": -0.8912,
+        "permit_rel": -0.5529,
+        "unsold_chg12": 1.4202,
+        "unsold_lvl": 0.6755
+      },
+      "contributions": {
+        "start_rel": 0.01936,
+        "start_chg": 0.04007,
+        "permit_rel": -0.00366,
+        "unsold_chg12": -0.01781,
+        "unsold_lvl": 0.01264
+      },
+      "unsold": {
+        "unsold": 359.0,
+        "unsold_12m_ago": 86.0
+      }
+    },
+    "43114": {
+      "log_shift": 0.07777,
+      "features": {
+        "start_rel": -0.4404,
+        "start_chg": -0.8912,
+        "permit_rel": -0.5529,
+        "unsold_chg12": 1.4202,
+        "unsold_lvl": 0.6755
+      },
+      "contributions": {
+        "start_rel": 0.01936,
+        "start_chg": 0.04007,
+        "permit_rel": -0.00366,
+        "unsold_chg12": -0.01781,
+        "unsold_lvl": 0.01264
+      },
+      "unsold": {
+        "unsold": 359.0,
+        "unsold_12m_ago": 86.0
+      }
+    }
+  },
+  "backtest": {
+    "origins": "2018-01~2023-09",
+    "regions": 26,
+    "direction_accuracy": 0.721,
+    "always_up_accuracy": 0.678,
+    "cheongju_direction_accuracy": 0.786,
+    "cheongju_always_up_accuracy": 0.75,
+    "region_move_error": 0.1183,
+    "region_flat_error": 0.1309,
+    "cheongju_trades": 62018,
+    "cheongju_mape": 0.1519,
+    "cheongju_flat_mape": 0.1616,
+    "cheongju_within10": 0.418,
+    "cheongju_flat_within10": 0.375,
+    "years_better": 3,
+    "years": 6,
+    "yearly_mape": {
+      "2018": [
+        0.1716,
+        0.1647
+      ],
+      "2019": [
+        0.206,
+        0.2418
+      ],
+      "2020": [
+        0.1423,
+        0.1956
+      ],
+      "2021": [
+        0.1168,
+        0.1263
+      ],
+      "2022": [
+        0.1485,
+        0.1392
+      ],
+      "2023": [
+        0.1216,
+        0.1124
+      ]
+    }
+  }
+}
