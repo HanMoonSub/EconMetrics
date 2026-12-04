@@ -649,7 +649,7 @@
 .future { margin-top: 24px; padding: 28px 32px; background: #fff; border: 1px solid #e6ddd0; border-radius: 20px; }
 .future-head h3 { margin: 0; color: #2a1d14; font-size: 1.125rem; font-weight: 800; }
 .future-head p { margin: 6px 0 0; color: #8f8577; font-size: .8125rem; }
-.future-list { display: grid; grid-template-columns: minmax(0, 560px); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.future-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
 .future-item { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 20px 22px; border: 1.5px solid #ece4d8; border-radius: 16px; background: #fdfbf7; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
 .future-item:hover { border-color: #d9c7ab; }
 .future-item:focus-visible { outline: 2px solid #8a6a45; outline-offset: 2px; }
@@ -670,6 +670,30 @@
 .future-warning { margin: 16px 0 0; color: #8f8577; font-size: .75rem; line-height: 1.6; }
 .future-warning::before { content: 'ⓘ '; }
 @media (max-width: 720px) { .future { padding: 22px 20px; } .future-list { grid-template-columns: 1fr; } }
+/* 3년 뒤 카드: 왼쪽 예측가·범위, 오른쪽 판단 근거·검증 수치 */
+.future-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: stretch; }
+.future-main { display: flex; flex-direction: column; min-width: 0; }
+.future-main .future-mid { font-size: 1.875rem; }
+.future-main .future-bar { margin-top: 20px; }
+.future-side { display: flex; flex-direction: column; min-width: 0; margin-top: 14px; padding-left: 36px; border-left: 1px solid #ece4d8; }
+.future-side-title { color: #8f8577; font-size: .75rem; font-weight: 700; }
+.future-side .future-drivers { margin-top: 10px; gap: 10px; }
+.future-side .future-driver { font-size: .8125rem; }
+.future-side .future-stats { margin-top: auto; padding-top: 14px; }
+@media (max-width: 760px) {
+  .future-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .future-side { margin-top: 18px; padding: 16px 0 0; border-left: 0; border-top: 1px solid #ece4d8; }
+}
+/* 3년 뒤 예측 제목 옆 ⓘ 설명: 마우스를 올리거나 누르면 보인다 */
+.future-head { display: flex; align-items: center; gap: 8px; }
+.future-info { position: relative; display: inline-flex; }
+.future-info-button { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 1.5px solid #b9a88f; border-radius: 50%; background: #fff; color: #8a6a45; font: italic 800 .75rem/1 Georgia, serif; cursor: pointer; }
+.future-info-button:hover, .future-info-open .future-info-button { border-color: #8a6a45; background: #f3ece1; }
+.future-info-button:focus-visible { outline: 2px solid #8a6a45; outline-offset: 2px; }
+.future-info-pop { position: absolute; top: calc(100% + 10px); left: -12px; z-index: 20; display: none; flex-direction: column; gap: 6px; width: 340px; padding: 14px 16px; border: 1px solid #e6ddd0; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgba(43, 36, 29, .14); color: #5f554a; font-size: .8125rem; font-weight: 500; line-height: 1.55; }
+.future-info-pop::before { content: ''; position: absolute; top: -6px; left: 18px; width: 10px; height: 10px; border-top: 1px solid #e6ddd0; border-left: 1px solid #e6ddd0; background: #fff; transform: rotate(45deg); }
+.future-info:hover .future-info-pop, .future-info-open .future-info-pop, .future-info-button:focus-visible + .future-info-pop { display: flex; }
+@media (max-width: 420px) { .future-info-pop { width: min(300px, calc(100vw - 64px)); } }
 .legend-future { display: inline-block; width: 10px; height: 10px; border: 3px solid #8a6a45; border-radius: 50%; background: #fff; box-sizing: border-box; }
 .horizon-toggle { display: inline-flex; align-self: flex-start; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 999px; background: #f3ece1; }
 .horizon-button { padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: #5f554a; font: inherit; font-size: .8125rem; font-weight: 700; cursor: pointer; }

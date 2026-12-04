@@ -145,10 +145,15 @@ export default function PredictPage() {
   // 메인페이지 또는 랭킹페이지에서 전달된 파라미터를 처리한다.
   useEffect(() => {
     let cancelled = false
+    // URL 파라미터 정리(뒤로가기·단지 변경 시 재실행 방지)는 실제로 적용할 때 한다.
+    // 개발 모드(StrictMode)에서는 이 effect가 두 번 실행되는데, 첫 실행에서 먼저 지우면
+    // 두 번째 실행이 빈 주소를 읽고 끝나 버려 단지가 선택되지 않는다.
+    const clearUrl = () => window.history.replaceState(null, '', '#/predict')
 
     const applyPreselected = (rawItem) => {
       const normalized = normalizeApartment(rawItem)
       if (!normalized || cancelled) return
+      clearUrl()
       selectApartment(normalized)
       if (normalized.prediction_available !== false) {
         setStep(2)
@@ -178,18 +183,19 @@ export default function PredictPage() {
     const requestedStep = params.get('step')
     const keyword = name || q
 
-    // URL 파라미터 정리 (뒤로가기·단지 변경 시 재실행 방지)
-    window.history.replaceState(null, '', '#/predict')
-
     // 동/지역 검색(step=1 또는 id 없이 q만 전달된 경우): 1단계 단지 선택 페이지에서 해당 동만 표시
     if (!id && q && (requestedStep === '1' || !name)) {
+      clearUrl()
       setAreaFilterQuery(q.trim())
       setCatalogKey((n) => n + 1)
       setStep(1)
       return
     }
 
-    if (!id && !keyword) return
+    if (!id && !keyword) {
+      clearUrl()
+      return
+    }
 
     if (keyword) {
       fetch(`/api/v1/ensemble/apartments?q=${encodeURIComponent(keyword)}&limit=20&offset=0`)
@@ -613,11 +619,30 @@ const signedPct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))
 
 // 3년 뒤 예측(실험적): 착공·미분양 모델 예측과 과거 시세 변동 폭 범위.
 function FutureRanges({ price, ranges, selected, onSelect }) {
+  const [infoOpen, setInfoOpen] = useState(false)
+  const infoRef = useRef(null)
+  // 설명 상자: 바깥을 누르거나 Esc를 누르면 닫는다.
+  useEffect(() => {
+    if (!infoOpen) return undefined
+    const onDown = (e) => { if (!infoRef.current?.contains(e.target)) setInfoOpen(false) }
+    const onKey = (e) => { if (e.key === 'Escape') setInfoOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [infoOpen])
   return (
     <section className={styles['future']} aria-labelledby="future-title">
       <div className={styles['future-head']}>
         <h3 id="future-title">3년 뒤 예측</h3>
-        <p>착공·미분양 통계로 3년 뒤 방향을 판단하고, 2006년 이후 청주 시세가 움직인 폭을 범위로 보여 줘요. 카드를 누르면 그래프에 표시돼요.</p>
+        <span ref={infoRef} className={`${styles['future-info']} ${infoOpen ? styles['future-info-open'] : ''}`}>
+          <button type="button" className={styles['future-info-button']} aria-label="3년 뒤 예측 설명"
+            aria-expanded={infoOpen} aria-controls="future-info-text" onClick={() => setInfoOpen((v) => !v)}>i</button>
+          <span id="future-info-text" role="note" className={styles['future-info-pop']}>
+            <span>착공·미분양 통계로 3년 뒤 방향을 판단해요.</span>
+            <span>범위는 2006년 이후 청주 시세가 3년 동안 움직인 폭이에요.</span>
+            <span>실험적 모델이라 과거 검증에서 해마다 결과 차이가 컸어요. 금리·정책 변화는 반영하지 않아요.</span>
+          </span>
+        </span>
       </div>
       <ul className={styles['future-list']}>
         {ranges.map((r) => {
@@ -633,6 +658,8 @@ function FutureRanges({ price, ranges, selected, onSelect }) {
                   {r.horizon_months / 12}년 뒤
                   <span className={styles['future-show']}>{on ? '그래프에 표시 중' : '그래프에 보기'}</span>
                 </span>
+                <span className={styles['future-body']}>
+                <span className={styles['future-main']}>
                 {r.signal && <span className={`${styles['future-signal']} ${styles[`future-signal-${r.signal.direction}`]}`}>
                   실험적 판단 · {SIGNAL_TEXT[r.signal.direction]} {signedPct(r.signal.change)}
                 </span>}
@@ -645,6 +672,9 @@ function FutureRanges({ price, ranges, selected, onSelect }) {
                   <span>{formatPriceManwon(r.low)}<em>{signedPct(r.low / price - 1)}</em></span>
                   <span>{formatPriceManwon(r.high)}<em>{signedPct(r.high / price - 1)}</em></span>
                 </span>
+                </span>
+                <span className={styles['future-side']}>
+                {r.signal && <span className={styles['future-side-title']}>이렇게 판단했어요</span>}
                 {r.signal && <span className={styles['future-drivers']}>
                   {r.signal.drivers.slice(0, 3).map((d) => (
                     <span key={d.label} className={styles['future-driver']}>
@@ -664,14 +694,13 @@ function FutureRanges({ price, ranges, selected, onSelect }) {
                     <br />급등락기({r.worst_year}년) 적중 {pct(r.worst_year_coverage)}
                   </>}
                 </span>
+                </span>
+                </span>
               </button>
             </li>
           )
         })}
       </ul>
-      <p className={styles['future-warning']} role="note">
-        범위는 과거 시세 변동 폭이에요. 3년 뒤 판단은 착공·미분양 통계로 만든 실험적 모델로, 과거 검증에서 해마다 결과 차이가 컸어요. 금리·정책 변화는 반영하지 않아요.
-      </p>
     </section>
   )
 }
